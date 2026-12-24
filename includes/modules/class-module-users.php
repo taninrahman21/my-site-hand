@@ -200,7 +200,7 @@ class Module_Users extends Module_Base {
 		];
 
 		foreach ( $meta as $key => $values ) {
-			if ( in_array( $key, $meta_blocklist, true ) || str_starts_with( $key, 'wp_capabilities' ) ) {
+			if ( in_array( $key, $meta_blocklist, true ) || str_starts_with( $key, 'wp_capabilities' ) || is_protected_meta( $key, 'user' ) ) {
 				continue;
 			}
 			$safe_meta[ $key ] = count( $values ) === 1 ? $values[0] : $values;
@@ -242,12 +242,10 @@ class Module_Users extends Module_Base {
 						'role'    => [ 'type' => 'string' ],
 					],
 				],
-				'permission_callback' => static function ( int $user_id ) {
-					if ( $user_id > 0 ) {
-						$user = get_user_by( 'id', $user_id );
-						return $user && $user->has_cap( 'edit_users' );
-					}
-					return current_user_can( 'edit_users' );
+				'permission_callback' => function ( int $user_id, array $input ) {
+					$this->acting_user_id = $user_id;
+					$target_id            = absint( $input['user_id'] ?? 0 );
+					return $this->user_can( 'promote_users', $user_id ) && $this->user_can( 'promote_user', $user_id, $target_id ) && $this->user_can( 'edit_user', $user_id, $target_id );
 				},
 				'execute_callback'    => [ $this, 'execute_update_user_role' ],
 				'annotations'         => [
@@ -285,9 +283,29 @@ class Module_Users extends Module_Base {
 			);
 		}
 
+		// The acting user is the token's user, not only the logged-in user.
+		$acting_user = $this->acting_user_id ? get_user_by( 'id', $this->acting_user_id ) : wp_get_current_user();
+		if ( ! $acting_user || ! $acting_user->exists() ) {
+			return $this->error( __( 'You are not allowed to change user roles.', 'my-site-hand' ), 'insufficient_permissions' );
+		}
+
+		// A user cannot give a role with capabilities they do not have themselves.
+		if ( ! is_super_admin( $acting_user->ID ) ) {
+			foreach ( (array) ( $wp_roles->roles[ $new_role ]['capabilities'] ?? [] ) as $cap => $granted ) {
+				if ( $granted && empty( $acting_user->allcaps[ $cap ] ) ) {
+					return $this->error( __( 'You cannot give a role that has more capabilities than your own.', 'my-site-hand' ), 'insufficient_permissions' );
+				}
+			}
+		}
+
+		// Users cannot change their own role to one that can no longer manage roles.
+		if ( $target_user->ID === $acting_user->ID && empty( $wp_roles->roles[ $new_role ]['capabilities']['promote_users'] ) ) {
+			return $this->error( __( 'You cannot change your own role to one without the promote_users capability.', 'my-site-hand' ), 'insufficient_permissions' );
+		}
+
 		// Prevent demoting admins unless acting user is also admin.
 		if ( in_array( 'administrator', $target_user->roles, true ) && 'administrator' !== $new_role ) {
-			$current_user = wp_get_current_user();
+			$current_user = $acting_user;
 			if ( ! in_array( 'administrator', $current_user->roles, true ) ) {
 				return $this->error(
 					__( 'Only administrators can demote other administrators.', 'my-site-hand' ),

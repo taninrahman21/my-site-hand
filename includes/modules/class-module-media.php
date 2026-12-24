@@ -76,6 +76,7 @@ class Module_Media extends Module_Base {
 						'unattached'  => [ 'type' => 'boolean', 'default' => false ],
 					],
 				],
+				'permission_callback' => [ $this, 'record_caller' ],
 				'execute_callback' => [ $this, 'execute_list_media' ],
 				'annotations'      => [
 					'readonly' => true,
@@ -120,6 +121,10 @@ class Module_Media extends Module_Base {
 		$media = [];
 
 		foreach ( $query->posts as $attachment ) {
+			// Leave out media the token's user may not read (e.g. attached to a draft or private post).
+			if ( ! $this->can_read_post( $attachment, $this->acting_user_id ) ) {
+				continue;
+			}
 			$media[] = $this->format_attachment( $attachment );
 		}
 
@@ -150,6 +155,7 @@ class Module_Media extends Module_Base {
 						'limit' => [ 'type' => 'integer', 'default' => 50, 'maximum' => 200 ],
 					],
 				],
+				'permission_callback' => [ $this, 'record_caller' ],
 				'execute_callback' => [ $this, 'execute_get_unattached_media' ],
 				'annotations'      => [
 					'readonly' => true,
@@ -195,12 +201,8 @@ class Module_Media extends Module_Base {
 						'alt_text'      => [ 'type' => 'string' ],
 					],
 				],
-				'permission_callback' => static function ( int $user_id ) {
-					if ( $user_id > 0 ) {
-						$user = get_user_by( 'id', $user_id );
-						return $user && $user->has_cap( 'upload_files' );
-					}
-					return current_user_can( 'upload_files' );
+				'permission_callback' => function ( int $user_id, array $input ) {
+					return $this->user_can( 'upload_files', $user_id ) && $this->user_can( 'edit_post', $user_id, absint( $input['attachment_id'] ?? 0 ) );
 				},
 				'execute_callback'    => [ $this, 'execute_update_media_alt_text' ],
 				'annotations'         => [
@@ -265,12 +267,18 @@ class Module_Media extends Module_Base {
 						],
 					],
 				],
-				'permission_callback' => static function ( int $user_id ) {
-					if ( $user_id > 0 ) {
-						$user = get_user_by( 'id', $user_id );
-						return $user && $user->has_cap( 'upload_files' );
+				'permission_callback' => function ( int $user_id, array $input ) {
+					// Every attachment must be editable by the user, or the whole call is refused.
+					$items = (array) ( $input['items'] ?? [] );
+					if ( empty( $items ) || ! $this->user_can( 'upload_files', $user_id ) ) {
+						return false;
 					}
-					return current_user_can( 'upload_files' );
+					foreach ( $items as $item ) {
+						if ( ! is_array( $item ) || ! $this->user_can( 'edit_post', $user_id, absint( $item['attachment_id'] ?? 0 ) ) ) {
+							return false;
+						}
+					}
+					return true;
 				},
 				'execute_callback'    => [ $this, 'execute_bulk_update_alt_text' ],
 				'annotations'         => [
@@ -336,6 +344,7 @@ class Module_Media extends Module_Base {
 						'threshold_mb' => [ 'type' => 'number', 'default' => 1.0, 'description' => 'Threshold in megabytes' ],
 					],
 				],
+				'permission_callback' => [ $this, 'record_caller' ],
 				'execute_callback' => [ $this, 'execute_get_large_media' ],
 				'annotations'      => [
 					'readonly' => true,
@@ -366,6 +375,12 @@ class Module_Media extends Module_Base {
 		$large_files = [];
 
 		foreach ( $attachments as $attachment_id ) {
+			// Leave out media the token's user may not read.
+			$attachment = get_post( $attachment_id );
+			if ( ! $attachment || ! $this->can_read_post( $attachment, $this->acting_user_id ) ) {
+				continue;
+			}
+
 			$file_path = get_attached_file( $attachment_id );
 			if ( ! $file_path || ! file_exists( $file_path ) ) {
 				continue;

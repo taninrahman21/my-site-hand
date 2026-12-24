@@ -73,6 +73,10 @@ class Module_Seo extends Module_Base {
 						'keyword' => [ 'type' => 'string', 'description' => 'Focus keyword to analyze' ],
 					],
 				],
+				'permission_callback' => function ( int $user_id, array $input ) {
+					$post = get_post( absint( $input['post_id'] ?? 0 ) );
+					return ! $post || $this->can_read_post( $post, $user_id, true );
+				},
 				'execute_callback' => [ $this, 'execute_analyze_seo' ],
 				'annotations'      => [
 					'readonly' => true,
@@ -444,6 +448,7 @@ class Module_Seo extends Module_Base {
 						'status'    => [ 'type' => 'string', 'default' => 'publish' ],
 					],
 				],
+				'permission_callback' => [ $this, 'record_caller' ],
 				'execute_callback' => [ $this, 'execute_bulk_seo_audit' ],
 				'annotations'      => [
 					'readonly' => true,
@@ -476,6 +481,12 @@ class Module_Seo extends Module_Base {
 		$summary = [ 'good' => 0, 'ok' => 0, 'poor' => 0 ];
 
 		foreach ( $posts as $post_id ) {
+			// Leave out posts the token's user may not read.
+			$post = get_post( $post_id );
+			if ( ! $post || ! $this->can_read_post( $post, $this->acting_user_id, true ) ) {
+				continue;
+			}
+
 			$analysis    = $this->execute_analyze_seo( [ 'post_id' => $post_id ] );
 			$issue_count = is_array( $analysis ) ? count( $analysis['issues'] ?? [] ) : 99;
 
@@ -585,6 +596,10 @@ class Module_Seo extends Module_Base {
 						'post_id' => [ 'type' => 'integer' ],
 					],
 				],
+				'permission_callback' => function ( int $user_id, array $input ) {
+					$post = get_post( absint( $input['post_id'] ?? 0 ) );
+					return ! $post || $this->can_read_post( $post, $user_id, true );
+				},
 				'execute_callback' => [ $this, 'execute_check_broken_links' ],
 				'annotations'      => [
 					'readonly' => true,
