@@ -4,7 +4,7 @@ Tags: site builder, starter templates, full site editing, ai, mcp
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -211,6 +211,16 @@ Only to connect an AI assistant over MCP, because the small bridge it uses (mcp-
 
 == Changelog ==
 
+= 1.4.1 - 24 December 2026 =
+*   **Security:** A token can no longer do more than its WordPress user is allowed to do. Post, page, product, media and user abilities now check the user's permission for each item they change.
+*   **Security:** Bulk post updates now require permission to edit every post in the list.
+*   **Security:** Abilities you switch off can no longer be called. Update abilities can no longer move posts, products or orders to the trash; use the delete abilities for that.
+*   **Security:** Publishing, scheduling, making private and changing the author now need the matching WordPress permissions, for posts, pages and custom post types.
+*   **Security:** Drafts, private posts, password-protected content, revisions and post meta are only returned to users allowed to see them, including in post lists, SEO audits, link checks, media lists and product lists.
+*   **Security:** Post and product meta can only be written by users allowed to edit it. Protected meta keys are refused and listed in the response.
+*   **Security:** Product updates and deletes now check permission for that product, and publishing a product needs permission to publish.
+*   **Security:** Changing a user's role now needs permission to manage roles and cannot give a role above your own. User details no longer include protected user meta.
+
 = 1.4.0 - 5 November 2026 =
 *   **New: Site Builder.** Build a complete site from a starter site: choose, customize, preview on your own site, then apply. Everything can be undone.
 *   **New: ten starter sites.** Business and Agency, Home Services, Fitness and Gym, Salon and Spa, Real Estate, Law Firm, Coach and Consultant, Clinic, Restaurant and Portfolio. Each has five pages, six palettes and five font pairs, built only from core blocks.
@@ -276,6 +286,9 @@ Only to connect an AI assistant over MCP, because the small bridge it uses (mcp-
 *   Secure token management and real-time audit logs.
 
 == Upgrade Notice ==
+
+= 1.4.1 =
+Security release. MCP tokens are now strictly limited to what their WordPress user may do. Please update as soon as possible. Your tokens, settings and sites are unchanged.
 
 = 1.4.0 =
 Adds the Site Builder: build a full site from a starter site, preview it on your own site and undo it any time. Requires WordPress 6.6. Your health scans, tokens and MCP connections are unchanged.

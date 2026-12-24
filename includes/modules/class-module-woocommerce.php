@@ -100,6 +100,7 @@ class Module_Woocommerce extends Module_Base {
 						'sku'        => [ 'type' => 'string' ],
 					],
 				],
+				'permission_callback' => [ $this, 'record_caller' ],
 				'execute_callback' => [ $this, 'execute_woo_list_products' ],
 				'annotations'      => [
 					'readonly' => true,
@@ -145,6 +146,12 @@ class Module_Woocommerce extends Module_Base {
 
 		foreach ( $products as $product ) {
 			if ( ! ( $product instanceof \WC_Product ) ) {
+				continue;
+			}
+
+			// Leave out products the token's user may not read.
+			$product_post = get_post( $product->get_id() );
+			if ( ! $product_post || ! $this->can_read_post( $product_post, $this->acting_user_id ) ) {
 				continue;
 			}
 
@@ -206,6 +213,10 @@ class Module_Woocommerce extends Module_Base {
 						'product_id' => [ 'type' => 'integer' ],
 					],
 				],
+				'permission_callback' => function ( int $user_id, array $input ) {
+					$post = get_post( absint( $input['product_id'] ?? 0 ) );
+					return ! $post || $this->can_read_post( $post, $user_id, true );
+				},
 				'execute_callback' => [ $this, 'execute_woo_get_product' ],
 				'annotations'      => [
 					'readonly' => true,
@@ -317,12 +328,9 @@ class Module_Woocommerce extends Module_Base {
 						'meta'              => [ 'type' => 'object' ],
 					],
 				],
-				'permission_callback' => static function ( int $user_id ) {
-					if ( $user_id > 0 ) {
-						$user = get_user_by( 'id', $user_id );
-						return $user && $user->has_cap( 'edit_products' );
-					}
-					return current_user_can( 'edit_products' );
+				'permission_callback' => function ( int $user_id, array $input ) {
+					$this->acting_user_id = $user_id;
+					return $this->user_can( 'edit_product', $user_id, absint( $input['product_id'] ?? 0 ) );
 				},
 				'execute_callback' => [ $this, 'execute_woo_update_product' ],
 				'annotations'      => [
@@ -344,6 +352,19 @@ class Module_Woocommerce extends Module_Base {
 
 		if ( ! $product ) {
 			return $this->error( __( 'Product not found.', 'my-site-hand' ), 'not_found' );
+		}
+
+		if ( isset( $input['status'] ) ) {
+			$status = sanitize_text_field( $input['status'] );
+			if ( 'trash' === $status ) {
+				return $this->error( __( 'Status "trash" is not allowed here. Use woo-delete-product to remove a product.', 'my-site-hand' ), 'trash_not_allowed' );
+			}
+			if ( ! in_array( $status, [ 'draft', 'pending', 'private', 'publish' ], true ) ) {
+				return $this->error( __( 'Status must be one of: draft, pending, private, publish.', 'my-site-hand' ), 'invalid_status' );
+			}
+			if ( in_array( $status, [ 'publish', 'private' ], true ) && $status !== $product->get_status() && ! $this->user_can( 'publish_products', $this->acting_user_id ) ) {
+				return $this->error( __( 'You are not allowed to publish products.', 'my-site-hand' ), 'forbidden' );
+			}
 		}
 
 		if ( isset( $input['price'] ) ) {
@@ -371,17 +392,22 @@ class Module_Woocommerce extends Module_Base {
 
 		$product->save();
 
+		// Update meta the user may edit. Refused keys are reported.
+		$rejected_meta = [];
 		if ( ! empty( $input['meta'] ) && is_array( $input['meta'] ) ) {
-			foreach ( $input['meta'] as $key => $value ) {
-				update_post_meta( $product->get_id(), sanitize_key( $key ), $value );
-			}
+			$rejected_meta = $this->update_allowed_post_meta( $product->get_id(), $input['meta'], $this->acting_user_id );
 		}
 
-		return [
+		$result = [
 			'updated'    => true,
 			'product_id' => $product->get_id(),
 			'name'       => $product->get_name(),
 		];
+		if ( $rejected_meta ) {
+			$result['rejected_meta'] = $rejected_meta;
+		}
+
+		return $result;
 	}
 
 	// -------------------------------------------------------------------------
@@ -488,12 +514,8 @@ class Module_Woocommerce extends Module_Base {
 						'force'      => [ 'type' => 'boolean', 'default' => false ],
 					],
 				],
-				'permission_callback' => static function ( int $user_id ) {
-					if ( $user_id > 0 ) {
-						$user = get_user_by( 'id', $user_id );
-						return $user && $user->has_cap( 'delete_products' );
-					}
-					return current_user_can( 'delete_products' );
+				'permission_callback' => function ( int $user_id, array $input ) {
+					return $this->user_can( 'delete_product', $user_id, absint( $input['product_id'] ?? 0 ) );
 				},
 				'execute_callback'    => [ $this, 'execute_woo_delete_product' ],
 				'annotations'         => [
@@ -779,6 +801,10 @@ class Module_Woocommerce extends Module_Base {
 
 		$new_status = sanitize_text_field( $input['status'] );
 		$note       = sanitize_textarea_field( $input['note'] ?? '' );
+
+		if ( in_array( $new_status, [ 'trash', 'wc-trash' ], true ) ) {
+			return $this->error( __( 'Status "trash" is not allowed here. Orders cannot be moved to the trash with this ability.', 'my-site-hand' ), 'trash_not_allowed' );
+		}
 
 		$order->update_status( $new_status, $note );
 

@@ -293,6 +293,20 @@ class MCP_Server {
 			return $this->error_response( $id, -32000, __( 'Token not authorized for this ability.', 'my-site-hand' ), 403 );
 		}
 
+		// Abilities the site owner switched off are hidden from tools/list and cannot be called either.
+		if ( null !== $this->registry->get( $tool_name ) && ! isset( $this->registry->get_mcp_public()[ $tool_name ] ) ) {
+			$this->audit->log( [
+				'token_id'      => $token_id,
+				'user_id'       => $token['user_id'],
+				'ability_name'  => $tool_name,
+				'input'         => $arguments,
+				'result_status' => 'error',
+				'result_summary' => 'Ability is switched off.',
+			] );
+
+			return $this->error_response( $id, -32000, __( 'This ability is switched off on this site.', 'my-site-hand' ), 403 );
+		}
+
 		// Rate limit check.
 		$rate_check = $this->rate_limiter->check( $token_id );
 		if ( is_wp_error( $rate_check ) ) {

@@ -3,7 +3,7 @@
  * Plugin Name: My Site Hand
  * Plugin URI:  https://wordpress.org/plugins/my-site-hand
  * Description: Build your site from free starter sites in plain WordPress blocks. Preview it first, undo anytime, no lock-in. Optional AI, an MCP server for Claude, Cursor and VS Code, and a site health scan.
- * Version:     1.4.0
+ * Version:     1.4.1
  * Author:      BuiltByTanin
  * Author URI:  https://github.com/taninrahman21
  * License:     GPL-2.0-or-later
@@ -22,7 +22,7 @@ defined('ABSPATH') || exit;
 /**
  * My Site Hand (AI) Plugin Constants.
  */
-define('MYSITEHAND_VERSION', '1.4.0');
+define('MYSITEHAND_VERSION', '1.4.1');
 define('MYSITEHAND_DB_VERSION', '1.3.0');
 define('MYSITEHAND_MIN_PHP', '8.1');
 define('MYSITEHAND_PATH', plugin_dir_path(__FILE__));

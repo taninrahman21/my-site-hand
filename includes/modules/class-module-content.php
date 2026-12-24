@@ -88,6 +88,7 @@ class Module_Content extends Module_Base {
 						'order'     => [ 'type' => 'string', 'enum' => [ 'ASC', 'DESC' ], 'default' => 'DESC' ],
 					],
 				],
+				'permission_callback' => [ $this, 'record_caller' ],
 				'execute_callback' => [ $this, 'execute_list_posts' ],
 				'annotations'      => [
 					'readonly' => true,
@@ -142,6 +143,10 @@ class Module_Content extends Module_Base {
 		$posts = [];
 
 		foreach ( $query->posts as $post ) {
+			// Leave out posts the token's user may not read.
+			if ( ! $this->can_read_post( $post, $this->acting_user_id ) ) {
+				continue;
+			}
 			$posts[] = $this->format_post_summary( $post );
 		}
 
@@ -174,6 +179,11 @@ class Module_Content extends Module_Base {
 						'post_id' => [ 'type' => 'integer', 'description' => 'The post ID' ],
 					],
 				],
+				'permission_callback' => function ( int $user_id, array $input ) {
+					$this->acting_user_id = $user_id;
+					$post                 = get_post( absint( $input['post_id'] ?? 0 ) );
+					return ! $post || $this->can_read_post( $post, $user_id );
+				},
 				'execute_callback' => [ $this, 'execute_get_post' ],
 				'annotations'      => [
 					'readonly' => true,
@@ -199,14 +209,22 @@ class Module_Content extends Module_Base {
 
 		$author    = get_user_by( 'id', $post->post_author );
 		$thumbnail = get_the_post_thumbnail_url( $post_id, 'full' );
+		$can_edit  = $this->user_can( 'edit_post', $this->acting_user_id, $post_id );
 
-		// Gather all post meta.
-		$all_meta = get_post_meta( $post_id );
+		// Password-protected content is only returned to users who can edit the post.
+		$hide_content = '' !== $post->post_password && ! $can_edit;
+
+		// Gather post meta (only for users who can edit the post).
+		$all_meta = $can_edit ? get_post_meta( $post_id ) : [];
 		$clean_meta = [];
 		if ( $all_meta ) {
 			foreach ( $all_meta as $key => $values ) {
 				// Skip internal WP meta.
 				if ( str_starts_with( $key, '_edit_' ) || str_starts_with( $key, '_wp_trash' ) ) {
+					continue;
+				}
+				// Skip protected meta, except the plugin's SEO keys.
+				if ( is_protected_meta( $key, 'post' ) && ! in_array( $key, self::PLUGIN_META_KEYS, true ) ) {
 					continue;
 				}
 				$clean_meta[ $key ] = count( $values ) === 1 ? $values[0] : $values;
@@ -227,8 +245,8 @@ class Module_Content extends Module_Base {
 		return [
 			'id'                  => $post->ID,
 			'title'               => $post->post_title,
-			'content'             => $post->post_content,
-			'excerpt'             => $post->post_excerpt,
+			'content'             => $hide_content ? '' : $post->post_content,
+			'excerpt'             => $hide_content ? '' : $post->post_excerpt,
 			'status'              => $post->post_status,
 			'type'                => $post->post_type,
 			'slug'                => $post->post_name,
@@ -245,7 +263,7 @@ class Module_Content extends Module_Base {
 			'menu_order'          => (int) $post->menu_order,
 			'comment_status'      => $post->comment_status,
 			'meta'                => $clean_meta,
-			'word_count'          => str_word_count( wp_strip_all_tags( $post->post_content ) ),
+			'word_count'          => $hide_content ? 0 : str_word_count( wp_strip_all_tags( $post->post_content ) ),
 		];
 	}
 
@@ -282,8 +300,9 @@ class Module_Content extends Module_Base {
 						'date'               => [ 'type' => 'string', 'description' => 'ISO 8601 scheduled publish date' ],
 					],
 				],
-				'permission_callback' => static function ( int $user_id ) {
-					return $user_id > 0 ? ( get_user_by( 'id', $user_id )->has_cap( 'publish_posts' ) ) : current_user_can( 'publish_posts' );
+				'permission_callback' => function ( int $user_id ) {
+					$this->acting_user_id = $user_id;
+					return $this->user_can( 'publish_posts', $user_id );
 				},
 				'execute_callback'    => [ $this, 'execute_create_post' ],
 				'annotations'         => [
@@ -331,17 +350,29 @@ class Module_Content extends Module_Base {
 			$post_data['tags_input'] = array_map( 'sanitize_text_field', (array) $input['tags'] );
 		}
 
+		// Check the post type's own capabilities for the token's user.
+		$user_id          = $this->acting_user_id;
+		$post_type_object = get_post_type_object( $post_data['post_type'] );
+		if ( ! $post_type_object || ! $this->user_can( $post_type_object->cap->create_posts, $user_id ) ) {
+			return $this->error( __( 'You are not allowed to create posts of this type.', 'my-site-hand' ), 'forbidden' );
+		}
+		if ( in_array( $post_data['post_status'], [ 'publish', 'private', 'future' ], true ) && ! $this->user_can( $post_type_object->cap->publish_posts, $user_id ) ) {
+			return $this->error( __( 'You are not allowed to publish posts of this type. Use status "draft" or "pending".', 'my-site-hand' ), 'forbidden' );
+		}
+		if ( isset( $post_data['post_author'] ) && $post_data['post_author'] !== ( $user_id ? $user_id : get_current_user_id() ) && ! $this->user_can( $post_type_object->cap->edit_others_posts, $user_id ) ) {
+			return $this->error( __( 'You are not allowed to create posts as another user.', 'my-site-hand' ), 'forbidden' );
+		}
+
 		$post_id = wp_insert_post( $post_data, true );
 
 		if ( is_wp_error( $post_id ) ) {
 			return $post_id;
 		}
 
-		// Set post meta.
+		// Set post meta the user may edit. Refused keys are reported.
+		$rejected_meta = [];
 		if ( ! empty( $input['meta'] ) && is_array( $input['meta'] ) ) {
-			foreach ( $input['meta'] as $key => $value ) {
-				update_post_meta( $post_id, sanitize_key( $key ), $value );
-			}
+			$rejected_meta = $this->update_allowed_post_meta( $post_id, $input['meta'], $user_id );
 		}
 
 		// Sideload featured image.
@@ -352,12 +383,17 @@ class Module_Content extends Module_Base {
 			}
 		}
 
-		return [
+		$result = [
 			'post_id' => $post_id,
 			'url'     => get_permalink( $post_id ),
 			'status'  => get_post_status( $post_id ),
 			'title'   => get_the_title( $post_id ),
 		];
+		if ( $rejected_meta ) {
+			$result['rejected_meta'] = $rejected_meta;
+		}
+
+		return $result;
 	}
 
 	// -------------------------------------------------------------------------
@@ -382,7 +418,7 @@ class Module_Content extends Module_Base {
 						'post_id'            => [ 'type' => 'integer' ],
 						'title'              => [ 'type' => 'string' ],
 						'content'            => [ 'type' => 'string' ],
-						'status'             => [ 'type' => 'string', 'enum' => [ 'publish', 'draft', 'pending', 'private', 'trash' ] ],
+						'status'             => [ 'type' => 'string', 'enum' => [ 'publish', 'draft', 'pending', 'private' ] ],
 						'categories'         => [ 'type' => 'array', 'items' => [ 'type' => 'integer' ] ],
 						'tags'               => [ 'type' => 'array', 'items' => [ 'type' => 'string' ] ],
 						'excerpt'            => [ 'type' => 'string' ],
@@ -393,7 +429,8 @@ class Module_Content extends Module_Base {
 						'date'               => [ 'type' => 'string' ],
 					],
 				],
-				'permission_callback' => static function ( int $user_id, array $input ) {
+				'permission_callback' => function ( int $user_id, array $input ) {
+					$this->acting_user_id = $user_id;
 					$post_id = absint( $input['post_id'] ?? 0 );
 					if ( $user_id > 0 ) {
 						$user = get_user_by( 'id', $user_id );
@@ -423,6 +460,31 @@ class Module_Content extends Module_Base {
 
 		if ( ! $post ) {
 			return $this->error( __( 'Post not found.', 'my-site-hand' ), 'not_found' );
+		}
+
+		// Status is checked here too, because bulk-update-posts passes updates without a strict schema.
+		if ( isset( $input['status'] ) ) {
+			$status = sanitize_text_field( $input['status'] );
+			if ( 'trash' === $status ) {
+				return $this->error( __( 'Status "trash" is not allowed here. Use delete-post to move a post to the trash.', 'my-site-hand' ), 'trash_not_allowed' );
+			}
+			if ( ! in_array( $status, [ 'publish', 'draft', 'pending', 'private' ], true ) ) {
+				return $this->error( __( 'Status must be one of: publish, draft, pending, private.', 'my-site-hand' ), 'invalid_status' );
+			}
+		}
+
+		// Publishing and changing the author use the post type's own capabilities.
+		$user_id          = $this->acting_user_id;
+		$post_type_object = get_post_type_object( $post->post_type );
+		$new_status       = isset( $input['status'] ) ? sanitize_text_field( $input['status'] ) : $post->post_status;
+		if ( ! $post_type_object ) {
+			return $this->error( __( 'Unknown post type.', 'my-site-hand' ), 'invalid_post_type' );
+		}
+		if ( in_array( $new_status, [ 'publish', 'private', 'future' ], true ) && ( $new_status !== $post->post_status || ! empty( $input['date'] ) ) && ! $this->user_can( $post_type_object->cap->publish_posts, $user_id ) ) {
+			return $this->error( __( 'You are not allowed to publish, schedule or make private posts of this type.', 'my-site-hand' ), 'forbidden' );
+		}
+		if ( isset( $input['author'] ) && absint( $input['author'] ) !== (int) $post->post_author && ! $this->user_can( $post_type_object->cap->edit_others_posts, $user_id ) ) {
+			return $this->error( __( 'You are not allowed to change the author of this post.', 'my-site-hand' ), 'forbidden' );
 		}
 
 		$post_data = [ 'ID' => $post_id ];
@@ -462,11 +524,10 @@ class Module_Content extends Module_Base {
 			return $result;
 		}
 
-		// Update meta.
+		// Update meta the user may edit. Refused keys are reported.
+		$rejected_meta = [];
 		if ( ! empty( $input['meta'] ) && is_array( $input['meta'] ) ) {
-			foreach ( $input['meta'] as $key => $value ) {
-				update_post_meta( $post_id, sanitize_key( $key ), $value );
-			}
+			$rejected_meta = $this->update_allowed_post_meta( $post_id, $input['meta'], $user_id );
 		}
 
 		// Update featured image.
@@ -477,13 +538,18 @@ class Module_Content extends Module_Base {
 			}
 		}
 
-		return [
+		$result = [
 			'post_id'  => $post_id,
 			'url'      => get_permalink( $post_id ),
 			'status'   => get_post_status( $post_id ),
 			'title'    => get_the_title( $post_id ),
 			'modified' => get_post_modified_time( 'Y-m-d H:i:s', false, $post_id ),
 		];
+		if ( $rejected_meta ) {
+			$result['rejected_meta'] = $rejected_meta;
+		}
+
+		return $result;
 	}
 
 	// -------------------------------------------------------------------------
@@ -583,12 +649,19 @@ class Module_Content extends Module_Base {
 						],
 					],
 				],
-				'permission_callback' => static function ( int $user_id ) {
-					if ( $user_id > 0 ) {
-						$user = get_user_by( 'id', $user_id );
-						return $user && $user->has_cap( 'edit_posts' );
+				'permission_callback' => function ( int $user_id, array $input ) {
+					$this->acting_user_id = $user_id;
+					// Every post must be editable by the user, or the whole call is refused.
+					$post_ids = array_map( 'absint', (array) ( $input['post_ids'] ?? [] ) );
+					if ( empty( $post_ids ) ) {
+						return false;
 					}
-					return current_user_can( 'edit_posts' );
+					foreach ( $post_ids as $post_id ) {
+						if ( ! $this->user_can( 'edit_post', $user_id, $post_id ) ) {
+							return false;
+						}
+					}
+					return true;
 				},
 				'execute_callback'    => [ $this, 'execute_bulk_update_posts' ],
 				'annotations'         => [
@@ -766,6 +839,10 @@ class Module_Content extends Module_Base {
 						'limit'   => [ 'type' => 'integer', 'default' => 10, 'maximum' => 50 ],
 					],
 				],
+				'permission_callback' => function ( int $user_id, array $input ) {
+					$this->acting_user_id = $user_id;
+					return $this->user_can( 'edit_post', $user_id, absint( $input['post_id'] ?? 0 ) );
+				},
 				'execute_callback' => [ $this, 'execute_get_post_revisions' ],
 				'annotations'      => [
 					'readonly' => true,
@@ -834,6 +911,7 @@ class Module_Content extends Module_Base {
 		$author     = get_userdata( $post->post_author );
 		$categories = wp_get_post_categories( $post->ID, [ 'fields' => 'names' ] );
 		$tags       = wp_get_post_tags( $post->ID, [ 'fields' => 'names' ] );
+		$hide       = '' !== $post->post_password && ! $this->user_can( 'edit_post', $this->acting_user_id, $post->ID );
 
 		return [
 			'id'          => $post->ID,
@@ -845,9 +923,9 @@ class Module_Content extends Module_Base {
 			'author'      => $author ? $author->display_name : '',
 			'categories'  => $categories ?: [],
 			'tags'        => $tags ?: [],
-			'excerpt'     => $post->post_excerpt ?: wp_trim_words( $post->post_content, 30 ),
+			'excerpt'     => $hide ? '' : ( $post->post_excerpt ?: wp_trim_words( $post->post_content, 30 ) ),
 			'url'         => get_permalink( $post ),
-			'word_count'  => str_word_count( wp_strip_all_tags( $post->post_content ) ),
+			'word_count'  => $hide ? 0 : str_word_count( wp_strip_all_tags( $post->post_content ) ),
 		];
 	}
 

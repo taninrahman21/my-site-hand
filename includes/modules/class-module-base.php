@@ -27,6 +27,27 @@ abstract class Module_Base {
 	protected Abilities_Registry $registry;
 
 	/**
+	 * Protected meta keys used by the plugin's own SEO features. Users who can
+	 * edit the post may read and write them through the post abilities.
+	 *
+	 * @var array<string>
+	 */
+	protected const PLUGIN_META_KEYS = [
+		'_yoast_wpseo_metadesc',
+		'_yoast_wpseo_focuskw',
+		'_mysitehand_meta_description',
+		'_mysitehand_focus_keyword',
+	];
+
+	/**
+	 * User the current call runs as (the token's user), recorded by the
+	 * permission check. 0 means the logged-in user.
+	 *
+	 * @var int
+	 */
+	protected int $acting_user_id = 0;
+
+	/**
 	 * Constructor.
 	 *
 	 * @param Abilities_Registry $registry The abilities registry.
@@ -155,14 +176,77 @@ abstract class Module_Base {
 	 *
 	 * @param string $cap     Capability to check.
 	 * @param int    $user_id User ID (0 = current user).
+	 * @param mixed  ...$args Optional object ID (and more) for meta capabilities.
 	 * @return bool
 	 */
-	protected function user_can( string $cap, int $user_id = 0 ): bool {
+	protected function user_can( string $cap, int $user_id = 0, mixed ...$args ): bool {
 		if ( 0 === $user_id ) {
-			return current_user_can( $cap );
+			return current_user_can( $cap, ...$args );
 		}
 		$user = get_user_by( 'id', $user_id );
-		return $user ? $user->has_cap( $cap ) : false;
+		return $user ? $user->has_cap( $cap, ...$args ) : false;
+	}
+
+	/**
+	 * Permission check for read abilities that filter their results per item.
+	 * Records the token's user so results only include what that user may read.
+	 *
+	 * @param int $user_id Token owner (0 = current user).
+	 * @return bool
+	 */
+	public function record_caller( int $user_id = 0 ): bool {
+		$this->acting_user_id = $user_id;
+		return true;
+	}
+
+	/**
+	 * Check if a user may read a post.
+	 *
+	 * Published posts of public post types can be read by anyone. Anything
+	 * else needs read_post or edit_post. With $content, password-protected
+	 * posts need edit_post.
+	 *
+	 * @param \WP_Post $post    Post.
+	 * @param int      $user_id User ID (0 = current user).
+	 * @param bool     $content Whether the post content is returned.
+	 * @return bool
+	 */
+	protected function can_read_post( \WP_Post $post, int $user_id, bool $content = false ): bool {
+		if ( $this->user_can( 'edit_post', $user_id, $post->ID ) ) {
+			return true;
+		}
+		if ( $content && '' !== $post->post_password ) {
+			return false;
+		}
+		return is_post_publicly_viewable( $post ) || $this->user_can( 'read_post', $user_id, $post->ID );
+	}
+
+	/**
+	 * Write post meta for each key the user may edit.
+	 *
+	 * Protected keys are refused, except the plugin's own SEO keys.
+	 *
+	 * @param int                  $post_id Post ID.
+	 * @param array<string, mixed> $meta    Meta key => value.
+	 * @param int                  $user_id User ID (0 = current user).
+	 * @return array<int, string> Keys that were refused.
+	 */
+	protected function update_allowed_post_meta( int $post_id, array $meta, int $user_id ): array {
+		$rejected = [];
+		foreach ( $meta as $raw_key => $value ) {
+			$key = sanitize_key( (string) $raw_key );
+			if ( in_array( $key, self::PLUGIN_META_KEYS, true ) ) {
+				$allowed = $this->user_can( 'edit_post', $user_id, $post_id );
+			} else {
+				$allowed = '' !== $key && ! is_protected_meta( $key, 'post' ) && $this->user_can( 'edit_post_meta', $user_id, $post_id, $key );
+			}
+			if ( ! $allowed ) {
+				$rejected[] = (string) $raw_key;
+				continue;
+			}
+			update_post_meta( $post_id, $key, $value );
+		}
+		return $rejected;
 	}
 }
 
