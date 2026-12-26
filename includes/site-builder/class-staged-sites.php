@@ -190,7 +190,6 @@ class Staged_Sites {
 				'posts_per_page'   => 1,
 				'orderby'          => 'modified',
 				'order'            => 'DESC',
-				'suppress_filters' => true,
 			]
 		);
 

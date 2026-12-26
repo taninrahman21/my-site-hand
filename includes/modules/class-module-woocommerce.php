@@ -541,11 +541,15 @@ class Module_Woocommerce extends Module_Base {
 			return $this->error( __( 'Product not found.', 'my-site-hand' ), 'not_found' );
 		}
 
-		$result = wp_delete_post( $product_id, $force );
+		$method = $this->trash_or_delete( $product_id, $force );
+
+		if ( is_wp_error( $method ) ) {
+			return $method;
+		}
 
 		return [
-			'deleted'    => (bool) $result,
-			'method'     => $force ? 'deleted' : 'trashed',
+			'deleted'    => true,
+			'method'     => $method,
 			'product_id' => $product_id,
 		];
 	}
