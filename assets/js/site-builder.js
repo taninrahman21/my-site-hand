@@ -159,58 +159,15 @@
 	/* ------------------------------------------------------------------ */
 
 	function renderGallery() {
-		const promises = [
-			__('Nothing changes on your site until you say yes.', 'my-site-hand'),
-			__('Works fully without AI.', 'my-site-hand'),
-			__('No lock-in: your site stays plain WordPress blocks.', 'my-site-hand'),
-		];
-
-		const head = el(
+		const intro = el(
 			'div',
-			{ class: 'msh-page-head' },
-			el(
-				'div',
-				{ class: 'msh-page-head-info' },
-				el('p', { class: 'msh-eyebrow' }, el('i'), __('Site Builder', 'my-site-hand')),
-				el('h2', {}, __('Choose a starter site', 'my-site-hand')),
-				el('p', { class: 'msh-page-desc' }, __('Pick a ready-made site, change the words, images and colours to fit your business, and preview it on your own site. Apply it only when you are happy, and undo it any time.', 'my-site-hand')),
-				el('ul', { class: 'msh-sb-promises' }, promises.map((p) => el('li', {}, p)))
-			)
+			{ class: 'msh-head' },
+			el('div', {},
+				el(S.live || S.staged ? 'h2' : 'h1', { class: 'msh-h1' }, S.live || S.staged
+					? __('Or start a new website', 'my-site-hand')
+					: __('Start a new website', 'my-site-hand')),
+				el('p', { class: 'msh-lead' }, __('Pick your kind of business. It opens as a private draft, so your live website does not change until you say yes. You can undo it later.', 'my-site-hand')))
 		);
-
-		const continuesLive = S.staged && S.live && S.staged.state && S.staged.state.based_on === S.live.id;
-		const live = S.live && !continuesLive
-			? el(
-				'div',
-				{ class: 'msh-sb-resume msh-sb-live', id: 'msh-sb-live' },
-				el('div', {},
-					el('p', { class: 'msh-sb-live-label' }, el('span', { class: 'msh-sb-live-dot', 'aria-hidden': 'true' }), __('Live on your site', 'my-site-hand')),
-					el('p', {}, sprintf(
-						/* translators: 1: starter site name, 2: date */
-						__('Your site uses the %1$s starter site, applied on %2$s. Open it again to change text, colours or sections, then update your site.', 'my-site-hand'),
-						S.live.starter, S.live.date))),
-				el('div', { class: 'msh-sb-resume-actions' },
-					S.live.front_url ? el('a', { class: 'msh-btn', href: S.live.front_url, target: '_blank', rel: 'noopener' }, __('View site', 'my-site-hand')) : null,
-					el('button', { type: 'button', class: 'msh-btn msh-btn--primary', id: 'msh-sb-customize-live', onclick: customizeLive }, __('Customize my site', 'my-site-hand'))))
-			: null;
-
-		const resume = S.staged
-			? el(
-				'div',
-				{ class: 'msh-sb-resume' },
-				el('p', {}, sprintf(
-					/* translators: %s: starter site name */
-					continuesLive
-						? __('You are changing your live %s site. Your edits are saved as a draft that only you can see until you update your site.', 'my-site-hand')
-						: __('You are working on the %s starter site. Your edits are saved as a draft that only you can see.', 'my-site-hand'),
-					S.staged.name
-				)),
-				el('div', { class: 'msh-sb-resume-actions' },
-					el('button', { type: 'button', class: 'msh-btn', onclick: discard }, __('Discard draft', 'my-site-hand')),
-					el('button', { type: 'button', class: 'msh-btn msh-btn--primary', onclick: () => openEditor() }, __('Continue editing', 'my-site-hand'))
-				)
-			)
-			: null;
 
 		const grid = el('div', { class: 'msh-sb-grid' }, S.sites.map(card));
 
@@ -237,46 +194,104 @@
 					__('All (%d)', 'my-site-hand'), S.sites.length) : cat.charAt(0).toUpperCase() + cat.slice(1))))
 			: null;
 
-		root.replaceChildren(...[head, live, resume, filter, grid, renderHistorySlot()].filter(Boolean));
+		root.replaceChildren(...[stage(), intro, filter, grid, renderHistorySlot()].filter(Boolean));
 		document.dispatchEvent(new CustomEvent('msh-sb:gallery'));
+	}
+
+	/**
+	 * The user's own website, or the draft they are working on, on a dark
+	 * stage above the gallery. Null when there is neither.
+	 */
+	function stage() {
+		if (!S.live && !S.staged) {
+			return null;
+		}
+		const continuesLive = S.staged && S.live && S.staged.state && S.staged.state.based_on === S.live.id;
+		const name = S.staged ? S.staged.name : (D.siteName || S.live.starter);
+		const site = siteSummary(S.staged ? S.staged.slug : S.live.slug);
+		const shots = (site && site.screenshots) || [];
+		let text;
+		if (continuesLive) {
+			text = __('You have changes that visitors cannot see yet. Finish them, then update your website.', 'my-site-hand');
+		} else if (S.staged) {
+			text = __('Only you can see this draft. Your live website stays as it is until you say yes.', 'my-site-hand');
+		} else {
+			text = sprintf(
+				/* translators: 1: starter site name, 2: date */
+				__('Made from %1$s and live since %2$s. Change words, pictures, colours or sections, look at the result, then update your website.', 'my-site-hand'),
+				S.live.starter, S.live.date);
+		}
+		const viewLink = S.live && S.live.front_url
+			? el('a', { class: 'msh-btn msh-btn--onnight', href: S.live.front_url, target: '_blank', rel: 'noopener' }, S.staged ? __('View live website', 'my-site-hand') : __('View it', 'my-site-hand'))
+			: null;
+
+		// The live website is shown as it really is, a draft by its template.
+		let picture;
+		if (!S.staged && D.homeUrl) {
+			picture = el('div', { class: 'msh-sitepic' },
+				el('iframe', { src: D.homeUrl, title: __('Your home page', 'my-site-hand'), sandbox: 'allow-same-origin', tabindex: '-1' }),
+				el('span', { class: 'msh-sitepic-name' }, name));
+			if (window.msh && window.msh.showSitePic) {
+				window.msh.showSitePic(picture);
+			}
+		} else {
+			picture = shots[0] ? el('img', { src: shots[0], alt: '' }) : el('span', { class: 'msh-sb-card-placeholder' }, name);
+		}
+
+		return el('section', { class: 'msh-stage', id: 'msh-sb-live', 'aria-labelledby': 'msh-stage-name' },
+			el('div', { class: 'msh-stage-top' },
+				el('div', { class: 'msh-stage-window', 'aria-hidden': 'true' },
+					el('div', { class: 'msh-stage-dots' }, el('i'), el('i'), el('i')),
+					picture),
+				el('div', { class: 'msh-stage-text' },
+					el('span', { class: 'msh-pill ' + (S.staged ? 'msh-pill--warn' : 'msh-pill--ok') }, S.staged ? __('Draft', 'my-site-hand') : __('Live', 'my-site-hand')),
+					el('h1', { class: 'msh-h1', id: 'msh-stage-name' }, name),
+					el('p', {}, text),
+					el('div', { class: 'msh-actions' },
+						S.staged
+							? el('button', { type: 'button', class: 'msh-btn msh-btn--primary', onclick: () => openEditor() }, __('Continue editing', 'my-site-hand'))
+							: el('button', { type: 'button', class: 'msh-btn msh-btn--primary', id: 'msh-sb-customize-live', onclick: customizeLive }, __('Edit website', 'my-site-hand')),
+						viewLink,
+						S.staged ? el('button', { type: 'button', class: 'msh-textlink msh-textlink--onnight', onclick: discard }, __('Delete draft', 'my-site-hand')) : null))),
+			S.staged && shots.length > 1
+				? el('div', { class: 'msh-stage-pages' }, shots.slice(0, 6).map((shot, i) => el('figure', {},
+					el('img', { src: shot, alt: '', loading: 'lazy' }),
+					el('figcaption', {}, site.pages[i] || ''))))
+				: null);
 	}
 
 	function card(site) {
 		const shot = site.screenshots && site.screenshots[0];
 		const isLive = S.live && S.live.slug === site.slug;
 		const isDraft = S.staged && S.staged.slug === site.slug;
-		let label = __('Use this site', 'my-site-hand');
-		if (isDraft) {
-			label = __('Continue editing', 'my-site-hand');
-		} else if (isLive) {
-			label = __('Customize', 'my-site-hand');
-		}
+		const badge = isDraft ? __('Your draft', 'my-site-hand') : __('On your website', 'my-site-hand');
 		return el(
-			'article',
-			{ class: 'msh-sb-card' + (isLive ? ' is-live' : ''), dataset: { category: site.category || '', slug: site.slug } },
-			isLive ? el('span', { class: 'msh-sb-card-badge' }, el('span', { class: 'msh-sb-live-dot', 'aria-hidden': 'true' }), __('On your site', 'my-site-hand')) : null,
-			el(
-				'button',
-				{ type: 'button', class: 'msh-sb-card-shot', onclick: () => lightbox(site), 'aria-label': sprintf(
+			'button',
+			{
+				type: 'button',
+				class: 'msh-sb-card',
+				dataset: { category: site.category || '', slug: site.slug },
+				onclick: () => lightbox(site),
+				'aria-label': sprintf(
 					/* translators: %s: starter site name */
-					__('Preview the %s starter site', 'my-site-hand'), site.name) },
-				shot ? el('img', { src: shot, alt: '', loading: 'lazy' }) : el('span', { class: 'msh-sb-card-placeholder' }, site.name)
-			),
-			el(
-				'div',
-				{ class: 'msh-sb-card-body' },
-				el('p', { class: 'msh-sb-card-cat' }, site.category),
-				el('h3', {}, site.name),
-				el('p', { class: 'msh-sb-card-desc' }, site.description),
-				el('ul', { class: 'msh-sb-chips', 'aria-label': __('Pages', 'my-site-hand') }, site.pages.map((p) => el('li', {}, p)))
-			),
-			el(
-				'div',
-				{ class: 'msh-sb-card-actions' },
-				el('button', { type: 'button', class: 'msh-btn', onclick: () => lightbox(site) }, __('Preview', 'my-site-hand')),
-				el('button', { type: 'button', class: 'msh-btn msh-btn--primary', onclick: () => useSite(site) }, label)
-			)
+					__('Look at the %s website', 'my-site-hand'), site.name),
+			},
+			el('span', { class: 'msh-sb-card-shot' },
+				shot ? el('img', { src: shot, alt: '', loading: 'lazy' }) : el('span', { class: 'msh-sb-card-placeholder' }, site.name)),
+			isLive || isDraft ? el('span', { class: 'msh-pill msh-sb-card-badge ' + (isDraft ? 'msh-pill--warn' : 'msh-pill--ok') }, badge) : null,
+			el('span', { class: 'msh-sb-card-foot' }, el('strong', {}, site.name), el('span', { class: 'msh-sb-card-arrow', 'aria-hidden': 'true' }, '→'))
 		);
+	}
+
+	/** What the main button of a starter site does, in words. */
+	function useLabel(site) {
+		if (S.staged && S.staged.slug === site.slug) {
+			return __('Continue editing', 'my-site-hand');
+		}
+		if (S.live && S.live.slug === site.slug) {
+			return __('Edit website', 'my-site-hand');
+		}
+		return __('Use this website', 'my-site-hand');
 	}
 
 	function lightbox(site) {
@@ -285,7 +300,10 @@
 			modal({
 				title: site.name,
 				body: el('p', {}, site.description),
-				actions: [{ label: __('Close', 'my-site-hand'), value: null }],
+				actions: [
+					{ label: __('Close', 'my-site-hand'), value: null },
+					{ label: useLabel(site), class: 'msh-btn--primary', onClick: (close) => { close(null); useSite(site); } },
+				],
 			});
 			return;
 		}
@@ -304,6 +322,7 @@
 		const body = el(
 			'div',
 			{ class: 'msh-sb-lightbox' },
+			el('p', {}, site.description),
 			el('div', { class: 'msh-sb-lightbox-frame' }, img),
 			shots.length > 1
 				? el('div', { class: 'msh-sb-lightbox-nav' },
@@ -318,7 +337,7 @@
 			wide: true,
 			actions: [
 				{ label: __('Close', 'my-site-hand'), value: null },
-				{ label: __('Use this site', 'my-site-hand'), class: 'msh-btn--primary', onClick: (close) => { close(null); useSite(site); } },
+				{ label: useLabel(site), class: 'msh-btn--primary', onClick: (close) => { close(null); useSite(site); } },
 			],
 		});
 	}
@@ -619,7 +638,7 @@
 
 		wrap.append(
 			...[
-				el('div', { class: 'msh-sb-field-head' }, label, el('span', { class: 'msh-sb-field-tools' }, ...[aiBtn, resetBtn].filter(Boolean))),
+				el('div', { class: 'msh-sb-field-head' }, label, el('span', { class: 'msh-sb-field-tools' }, ...[resetBtn, aiBtn].filter(Boolean))),
 				slot.hint ? el('p', { class: 'msh-sb-hint', id: id + '-hint' }, slot.hint) : null,
 				control,
 				meta,
@@ -1733,10 +1752,24 @@
 
 		box.replaceChildren(
 			el('div', { class: 'msh-card-header' }, el('div', {},
-				el('h3', {}, __('Site history', 'my-site-hand')),
-				el('p', {}, __('Every time you apply a starter site, a snapshot is taken first. Undo puts back your previous front page, title, header, footer and styles, and moves what was created to the trash.', 'my-site-hand')))),
+				el('h2', { class: 'msh-h2' }, __('Earlier versions', 'my-site-hand')),
+				el('p', {}, __('A copy is kept every time you put a new website live. Undo brings back what you had before, and moves the new pages to the trash.', 'my-site-hand')))),
 			el('ul', { class: 'msh-sb-history-list' }, rows));
 		box.hidden = false;
+
+		// The Undo button in History links here with the version to undo.
+		const url = new URL(window.location.href);
+		const wanted = url.searchParams.get('msh-undo');
+		if (wanted) {
+			url.searchParams.delete('msh-undo');
+			window.history.replaceState(window.history.state, '', url);
+			const snap = list.find((item) => String(item.id) === wanted && 'undone' !== item.status);
+			if (snap) {
+				undo(snap, list);
+			} else {
+				toast(__('That version was already undone.', 'my-site-hand'));
+			}
+		}
 	}
 
 	async function undo(snap, list) {
@@ -1824,7 +1857,7 @@
 				plan.replaces.pages, plan.replaces.name, plan.replaces.date)) : null,
 			plan.replaces && plan.replaces.edited.length ? el('p', { class: 'msh-sb-warn' }, sprintf(
 				/* translators: %s: list of page titles */
-				__('These pages were changed outside the Site Builder after applying: %s. Those changes go to the trash with the old pages. Copy anything you want to keep first.', 'my-site-hand'),
+				__('These pages were changed outside My Site Hand after applying: %s. Those changes go to the trash with the old pages. Copy anything you want to keep first.', 'my-site-hand'),
 				plan.replaces.edited.join(', '))) : null,
 			plan.existing_slugs.length ? el('p', { class: 'msh-sb-warn' }, __('You already have pages with some of these names. Yours are kept, and the new pages get a number added to their web address.', 'my-site-hand')) : null,
 			el('p', {}, __('A snapshot is taken first, so you can undo all of this from Site history at any time. Your existing posts and pages are not changed.', 'my-site-hand')));
@@ -1859,7 +1892,7 @@
 				title: plan.replaces ? __('Your site is updated', 'my-site-hand') : __('Your new site is live', 'my-site-hand'),
 				body: el('div', {},
 					el('p', {}, __('Everything is ordinary WordPress content now. You can keep editing it in the Site Editor, with or without this plugin.', 'my-site-hand')),
-					el('p', {}, __('To change it again, press Customize my site at the top of this page. Changed your mind? Use Undo in Site history below.', 'my-site-hand'))),
+					el('p', {}, __('To change it again, press Edit website at the top of this page. Changed your mind? Use Undo under Earlier versions, or in History.', 'my-site-hand'))),
 				actions: [
 					{ label: __('Close', 'my-site-hand'), value: null },
 					{ label: __('Edit in Site Editor', 'my-site-hand'), value: 'editor' },

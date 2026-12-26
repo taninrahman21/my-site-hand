@@ -5,8 +5,6 @@
    Zero radius, cool-grey ground, #1B4FD8 accent.
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
-
 :root {
 	/* --- Meridian Cobalt tokens --- */
 	--msh-k: #0C1426;
@@ -2979,10 +2977,7 @@
 }
 
 .msh-doc-nav-btn--active {
-	background: var(--msh-s) !important;
-	color: var(--msh-k) !important;
 	font-weight: 600;
-	box-shadow: inset 0 0 0 1px var(--msh-n3);
 }
 
 .msh-doc-nav-btn--active::before {
@@ -3436,7 +3431,7 @@
 .msh-feature-card-header {
 	padding: 17px 24px;
 	border-bottom: 1px solid var(--msh-n3);
-	background: var(--msh-n1) !important;
+	background: none;
 }
 
 .msh-feature-card-header h3 {

@@ -15,6 +15,8 @@
 	const restUrl = cfg.restUrl || '';
 	const restNonce = cfg.restNonce || '';
 	const i18n = cfg.i18n || {};
+	const __ = (window.wp && window.wp.i18n && window.wp.i18n.__) || ((text) => text);
+	const sprintf = (window.wp && window.wp.i18n && window.wp.i18n.sprintf) || ((format) => format);
 
 	/** -----------------------------------------------------------------------
 	 * Core utilities
@@ -109,47 +111,6 @@
 		},
 
 		/**
-		 * Copy the MCP config snippet for the active client.
-		 */
-		copyMcpConfig: function () {
-			const activeTab = document.querySelector('.msh-tab-btn--active');
-			if (!activeTab) return;
-			
-			const client = activeTab.getAttribute('data-client');
-			const codeId = 'msh-mcp-config-code-' + client;
-			const textId = 'msh-copy-config-text-' + client;
-			
-			const el = document.getElementById(codeId);
-			if (!el) return;
-			
-			this.copyText(codeId);
-
-			const btnText = document.getElementById(textId);
-			if (btnText) {
-				const originalText = btnText.textContent;
-				btnText.textContent = i18n.copied || 'Copied!';
-				setTimeout(() => { btnText.textContent = originalText; }, 2000);
-			}
-		},
-
-		/**
-		 * Switch between MCP client setup tabs.
-		 * 
-		 * @param {string} client - Client slug (claude|cursor|windsurf).
-		 */
-		switchClientTab: function (client) {
-			// Update buttons
-			document.querySelectorAll('.msh-tab-btn').forEach(btn => {
-				btn.classList.toggle('msh-tab-btn--active', btn.getAttribute('data-client') === client);
-			});
-
-			// Update content
-			document.querySelectorAll('.msh-tab-content').forEach(content => {
-				content.classList.toggle('msh-tab-content--active', content.getAttribute('data-client') === client);
-			});
-		},
-
-		/**
 		 * Clear all my-site-hand caches via REST API.
 		 */
 		clearCache: function () {
@@ -186,11 +147,12 @@
 		 */
 		dangerAction: function (action, nonce) {
 			const confirmMessages = {
-				delete_tokens: 'This will revoke ALL API tokens and immediately disconnect all MCP clients. Are you sure?',
-				delete_logs: 'This will permanently delete all audit log entries. Are you sure?'
+				delete_tokens: __('Disconnect every AI app? They stop working right away, and you will have to connect each one again.', 'my-site-hand'),
+				delete_logs: __('Delete the whole history? This cannot be undone.', 'my-site-hand'),
+				reset_all: __('Start fresh? This disconnects every AI app and deletes the history and all settings of this plugin. It cannot be undone.', 'my-site-hand')
 			};
 
-			if (!confirm(confirmMessages[action] || 'Are you sure?')) return;
+			if (!confirm(confirmMessages[action] || __('Are you sure?', 'my-site-hand'))) return;
 
 			fetch(cfg.ajaxUrl, {
 				method: 'POST',
@@ -297,24 +259,8 @@
 			const toast = document.createElement('div');
 			toast.id = 'msh-toast';
 			toast.textContent = message;
-			Object.assign(toast.style, {
-				position: 'fixed',
-				bottom: '32px',
-				right: '28px',
-				background: type === 'error' ? '#BE2434' : '#0C1426',
-				color: '#fff',
-				padding: '11px 18px',
-				borderRadius: '0',
-				fontSize: '11px',
-				fontWeight: '600',
-				letterSpacing: '0.11em',
-				textTransform: 'uppercase',
-				fontFamily: "'IBM Plex Mono', ui-monospace, monospace",
-				boxShadow: '0 20px 40px -20px rgba(12,20,38,0.6)',
-				zIndex: '999999',
-				animation: 'msh-fade-in 0.15s ease-out',
-				cursor: 'pointer'
-			});
+			toast.className = 'msh-toast' + (type === 'error' ? ' msh-toast--error' : '');
+			toast.setAttribute('role', type === 'error' ? 'alert' : 'status');
 
 			toast.addEventListener('click', () => toast.remove());
 			document.body.appendChild(toast);
@@ -328,30 +274,70 @@
 	};
 
 	/**
-	 * Run a diagnostic test.
+	 * Test the connection the way an AI app uses it: from outside and without
+	 * a login. The browser does this, because a website that calls itself can
+	 * run out of workers and report a fault that is not there.
 	 *
-	 * @param {string} test - Test name.
+	 * @param {string} test - 'endpoint' or 'signin'.
+	 * @return {Promise<{ok: boolean, message: string}>} Result.
+	 */
+	window.msh.testConnection = function (test) {
+		const ask = (url, options) => fetch(url, Object.assign(
+			{ credentials: 'omit', cache: 'no-store', signal: AbortSignal.timeout(15000) },
+			options
+		));
+		const passed = { ok: true, message: __('Passed. This website answers the way AI apps expect.', 'my-site-hand') };
+		const failed = message => ({ ok: false, message });
+
+		if (test === 'endpoint') {
+			// Without a key the right answer is 401. Anything else means that
+			// something in between answers instead.
+			return ask(cfg.mcpEndpoint, {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: '{"jsonrpc":"2.0","id":1,"method":"ping"}'
+			})
+				.then(r => r.text().then(body => (r.status === 401 && body.includes('"jsonrpc"') ? passed : failed(sprintf(
+					/* translators: %d: HTTP status code */
+					__('Something else answered instead of My Site Hand (status %d). A security plugin or your host may block the REST API.', 'my-site-hand'),
+					r.status
+				)))))
+				.catch(() => failed(__('The address for AI apps did not answer. Your host or a firewall may block it.', 'my-site-hand')));
+		}
+
+		if (cfg.signInBlocked) {
+			return Promise.resolve(failed(cfg.signInBlocked === 'https'
+				? __('Signing in needs https. Ask your host for a free certificate.', 'my-site-hand')
+				: __('Signing in needs readable page addresses. Open Settings, Permalinks and choose any option except Plain.', 'my-site-hand')));
+		}
+
+		const read = (url, field, value) => ask(url)
+			.then(r => r.json())
+			.then(data => data[field] === value)
+			.catch(() => false)
+			.then(good => (good ? '' : url));
+
+		return Promise.all([
+			read(cfg.signInUrl + '/resource', 'resource', cfg.mcpEndpoint),
+			read(cfg.signInUrl + '/.well-known/openid-configuration', 'issuer', cfg.signInUrl)
+		]).then(bad => {
+			const url = bad.find(Boolean);
+			return url ? failed(sprintf(
+				/* translators: %s: web address */
+				__('Apps cannot read the sign-in details at %s. A security plugin or your host may block it. An access key still works.', 'my-site-hand'),
+				url
+			)) : passed;
+		});
+	};
+
+	/**
+	 * Run a connection test and show the result.
+	 *
+	 * @param {string} test - 'endpoint' or 'signin'.
 	 */
 	window.msh.runDiagnostic = function (test) {
-		this._showToast(i18n.saving || 'Running…');
-		fetch(cfg.ajaxUrl, {
-			method: 'POST',
-			headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-			body: new URLSearchParams({
-				action: 'my_site_hand_run_diagnostic',
-				test: test,
-				nonce: cfg.nonce
-			})
-		})
-		.then(r => r.json())
-		.then(data => {
-			if (data.success) {
-				this._showToast(data.data?.message || 'Test completed.');
-			} else {
-				this._showToast(data.data?.message || i18n.error || 'Error.', 'error');
-			}
-		})
-		.catch(() => this._showToast(i18n.error || 'Error occurred.', 'error'));
+		this._showToast(__('Running the test…', 'my-site-hand'));
+		this.testConnection(test).then(result => this._showToast(result.message, result.ok ? undefined : 'error'));
 	};
 
 	/**
@@ -364,7 +350,7 @@
 			this.clearCache();
 			return;
 		}
-		this._showToast(i18n.saving || 'Executing…');
+		this._showToast(__('Working on it…', 'my-site-hand'));
 		fetch(cfg.ajaxUrl, {
 			method: 'POST',
 			headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -389,35 +375,6 @@
 	 * DOM Ready
 	 * ---------------------------------------------------------------------- */
 	document.addEventListener('DOMContentLoaded', function () {
-		// Match body background to the layout's page ground.
-		const wrap = document.querySelector('.msh-wrap');
-		if (wrap) {
-			const wpBody = document.getElementById('wpbody-content');
-			if (wpBody) {
-				wpBody.style.background = '#EEF0F5';
-			}
-			const wpWrap = document.getElementById('wpbody');
-			if (wpWrap) {
-				wpWrap.style.background = '#EEF0F5';
-			}
-		}
-
-		// Sidebar toggle for mobile.
-		const toggleBtn = document.getElementById('msh-sidebar-toggle');
-		const sidebar = document.querySelector('.msh-sidebar');
-		if (toggleBtn && sidebar) {
-			toggleBtn.addEventListener('click', function (e) {
-				e.stopPropagation();
-				sidebar.classList.toggle('msh-sidebar--open');
-			});
-
-			document.addEventListener('click', function (e) {
-				if (sidebar.classList.contains('msh-sidebar--open') && !sidebar.contains(e.target)) {
-					sidebar.classList.remove('msh-sidebar--open');
-				}
-			});
-		}
-
 		// Keep the text beside each switch in sync with its state.
 		document.querySelectorAll('.msh-switch-label').forEach(function (label) {
 			const input = label.querySelector('input[type="checkbox"]');
@@ -429,7 +386,7 @@
 
 			const sync = function () {
 				text.textContent = input.checked ? onLabel : offLabel;
-				text.style.color = input.checked ? 'var(--msh-c2)' : 'var(--msh-n5)';
+				text.style.color = input.checked ? 'var(--msh-c2)' : 'var(--msh-n6)';
 			};
 
 			input.addEventListener('change', sync);
@@ -532,27 +489,96 @@
 	});
 
 	/** -----------------------------------------------------------------------
-	 * Welcome panel: dismiss once, per user.
+	 * Home: welcome choice, site picture, ideas. AI apps: pause and resume.
 	 * ---------------------------------------------------------------------- */
 	document.addEventListener('click', function (e) {
-		const close = e.target && e.target.closest ? e.target.closest('#msh-welcome-close') : null;
-		if (!close || !window.mysitehandAdmin) {
+		if (!e.target || !e.target.closest) return;
+
+		// Picking an option, or skipping, also dismisses the welcome for this
+		// user. keepalive lets the request finish while the page is leaving.
+		const choice = e.target.closest('[data-msh-welcome], #msh-welcome-close');
+		if (choice) {
+			const done = fetch(restUrl + 'builder/welcome', {
+				method: 'DELETE',
+				credentials: 'same-origin',
+				keepalive: true,
+				headers: { 'X-WP-Nonce': restNonce }
+			}).catch(() => {});
+
+			// A click that opens a new tab stays the browser's business.
+			if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+
+			e.preventDefault();
+			// Skipping reloads Home, so the request has to land first.
+			Promise.race([done, new Promise(r => setTimeout(r, 3000))])
+				.then(() => { window.location.href = choice.href; });
 			return;
 		}
-		const panel = document.getElementById('msh-welcome');
-		if (panel) {
-			panel.remove();
+
+		const next = e.target.closest('[data-msh-next-idea]');
+		if (next) {
+			const box = next.closest('[data-msh-ideas]');
+			const idea = document.getElementById('msh-idea');
+			if (!box || !idea) return;
+			const ideas = JSON.parse(box.dataset.mshIdeas);
+			const at = (Number(box.dataset.mshIdeaAt || 0) + 1) % ideas.length;
+			box.dataset.mshIdeaAt = at;
+			idea.textContent = ideas[at];
+			return;
 		}
-		fetch(window.mysitehandAdmin.restUrl + 'builder/welcome', {
-			method: 'DELETE',
-			credentials: 'same-origin',
-			headers: { 'X-WP-Nonce': window.mysitehandAdmin.restNonce },
-		});
+
+		const serve = e.target.closest('[data-msh-serve]');
+		if (serve) {
+			serve.disabled = true;
+			window.msh.saveOption('mysitehand_enabled', serve.dataset.mshServe).then(saved => {
+				if (saved) {
+					window.location.reload();
+				} else {
+					serve.disabled = false;
+				}
+			});
+		}
 	});
 
-	/** -----------------------------------------------------------------------
-	 * Register AJAX handlers (danger zone, save option)
-	 * ---------------------------------------------------------------------- */
-	// Register WordPress AJAX actions via PHP (see class-plugin.php boot).
+	// The real front page as a picture: no admin bar, scaled to the card. If
+	// the browser may not show it, the site name behind it stays visible.
+	window.msh.showSitePic = function (pic) {
+		const frame = pic && pic.querySelector('iframe');
+		if (!frame) return;
+
+		const fit = () => { frame.style.transform = 'scale(' + (pic.clientWidth / 1280) + ')'; };
+		const ready = function () {
+			let doc = null;
+			try { doc = frame.contentDocument; } catch (err) { /* Another origin. */ }
+			if (!doc || !doc.body || !doc.body.childElementCount) return;
+
+			const style = doc.createElement('style');
+			style.textContent = '#wpadminbar{display:none!important}html{margin-top:0!important;overflow:hidden!important}';
+			doc.head.appendChild(style);
+			fit();
+			pic.classList.add('is-ready');
+		};
+
+		frame.addEventListener('load', ready);
+		if (frame.contentDocument && frame.contentDocument.readyState === 'complete'
+			&& frame.contentDocument.URL !== 'about:blank') ready();
+		window.addEventListener('resize', fit);
+	};
+
+	document.addEventListener('DOMContentLoaded', function () {
+		window.msh.showSitePic(document.querySelector('[data-msh-sitepic]'));
+	});
+
+	// A link to a section inside a closed fold opens that fold.
+	const openFold = function () {
+		const id = window.location.hash.slice(1);
+		const target = id ? document.getElementById(id) : null;
+		const fold = target && target.closest('details');
+		if (!fold || fold.open) return;
+		fold.open = true;
+		target.scrollIntoView();
+	};
+	document.addEventListener('DOMContentLoaded', openFold);
+	window.addEventListener('hashchange', openFold);
 
 }());

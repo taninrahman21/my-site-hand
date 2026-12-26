@@ -12,8 +12,8 @@ $my_site_hand_sse_url = rest_url('my-site-hand/v1/mcp/streamable');
 
 // Internal Page Links
 $my_site_hand_tokens_page_url    = admin_url('admin.php?page=my-site-hand-tokens');
-$my_site_hand_dashboard_page_url = admin_url('admin.php?page=my-site-hand');
-$my_site_hand_audit_page_url     = admin_url('admin.php?page=my-site-hand-audit');
+$my_site_hand_connect_url        = admin_url('admin.php?page=my-site-hand-tokens&connect=1');
+$my_site_hand_audit_page_url     = admin_url('admin.php?page=my-site-hand-audit&view=log');
 
 $my_site_hand_copy_svg = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><rect x="9" y="9" width="13" height="13"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
 
@@ -99,14 +99,12 @@ $my_site_hand_svg_allowed = [
 	<div class="msh-main-content">
 		<div class="msh-container">
 
-			<div class="msh-page-head" style="margin-bottom: 26px;">
-				<div class="msh-page-head-info">
-					<p class="msh-eyebrow"><i></i><?php esc_html_e('Guide', 'my-site-hand'); ?></p>
-					<h2 class="msh-page-title"><?php esc_html_e('How to use', 'my-site-hand'); ?></h2>
-					<p class="msh-page-desc"><?php esc_html_e('Connect a client, learn what to ask it, and understand exactly what it can reach.', 'my-site-hand'); ?></p>
-				</div>
-				<div class="msh-page-head-actions">
-					<a href="<?php echo esc_url($my_site_hand_tokens_page_url); ?>" class="msh-btn msh-btn--primary"><?php esc_html_e('Make a token', 'my-site-hand'); ?></a>
+			<?php require MYSITEHAND_PATH . 'templates/partials/help-nav.php'; ?>
+
+			<div class="msh-head">
+				<div>
+					<h1 class="msh-h1"><?php esc_html_e('How can we help?', 'my-site-hand'); ?></h1>
+					<p class="msh-lead"><?php esc_html_e('Connect an AI app, see what you can ask it, and learn what it can reach.', 'my-site-hand'); ?></p>
 				</div>
 			</div>
 
@@ -119,7 +117,7 @@ $my_site_hand_svg_allowed = [
 					</button>
 					<button class="msh-doc-nav-btn" data-tab="clients" onclick="mshDoc.switchTab('clients')">
 						<svg class="msh-doc-nav-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square"><rect x="2" y="2" width="20" height="8"></rect><rect x="2" y="14" width="20" height="8"></rect></svg>
-						<?php esc_html_e('Client setup', 'my-site-hand'); ?>
+						<?php esc_html_e('App setup', 'my-site-hand'); ?>
 					</button>
 					<button class="msh-doc-nav-btn" data-tab="prompts" onclick="mshDoc.switchTab('prompts')">
 						<svg class="msh-doc-nav-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
@@ -127,15 +125,15 @@ $my_site_hand_svg_allowed = [
 					</button>
 					<button class="msh-doc-nav-btn" data-tab="security" onclick="mshDoc.switchTab('security')">
 						<svg class="msh-doc-nav-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square"><rect x="3" y="11" width="18" height="11"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-						<?php esc_html_e('Security & audits', 'my-site-hand'); ?>
+						<?php esc_html_e('Safety', 'my-site-hand'); ?>
 					</button>
 					<button class="msh-doc-nav-btn" data-tab="faq" onclick="mshDoc.switchTab('faq')">
 						<svg class="msh-doc-nav-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
 						<?php esc_html_e('Troubleshooting', 'my-site-hand'); ?>
 					</button>
 					<div class="msh-index-foot">
-						<p><?php esc_html_e('Nothing on this page leaves your server. The plugin talks only to the clients you connect.', 'my-site-hand'); ?></p>
-						<a href="<?php echo esc_url($my_site_hand_audit_page_url); ?>"><?php esc_html_e('See the audit log', 'my-site-hand'); ?></a>
+						<p><?php esc_html_e('The plugin talks only to the AI apps you connect.', 'my-site-hand'); ?></p>
+						<a href="<?php echo esc_url($my_site_hand_audit_page_url); ?>"><?php esc_html_e('See the full activity log', 'my-site-hand'); ?></a>
 					</div>
 				</div>
 
@@ -146,24 +144,24 @@ $my_site_hand_svg_allowed = [
 					<div id="msh-doc-panel-quickstart" class="msh-doc-panel msh-doc-panel--active">
 						<div class="msh-doc-card">
 							<div class="msh-doc-card-header">
-								<h3><?php esc_html_e('Connecting in four steps', 'my-site-hand'); ?></h3>
+								<h3><?php esc_html_e('Connecting in three steps', 'my-site-hand'); ?></h3>
 							</div>
 							<div class="msh-doc-card-body">
 								<p class="msh-step-desc" style="margin-bottom: 4px;">
-									<?php esc_html_e('My Site Hand bridges WordPress and AI clients using the Model Context Protocol. Once connected, you can write posts, review system health, run SEO diagnostics, and check WooCommerce details with plain conversational commands.', 'my-site-hand'); ?>
+									<?php esc_html_e('Once your AI app is connected, you can ask it in plain words to write posts, check the website, improve how it shows on Google, or look up a shop order.', 'my-site-hand'); ?>
 								</p>
 
 								<div class="msh-stepper">
 									<div class="msh-step-item">
 										<div class="msh-step-badge">1</div>
 										<div class="msh-step-content">
-											<h4 class="msh-step-title"><?php esc_html_e('Generate an API token', 'my-site-hand'); ?></h4>
+											<h4 class="msh-step-title"><?php esc_html_e('Open AI apps and choose Connect', 'my-site-hand'); ?></h4>
 											<p class="msh-step-desc"><?php
 											echo wp_kses(
 												sprintf(
-													/* translators: 1: opening <a> tag link to API Tokens page, 2: closing </a> tag */
-													__('Open the %1$sAPI Tokens page%2$s and click "New token". Give it a name you will recognise in the audit log, then pick a scope — full access, or a limited set of abilities.', 'my-site-hand'),
-													'<a href="' . esc_url($my_site_hand_tokens_page_url) . '" class="msh-doc-link">',
+													/* translators: 1: opening link tag to the AI apps page, 2: closing link tag */
+													__('Open %1$sAI apps%2$s, choose your app and copy your website’s link.', 'my-site-hand'),
+													'<a href="' . esc_url($my_site_hand_connect_url) . '" class="msh-doc-link">',
 													'</a>'
 												),
 												['a' => ['href' => [], 'class' => [], 'target' => [], 'rel' => []]]
@@ -175,34 +173,16 @@ $my_site_hand_svg_allowed = [
 									<div class="msh-step-item">
 										<div class="msh-step-badge">2</div>
 										<div class="msh-step-content">
-											<h4 class="msh-step-title"><?php esc_html_e('Copy the token immediately', 'my-site-hand'); ?></h4>
-											<p class="msh-step-desc"><?php esc_html_e('Only a SHA-256 hash is stored, so the token itself can never be shown again. Copy it before you close the dialog.', 'my-site-hand'); ?></p>
+											<h4 class="msh-step-title"><?php esc_html_e('Paste it in your app', 'my-site-hand'); ?></h4>
+											<p class="msh-step-desc"><?php esc_html_e('In Claude that is Connectors, Add custom connector. For Cursor, VS Code and other apps the steps are in the same window.', 'my-site-hand'); ?></p>
 										</div>
 									</div>
 
 									<div class="msh-step-item">
 										<div class="msh-step-badge">3</div>
 										<div class="msh-step-content">
-											<h4 class="msh-step-title"><?php esc_html_e('Paste it on the dashboard', 'my-site-hand'); ?></h4>
-											<p class="msh-step-desc"><?php
-											echo wp_kses(
-												sprintf(
-													/* translators: 1: opening <a> tag link to Dashboard page, 2: closing </a> tag */
-													__('Go to the %1$sDashboard%2$s and paste the token into the Connect a client field. Nothing is saved — it is used only to build the commands in your browser.', 'my-site-hand'),
-													'<a href="' . esc_url($my_site_hand_dashboard_page_url) . '" class="msh-doc-link">',
-													'</a>'
-												),
-												['a' => ['href' => [], 'class' => [], 'target' => [], 'rel' => []]]
-											);
-											?></p>
-										</div>
-									</div>
-
-									<div class="msh-step-item">
-										<div class="msh-step-badge">4</div>
-										<div class="msh-step-content">
-											<h4 class="msh-step-title"><?php esc_html_e('Run the two generated commands', 'my-site-hand'); ?></h4>
-											<p class="msh-step-desc"><?php esc_html_e('The dashboard writes commands tailored to your operating system. Run step 1 to install the connector, then step 2 to register this site, and restart the client.', 'my-site-hand'); ?></p>
+											<h4 class="msh-step-title"><?php esc_html_e('Log in and choose what it may do', 'my-site-hand'); ?></h4>
+											<p class="msh-step-desc"><?php esc_html_e('Your website opens and asks: look only, write drafts or full help? Say yes and you are connected. You can change the answer later under AI apps.', 'my-site-hand'); ?></p>
 										</div>
 									</div>
 								</div>
@@ -225,8 +205,8 @@ $my_site_hand_svg_allowed = [
 										<?php esc_html_e('The plugin opens one streamable channel on the standard WordPress REST API. Clients post to it to discover or run abilities.', 'my-site-hand'); ?>
 									</li>
 									<li class="msh-flow-item">
-										<strong><?php esc_html_e('A local connector (mcp-remote)', 'my-site-hand'); ?></strong> —
-										<?php esc_html_e('The setup command configures a small utility on your own machine. It bridges your desktop client and this site, carrying the Authorization header with every request.', 'my-site-hand'); ?>
+										<strong><?php esc_html_e('Signing in, or an access key', 'my-site-hand'); ?></strong> —
+										<?php esc_html_e('An app that can sign in (OAuth) gets a token that renews itself every hour. Other apps use a key you paste. Only Claude Desktop with a key needs a small utility on your computer, mcp-remote.', 'my-site-hand'); ?>
 									</li>
 									<li class="msh-flow-item">
 										<strong><?php esc_html_e('Mapping and execution', 'my-site-hand'); ?></strong> —
@@ -250,9 +230,9 @@ $my_site_hand_svg_allowed = [
 										<?php
 										echo wp_kses(
 											sprintf(
-												/* translators: 1: opening <a> tag link to Dashboard page, 2: closing </a> tag */
-												__('Open the %1$sDashboard%2$s and paste your token. The setup commands appear with your endpoint and credentials already filled in.', 'my-site-hand'),
-												'<a href="' . esc_url($my_site_hand_dashboard_page_url) . '" class="msh-doc-link">',
+												/* translators: 1: opening link tag to the AI apps page, 2: closing link tag */
+												__('Open the setup steps on %1$sAI apps%2$s and paste your key. The commands appear with everything filled in.', 'my-site-hand'),
+												'<a href="' . esc_url($my_site_hand_connect_url . '#msh-dash-connect') . '" class="msh-doc-link">',
 												'</a>'
 											),
 											['a' => ['href' => [], 'class' => [], 'target' => [], 'rel' => []]]
@@ -392,8 +372,8 @@ $my_site_hand_svg_allowed = [
 											<p class="msh-step-desc"><?php
 											echo wp_kses(
 												sprintf(
-													/* translators: 1: opening <a> tag link to Audit Log page, 2: closing </a> tag */
-													__('Every call is recorded as it happens. The %1$saudit log%2$s shows the ability requested, the payload sent, the calling IP, the result, and how long it took.', 'my-site-hand'),
+													/* translators: 1: opening <a> tag link to the full activity log, 2: closing </a> tag */
+													__('Every call is recorded as it happens. The %1$sfull activity log%2$s shows the ability requested, the payload sent, the calling IP, the result, and how long it took.', 'my-site-hand'),
 													'<a href="' . esc_url($my_site_hand_audit_page_url) . '" class="msh-doc-link">',
 													'</a>'
 												),
@@ -417,17 +397,17 @@ $my_site_hand_svg_allowed = [
 								<div class="msh-faq-stack">
 									<div class="msh-faq-item">
 										<h4 class="msh-faq-question"><?php esc_html_e('Why can the AI not connect to my site?', 'my-site-hand'); ?></h4>
-										<p class="msh-faq-answer"><?php esc_html_e('Usually loopback routing on the host or a local server setup. Open About & Info and run the REST API loopback test to see whether your server can reach its own endpoints.', 'my-site-hand'); ?></p>
+										<p class="msh-faq-answer"><?php esc_html_e('Usually loopback routing on the host or a local server setup. Open Help, Fix a connection, and run the first test to see whether your server can reach itself.', 'my-site-hand'); ?></p>
 									</div>
 
 									<div class="msh-faq-item">
 										<h4 class="msh-faq-question"><?php esc_html_e('Do I need Node.js?', 'my-site-hand'); ?></h4>
-										<p class="msh-faq-answer"><?php esc_html_e('Only for Claude Desktop, which reaches this site through the mcp-remote connector. Cursor and other HTTP-capable clients connect to the endpoint directly.', 'my-site-hand'); ?></p>
+										<p class="msh-faq-answer"><?php esc_html_e('No, when your app signs in. You need it only for Claude Desktop with an access key, for example on a website that is not public on the internet.', 'my-site-hand'); ?></p>
 									</div>
 
 									<div class="msh-faq-item">
 										<h4 class="msh-faq-question"><?php esc_html_e('Can I use it with VS Code or other editors?', 'my-site-hand'); ?></h4>
-										<p class="msh-faq-answer"><?php esc_html_e('Yes. Any client that speaks the Model Context Protocol — including VS Code extensions such as Roo Code or Cline — can load this plugin using the endpoint on the Client setup tab.', 'my-site-hand'); ?></p>
+										<p class="msh-faq-answer"><?php esc_html_e('Yes. Any client that speaks the Model Context Protocol — including VS Code extensions such as Roo Code or Cline — can load this plugin using the address on the App setup tab.', 'my-site-hand'); ?></p>
 									</div>
 
 									<div class="msh-faq-item">
@@ -437,7 +417,7 @@ $my_site_hand_svg_allowed = [
 
 									<div class="msh-faq-item">
 										<h4 class="msh-faq-question"><?php esc_html_e('A call came back as 429. What now?', 'my-site-hand'); ?></h4>
-										<p class="msh-faq-answer"><?php esc_html_e('The token hit its hourly or daily cap. Raise the limits under Settings → Limits, or wait for the window to roll over. Throttled calls are written to the audit log too.', 'my-site-hand'); ?></p>
+										<p class="msh-faq-answer"><?php esc_html_e('The token hit its hourly or daily cap. Raise the limits under Settings, For developers, or wait for the window to roll over. Refused calls are written to the activity log too.', 'my-site-hand'); ?></p>
 									</div>
 								</div>
 							</div>

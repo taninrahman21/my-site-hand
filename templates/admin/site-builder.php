@@ -19,8 +19,6 @@ $my_site_hand_block_theme = wp_is_block_theme();
 	<div class="msh-main-content">
 		<div class="msh-container msh-sb">
 
-			<?php require MYSITEHAND_PATH . 'templates/partials/welcome.php'; ?>
-
 			<?php if (!$my_site_hand_block_theme): ?>
 				<div class="msh-sb-notice" id="msh-sb-theme-notice">
 					<div>
@@ -47,11 +45,11 @@ $my_site_hand_block_theme = wp_is_block_theme();
 			<?php endif; ?>
 
 			<div id="msh-sb-app" class="msh-sb-app" aria-live="polite">
-				<p class="msh-sb-loading"><?php esc_html_e('Loading starter sites...', 'my-site-hand'); ?></p>
+				<p class="msh-sb-loading"><?php esc_html_e('Loading...', 'my-site-hand'); ?></p>
 			</div>
 
 			<noscript>
-				<p><?php esc_html_e('The Site Builder needs JavaScript. Please enable it in your browser.', 'my-site-hand'); ?></p>
+				<p><?php esc_html_e('The website builder needs JavaScript. Please enable it in your browser.', 'my-site-hand'); ?></p>
 			</noscript>
 
 		</div>

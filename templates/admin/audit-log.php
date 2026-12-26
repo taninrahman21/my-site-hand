@@ -1,6 +1,6 @@
 <?php
 /**
- * Audit log template.
+ * History: what changed, in plain words, and the full log for developers.
  *
  * @package MySiteHand
  */
@@ -10,10 +10,33 @@ defined( 'ABSPATH' ) || exit;
 $my_site_hand_plugin   = \MySiteHand\Plugin::get_instance();
 $my_site_hand_audit    = $my_site_hand_plugin->get_audit_logger();
 $my_site_hand_auth     = $my_site_hand_plugin->get_auth_manager();
-$my_site_hand_registry = $my_site_hand_plugin->get_abilities_registry();
 
-// Nonce validation.
-$my_site_hand_nonce = wp_create_nonce( 'my_site_hand_admin' );
+$my_site_hand_activity = new \MySiteHand\Activity(
+	$my_site_hand_audit,
+	$my_site_hand_plugin->get_abilities_registry(),
+	$my_site_hand_plugin->get_site_applier(),
+	$my_site_hand_auth
+);
+
+// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Which view to show; nothing is written.
+$my_site_hand_is_log = isset( $_GET['view'] ) ? 'log' === sanitize_key( wp_unslash( $_GET['view'] ) ) : array_intersect( [ 'search', 'token_id', 'date_range' ], array_keys( $_GET ) );
+// phpcs:enable WordPress.Security.NonceVerification.Recommended
+
+if ( ! $my_site_hand_is_log ) {
+	require MYSITEHAND_PATH . 'templates/admin/history.php';
+	return;
+}
+
+// Two nonces, because they do two jobs: _wpnonce keeps REST cookie
+// authentication from treating this link as anonymous, and nonce is the
+// plugin's own check.
+$my_site_hand_csv_url = add_query_arg(
+	[
+		'nonce'    => wp_create_nonce( 'my_site_hand_admin' ),
+		'_wpnonce' => wp_create_nonce( 'wp_rest' ),
+	],
+	rest_url( 'my-site-hand/v1/audit-log/export' )
+);
 
 // Load date ranges.
 // phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -30,11 +53,11 @@ $my_site_hand_page_val = isset( $_GET['paged'] ) ? max( 1, absint( $_GET['paged'
 
 $my_site_hand_date_from = null;
 if ( '24h' === $my_site_hand_date_range ) {
-	$my_site_hand_date_from = gmdate( 'Y-m-d H:i:s', strtotime( '-24 hours' ) );
+	$my_site_hand_date_from = wp_date( 'Y-m-d H:i:s', time() - DAY_IN_SECONDS );
 } elseif ( '7d' === $my_site_hand_date_range ) {
-	$my_site_hand_date_from = gmdate( 'Y-m-d H:i:s', strtotime( '-7 days' ) );
+	$my_site_hand_date_from = wp_date( 'Y-m-d H:i:s', time() - WEEK_IN_SECONDS );
 } elseif ( '30d' === $my_site_hand_date_range ) {
-	$my_site_hand_date_from = gmdate( 'Y-m-d H:i:s', strtotime( '-30 days' ) );
+	$my_site_hand_date_from = wp_date( 'Y-m-d H:i:s', time() - MONTH_IN_SECONDS );
 }
 
 // Current filters.
@@ -58,7 +81,6 @@ $my_site_hand_total         = $my_site_hand_result['total'];
 $my_site_hand_pages         = $my_site_hand_result['pages'];
 $my_site_hand_stats         = $my_site_hand_audit->get_stats();
 $my_site_hand_tokens        = $my_site_hand_auth->list_tokens( 0 );
-$my_site_hand_all_abilities = $my_site_hand_registry->get_all();
 
 // Compute dynamic success rate count for TODAY card.
 global $wpdb;
@@ -71,69 +93,32 @@ $my_site_hand_success_rate = $my_site_hand_today_calls > 0
 	? round( ( $my_site_hand_today_successes / $my_site_hand_today_calls ) * 100, 1 )
 	: 100;
 
-// Repairs made by hand from the Site Health report share this log with AI
-// calls, but they are not registered abilities and need their own label.
-$my_site_hand_pseudo_abilities = [
-	'my-site-hand/quick-fix' => __( 'Quick Fix', 'my-site-hand' ),
-	'my-site-hand/ai-bulk-fix' => __( 'AI Bulk Fix', 'my-site-hand' ),
-];
-
 $my_site_hand_has_filters = ! empty( $my_site_hand_search_val ) || ! empty( $my_site_hand_token_id_val ) || 'all' !== $my_site_hand_date_range;
 
 // Range of entries shown on this page.
 $my_site_hand_first = $my_site_hand_total > 0 ? ( ( $my_site_hand_filters['page'] - 1 ) * 25 ) + 1 : 0;
 $my_site_hand_last  = min( $my_site_hand_total, $my_site_hand_filters['page'] * 25 );
-
-// Build tokens lookup map.
-$my_site_hand_token_map = [];
-foreach ( $my_site_hand_tokens as $my_site_hand_token ) {
-	$my_site_hand_token_map[ $my_site_hand_token['id'] ] = $my_site_hand_token['label'];
-}
 ?>
 <div class="msh-wrap">
 	<?php require MYSITEHAND_PATH . 'templates/partials/header.php'; ?>
 
 	<div class="msh-main-content">
 		<div class="msh-container">
-			<div class="msh-body-grid">
+			<div class="msh-body-main">
 
-				<!-- On this page -->
-				<nav class="msh-index" aria-label="<?php esc_attr_e( 'On this page', 'my-site-hand' ); ?>">
-					<p class="msh-index-label"><?php esc_html_e( 'On this page', 'my-site-hand' ); ?></p>
-					<a class="msh-index-link msh-index-link--active" href="#msh-aud-today"><span class="msh-index-no">01</span><?php esc_html_e( 'Today', 'my-site-hand' ); ?></a>
-					<a class="msh-index-link" href="#msh-aud-filters"><span class="msh-index-no">02</span><?php esc_html_e( 'Filters', 'my-site-hand' ); ?></a>
-					<a class="msh-index-link" href="#msh-aud-entries"><span class="msh-index-no">03</span><?php esc_html_e( 'Entries', 'my-site-hand' ); ?><span class="msh-index-ct"><?php echo esc_html( number_format_i18n( $my_site_hand_total ) ); ?></span></a>
-					<div class="msh-index-foot">
-						<p><?php
+				<div class="msh-head">
+					<div>
+						<a class="msh-back" href="<?php echo esc_url( admin_url( 'admin.php?page=my-site-hand-audit' ) ); ?>"><?php esc_html_e( 'History', 'my-site-hand' ); ?></a>
+						<h1 class="msh-h1"><?php esc_html_e( 'Full activity log', 'my-site-hand' ); ?></h1>
+						<p class="msh-lead"><?php
 						printf(
-							/* translators: %d: number of errors in the last 24 hours */
-							esc_html( _n( '%d failure in the last 24 hours.', '%d failures in the last 24 hours.', (int) $my_site_hand_stats['errors_24h'], 'my-site-hand' ) ),
-							(int) $my_site_hand_stats['errors_24h']
+							/* translators: %d: log retention period in days */
+							esc_html__( 'Every request, what it sent and what came back. Kept for %d days.', 'my-site-hand' ),
+							(int) get_option( 'mysitehand_log_retention_days', 30 )
 						); ?></p>
-						<a href="<?php echo esc_url( rest_url( 'my-site-hand/v1/audit-log/export?nonce=' . $my_site_hand_nonce ) ); ?>"><?php esc_html_e( 'Export CSV', 'my-site-hand' ); ?></a>
 					</div>
-				</nav>
-
-				<div class="msh-body-main">
-
-					<div class="msh-page-head">
-						<div class="msh-page-head-info">
-							<p class="msh-eyebrow"><i></i><?php esc_html_e( 'Record', 'my-site-hand' ); ?></p>
-							<h2 class="msh-page-title"><?php esc_html_e( 'Audit', 'my-site-hand' ); ?></h2>
-							<p class="msh-page-desc"><?php
-							printf(
-								/* translators: %d: log retention period in days */
-								esc_html__( 'Every call, what it sent, and what came back. Kept for %d days.', 'my-site-hand' ),
-								(int) get_option( 'mysitehand_log_retention_days', 30 )
-							); ?></p>
-						</div>
-						<div class="msh-page-head-actions">
-							<a href="<?php echo esc_url( rest_url( 'my-site-hand/v1/audit-log/export?nonce=' . $my_site_hand_nonce ) ); ?>" class="msh-btn">
-								<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-								<?php esc_html_e( 'Export CSV', 'my-site-hand' ); ?>
-							</a>
-						</div>
-					</div>
+					<a href="<?php echo esc_url( $my_site_hand_csv_url ); ?>" class="msh-btn"><?php esc_html_e( 'Export CSV', 'my-site-hand' ); ?></a>
+				</div>
 
 					<!-- 01 Today -->
 					<div class="msh-audit-stats-grid" id="msh-aud-today">
@@ -177,6 +162,7 @@ foreach ( $my_site_hand_tokens as $my_site_hand_token ) {
 					<div class="msh-audit-filters-bar" id="msh-aud-filters">
 						<form method="get" id="msh-audit-filters-form">
 							<input type="hidden" name="page" value="my-site-hand-audit" />
+							<input type="hidden" name="view" value="log" />
 
 							<div class="msh-audit-filters-row-1">
 								<div class="msh-audit-search-wrap">
@@ -203,7 +189,7 @@ foreach ( $my_site_hand_tokens as $my_site_hand_token ) {
 								</select>
 
 								<?php if ( $my_site_hand_has_filters ) : ?>
-									<a href="<?php echo esc_url( admin_url( 'admin.php?page=my-site-hand-audit' ) ); ?>" class="msh-btn msh-audit-reset-btn">
+									<a href="<?php echo esc_url( admin_url( 'admin.php?page=my-site-hand-audit&view=log' ) ); ?>" class="msh-btn msh-audit-reset-btn">
 										<?php esc_html_e( 'Reset', 'my-site-hand' ); ?>
 									</a>
 								<?php endif; ?>
@@ -215,7 +201,6 @@ foreach ( $my_site_hand_tokens as $my_site_hand_token ) {
 					<div class="msh-card" id="msh-aud-entries">
 						<div class="msh-card-header">
 							<div class="msh-card-title-group">
-								<span class="msh-card-no">03</span>
 								<div>
 									<h3><?php esc_html_e( 'Entries', 'my-site-hand' ); ?></h3>
 									<p><?php esc_html_e( 'Click a row for the payload and the exact reason a call failed.', 'my-site-hand' ); ?></p>
@@ -253,14 +238,14 @@ foreach ( $my_site_hand_tokens as $my_site_hand_token ) {
 										: esc_html__( 'This is the record of what an AI assistant did on your site. Entries appear as soon as one connects.', 'my-site-hand' );
 									?></p>
 									<?php if ( ! $my_site_hand_has_filters ) : ?>
-										<a href="<?php echo esc_url( admin_url( 'admin.php?page=my-site-hand' ) ); ?>" class="msh-btn msh-btn--primary msh-tokens-empty-btn">
+										<a href="<?php echo esc_url( admin_url( 'admin.php?page=my-site-hand-tokens' ) ); ?>" class="msh-btn msh-btn--primary msh-tokens-empty-btn">
 											<?php esc_html_e( 'Connect an AI assistant', 'my-site-hand' ); ?>
 										</a>
 										<p class="msh-tokens-empty-desc"><?php
 										printf(
-											/* translators: %s: link to the Site Health page */
+											/* translators: %s: link to the Checkup page */
 											esc_html__( 'Not using an AI assistant? %s scans your site on its own, with no setup.', 'my-site-hand' ),
-											'<a href="' . esc_url( admin_url( 'admin.php?page=my-site-hand-health' ) ) . '">' . esc_html__( 'Site Health', 'my-site-hand' ) . '</a>'
+											'<a href="' . esc_url( admin_url( 'admin.php?page=my-site-hand-health' ) ) . '">' . esc_html__( 'Checkup', 'my-site-hand' ) . '</a>'
 										);
 										?></p>
 									<?php endif; ?>
@@ -286,22 +271,10 @@ foreach ( $my_site_hand_tokens as $my_site_hand_token ) {
 										$my_site_hand_status_full = '429 Too Many Requests';
 									}
 
-									if ( ! empty( $my_site_hand_log['token_id'] ) ) {
-										$my_site_hand_client_name = $my_site_hand_token_map[ $my_site_hand_log['token_id'] ] ?? __( 'Unknown client', 'my-site-hand' );
-									} else {
-										// No token means a person did this from the admin — a Quick Fix
-										// repair rather than an AI call.
-										$my_site_hand_log_user    = ! empty( $my_site_hand_log['user_id'] ) ? get_userdata( (int) $my_site_hand_log['user_id'] ) : null;
-										$my_site_hand_client_name = $my_site_hand_log_user
-											? sprintf(
-												/* translators: %s: WordPress user display name */
-												__( '%s (from the admin)', 'my-site-hand' ),
-												$my_site_hand_log_user->display_name
-											)
-											: __( 'Unknown client', 'my-site-hand' );
-									}
-									$my_site_hand_formatted_time = wp_date( 'H:i:s', strtotime( $my_site_hand_log['executed_at'] ) );
-									$my_site_hand_full_timestamp = wp_date( 'j M Y \a\t H:i:s', strtotime( $my_site_hand_log['executed_at'] ) );
+									[ $my_site_hand_client_name ] = $my_site_hand_activity->who( $my_site_hand_log );
+									$my_site_hand_time          = \MySiteHand\Activity::log_time( $my_site_hand_log );
+									$my_site_hand_formatted_time = wp_date( 'j M, H:i:s', $my_site_hand_time );
+									$my_site_hand_full_timestamp = wp_date( 'j M Y H:i:s', $my_site_hand_time );
 									?>
 									<div class="msh-audit-log-card">
 										<div class="msh-audit-log-header" onclick="
@@ -323,7 +296,7 @@ foreach ( $my_site_hand_tokens as $my_site_hand_token ) {
 												</div>
 												<span class="msh-audit-log-time"><?php echo esc_html( $my_site_hand_formatted_time ); ?></span>
 												<span class="msh-audit-status-badge msh-audit-status-badge--<?php echo esc_attr( $my_site_hand_status_class ); ?>"><?php echo esc_html( $my_site_hand_status_code ); ?></span>
-												<span class="msh-audit-ability-name"><?php echo esc_html( $my_site_hand_all_abilities[ $my_site_hand_log['ability_name'] ]['label'] ?? ( $my_site_hand_pseudo_abilities[ $my_site_hand_log['ability_name'] ] ?? $my_site_hand_log['ability_name'] ) ); ?></span>
+												<span class="msh-audit-ability-name"><?php echo esc_html( $my_site_hand_activity->ability_label( (string) $my_site_hand_log['ability_name'] ) ); ?></span>
 											</div>
 
 											<div class="msh-audit-log-header-right">
@@ -395,6 +368,7 @@ foreach ( $my_site_hand_tokens as $my_site_hand_token ) {
 						<div class="msh-pagination">
 							<?php for ( $my_site_hand_p = 1; $my_site_hand_p <= $my_site_hand_pages; $my_site_hand_p++ ) :
 								$my_site_hand_page_url = add_query_arg( [
+									'view'       => 'log',
 									'paged'      => $my_site_hand_p,
 									'search'     => $my_site_hand_search_val,
 									'token_id'   => $my_site_hand_token_id_val,
@@ -409,7 +383,6 @@ foreach ( $my_site_hand_tokens as $my_site_hand_token ) {
 						</div>
 					<?php endif; ?>
 
-				</div>
 			</div>
 		</div>
 	</div>

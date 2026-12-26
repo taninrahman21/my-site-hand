@@ -79,6 +79,7 @@ class Admin
 		add_action('admin_init', [$this, 'register_settings']);
 		add_action('admin_init', [$this, 'handle_activation_redirect']);
 		add_action('admin_head', [$this, 'render_admin_menu_icon_css']);
+		add_filter('submenu_file', [$this, 'collapse_submenu']);
 		add_filter('plugin_action_links_' . MYSITEHAND_BASENAME, [$this, 'add_plugin_action_links']);
 	}
 
@@ -104,110 +105,64 @@ class Admin
 			80
 		);
 
-		// Dashboard submenu.
-		add_submenu_page(
-			'my-site-hand',
-			__('Dashboard - My Site Hand', 'my-site-hand'),
-			__('Dashboard', 'my-site-hand'),
-			'manage_options',
-			'my-site-hand',
-			[$this, 'render_dashboard']
-		);
+		// The five places, in the order of the bar at the top of every page.
+		$this->add_page('my-site-hand', __('Home', 'my-site-hand'), [$this, 'render_dashboard']);
+		$this->add_page('my-site-hand-builder', __('Website', 'my-site-hand'), [$this, 'render_site_builder']);
+		$this->add_page('my-site-hand-health', __('Checkup', 'my-site-hand'), [$this, 'render_health']);
+		$this->add_page('my-site-hand-tokens', __('AI apps', 'my-site-hand'), [$this, 'render_tokens']);
+		$this->add_page('my-site-hand-audit', __('History', 'my-site-hand'), [$this, 'render_audit_log']);
+		$this->add_page('my-site-hand-settings', __('Settings', 'my-site-hand'), [$this, 'render_settings']);
+		$this->add_page('my-site-hand-documentation', __('Help', 'my-site-hand'), [$this, 'render_documentation']);
 
-		// Site Builder first, then Site Health, both above Dashboard. Positions
-		// only reorder the submenu: the parent slug is unchanged, so existing
-		// links to admin.php?page=my-site-hand still land on the Dashboard.
+		// Reached from inside those places. Same addresses as before 1.5.0, so
+		// bookmarks and links keep working; collapse_submenu() keeps them out
+		// of the WordPress menu.
+		$this->add_page('my-site-hand-abilities', __('Exact actions', 'my-site-hand'), [$this, 'render_abilities']);
+		$this->add_page('my-site-hand-tools', __('Fix a connection', 'my-site-hand'), [$this, 'render_tools']);
+		$this->add_page('my-site-hand-feature-request', __('Suggest an idea', 'my-site-hand'), [$this, 'render_feature_request']);
+	}
+
+	/**
+	 * Register one page under the My Site Hand menu.
+	 *
+	 * @param string   $slug     Page slug.
+	 * @param string   $label    Menu label, also used for the browser title.
+	 * @param callable $callback Render callback.
+	 * @return void
+	 */
+	private function add_page(string $slug, string $label, callable $callback): void
+	{
 		$this->page_hooks[] = add_submenu_page(
 			'my-site-hand',
-			__('Site Builder - My Site Hand', 'my-site-hand'),
-			__('Site Builder', 'my-site-hand'),
+			/* translators: %s: page name */
+			sprintf(__('%s - My Site Hand', 'my-site-hand'), $label),
+			$label,
 			'manage_options',
-			'my-site-hand-builder',
-			[$this, 'render_site_builder'],
-			0
+			$slug,
+			$callback
 		);
+	}
 
-		// Site Health: the page that delivers value with no setup at all.
-		$this->page_hooks[] = add_submenu_page(
-			'my-site-hand',
-			__('Site Health - My Site Hand', 'my-site-hand'),
-			__('Site Health', 'my-site-hand'),
-			'manage_options',
-			'my-site-hand-health',
-			[$this, 'render_health'],
-			1
-		);
+	/**
+	 * Leave the inner pages out of the WordPress menu and highlight the place
+	 * they belong to instead.
+	 *
+	 * Runs on submenu_file, just before the menu is printed: WordPress has
+	 * checked access and built the page title by then, and both need the entry.
+	 *
+	 * @param string|null $submenu_file Submenu entry to highlight.
+	 * @return string|null
+	 */
+	public function collapse_submenu($submenu_file)
+	{
+		foreach (array_keys(UI::parents()) as $slug) {
+			remove_submenu_page('my-site-hand', $slug);
+		}
 
-		// Abilities submenu.
-		$this->page_hooks[] = add_submenu_page(
-			'my-site-hand',
-			__('Abilities - My Site Hand', 'my-site-hand'),
-			__('Abilities', 'my-site-hand'),
-			'manage_options',
-			'my-site-hand-abilities',
-			[$this, 'render_abilities']
-		);
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read only, to highlight a menu entry.
+		$page = isset($_GET['page']) ? sanitize_key(wp_unslash($_GET['page'])) : '';
 
-		// API Tokens submenu.
-		$this->page_hooks[] = add_submenu_page(
-			'my-site-hand',
-			__('API Tokens - My Site Hand', 'my-site-hand'),
-			__('API Tokens', 'my-site-hand'),
-			'manage_options',
-			'my-site-hand-tokens',
-			[$this, 'render_tokens']
-		);
-
-		// Audit Log submenu.
-		$this->page_hooks[] = add_submenu_page(
-			'my-site-hand',
-			__('Audit Log - My Site Hand', 'my-site-hand'),
-			__('Audit Log', 'my-site-hand'),
-			'manage_options',
-			'my-site-hand-audit',
-			[$this, 'render_audit_log']
-		);
-
-		// Settings submenu.
-		$this->page_hooks[] = add_submenu_page(
-			'my-site-hand',
-			__('Settings - My Site Hand', 'my-site-hand'),
-			__('Settings', 'my-site-hand'),
-			'manage_options',
-			'my-site-hand-settings',
-			[$this, 'render_settings']
-		);
-
-		// Documentation submenu.
-		$this->page_hooks[] = add_submenu_page(
-			'my-site-hand',
-			__('How to use - My Site Hand', 'my-site-hand'),
-			__('How to use', 'my-site-hand'),
-			'manage_options',
-			'my-site-hand-documentation',
-			[$this, 'render_documentation']
-		);
-
-		// Tools submenu.
-		$this->page_hooks[] = add_submenu_page(
-			'my-site-hand',
-			__('About & Info - My Site Hand', 'my-site-hand'),
-			__('About & Info', 'my-site-hand'),
-			'manage_options',
-			'my-site-hand-tools',
-			[$this, 'render_tools']
-		);
-
-		// Suggest Feature submenu.
-		$this->page_hooks[] = add_submenu_page(
-			'my-site-hand',
-			__('Suggest Feature - My Site Hand', 'my-site-hand'),
-			__('Suggest a Feature', 'my-site-hand'),
-			'manage_options',
-			'my-site-hand-feature-request',
-			[$this, 'render_feature_request']
-		);
-
+		return UI::parents()[$page] ?? $submenu_file;
 	}
 
 	/**
@@ -233,14 +188,24 @@ class Admin
 			MYSITEHAND_VERSION
 		);
 
+		// The look introduced in 1.5.0, on top of the page styles above.
+		wp_enqueue_style(
+			'mysitehand-shell',
+			MYSITEHAND_URL . 'assets/css/admin-shell.css',
+			['mysitehand-admin'],
+			MYSITEHAND_VERSION
+		);
+
 		// Admin JS.
 		wp_enqueue_script(
 			'mysitehand-admin',
 			MYSITEHAND_URL . 'assets/js/admin.js',
-			[],
+			['wp-i18n'],
 			MYSITEHAND_VERSION,
 			true
 		);
+
+		$this->set_script_translations('mysitehand-admin');
 
 		// Token Manager JS.
 		wp_enqueue_script(
@@ -253,8 +218,8 @@ class Admin
 
 		$this->set_script_translations('msh-token-manager');
 
-		// Dashboard Connect JS.
-		if ('toplevel_page_my-site-hand' === $hook) {
+		// Setup commands, on the AI apps page.
+		if (str_contains($hook, 'my-site-hand-tokens')) {
 			wp_enqueue_script(
 				'msh-dashboard-connect',
 				MYSITEHAND_URL . 'assets/js/dashboard-connect.js',
@@ -289,6 +254,7 @@ class Admin
 					'nonce' => wp_create_nonce('wp_rest'),
 					'weights' => \MySiteHand\Site_Health_Scanner::ISSUE_WEIGHTS,
 					'caps' => \MySiteHand\Site_Health_Scanner::CHECK_CAPS,
+					'names' => $this->check_names(),
 				]
 			);
 
@@ -323,6 +289,8 @@ class Admin
 				'ajaxUrl' => admin_url('admin-ajax.php'),
 				'restUrl' => rest_url('my-site-hand/v1/'),
 				'mcpEndpoint' => rest_url('my-site-hand/v1/mcp/streamable'),
+				'signInUrl' => \MySiteHand\Sign_In::issuer(),
+				'signInBlocked' => \MySiteHand\Sign_In::blocked_by(),
 				'pluginUrl' => MYSITEHAND_URL,
 				'i18n' => [
 					'copied' => __('Copied!', 'my-site-hand'),
@@ -334,6 +302,22 @@ class Admin
 				],
 			]
 		);
+	}
+
+	/**
+	 * Plain names of the health checks, for the Checkup script.
+	 *
+	 * @return array<string, string> Check id => name.
+	 */
+	private function check_names(): array
+	{
+		$names = [];
+
+		foreach (array_keys(\MySiteHand\Plugin::get_instance()->get_site_health_scanner()->get_checks()) as $id) {
+			$names[$id] = \MySiteHand\Plain_Words::name((string) $id);
+		}
+
+		return $names;
 	}
 
 	/**
@@ -353,7 +337,7 @@ class Admin
 		wp_enqueue_style(
 			'msh-site-builder',
 			MYSITEHAND_URL . 'assets/css/site-builder.css',
-			['mysitehand-admin'],
+			['mysitehand-shell'],
 			MYSITEHAND_VERSION
 		);
 
@@ -382,6 +366,8 @@ class Admin
 					'themeName'     => wp_get_theme()->get('Name'),
 					'canSwitchTheme' => current_user_can('switch_themes'),
 					'settingsUrl'   => admin_url('admin.php?page=my-site-hand-settings'),
+					'siteName'      => get_bloginfo('name'),
+					'homeUrl'       => home_url('/'),
 					'siteEditorUrl' => admin_url('site-editor.php'),
 					'ai'            => $this->site_builder_ai_data($plugin->get_ai_manager()),
 				]
@@ -822,18 +808,21 @@ class Admin
 	}
 
 	/**
-	 * Redirect to the Site Builder gallery on plugin activation.
+	 * Redirect to Home on plugin activation.
 	 *
-	 * Deliberately not the Dashboard. The Dashboard opens with a token, a
-	 * Node.js install and a terminal, which is exactly what non-technical
-	 * users bounce off. The gallery shows what the plugin is for at a glance,
-	 * and its welcome panel offers the health scan as the other first step.
-	 * Nothing runs by itself on arrival.
+	 * Home shows the welcome choice first: build a website, check this one, or
+	 * connect an AI app. Nothing runs by itself on arrival.
 	 *
 	 * @return void
 	 */
 	public function handle_activation_redirect(): void
 	{
+		// Wait for a page people look at. An app that signs in comes through
+		// admin-post.php and must not end up on the welcome page.
+		if (wp_doing_ajax() || 'admin-post.php' === ($GLOBALS['pagenow'] ?? '')) {
+			return;
+		}
+
 		if (get_option('my_site_hand_do_activation_redirect')) {
 			delete_option('my_site_hand_do_activation_redirect');
 
@@ -843,10 +832,9 @@ class Admin
 				// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- 'activate-multi' is set by WP core during bulk plugin activation; no nonce is available.
 				!isset($_GET['activate-multi']) &&
 				current_user_can('manage_options') &&
-				(!defined('DOING_AJAX') || !DOING_AJAX) &&
 				(!defined('WP_CLI') || !WP_CLI)
 			) {
-				wp_safe_redirect(admin_url('admin.php?page=my-site-hand-builder&view=gallery'));
+				wp_safe_redirect(admin_url('admin.php?page=my-site-hand'));
 				exit;
 			}
 		}
@@ -891,12 +879,12 @@ class Admin
 	 */
 	public function add_plugin_action_links(array $links): array
 	{
-		$settings_link = sprintf(
+		$open_link = sprintf(
 			'<a href="%s">%s</a>',
-			esc_url(admin_url('admin.php?page=my-site-hand-documentation')),
-			esc_html__('How to Use', 'my-site-hand')
+			esc_url(admin_url('admin.php?page=my-site-hand')),
+			esc_html__('Open', 'my-site-hand')
 		);
-		array_unshift($links, $settings_link);
+		array_unshift($links, $open_link);
 		return $links;
 	}
 }

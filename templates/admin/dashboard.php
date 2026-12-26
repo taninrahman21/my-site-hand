@@ -1,697 +1,289 @@
 <?php
 /**
- * Admin dashboard template.
+ * Home: how the website is doing, what to do next, what changed, and AI help.
  *
  * @package MySiteHand
  */
 
 defined('ABSPATH') || exit;
 
-$my_site_hand_plugin = \MySiteHand\Plugin::get_instance();
-$my_site_hand_registry = $my_site_hand_plugin->get_abilities_registry();
-$my_site_hand_auth = $my_site_hand_plugin->get_auth_manager();
-$my_site_hand_audit = $my_site_hand_plugin->get_audit_logger();
+use MySiteHand\Activity;
+use MySiteHand\Admin\UI;
+use MySiteHand\Plain_Words;
 
-$my_site_hand_stats = $my_site_hand_audit->get_stats();
-$my_site_hand_tokens = array_filter($my_site_hand_auth->list_tokens(0), function ($t) {
-	return (int) $t['is_active'] === 1;
-});
-$my_site_hand_abilities = $my_site_hand_registry->get_all();
-$my_site_hand_recent_logs = $my_site_hand_audit->get_logs(['per_page' => 6, 'page' => 1]);
-$my_site_hand_mcp_endpoint = rest_url('my-site-hand/v1/mcp/streamable');
-$my_site_hand_is_enabled = (bool) get_option('mysitehand_enabled', true);
-$my_site_hand_modules = $my_site_hand_plugin->get_modules();
-$my_site_hand_enabled_mods = $my_site_hand_plugin->get_enabled_modules();
-$my_site_hand_disabled_abs = (array) get_option('mysitehand_disabled_abilities', []);
-
-// Repairs made by hand from the Site Health report are recorded alongside AI
-// calls, but they are not registered abilities, so they need their own label.
-$my_site_hand_pseudo_abilities = [
-	'my-site-hand/quick-fix' => __('Quick Fix', 'my-site-hand'),
-	'my-site-hand/ai-bulk-fix' => __('AI Bulk Fix', 'my-site-hand'),
-];
-
-// Site Health — the one thing on this page that needs no setup at all.
-$my_site_hand_health_scanner = $my_site_hand_plugin->get_site_health_scanner();
-$my_site_hand_health_report = $my_site_hand_health_scanner->get_latest_report();
-$my_site_hand_health_url = admin_url('admin.php?page=my-site-hand-health');
-$my_site_hand_health_history = $my_site_hand_health_scanner->get_history(8);
-
-// Dynamic calculations for the figure strip.
-$my_site_hand_calls_today = (int) $my_site_hand_stats['calls_today'];
-$my_site_hand_calls_yesterday = (int) $my_site_hand_stats['calls_yesterday'];
-$my_site_hand_diff = $my_site_hand_calls_today - $my_site_hand_calls_yesterday;
-$my_site_hand_pct_change = $my_site_hand_calls_yesterday > 0 ? round(($my_site_hand_diff / $my_site_hand_calls_yesterday) * 100) : 0;
-$my_site_hand_trend_up = $my_site_hand_diff >= 0;
-
-$my_site_hand_expiring_30d = $my_site_hand_auth->get_expiring_count(30);
-$my_site_hand_public_count = count($my_site_hand_registry->get_mcp_public());
-$my_site_hand_total_abilities = count($my_site_hand_abilities);
-$my_site_hand_abilities_on = $my_site_hand_total_abilities - count(array_intersect(array_keys($my_site_hand_abilities), $my_site_hand_disabled_abs));
-$my_site_hand_abilities_off = $my_site_hand_total_abilities - $my_site_hand_abilities_on;
-
-// Things that need the admin's attention.
-$my_site_hand_attention = [];
-if (!is_ssl()) {
-	$my_site_hand_attention[] = [
-		'title' => __('No HTTPS on this site', 'my-site-hand'),
-		'body'  => __('Every token you issue travels in plain text.', 'my-site-hand'),
-		'link'  => admin_url('admin.php?page=my-site-hand-tools'),
-		'cta'   => __('Run the checks', 'my-site-hand'),
-		'icon'  => '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>',
-	];
-}
-if ($my_site_hand_expiring_30d > 0) {
-	$my_site_hand_attention[] = [
-		'title' => sprintf(
-			/* translators: %d: number of tokens expiring within 30 days */
-			_n('%d token expires within 30 days', '%d tokens expire within 30 days', (int) $my_site_hand_expiring_30d, 'my-site-hand'),
-			(int) $my_site_hand_expiring_30d
-		),
-		'body'  => __('Clients using them will stop working the moment they lapse.', 'my-site-hand'),
-		'link'  => admin_url('admin.php?page=my-site-hand-tokens'),
-		'cta'   => __('Rotate them now', 'my-site-hand'),
-		'icon'  => '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><rect x="3" y="11" width="18" height="11"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>',
-	];
-}
-if (!$my_site_hand_is_enabled) {
-	$my_site_hand_attention[] = [
-		'title' => __('The MCP endpoint is switched off', 'my-site-hand'),
-		'body'  => __('No agent can reach this site until you turn it back on.', 'my-site-hand'),
-		'link'  => admin_url('admin.php?page=my-site-hand-settings'),
-		'cta'   => __('Open settings', 'my-site-hand'),
-		'icon'  => '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>',
-	];
-}
-
-$my_site_hand_svg_allowed = [
-	'svg' => [
-		'width' => [],
-		'height' => [],
-		'viewbox' => [],
-		'fill' => [],
-		'stroke' => [],
-		'stroke-width' => [],
-		'stroke-linecap' => [],
-		'stroke-linejoin' => [],
-		'class' => [],
-	],
-	'path' => ['d' => []],
-	'rect' => [
-		'x' => [],
-		'y' => [],
-		'width' => [],
-		'height' => [],
-		'rx' => [],
-		'ry' => [],
-	],
-	'polyline' => ['points' => []],
-	'line' => [
-		'x1' => [],
-		'y1' => [],
-		'x2' => [],
-		'y2' => [],
-		'stroke' => [],
-	],
-	'circle' => [
-		'cx' => [],
-		'cy' => [],
-		'r' => [],
-	],
-	'ellipse' => [
-		'cx' => [],
-		'cy' => [],
-		'rx' => [],
-		'ry' => [],
-	],
-	'polygon' => ['points' => []],
-];
-
-$my_site_hand_module_defs = [
-	'content' => ['label' => __('Content', 'my-site-hand'), 'desc' => __('Posts, pages, custom post types', 'my-site-hand')],
-	'seo' => ['label' => __('SEO', 'my-site-hand'), 'desc' => __('Analysis and meta management', 'my-site-hand')],
-	'diagnostics' => ['label' => __('Diagnostics', 'my-site-hand'), 'desc' => __('Site health, error logs, cron', 'my-site-hand')],
-	'media' => ['label' => __('Media', 'my-site-hand'), 'desc' => __('Media library', 'my-site-hand')],
-	'users' => ['label' => __('Users', 'my-site-hand'), 'desc' => __('Accounts and roles', 'my-site-hand')],
-	'woocommerce' => ['label' => __('WooCommerce', 'my-site-hand'), 'desc' => __('Products, orders, coupons', 'my-site-hand')],
-	'site-builder' => ['label' => __('Site Builder', 'my-site-hand'), 'desc' => __('Starter sites: stage, apply, undo', 'my-site-hand')],
-];
-
-$my_site_hand_module_icons = [
-	'content' => '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>',
-	'seo' => '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line></svg>',
-	'woocommerce' => '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>',
-	'diagnostics' => '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>',
-	'media' => '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square"><rect x="3" y="3" width="18" height="18"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle></svg>',
-	'users' => '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>',
-	'site-builder' => '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square"><rect x="3" y="3" width="18" height="18"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>',
-];
-
-$my_site_hand_copy_icon = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><rect x="9" y="9" width="13" height="13"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
+$my_site_hand_plugin  = \MySiteHand\Plugin::get_instance();
+$my_site_hand_welcome = get_option('mysitehand_show_welcome')
+	&& !get_user_meta(get_current_user_id(), 'mysitehand_welcome_dismissed', true);
 ?>
 <div class="msh-wrap">
-
 	<?php require MYSITEHAND_PATH . 'templates/partials/header.php'; ?>
 
 	<div class="msh-main-content">
 		<div class="msh-container">
-			<div class="msh-body-grid">
+<?php
+if ($my_site_hand_welcome):
+	require MYSITEHAND_PATH . 'templates/partials/welcome.php';
+else:
+	// What needs the owner.
+	$my_site_hand_scanner = $my_site_hand_plugin->get_site_health_scanner();
+	$my_site_hand_report  = $my_site_hand_scanner->get_latest_report();
+	$my_site_hand_todos   = Plain_Words::to_dos($my_site_hand_scanner, $my_site_hand_report);
+	$my_site_hand_urgent  = count(array_filter($my_site_hand_todos, static fn($t) => 'notice' !== $t['severity']));
+	$my_site_hand_health  = admin_url('admin.php?page=my-site-hand-health');
 
-				<!-- On this page -->
-				<nav class="msh-index" aria-label="<?php esc_attr_e('On this page', 'my-site-hand'); ?>">
-					<p class="msh-index-label"><?php esc_html_e('On this page', 'my-site-hand'); ?></p>
-					<a class="msh-index-link msh-index-link--active" href="#msh-dash-today"><span class="msh-index-no">01</span><?php esc_html_e('Today', 'my-site-hand'); ?></a>
-					<?php if (!empty($my_site_hand_attention)): ?>
-						<a class="msh-index-link" href="#msh-dash-attention"><span class="msh-index-no">02</span><?php esc_html_e('Needs you', 'my-site-hand'); ?><span class="msh-index-ct"><?php echo esc_html(count($my_site_hand_attention)); ?></span></a>
-					<?php endif; ?>
-					<a class="msh-index-link" href="#msh-dash-stream"><span class="msh-index-no">03</span><?php esc_html_e('Stream', 'my-site-hand'); ?></a>
-					<a class="msh-index-link" href="#msh-dash-surface"><span class="msh-index-no">04</span><?php esc_html_e('Surface', 'my-site-hand'); ?><span class="msh-index-ct"><?php echo esc_html(count($my_site_hand_enabled_mods) . '/' . count($my_site_hand_module_defs)); ?></span></a>
-					<a class="msh-index-link" href="#msh-dash-connect"><span class="msh-index-no">05</span><?php esc_html_e('Connect', 'my-site-hand'); ?></a>
-					<div class="msh-index-foot">
-						<p><?php
+	// The website itself.
+	$my_site_hand_builder = admin_url('admin.php?page=my-site-hand-builder');
+	$my_site_hand_staged  = $my_site_hand_plugin->get_site_builder()->get_staged(get_current_user_id());
+	$my_site_hand_live    = $my_site_hand_plugin->get_site_applier()->live_summary();
+	$my_site_hand_pages   = (int) (wp_count_posts('page')->publish ?? 0);
+	$my_site_hand_edited  = strtotime((string) get_lastpostmodified('gmt', 'any') . ' GMT');
+
+	// Changes and AI apps.
+	$my_site_hand_activity = new Activity(
+		$my_site_hand_plugin->get_audit_logger(),
+		$my_site_hand_plugin->get_abilities_registry(),
+		$my_site_hand_plugin->get_site_applier(),
+		$my_site_hand_plugin->get_auth_manager()
+	);
+	$my_site_hand_changes = array_slice($my_site_hand_activity->get_changes(['per_page' => 5])['changes'], 0, 3);
+	$my_site_hand_apps    = array_values(array_filter(
+		$my_site_hand_plugin->get_auth_manager()->list_tokens(0),
+		static fn($t) => 1 === (int) $t['is_active'] && (empty($t['expires_at']) || strtotime($t['expires_at']) >= time())
+	));
+	$my_site_hand_ai_on   = (bool) get_option('mysitehand_enabled', true);
+	$my_site_hand_ideas   = [
+		__('Write a post about what is new this month and save it as a draft.', 'my-site-hand'),
+		__('Read my home page and tell me what a new visitor would not understand.', 'my-site-hand'),
+		__('Which of my pages have no Google summary? Write one for each and show me first.', 'my-site-hand'),
+		__('List my five oldest posts and tell me which ones need an update.', 'my-site-hand'),
+		__('Look for spelling mistakes on my pages and list them.', 'my-site-hand'),
+	];
+	?>
+			<div class="msh-head">
+				<div>
+					<h1 class="msh-h1"><?php
+					if (null === $my_site_hand_report) {
+						esc_html_e('Your website is live. Let us look it over.', 'my-site-hand');
+					} elseif (0 === $my_site_hand_urgent) {
+						esc_html_e('Your website is live. Nothing needs you.', 'my-site-hand');
+					} elseif (1 === $my_site_hand_urgent) {
+						esc_html_e('Your website is live. One thing needs you.', 'my-site-hand');
+					} else {
 						printf(
-							/* translators: %d: number of active tokens */
-							esc_html(_n('%d token issued.', '%d tokens issued.', count($my_site_hand_tokens), 'my-site-hand')),
-							(int) count($my_site_hand_tokens)
-						); ?></p>
-						<a href="<?php echo esc_url(admin_url('admin.php?page=my-site-hand-tokens')); ?>"><?php esc_html_e('Review tokens', 'my-site-hand'); ?></a>
+							/* translators: %d: number of things to do, two or more */
+							esc_html(_n('Your website is live. %d thing needs you.', 'Your website is live. %d things need you.', $my_site_hand_urgent, 'my-site-hand')),
+							(int) $my_site_hand_urgent
+						);
+					}
+					?></h1>
+					<p class="msh-lead"><?php
+					if (null === $my_site_hand_report) {
+						esc_html_e('The first checkup takes about 30 seconds and changes nothing.', 'my-site-hand');
+					} elseif (0 === $my_site_hand_urgent) {
+						esc_html_e('A good day to write something new.', 'my-site-hand');
+					} else {
+						esc_html_e('Start with the first one.', 'my-site-hand');
+					}
+					?></p>
+				</div>
+			</div>
+
+			<div class="msh-home">
+
+				<!-- The website -->
+				<section class="msh-panel msh-panel--flush" aria-labelledby="msh-home-site">
+					<div class="msh-sitepic" data-msh-sitepic>
+						<?php // The real front page, scaled down. Sandboxed without scripts, so it counts no visit and plays nothing. ?>
+						<iframe src="<?php echo esc_url(home_url('/')); ?>" title="<?php esc_attr_e('Your home page', 'my-site-hand'); ?>"
+							sandbox="allow-same-origin" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+						<span class="msh-sitepic-name" aria-hidden="true"><?php echo esc_html(get_bloginfo('name')); ?></span>
 					</div>
-				</nav>
-
-				<div class="msh-body-main">
-
-					<!-- Page head -->
-					<div class="msh-page-head">
-						<div class="msh-page-head-info">
-							<p class="msh-eyebrow"><i></i><?php esc_html_e('Overview', 'my-site-hand'); ?></p>
-							<h2><?php esc_html_e('Today', 'my-site-hand'); ?></h2>
-							<p class="msh-page-desc"><?php
-							printf(
-								/* translators: 1: number of calls today, 2: number of active tokens, 3: number of errors in the last 24 hours */
-								esc_html__('%1$s calls from %2$s. %3$s failed in the last 24 hours.', 'my-site-hand'),
-								esc_html(number_format_i18n($my_site_hand_calls_today)),
-								esc_html(sprintf(
-									/* translators: %d: number of active tokens */
-									_n('%d token', '%d tokens', count($my_site_hand_tokens), 'my-site-hand'),
-									count($my_site_hand_tokens)
-								)),
-								esc_html(number_format_i18n((int) $my_site_hand_stats['errors_24h']))
-							); ?></p>
-						</div>
-						<div class="msh-page-head-actions">
-							<button type="button" class="msh-btn" onclick="window.location.reload()"><?php esc_html_e('Refresh', 'my-site-hand'); ?></button>
-							<a href="<?php echo esc_url(admin_url('admin.php?page=my-site-hand-tokens')); ?>" class="msh-btn msh-btn--primary"><?php esc_html_e('New token', 'my-site-hand'); ?></a>
-						</div>
-					</div>
-
-					<?php require MYSITEHAND_PATH . 'templates/partials/welcome.php'; ?>
-
-					<!-- Two cards: build, then health -->
-					<div class="msh-dash-top">
-					<?php
-					$my_site_hand_sb_staged   = $my_site_hand_plugin->get_site_builder()->get_staged(get_current_user_id());
-					$my_site_hand_sb_snaps    = $my_site_hand_plugin->get_site_applier()->list_snapshots();
-					$my_site_hand_sb_live     = array_values(array_filter($my_site_hand_sb_snaps, static fn($s) => 'applied' === $s['status']));
-					$my_site_hand_sb_url      = admin_url('admin.php?page=my-site-hand-builder');
-					?>
-						<div class="msh-dash-health msh-dash-build">
-							<div class="msh-dash-health-text">
-								<p class="msh-dash-health-title"><?php esc_html_e('Build your site', 'my-site-hand'); ?></p>
-								<p class="msh-dash-health-body">
-									<?php
-									if ($my_site_hand_sb_staged) {
-										printf(
-											/* translators: %s: starter site name */
-											esc_html__('You have a %s draft in progress. Only you can see it.', 'my-site-hand'),
-											esc_html($my_site_hand_sb_staged['name'])
-										);
-									} elseif ($my_site_hand_sb_live) {
-										printf(
-											/* translators: 1: starter site name, 2: date */
-											esc_html__('Built from the %1$s starter site on %2$s. You can undo it from Site history.', 'my-site-hand'),
-											esc_html($my_site_hand_sb_live[0]['starter']),
-											esc_html($my_site_hand_sb_live[0]['date'])
-										);
-									} else {
-										esc_html_e('Pick a ready-made starter site, make it yours and preview it before anything goes live.', 'my-site-hand');
-									}
-									?>
-								</p>
-							</div>
-							<a href="<?php echo esc_url($my_site_hand_sb_staged ? add_query_arg('view', 'editor', $my_site_hand_sb_url) : add_query_arg('view', 'gallery', $my_site_hand_sb_url)); ?>" class="msh-btn msh-btn--primary">
-								<?php echo $my_site_hand_sb_staged ? esc_html__('Continue editing', 'my-site-hand') : esc_html__('Open Site Builder', 'my-site-hand'); ?>
-							</a>
-						</div>
-
-					<!-- Site Health score -->
-					<?php if (null === $my_site_hand_health_report): ?>
-						<div class="msh-dash-health">
-							<div class="msh-dash-health-text">
-								<p class="msh-dash-health-title"><?php esc_html_e('You have never scanned this site', 'my-site-hand'); ?></p>
-								<p class="msh-dash-health-body">
-									<?php esc_html_e('Find broken links, missing SEO data, and health issues in about 30 seconds. No setup required.', 'my-site-hand'); ?>
-								</p>
-							</div>
-							<a href="<?php echo esc_url($my_site_hand_health_url); ?>" class="msh-btn msh-btn--primary">
-								<?php esc_html_e('Scan My Site', 'my-site-hand'); ?>
-							</a>
-						</div>
-					<?php else:
-						$my_site_hand_health_score = (int) $my_site_hand_health_report['score'];
-						$my_site_hand_health_band = $my_site_hand_health_scanner->get_score_band($my_site_hand_health_score);
-						?>
-						<div class="msh-dash-health">
-							<div class="msh-health-scorebox msh-health-scorebox--<?php echo esc_attr($my_site_hand_health_band['band']); ?>">
-								<span class="msh-health-scorenum"><?php echo esc_html((string) $my_site_hand_health_score); ?></span>
-								<span class="msh-health-scoreof"><?php esc_html_e('/ 100', 'my-site-hand'); ?></span>
-							</div>
-							<div class="msh-dash-health-text">
-								<p class="msh-dash-health-title">
-									<?php
-									printf(
-										/* translators: %s: score band, e.g. "Good" */
-										esc_html__('Site health: %s', 'my-site-hand'),
-										esc_html($my_site_hand_health_band['label'])
-									);
-									?>
-								</p>
-								<p class="msh-dash-health-body">
-									<?php
-									printf(
-										/* translators: %s: human readable time difference, e.g. "5 minutes" */
-										esc_html__('Last scanned %s ago', 'my-site-hand'),
-										esc_html(human_time_diff((int) $my_site_hand_health_report['generated_at'], time()))
-									);
-									?>
-								</p>
-
-								<?php
-								$my_site_hand_trend = $my_site_hand_health_history;
-								require MYSITEHAND_PATH . 'templates/partials/health-trend.php';
-								?>
-							</div>
-							<a href="<?php echo esc_url($my_site_hand_health_url); ?>" class="msh-btn">
-								<?php esc_html_e('View report', 'my-site-hand'); ?>
-							</a>
-						</div>
-					<?php endif; ?>
-					</div>
-
-					<!-- Endpoint strip -->
-					<div class="msh-top-status">
-						<div class="msh-status-indicator">
-							<span class="msh-status-dot"></span>
-							<strong><?php echo $my_site_hand_is_enabled ? esc_html__('Server active', 'my-site-hand') : esc_html__('Server stopped', 'my-site-hand'); ?></strong>
-						</div>
-						<div class="msh-status-center">
-							<code class="msh-endpoint-code" id="msh-mcp-url-top"><?php echo esc_html($my_site_hand_mcp_endpoint); ?></code>
-							<button type="button" class="msh-copy-btn msh-copy-btn--inline"
-								onclick="msh.copyText('msh-mcp-url-top')">
-								<?php echo wp_kses($my_site_hand_copy_icon, $my_site_hand_svg_allowed); ?>
-								<?php esc_html_e('Copy', 'my-site-hand'); ?>
-							</button>
-						</div>
-						<div class="msh-status-protocol"><?php esc_html_e('Protocol 2024-11-05', 'my-site-hand'); ?></div>
-					</div>
-
-					<!-- 01 Today -->
-					<div class="msh-stats-grid" id="msh-dash-today">
-						<div class="msh-stat-card msh-stat--calls">
-							<span class="msh-stat-label"><?php esc_html_e('Calls today', 'my-site-hand'); ?></span>
-							<span class="msh-stat-value" id="stat-calls-today"><?php echo esc_html(number_format_i18n($my_site_hand_calls_today)); ?></span>
-							<span class="msh-stat-meta msh-meta--<?php echo esc_attr($my_site_hand_trend_up ? 'up' : 'down'); ?>">
-								<span class="msh-meta-icon"><?php echo esc_html(0 === $my_site_hand_pct_change ? '~' : ($my_site_hand_trend_up ? '↑' : '↓')); ?></span>
-								<?php
+					<div class="msh-panel-body">
+						<div class="msh-between">
+							<div>
+								<h2 class="msh-h2" id="msh-home-site"><?php echo esc_html(get_bloginfo('name') ?: __('Your website', 'my-site-hand')); ?></h2>
+								<p class="msh-small"><?php
 								printf(
-									/* translators: %d: percentage change in API calls */
-									esc_html__('%d%% against yesterday', 'my-site-hand'),
-									(int) abs($my_site_hand_pct_change)
-								); ?>
-							</span>
-						</div>
-						<div class="msh-stat-card msh-stat--abilities">
-							<span class="msh-stat-label"><?php esc_html_e('Abilities on', 'my-site-hand'); ?></span>
-							<span class="msh-stat-value" id="stat-abilities"><?php echo esc_html($my_site_hand_abilities_on); ?><small>&thinsp;/&thinsp;<?php echo esc_html($my_site_hand_total_abilities); ?></small></span>
-							<span class="msh-stat-meta"><?php
-							printf(
-								/* translators: %d: number of abilities switched off */
-								esc_html__('%d held back by you', 'my-site-hand'),
-								(int) $my_site_hand_abilities_off
-							); ?></span>
-						</div>
-						<div class="msh-stat-card msh-stat--tokens">
-							<span class="msh-stat-label"><?php esc_html_e('Average duration', 'my-site-hand'); ?></span>
-							<span class="msh-stat-value" id="stat-tokens"><?php echo esc_html(number_format_i18n((float) $my_site_hand_stats['avg_duration'], 0)); ?><small>&thinsp;ms</small></span>
-							<span class="msh-stat-meta"><?php
-							printf(
-								/* translators: %d: number of active tokens */
-								esc_html__('Across %d active tokens', 'my-site-hand'),
-								(int) count($my_site_hand_tokens)
-							); ?></span>
-						</div>
-						<div class="msh-stat-card msh-stat--errors">
-							<span class="msh-stat-label"><?php esc_html_e('Failures', 'my-site-hand'); ?></span>
-							<span class="msh-stat-value" id="stat-errors"><?php echo esc_html(number_format_i18n((int) $my_site_hand_stats['errors_24h'])); ?></span>
-							<span class="msh-stat-meta"><?php
-							printf(
-								/* translators: %s: error rate percentage */
-								esc_html__('%s%% error rate this month', 'my-site-hand'),
-								esc_html(number_format_i18n((float) $my_site_hand_stats['error_rate'], 2))
-							); ?></span>
-						</div>
-					</div>
-
-					<!-- 02 Needs you -->
-					<?php if (!empty($my_site_hand_attention)): ?>
-						<div id="msh-dash-attention" style="display: grid; grid-template-columns: repeat(<?php echo esc_attr(min(2, count($my_site_hand_attention))); ?>, minmax(0, 1fr)); border: 1px solid var(--msh-al); background: var(--msh-aw);">
-							<?php foreach ($my_site_hand_attention as $my_site_hand_i => $my_site_hand_item): ?>
-								<div style="display: flex; gap: 13px; padding: 16px 20px; <?php echo $my_site_hand_i > 0 ? 'border-left: 1px solid var(--msh-al);' : ''; ?>">
-									<span class="msh-bottom-alert-icon"><?php echo wp_kses($my_site_hand_item['icon'], $my_site_hand_svg_allowed); ?></span>
-									<div>
-										<strong class="msh-bottom-alert-title"><?php echo esc_html($my_site_hand_item['title']); ?></strong>
-										<p class="msh-bottom-alert-desc"><?php echo esc_html($my_site_hand_item['body']); ?>
-											<a href="<?php echo esc_url($my_site_hand_item['link']); ?>" style="color: var(--msh-a); font-weight: 600; text-decoration: underline; text-underline-offset: 2px;"><?php echo esc_html($my_site_hand_item['cta']); ?></a>
-										</p>
-									</div>
-								</div>
-							<?php endforeach; ?>
-						</div>
-					<?php endif; ?>
-
-					<!-- 03 Request stream -->
-					<div class="msh-card" id="msh-dash-stream">
-						<div class="msh-card-header">
-							<div class="msh-card-title-group">
-								<span class="msh-card-no">03</span>
-								<div>
-									<h3><?php esc_html_e('Request stream', 'my-site-hand'); ?></h3>
-									<p><?php esc_html_e('The most recent calls, newest first.', 'my-site-hand'); ?></p>
-								</div>
+									/* translators: %d: number of published pages */
+									esc_html(_n('%d page.', '%d pages.', $my_site_hand_pages, 'my-site-hand')),
+									(int) $my_site_hand_pages
+								);
+								if ($my_site_hand_edited) {
+									echo ' ';
+									printf(
+										/* translators: %s: time difference, e.g. "2 days" */
+										esc_html__('Last changed %s ago.', 'my-site-hand'),
+										esc_html(human_time_diff($my_site_hand_edited))
+									);
+								}
+								?></p>
 							</div>
-							<a href="<?php echo esc_url(admin_url('admin.php?page=my-site-hand-audit')); ?>"><?php esc_html_e('Full audit →', 'my-site-hand'); ?></a>
+							<span class="msh-pill msh-pill--ok"><?php UI::icon('check', 16); ?><?php esc_html_e('Live', 'my-site-hand'); ?></span>
 						</div>
-						<div class="msh-card-body msh-card--no-pad">
-							<?php if (empty($my_site_hand_recent_logs['logs'])): ?>
-								<div class="msh-recent-activity-empty">
-									<div class="msh-recent-activity-empty-icon">
-										<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
-									</div>
-									<h3 class="msh-tokens-empty-heading"><?php esc_html_e('Waiting for activity', 'my-site-hand'); ?></h3>
-									<p class="msh-tokens-empty-desc"><?php esc_html_e('Calls appear here the moment your AI client makes its first request.', 'my-site-hand'); ?></p>
-								</div>
+
+						<?php if ($my_site_hand_staged): ?>
+							<p class="msh-note"><?php
+							printf(
+								/* translators: %s: starter site name */
+								esc_html__('You also have a private draft: %s. Only you can see it.', 'my-site-hand'),
+								esc_html($my_site_hand_staged['name'])
+							);
+							?></p>
+						<?php endif; ?>
+
+						<div class="msh-actions">
+							<?php if ($my_site_hand_staged): ?>
+								<a class="msh-btn msh-btn--primary" href="<?php echo esc_url(add_query_arg('view', 'editor', $my_site_hand_builder)); ?>"><?php UI::icon('pencil', 18); ?><?php esc_html_e('Continue your draft', 'my-site-hand'); ?></a>
+							<?php elseif ($my_site_hand_live): ?>
+								<a class="msh-btn msh-btn--primary" href="<?php echo esc_url($my_site_hand_builder); ?>"><?php UI::icon('pencil', 18); ?><?php esc_html_e('Edit website', 'my-site-hand'); ?></a>
 							<?php else: ?>
-								<div class="msh-table-wrap">
-									<table class="msh-table">
-										<thead>
-											<tr>
-												<th><?php esc_html_e('Time', 'my-site-hand'); ?></th>
-												<th><?php esc_html_e('Ability', 'my-site-hand'); ?></th>
-												<th><?php esc_html_e('Client', 'my-site-hand'); ?></th>
-												<th><?php esc_html_e('Result', 'my-site-hand'); ?></th>
-												<th style="text-align: right;"><?php esc_html_e('Duration', 'my-site-hand'); ?></th>
-											</tr>
-										</thead>
-										<tbody>
-											<?php foreach ($my_site_hand_recent_logs['logs'] as $my_site_hand_log):
-												// Not every entry comes from a token: Quick Fix repairs are
-												// performed by a signed-in human and carry no token_id.
-												$my_site_hand_token_data = !empty($my_site_hand_log['token_id'])
-													? $my_site_hand_auth->get_token((int) $my_site_hand_log['token_id'])
-													: null;
-												if ($my_site_hand_token_data) {
-													$my_site_hand_token_name = $my_site_hand_token_data['label'] ?? '—';
-												} elseif (!empty($my_site_hand_log['user_id'])) {
-													$my_site_hand_log_user = get_userdata((int) $my_site_hand_log['user_id']);
-													$my_site_hand_token_name = $my_site_hand_log_user
-														? $my_site_hand_log_user->display_name
-														: '—';
-												} else {
-													$my_site_hand_token_name = '—';
-												}
-												$my_site_hand_status = $my_site_hand_log['result_status'];
-												?>
-												<tr>
-													<td class="msh-table-num" style="text-align: left;"><?php echo esc_html(wp_date('H:i:s', strtotime($my_site_hand_log['executed_at']))); ?></td>
-													<td style="font-weight: 600;"><?php echo esc_html($my_site_hand_abilities[$my_site_hand_log['ability_name']]['label'] ?? ($my_site_hand_pseudo_abilities[$my_site_hand_log['ability_name']] ?? $my_site_hand_log['ability_name'])); ?></td>
-													<td class="msh-table-dim"><?php echo esc_html($my_site_hand_token_name); ?></td>
-													<td>
-														<span class="msh-badge msh-badge--<?php echo esc_attr($my_site_hand_status); ?>"><?php
-														if ('success' === $my_site_hand_status) {
-															esc_html_e('Done', 'my-site-hand');
-														} elseif ('error' === $my_site_hand_status) {
-															esc_html_e('Failed 500', 'my-site-hand');
-														} elseif ('rate_limited' === $my_site_hand_status) {
-															esc_html_e('Throttled 429', 'my-site-hand');
-														} else {
-															echo esc_html($my_site_hand_status);
-														}
-														?></span>
-													</td>
-													<td class="msh-table-num" style="text-align: right;"><?php
-													echo null !== $my_site_hand_log['duration_ms']
-														? esc_html(
-															sprintf(
-																/* translators: %d: execution duration in milliseconds */
-																__('%d ms', 'my-site-hand'),
-																(int) $my_site_hand_log['duration_ms']
-															)
-														)
-														: esc_html('—');
-													?></td>
-												</tr>
-											<?php endforeach; ?>
-										</tbody>
-									</table>
-								</div>
+								<a class="msh-btn msh-btn--primary" href="<?php echo esc_url(admin_url('edit.php?post_type=page')); ?>"><?php UI::icon('pencil', 18); ?><?php esc_html_e('Edit pages', 'my-site-hand'); ?></a>
+							<?php endif; ?>
+							<a class="msh-btn" href="<?php echo esc_url(home_url('/')); ?>" target="_blank" rel="noopener"><?php UI::icon('eye', 18); ?><?php esc_html_e('View it', 'my-site-hand'); ?></a>
+							<?php if (!$my_site_hand_staged && !$my_site_hand_live): ?>
+								<a class="msh-textlink" href="<?php echo esc_url(add_query_arg('view', 'gallery', $my_site_hand_builder)); ?>"><?php esc_html_e('Start a new website', 'my-site-hand'); ?></a>
 							<?php endif; ?>
 						</div>
 					</div>
+				</section>
 
-					<!-- 04 Permission surface -->
-					<div class="msh-card" id="msh-dash-surface">
-						<div class="msh-card-header">
-							<div class="msh-card-title-group">
-								<span class="msh-card-no">04</span>
-								<div>
-									<h3><?php esc_html_e('Permission surface', 'my-site-hand'); ?></h3>
-									<p><?php esc_html_e('How much of each module is reachable right now.', 'my-site-hand'); ?></p>
-								</div>
-							</div>
-							<a href="<?php echo esc_url(admin_url('admin.php?page=my-site-hand-abilities')); ?>"><?php esc_html_e('Change →', 'my-site-hand'); ?></a>
+				<!-- What to do -->
+				<section class="msh-panel" aria-labelledby="msh-home-next">
+					<h2 class="msh-h2" id="msh-home-next"><?php esc_html_e('Do these next', 'my-site-hand'); ?></h2>
+
+					<?php if (null === $my_site_hand_report): ?>
+						<div class="msh-blank">
+							<span class="msh-tile"><?php UI::icon('checkup', 22); ?></span>
+							<p><?php esc_html_e('We look for broken links, images nobody described and pages that are hard to find on Google.', 'my-site-hand'); ?></p>
+							<a class="msh-btn msh-btn--primary" href="<?php echo esc_url(add_query_arg('msh-autoscan', '1', $my_site_hand_health)); ?>"><?php esc_html_e('Start the checkup', 'my-site-hand'); ?></a>
 						</div>
-						<div class="msh-modules-grid">
-							<?php foreach ($my_site_hand_module_defs as $my_site_hand_slug => $my_site_hand_def):
-								$my_site_hand_module_obj = $my_site_hand_modules[$my_site_hand_slug] ?? null;
-								$my_site_hand_names = $my_site_hand_module_obj ? $my_site_hand_module_obj->get_ability_names() : [];
-								$my_site_hand_mod_total = count($my_site_hand_names);
-								$my_site_hand_mod_on = count(
-									array_filter(
-										$my_site_hand_names,
-										static function ($my_site_hand_n) use ($my_site_hand_disabled_abs) {
-											return !in_array($my_site_hand_n, $my_site_hand_disabled_abs, true);
-										}
-									)
-								);
-								$my_site_hand_is_mod_enabled = in_array($my_site_hand_slug, $my_site_hand_enabled_mods, true);
-								$my_site_hand_pct = $my_site_hand_mod_total > 0 ? round(($my_site_hand_mod_on / $my_site_hand_mod_total) * 100) : 0;
-								?>
-								<a href="<?php echo esc_url(admin_url('admin.php?page=my-site-hand-abilities')); ?>"
-									class="msh-module-card msh-module-card--<?php echo esc_attr($my_site_hand_slug); ?>"
-									style="opacity: <?php echo esc_attr($my_site_hand_is_mod_enabled ? '1' : '0.55'); ?>;">
-									<span class="msh-module-icon-container"><?php echo wp_kses($my_site_hand_module_icons[$my_site_hand_slug] ?? '', $my_site_hand_svg_allowed); ?></span>
-									<span class="msh-settings-module-info">
-										<span class="msh-module-name"><?php echo esc_html($my_site_hand_def['label']); ?></span>
-										<span class="msh-module-count"><?php
-										echo $my_site_hand_is_mod_enabled
-											? esc_html($my_site_hand_def['desc'])
-											: esc_html__('Switched off in settings', 'my-site-hand');
-										?></span>
-									</span>
-									<span class="msh-module-track"><i style="width: <?php echo esc_attr($my_site_hand_is_mod_enabled ? $my_site_hand_pct : 0); ?>%"></i></span>
-									<span class="msh-module-ratio"><?php
-									echo $my_site_hand_mod_total > 0
-										? esc_html($my_site_hand_mod_on . '/' . $my_site_hand_mod_total)
-										: esc_html('—');
-									?></span>
-									<span class="msh-module-status-wrapper">
-										<span class="msh-badge <?php echo $my_site_hand_is_mod_enabled ? 'msh-badge--success' : ''; ?>"><?php
-										echo $my_site_hand_is_mod_enabled ? esc_html__('On', 'my-site-hand') : esc_html__('Off', 'my-site-hand');
-										?></span>
-									</span>
-								</a>
+					<?php else: ?>
+						<?php if (!$my_site_hand_todos): ?>
+							<div class="msh-blank">
+								<span class="msh-tile msh-tile--ok"><?php UI::icon('check', 22); ?></span>
+								<p><?php esc_html_e('Everything we checked is fine.', 'my-site-hand'); ?></p>
+							</div>
+						<?php endif; ?>
+						<ul class="msh-rows">
+							<?php foreach (array_slice($my_site_hand_todos, 0, 3) as $my_site_hand_todo): ?>
+								<li class="msh-row">
+									<span class="msh-tile msh-tile--<?php echo esc_attr($my_site_hand_todo['severity']); ?>"><?php UI::icon($my_site_hand_todo['icon'], 22); ?></span>
+									<div class="msh-row-text">
+										<strong><?php echo esc_html($my_site_hand_todo['title']); ?></strong>
+										<span><?php echo esc_html($my_site_hand_todo['why']); ?></span>
+									</div>
+									<a class="msh-btn" href="<?php echo esc_url($my_site_hand_health . '#check-' . $my_site_hand_todo['id']); ?>"
+										aria-label="<?php echo esc_attr(Plain_Words::button($my_site_hand_todo['id']) . ': ' . $my_site_hand_todo['title']); ?>"><?php echo esc_html(Plain_Words::button($my_site_hand_todo['id'])); ?></a>
+								</li>
 							<?php endforeach; ?>
+						</ul>
+						<div class="msh-between msh-panel-foot">
+							<p class="msh-small"><?php
+							printf(
+								/* translators: %s: score out of 100, in bold */
+								esc_html__('Website score: %s', 'my-site-hand'),
+								'<b>' . esc_html(sprintf(
+									/* translators: %d: score from 0 to 100 */
+									__('%d out of 100', 'my-site-hand'),
+									(int) $my_site_hand_report['score']
+								)) . '</b>'
+							);
+							?></p>
+							<a class="msh-textlink" href="<?php echo esc_url($my_site_hand_health); ?>"><?php esc_html_e('See full checkup', 'my-site-hand'); ?></a>
 						</div>
+					<?php endif; ?>
+				</section>
+
+				<!-- Latest changes -->
+				<section class="msh-panel" aria-labelledby="msh-home-changes">
+					<div class="msh-between">
+						<h2 class="msh-h2" id="msh-home-changes"><?php esc_html_e('Latest changes', 'my-site-hand'); ?></h2>
+						<a class="msh-textlink" href="<?php echo esc_url(admin_url('admin.php?page=my-site-hand-audit')); ?>"><?php esc_html_e('See all', 'my-site-hand'); ?></a>
+					</div>
+					<?php if (!$my_site_hand_changes): ?>
+						<div class="msh-blank">
+							<span class="msh-tile"><?php UI::icon('history', 22); ?></span>
+							<p><?php esc_html_e('Nothing yet. What you fix here and what your AI apps change will be listed, so you always know what happened.', 'my-site-hand'); ?></p>
+						</div>
+					<?php else: ?>
+						<ul class="msh-rows">
+							<?php foreach ($my_site_hand_changes as $my_site_hand_change): ?>
+								<li class="msh-row">
+									<div class="msh-row-text">
+										<strong><?php echo esc_html($my_site_hand_change['title']); ?></strong>
+										<span><?php echo esc_html(trim(
+											sprintf(
+												/* translators: 1: who made the change, 2: time difference, e.g. "2 hours" */
+												__('%1$s, %2$s ago.', 'my-site-hand'),
+												$my_site_hand_change['who'],
+												human_time_diff($my_site_hand_change['time'])
+											) . ' ' . $my_site_hand_change['note']
+										)); ?></span>
+									</div>
+									<?php if ($my_site_hand_change['action']): ?>
+										<a class="msh-btn" href="<?php echo esc_url($my_site_hand_change['action']['url']); ?>"
+											aria-label="<?php echo esc_attr($my_site_hand_change['action']['label'] . ': ' . $my_site_hand_change['title']); ?>"><?php UI::icon($my_site_hand_change['action']['icon'], 18); ?><?php echo esc_html($my_site_hand_change['action']['label']); ?></a>
+									<?php endif; ?>
+								</li>
+							<?php endforeach; ?>
+						</ul>
+					<?php endif; ?>
+				</section>
+
+				<!-- AI helper -->
+				<section class="msh-panel" aria-labelledby="msh-home-ai">
+					<div class="msh-between">
+						<h2 class="msh-h2" id="msh-home-ai"><?php esc_html_e('Your AI helper', 'my-site-hand'); ?></h2>
+						<?php if ($my_site_hand_apps): ?>
+							<a class="msh-textlink" href="<?php echo esc_url(admin_url('admin.php?page=my-site-hand-tokens')); ?>"><?php esc_html_e('Manage', 'my-site-hand'); ?></a>
+						<?php endif; ?>
 					</div>
 
-					<!-- 05 Connect a client -->
-					<!-- 05 Connect — collapsed on purpose. This is the optional
-					     upgrade, not a setup step: the terminal instructions inside
-					     are what non-technical users bounce off. -->
-					<details class="msh-card msh-card--optional" id="msh-dash-connect">
-						<summary class="msh-card-optional-summary">
-							<svg class="msh-card-optional-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
-							<span class="msh-card-optional-label"><?php esc_html_e('Connect an AI assistant (Claude Desktop, Cursor)', 'my-site-hand'); ?></span>
-							<span class="msh-card-optional-tag"><?php esc_html_e('optional', 'my-site-hand'); ?></span>
-						</summary>
-						<div class="msh-card-header">
-							<div class="msh-card-title-group">
-								<span class="msh-card-no">05</span>
-								<div>
-									<h3><?php esc_html_e('Connect a client', 'my-site-hand'); ?></h3>
-									<p><?php esc_html_e('Paste a token, run two commands, restart. Under a minute.', 'my-site-hand'); ?></p>
-								</div>
-							</div>
-							<a href="<?php echo esc_url(admin_url('admin.php?page=my-site-hand-tokens')); ?>"><?php esc_html_e('Make a token →', 'my-site-hand'); ?></a>
+					<?php if (!$my_site_hand_apps): ?>
+						<div class="msh-blank">
+							<span class="msh-avatars"><?php UI::avatar('Claude', true); ?><?php UI::avatar('ChatGPT', true); ?></span>
+							<p><?php esc_html_e('Do you use Claude, ChatGPT, Cursor or another AI app? Connect it and ask it to write, check and tidy up your website. You choose what it may do.', 'my-site-hand'); ?></p>
+							<a class="msh-btn" href="<?php echo esc_url(admin_url('admin.php?page=my-site-hand-tokens&connect=1')); ?>"><?php esc_html_e('Connect an AI app', 'my-site-hand'); ?></a>
 						</div>
-
-						<div class="msh-card-body--pad">
-							<div class="msh-form-group">
-								<label class="msh-field-label" for="msh-dash-token"><?php esc_html_e('01 — Your API token', 'my-site-hand'); ?></label>
-								<input type="password" id="msh-dash-token" class="msh-input" style="max-width: 440px;"
-									placeholder="msh_pk_••••••••••••" />
-								<p class="msh-hint"><?php esc_html_e('Shown once, at creation. Nothing you paste here is stored or sent anywhere.', 'my-site-hand'); ?></p>
-							</div>
-
-							<div class="msh-form-group">
-								<label class="msh-field-label"><?php esc_html_e('02 — Pick your client', 'my-site-hand'); ?></label>
-								<div class="msh-tab-nav">
-									<button type="button" id="msh-dash-client-tab-claude" class="msh-tab-btn msh-tab-btn--active"
-										onclick="mshDash.switchClient('claude')"><?php esc_html_e('Claude Desktop', 'my-site-hand'); ?></button>
-									<button type="button" id="msh-dash-client-tab-cursor" class="msh-tab-btn"
-										onclick="mshDash.switchClient('cursor')"><?php esc_html_e('Cursor / IDEs', 'my-site-hand'); ?></button>
-								</div>
+					<?php else:
+						$my_site_hand_app    = $my_site_hand_apps[0];
+						$my_site_hand_access = Plain_Words::access($my_site_hand_app, $my_site_hand_plugin->get_abilities_registry());
+						?>
+						<div class="msh-row msh-row--plain">
+							<?php UI::avatar((string) $my_site_hand_app['label'], true, (string) $my_site_hand_app['client_host']); ?>
+							<div class="msh-row-text">
+								<strong><?php
+								if (count($my_site_hand_apps) > 1) {
+									printf(
+										/* translators: %d: number of connected AI apps, two or more */
+										esc_html(_n('%d AI app is connected', '%d AI apps are connected', count($my_site_hand_apps), 'my-site-hand')),
+										(int) count($my_site_hand_apps)
+									);
+								} else {
+									printf(
+										/* translators: %s: name of an AI app */
+										esc_html__('%s has access', 'my-site-hand'),
+										esc_html((string) $my_site_hand_app['label'])
+									);
+								}
+								?></strong>
+								<span><?php echo esc_html($my_site_hand_ai_on
+									? (count($my_site_hand_apps) > 1 ? __('Each one has its own limits.', 'my-site-hand') : $my_site_hand_access['text'])
+									: __('Paused. No AI app can reach your website now.', 'my-site-hand')); ?></span>
 							</div>
 						</div>
-
-						<!-- Claude Desktop -->
-						<div id="msh-dash-claude-panel">
-							<div class="msh-setting-item" style="grid-template-columns: minmax(0, 1fr);">
-								<div>
-									<label class="msh-field-label"><?php esc_html_e('03 — Operating system', 'my-site-hand'); ?></label>
-									<div class="msh-os-tabs" style="width: fit-content;">
-										<button type="button" id="msh-dash-os-tab-windows" class="msh-os-tab"
-											onclick="mshDash.switchOs('windows')"><?php esc_html_e('Windows', 'my-site-hand'); ?></button>
-										<button type="button" id="msh-dash-os-tab-mac" class="msh-os-tab"
-											onclick="mshDash.switchOs('mac')"><?php esc_html_e('macOS', 'my-site-hand'); ?></button>
-										<button type="button" id="msh-dash-os-tab-linux" class="msh-os-tab"
-											onclick="mshDash.switchOs('linux')"><?php esc_html_e('Linux', 'my-site-hand'); ?></button>
-									</div>
-								</div>
-							</div>
-
-							<div class="msh-connect-grid" style="border-top: 1px solid var(--msh-n2);">
-								<div class="msh-connect-cell" style="grid-column: span 3;">
-									<div class="msh-connection-steps">
-										<div class="msh-step">
-											<div class="msh-step-label">
-												<span class="msh-step-num">1</span><?php esc_html_e('Install mcp-remote', 'my-site-hand'); ?>
-											</div>
-											<div class="msh-dash-step-input-group">
-												<input type="text" id="msh-dash-claude-step-1" class="msh-token-value"
-													readonly value="npm install -g mcp-remote" />
-												<button type="button" class="msh-copy-btn"
-													onclick="msh.copyText('msh-dash-claude-step-1')">
-													<?php echo wp_kses($my_site_hand_copy_icon, $my_site_hand_svg_allowed); ?>
-													<?php esc_html_e('Copy', 'my-site-hand'); ?>
-												</button>
-											</div>
-										</div>
-
-										<div class="msh-step">
-											<div class="msh-step-label">
-												<span class="msh-step-num">2</span><?php esc_html_e('Register this site with Claude Desktop', 'my-site-hand'); ?>
-											</div>
-											<div class="msh-dash-step-input-group">
-												<input type="text" id="msh-dash-claude-step-2" class="msh-token-value"
-													readonly
-													placeholder="<?php esc_attr_e('Paste your token above first', 'my-site-hand'); ?>" />
-												<button type="button" class="msh-copy-btn"
-													onclick="msh.copyText('msh-dash-claude-step-2')">
-													<?php echo wp_kses($my_site_hand_copy_icon, $my_site_hand_svg_allowed); ?>
-													<?php esc_html_e('Copy', 'my-site-hand'); ?>
-												</button>
-											</div>
-										</div>
-									</div>
-
-									<div class="msh-node-note">
-										<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-										<span><?php esc_html_e('Run step 1 and wait for it to finish before running step 2, then restart Claude Desktop.', 'my-site-hand'); ?>
-											<?php
-											printf(
-												/* translators: %s: link to nodejs.org */
-												esc_html__('No Node.js? Download LTS from %s first.', 'my-site-hand'),
-												'<a href="https://nodejs.org/" target="_blank" rel="noopener">nodejs.org</a>'
-											); ?></span>
-									</div>
-								</div>
+						<div class="msh-try" data-msh-ideas="<?php echo esc_attr((string) wp_json_encode($my_site_hand_ideas)); ?>">
+							<span class="msh-small"><b><?php esc_html_e('Try asking', 'my-site-hand'); ?></b></span>
+							<p id="msh-idea" aria-live="polite"><?php echo esc_html($my_site_hand_ideas[0]); ?></p>
+							<div class="msh-actions">
+								<button type="button" class="msh-btn" onclick="msh.copyText('msh-idea')"><?php UI::icon('copy', 18); ?><?php esc_html_e('Copy', 'my-site-hand'); ?></button>
+								<button type="button" class="msh-textlink" data-msh-next-idea><?php esc_html_e('Another idea', 'my-site-hand'); ?></button>
 							</div>
 						</div>
-
-						<!-- Cursor / IDEs -->
-						<div id="msh-dash-cursor-panel" style="display: none;">
-							<div class="msh-connect-grid" style="border-top: 1px solid var(--msh-n2);">
-								<div class="msh-connect-cell">
-									<label class="msh-field-label"><?php esc_html_e('Server URL', 'my-site-hand'); ?></label>
-									<div class="msh-dash-step-input-group">
-										<input type="text" id="msh-dash-cursor-url" class="msh-token-value" readonly
-											value="<?php echo esc_url($my_site_hand_mcp_endpoint); ?>" />
-										<button type="button" class="msh-copy-btn" onclick="msh.copyText('msh-dash-cursor-url')">
-											<?php esc_html_e('Copy', 'my-site-hand'); ?>
-										</button>
-									</div>
-								</div>
-								<div class="msh-connect-cell">
-									<label class="msh-field-label"><?php esc_html_e('Type', 'my-site-hand'); ?></label>
-									<div class="msh-dash-step-input-group">
-										<input type="text" id="msh-dash-cursor-type" class="msh-token-value" readonly value="http" />
-										<button type="button" class="msh-copy-btn" onclick="msh.copyText('msh-dash-cursor-type')">
-											<?php esc_html_e('Copy', 'my-site-hand'); ?>
-										</button>
-									</div>
-								</div>
-								<div class="msh-connect-cell">
-									<label class="msh-field-label"><?php esc_html_e('Authorization header', 'my-site-hand'); ?></label>
-									<div class="msh-dash-step-input-group">
-										<input type="text" id="msh-dash-cursor-auth" class="msh-token-value" readonly
-											placeholder="Bearer YOUR_TOKEN" />
-										<button type="button" class="msh-copy-btn" onclick="msh.copyText('msh-dash-cursor-auth')">
-											<?php esc_html_e('Copy', 'my-site-hand'); ?>
-										</button>
-									</div>
-								</div>
-							</div>
-							<div class="msh-setting-item" style="grid-template-columns: minmax(0, 1fr);">
-								<p class="msh-hint" style="margin: 0;"><?php esc_html_e('In Cursor: Settings → Features → MCP Servers → Add new MCP server. Set Type to HTTP, then paste the URL and the Authorization header.', 'my-site-hand'); ?></p>
-							</div>
-						</div>
-					</details>
-
-					<!-- Footnote -->
-					<div class="msh-bottom-alert" id="msh-dashboard-bottom-alert">
-						<div class="msh-bottom-alert-left">
-							<div class="msh-bottom-alert-icon">
-								<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-							</div>
-							<div class="msh-bottom-alert-content">
-								<h4 class="msh-bottom-alert-title"><?php esc_html_e('For site administrators', 'my-site-hand'); ?></h4>
-								<p class="msh-bottom-alert-desc"><?php
-								printf(
-									/* translators: %s: link to abilities tab */
-									esc_html__('My Site Hand exposes only the abilities you explicitly enable in the %s tab. Review them before sharing tokens with AI clients.', 'my-site-hand'),
-									'<a href="' . esc_url(admin_url('admin.php?page=my-site-hand-abilities')) . '" class="msh-alert-link">' . esc_html__('Abilities', 'my-site-hand') . '</a>'
-								); ?></p>
-							</div>
-						</div>
-						<button type="button" class="msh-bottom-alert-close"
-							onclick="document.getElementById('msh-dashboard-bottom-alert').style.display='none'"
-							aria-label="<?php esc_attr_e('Dismiss', 'my-site-hand'); ?>">
-							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-						</button>
-					</div>
-
-				</div>
+					<?php endif; ?>
+				</section>
 			</div>
+<?php endif; ?>
 		</div>
 	</div>
 

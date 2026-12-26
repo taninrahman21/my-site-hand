@@ -1,6 +1,6 @@
 <?php
 /**
- * Abilities list template.
+ * Exact actions: every ability an AI app may use, with its switch.
  *
  * @package MySiteHand
  */
@@ -80,8 +80,6 @@ $my_site_hand_svg_allowed = [
 ];
 
 $my_site_hand_disabled_abs = (array) get_option('mysitehand_disabled_abilities', []);
-$my_site_hand_public_abs = $my_site_hand_registry->get_mcp_public();
-$my_site_hand_public_count = count($my_site_hand_public_abs);
 $my_site_hand_total_count = count($my_site_hand_abilities);
 $my_site_hand_disabled_count = count(array_intersect(array_keys($my_site_hand_abilities), $my_site_hand_disabled_abs));
 $my_site_hand_enabled_count = $my_site_hand_total_count - $my_site_hand_disabled_count;
@@ -119,12 +117,6 @@ foreach ($my_site_hand_module_labels as $my_site_hand_slug => $my_site_hand_labe
 	];
 }
 
-$my_site_hand_destructive_count = 0;
-foreach ($my_site_hand_abilities as $my_site_hand_ab) {
-	if (!empty($my_site_hand_ab['annotations']['destructive'])) {
-		$my_site_hand_destructive_count++;
-	}
-}
 ?>
 <div class="msh-wrap">
 	<?php require MYSITEHAND_PATH . 'templates/partials/header.php'; ?>
@@ -133,68 +125,37 @@ foreach ($my_site_hand_abilities as $my_site_hand_ab) {
 		<div class="msh-container">
 			<div class="msh-body-grid">
 
-				<!-- Modules index -->
-				<nav class="msh-index" aria-label="<?php esc_attr_e('Modules', 'my-site-hand'); ?>">
-					<p class="msh-index-label"><?php esc_html_e('Modules', 'my-site-hand'); ?></p>
+				<!-- Groups -->
+				<nav class="msh-index" aria-label="<?php esc_attr_e('Groups', 'my-site-hand'); ?>">
 					<?php $my_site_hand_i = 0; ?>
 					<?php foreach ($my_site_hand_groups as $my_site_hand_slug => $my_site_hand_group):
 						$my_site_hand_i++;
 						?>
 						<a class="msh-index-link <?php echo 1 === $my_site_hand_i ? 'msh-index-link--active' : ''; ?>"
-							href="#msh-ab-<?php echo esc_attr($my_site_hand_slug); ?>"
-							style="<?php echo $my_site_hand_group['active'] ? '' : 'opacity:.5;'; ?>">
-							<span class="msh-index-no"><?php echo esc_html(str_pad((string) $my_site_hand_i, 2, '0', STR_PAD_LEFT)); ?></span><?php echo esc_html($my_site_hand_group['label']); ?>
+							href="#msh-ab-<?php echo esc_attr($my_site_hand_slug); ?>">
+							<?php echo esc_html($my_site_hand_group['label']); ?>
 							<span class="msh-index-ct"><?php echo esc_html($my_site_hand_group['on'] . '/' . $my_site_hand_group['total']); ?></span>
 						</a>
 					<?php endforeach; ?>
-					<div class="msh-index-foot">
-						<p><?php
-						printf(
-							/* translators: %d: number of destructive abilities */
-							esc_html(_n('%d ability is destructive. It also needs a token with admin scope.', '%d abilities are destructive. Those also need a token with admin scope.', (int) $my_site_hand_destructive_count, 'my-site-hand')),
-							(int) $my_site_hand_destructive_count
-						); ?></p>
-						<a href="<?php echo esc_url(admin_url('admin.php?page=my-site-hand-tokens')); ?>"><?php esc_html_e('See tokens', 'my-site-hand'); ?></a>
-					</div>
 				</nav>
 
 				<div class="msh-body-main">
 
-					<div class="msh-page-head">
-						<div class="msh-page-head-info">
-							<p class="msh-eyebrow"><i></i><?php esc_html_e('Permissions', 'my-site-hand'); ?></p>
-							<h2 class="msh-page-title"><?php esc_html_e('Abilities', 'my-site-hand'); ?></h2>
-							<p class="msh-page-desc"><?php
+					<div class="msh-head">
+						<div>
+							<a class="msh-back" href="<?php echo esc_url(admin_url('admin.php?page=my-site-hand-tokens')); ?>"><?php esc_html_e('AI apps', 'my-site-hand'); ?></a>
+							<h1 class="msh-h1"><?php esc_html_e('Exact actions', 'my-site-hand'); ?></h1>
+							<p class="msh-lead"><?php
 							printf(
-								/* translators: 1: number of enabled abilities, 2: total number of abilities */
-								esc_html__('%1$d of %2$d are callable. Each switch is one thing an AI client may do here.', 'my-site-hand'),
+								/* translators: 1: number of allowed actions, 2: total number of actions */
+								esc_html__('%1$d of %2$d actions are on. An action that is off cannot be used by any AI app.', 'my-site-hand'),
 								(int) $my_site_hand_enabled_count,
 								(int) $my_site_hand_total_count
 							); ?></p>
 						</div>
-						<div class="msh-page-head-actions">
-							<button type="button" class="msh-btn" onclick="msh.toggleAllAbilities(false)"><?php esc_html_e('All off', 'my-site-hand'); ?></button>
-							<button type="button" class="msh-btn msh-btn--primary" onclick="msh.toggleAllAbilities(true)"><?php esc_html_e('All on', 'my-site-hand'); ?></button>
-						</div>
-					</div>
-
-					<!-- Figures -->
-					<div class="msh-abilities-stats-grid">
-						<div class="msh-ability-stat-card msh-ability-stat--total">
-							<span class="msh-ability-stat-label"><?php esc_html_e('Registered', 'my-site-hand'); ?></span>
-							<span class="msh-ability-stat-value"><?php echo (int) $my_site_hand_total_count; ?></span>
-						</div>
-						<div class="msh-ability-stat-card msh-ability-stat--enabled">
-							<span class="msh-ability-stat-label"><?php esc_html_e('Enabled', 'my-site-hand'); ?></span>
-							<span class="msh-ability-stat-value"><?php echo (int) $my_site_hand_enabled_count; ?></span>
-						</div>
-						<div class="msh-ability-stat-card msh-ability-stat--disabled">
-							<span class="msh-ability-stat-label"><?php esc_html_e('Held back', 'my-site-hand'); ?></span>
-							<span class="msh-ability-stat-value"><?php echo (int) $my_site_hand_disabled_count; ?></span>
-						</div>
-						<div class="msh-ability-stat-card msh-ability-stat--public">
-							<span class="msh-ability-stat-label"><?php esc_html_e('MCP-public', 'my-site-hand'); ?></span>
-							<span class="msh-ability-stat-value"><?php echo (int) $my_site_hand_public_count; ?></span>
+						<div class="msh-actions">
+							<button type="button" class="msh-btn" onclick="msh.toggleAllAbilities(false)"><?php esc_html_e('Turn all off', 'my-site-hand'); ?></button>
+							<button type="button" class="msh-btn" onclick="msh.toggleAllAbilities(true)"><?php esc_html_e('Turn all on', 'my-site-hand'); ?></button>
 						</div>
 					</div>
 
@@ -205,14 +166,14 @@ foreach ($my_site_hand_abilities as $my_site_hand_ab) {
 							<input type="text" id="msh-abilities-search" class="msh-input msh-abilities-search-input"
 								placeholder="<?php
 								printf(
-									/* translators: %d: total number of abilities */
-									esc_attr__('Search %d abilities', 'my-site-hand'),
+									/* translators: %d: total number of actions */
+									esc_attr__('Search %d actions', 'my-site-hand'),
 									(int) $my_site_hand_total_count
 								); ?>" />
 						</div>
 						<div class="msh-filter-select-wrap">
 							<select id="msh-abilities-filter" class="msh-select msh-abilities-filter-select">
-								<option value="all"><?php esc_html_e('All modules', 'my-site-hand'); ?></option>
+								<option value="all"><?php esc_html_e('All groups', 'my-site-hand'); ?></option>
 								<?php foreach ($my_site_hand_groups as $my_site_hand_slug => $my_site_hand_group): ?>
 									<option value="<?php echo esc_attr($my_site_hand_slug); ?>"><?php echo esc_html($my_site_hand_group['label']); ?></option>
 								<?php endforeach; ?>
@@ -222,15 +183,11 @@ foreach ($my_site_hand_abilities as $my_site_hand_ab) {
 
 					<!-- Module sheets -->
 					<div class="msh-abilities-list-wrapper">
-						<?php $my_site_hand_i = 0; ?>
-						<?php foreach ($my_site_hand_groups as $my_site_hand_slug => $my_site_hand_group):
-							$my_site_hand_i++;
-							?>
+						<?php foreach ($my_site_hand_groups as $my_site_hand_slug => $my_site_hand_group): ?>
 							<div class="msh-card msh-module-card-box" id="msh-ab-<?php echo esc_attr($my_site_hand_slug); ?>"
 								data-module="<?php echo esc_attr($my_site_hand_slug); ?>">
 								<div class="msh-card-header msh-module-card-header">
 									<div class="msh-module-header-left">
-										<span class="msh-card-no"><?php echo esc_html(str_pad((string) $my_site_hand_i, 2, '0', STR_PAD_LEFT)); ?></span>
 										<span class="msh-module-header-icon"><?php echo wp_kses($my_site_hand_group['icon'], $my_site_hand_svg_allowed); ?></span>
 										<div class="msh-module-header-info">
 											<h3 class="msh-module-header-title"><?php echo esc_html($my_site_hand_group['label']); ?></h3>
@@ -251,7 +208,7 @@ foreach ($my_site_hand_abilities as $my_site_hand_ab) {
 										<p class="msh-hint" style="margin: 0;"><?php
 										printf(
 											/* translators: %s: link to the settings page */
-											esc_html__('This module is switched off, so none of the abilities below are reachable. Turn it on in %s.', 'my-site-hand'),
+											esc_html__('This group is off, so nothing below can be used. Turn it on in %s.', 'my-site-hand'),
 											'<a href="' . esc_url(admin_url('admin.php?page=my-site-hand-settings#msh-set-modules')) . '" class="msh-link">' . esc_html__('Settings', 'my-site-hand') . '</a>'
 										); ?></p>
 									</div>
@@ -259,7 +216,6 @@ foreach ($my_site_hand_abilities as $my_site_hand_ab) {
 
 								<div class="msh-abilities-list">
 									<?php foreach ($my_site_hand_group['abilities'] as $my_site_hand_name => $my_site_hand_ability):
-										$my_site_hand_is_public = !empty($my_site_hand_ability['annotations']['meta']['mcp']['public']);
 										$my_site_hand_is_readonly = !empty($my_site_hand_ability['annotations']['readonly']);
 										$my_site_hand_is_destructive = !empty($my_site_hand_ability['annotations']['destructive']);
 										$my_site_hand_is_enabled = !in_array($my_site_hand_name, $my_site_hand_disabled_abs, true);
@@ -271,15 +227,10 @@ foreach ($my_site_hand_abilities as $my_site_hand_ab) {
 													<span class="msh-ability-key"><?php echo esc_html($my_site_hand_name); ?></span>
 													<div class="msh-ability-tags">
 														<?php if ($my_site_hand_is_readonly): ?>
-															<span class="msh-tag msh-tag--readonly"><?php esc_html_e('read only', 'my-site-hand'); ?></span>
+															<span class="msh-tag msh-tag--readonly"><?php esc_html_e('Only looks', 'my-site-hand'); ?></span>
 														<?php endif; ?>
 														<?php if ($my_site_hand_is_destructive): ?>
-															<span class="msh-tag msh-tag--destructive"><?php esc_html_e('destructive', 'my-site-hand'); ?></span>
-														<?php endif; ?>
-														<?php if ($my_site_hand_is_public): ?>
-															<span class="msh-tag msh-tag--public"><?php esc_html_e('public', 'my-site-hand'); ?></span>
-														<?php else: ?>
-															<span class="msh-tag msh-tag--admin"><?php esc_html_e('admin scope', 'my-site-hand'); ?></span>
+															<span class="msh-tag msh-tag--destructive"><?php esc_html_e('Can delete or replace', 'my-site-hand'); ?></span>
 														<?php endif; ?>
 													</div>
 												</div>
