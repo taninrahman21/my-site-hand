@@ -4,7 +4,7 @@
 
 # My Site Hand
 
-### An extra hand for any WordPress site
+### AI website builder and MCP server for WordPress
 
 [![WordPress](https://img.shields.io/badge/WordPress-6.6%2B-21759B?style=flat-square&logo=wordpress&logoColor=white)](https://wordpress.org/plugins/my-site-hand/)
 [![PHP](https://img.shields.io/badge/PHP-8.1%2B-777BB4?style=flat-square&logo=php&logoColor=white)](https://php.net)
@@ -19,17 +19,17 @@
 
 ## What it does
 
-Build, check and look after a WordPress site by hand, or let an AI app do the work.
+An extra hand for your WordPress site. Build, manage and check it with Claude, ChatGPT or another AI app, or do it by hand.
 
 - **Website.** Ten finished starter sites in plain WordPress blocks. Edit the words, pictures, colours and sections in a private draft, preview it, put it live, undo it. No AI needed and no lock-in.
 - **Checkup.** Twelve checks, a score out of 100, and a list in plain words with what to fix first. Many problems can be fixed right in the list.
-- **AI apps.** An MCP server for Claude, Cursor, VS Code and other MCP clients. An app connects by signing in, and you choose look only, write drafts or full help. Pause or disconnect it any time.
+- **AI apps.** An MCP server for Claude, ChatGPT, Cursor, VS Code and other MCP clients. An app connects by signing in, and you choose look only, write drafts or full help. Pause or disconnect it any time.
 - **History.** Everything you and your AI apps changed, plus a full log of every request.
 
-## 📋 The 52 Abilities
+## The 52 Abilities
 
 <details>
-<summary><strong>📝 Content Management (9 abilities)</strong></summary>
+<summary><strong>Content Management (9 abilities)</strong></summary>
 <br>
 
 | Ability | Description |
@@ -47,13 +47,13 @@ Build, check and look after a WordPress site by hand, or let an AI app do the wo
 </details>
 
 <details>
-<summary><strong>🔍 SEO Power Tools — Yoast & RankMath (6 abilities)</strong></summary>
+<summary><strong>SEO for Yoast and Rank Math (6 abilities)</strong></summary>
 <br>
 
 | Ability | Description |
 |---------|-------------|
 | `analyze-seo` | Check keyword density, heading hierarchy, link ratios |
-| `set-meta-description` | Update meta description via Yoast SEO or RankMath |
+| `set-meta-description` | Update meta description via Yoast SEO or Rank Math |
 | `set-focus-keyword` | Set focus keyword directly in SEO plugin data |
 | `bulk-seo-audit` | Scan multiple posts for SEO issues at once |
 | `get-sitemap-urls` | Discover all sitemap endpoints |
@@ -62,7 +62,7 @@ Build, check and look after a WordPress site by hand, or let an AI app do the wo
 </details>
 
 <details>
-<summary><strong>🛒 WooCommerce — Auto-enabled when WC is active (12 abilities)</strong></summary>
+<summary><strong>WooCommerce (12 abilities)</strong></summary>
 <br>
 
 | Ability | Description |
@@ -83,13 +83,13 @@ Build, check and look after a WordPress site by hand, or let an AI app do the wo
 </details>
 
 <details>
-<summary><strong>🖼️ Media Library (6 abilities)</strong></summary>
+<summary><strong>Media Library (6 abilities)</strong></summary>
 <br>
 
 | Ability | Description |
 |---------|-------------|
 | `list-media` | Browse images, videos, and PDFs |
-| `update-media-alt-text` | Single AI-driven alt text update |
+| `update-media-alt-text` | Single alt text update |
 | `bulk-update-alt-text` | Update alt text across multiple files |
 | `get-unattached-media` | Find files not used in any post |
 | `get-large-media` | Locate heavy files above custom MB threshold |
@@ -98,7 +98,7 @@ Build, check and look after a WordPress site by hand, or let an AI app do the wo
 </details>
 
 <details>
-<summary><strong>🩺 Diagnostics & Health (7 abilities)</strong></summary>
+<summary><strong>Diagnostics & Health (7 abilities)</strong></summary>
 <br>
 
 | Ability | Description |
@@ -114,7 +114,7 @@ Build, check and look after a WordPress site by hand, or let an AI app do the wo
 </details>
 
 <details>
-<summary><strong>👥 User Management (5 abilities)</strong></summary>
+<summary><strong>User Management (5 abilities)</strong></summary>
 <br>
 
 | Ability | Description |
@@ -128,7 +128,7 @@ Build, check and look after a WordPress site by hand, or let an AI app do the wo
 </details>
 
 <details>
-<summary><strong>🏗️ Website builder (7 abilities)</strong></summary>
+<summary><strong>Website builder (7 abilities)</strong></summary>
 <br>
 
 List, read, stage, update, apply and undo starter sites. Applying and undoing need an explicit confirmation.
@@ -139,13 +139,13 @@ List, read, stage, update, apply and undo starter sites. Applying and undoing ne
 
 ## Installation
 
-Install **My Site Hand** from **Plugins → Add New**, activate it, and choose what you want a hand with.
+Install **My Site Hand** from **Plugins > Add New**, activate it, and choose what you want a hand with.
 
 ### Connect an AI app
 
-1. Open **My Site Hand → AI apps** and press **Connect an AI app**.
+1. Open **My Site Hand > AI apps** and press **Connect an AI app**.
 2. Copy the address into your app.
-3. Log in to your website, choose what the app may do and press **Connect**.
+3. Log in to your website, choose what the app may do and press **Allow**.
 
 Signing in is OAuth 2.1 with PKCE, dynamic client registration and client ID metadata documents. It needs HTTPS and pretty permalinks. Apps that cannot sign in use an access key:
 
