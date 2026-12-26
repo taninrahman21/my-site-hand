@@ -1,6 +1,6 @@
-// v1.5.0 WordPress.org banner. Writes banner-1544x500.png and banner-772x250.png.
+// WordPress.org banner. Writes banner-1544x500.png and banner-772x250.png.
 //
-//   node banner-1.5.0.mjs <out-dir> <site-render.png>
+//   node tools/banner.mjs <out-dir> <site-render.png>
 //
 // <site-render.png> is a real render of the Restaurant starter site, 1180x900 at 2x.
 // Needs Node 22 or later and Microsoft Edge, nothing to install.
@@ -11,7 +11,7 @@ import path from 'node:path';
 
 const [ , , OUT, SITE ] = process.argv;
 const EDGE = process.env.MSH_BROWSER || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
-const root = path.join( import.meta.dirname, '../..' );
+const root = path.join( import.meta.dirname, '..' );
 const b64 = ( f ) => readFileSync( f ).toString( 'base64' );
 
 const hand = `<svg width="34" height="42" viewBox="0 0 160 200" fill="#fff"><path d="M38 24h24v82H38zM70 8h24v98H70zM102 18h24v88h-24zM134 44h24v62h-24zM38 106h120v86H38zM0 118h42v34H0z"/></svg>`;
