@@ -19,11 +19,11 @@ defined( 'ABSPATH' ) || exit;
 class MCP_Server {
 
 	/**
-	 * MCP protocol version.
+	 * MCP protocol versions this server speaks, newest first.
 	 *
-	 * @var string
+	 * @var array<int, string>
 	 */
-	private const PROTOCOL_VERSION = '2024-11-05';
+	private const PROTOCOL_VERSIONS = [ '2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05' ];
 
 	/**
 	 * Abilities registry.
@@ -112,7 +112,17 @@ class MCP_Server {
 		// Authenticate.
 		$token = $this->auth->authenticate_request();
 		if ( is_wp_error( $token ) ) {
-			return $this->error_response( null, -32000, $token->get_error_message(), 401 );
+			return $this->ask_to_sign_in( $this->error_response( null, -32000, $token->get_error_message(), 401 ), $token );
+		}
+
+		if ( ! $this->is_serving() ) {
+			return $this->error_response( null, -32000, __( 'The owner of this website paused AI apps.', 'my-site-hand' ), 503 );
+		}
+
+		// An empty 400 tells a newer client to fall back to a version we speak.
+		$version = $request->get_header( 'mcp_protocol_version' );
+		if ( $version && ! in_array( $version, self::PROTOCOL_VERSIONS, true ) ) {
+			return new \WP_REST_Response( null, 400 );
 		}
 
 		$body = $request->get_body();
@@ -143,10 +153,22 @@ class MCP_Server {
 		// Authenticate.
 		$token = $this->auth->authenticate_request();
 		if ( is_wp_error( $token ) ) {
-			return new \WP_REST_Response(
-				[ 'error' => $token->get_error_message() ],
-				401
+			return $this->ask_to_sign_in(
+				new \WP_REST_Response(
+					[ 'error' => $token->get_error_message() ],
+					401
+				),
+				$token
 			);
+		}
+
+		if ( ! $this->is_serving() ) {
+			return new \WP_REST_Response( [ 'error' => __( 'The owner of this website paused AI apps.', 'my-site-hand' ) ], 503 );
+		}
+
+		// There is no event stream here, and MCP clients expect to hear that.
+		if ( str_contains( (string) $request->get_header( 'accept' ), 'text/event-stream' ) ) {
+			return new \WP_REST_Response( null, 405, [ 'Allow' => 'POST' ] );
 		}
 
 		$server_info = $this->get_server_info();
@@ -159,6 +181,37 @@ class MCP_Server {
 			],
 			200
 		);
+	}
+
+	/**
+	 * Whether AI apps are switched on.
+	 *
+	 * @return bool
+	 */
+	private function is_serving(): bool {
+		return (bool) get_option( 'mysitehand_enabled', true );
+	}
+
+	/**
+	 * Add the header that tells an app where its owner can sign in.
+	 *
+	 * @param \WP_REST_Response $response 401 response.
+	 * @param \WP_Error         $error    Why it was refused.
+	 * @return \WP_REST_Response
+	 */
+	private function ask_to_sign_in( \WP_REST_Response $response, \WP_Error $error ): \WP_REST_Response {
+		if ( '' === Sign_In::blocked_by() ) {
+			$response->header(
+				'WWW-Authenticate',
+				sprintf(
+					'Bearer %1$sresource_metadata="%2$s/resource"',
+					'missing_token' === $error->get_error_code() ? '' : 'error="invalid_token", ',
+					Sign_In::issuer()
+				)
+			);
+		}
+
+		return $response;
 	}
 
 	/**
@@ -176,6 +229,11 @@ class MCP_Server {
 		// JSON-RPC version check.
 		if ( ( $payload['jsonrpc'] ?? '' ) !== '2.0' ) {
 			return $this->error_response( $id, -32600, __( 'Invalid Request: jsonrpc must be "2.0".', 'my-site-hand' ) );
+		}
+
+		// A notification has no id and gets no answer.
+		if ( ! array_key_exists( 'id', $payload ) ) {
+			return new \WP_REST_Response( null, 202 );
 		}
 
 		return match ( $method ) {
@@ -205,8 +263,13 @@ class MCP_Server {
 				$responses[] = [ 'jsonrpc' => '2.0', 'id' => null, 'error' => [ 'code' => -32600, 'message' => 'Invalid Request' ] ];
 				continue;
 			}
-			$response      = $this->handle_single( $request, $token );
-			$responses[]   = $response->get_data();
+			$response = $this->handle_single( $request, $token );
+			if ( 202 !== $response->get_status() ) {
+				$responses[] = $response->get_data();
+			}
+		}
+		if ( ! $responses ) {
+			return new \WP_REST_Response( null, 202 );
 		}
 		return new \WP_REST_Response( $responses, 200 );
 	}
@@ -220,11 +283,12 @@ class MCP_Server {
 	 */
 	private function handle_initialize( mixed $id, array $params ): \WP_REST_Response {
 		$server_info = $this->get_server_info();
+		$requested   = $params['protocolVersion'] ?? '';
 
 		return $this->success_response(
 			$id,
 			[
-				'protocolVersion' => self::PROTOCOL_VERSION,
+				'protocolVersion' => in_array( $requested, self::PROTOCOL_VERSIONS, true ) ? $requested : self::PROTOCOL_VERSIONS[0],
 				'capabilities'    => [
 					'tools' => [
 						'listChanged' => false,
@@ -250,6 +314,9 @@ class MCP_Server {
 			$schemas,
 			fn( array $schema ) => $this->auth->token_can( $token, $schema['name'] )
 		) );
+
+		$level   = (string) ( $token['access_level'] ?? '' );
+		$schemas = array_map( static fn( array $schema ) => Access_Levels::narrow_schema( $level, $schema ), $schemas );
 
 		// Sanitize tool names for MCP spec compliance (no slashes allowed).
 		$schemas = array_map( function ( array $schema ): array {
@@ -305,6 +372,21 @@ class MCP_Server {
 			] );
 
 			return $this->error_response( $id, -32000, __( 'This ability is switched off on this site.', 'my-site-hand' ), 403 );
+		}
+
+		// "Write drafts" may only touch drafts.
+		$refused = Access_Levels::check_input( (string) ( $token['access_level'] ?? '' ), $tool_name, is_array( $arguments ) ? $arguments : [] );
+		if ( null !== $refused ) {
+			$this->audit->log( [
+				'token_id'      => $token_id,
+				'user_id'       => $token['user_id'],
+				'ability_name'  => $tool_name,
+				'input'         => $arguments,
+				'result_status' => 'error',
+				'result_summary' => $refused->get_error_message(),
+			] );
+
+			return $this->tool_error_response( $id, $refused->get_error_message() );
 		}
 
 		// Rate limit check.

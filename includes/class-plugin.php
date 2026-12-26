@@ -151,7 +151,8 @@ class Plugin {
 	public function boot(): void {
 		$this->init_services();
 		$this->init_modules();
-		$this->register_abilities();
+		// On init, right after the translations: their names are translated text.
+		add_action( 'init', [ $this, 'register_abilities' ], 1 );
 		$this->register_health_checks();
 		$this->boot_mcp_server();
 		$this->register_cron_callbacks();
@@ -236,7 +237,7 @@ class Plugin {
 	 *
 	 * @return void
 	 */
-	private function register_abilities(): void {
+	public function register_abilities(): void {
 		foreach ( $this->modules as $module ) {
 			$module->boot();
 		}
@@ -311,6 +312,9 @@ class Plugin {
 
 		$builder_controller = new \MySiteHand\Api\Site_Builder_Controller( $this->audit_logger );
 		add_action( 'rest_api_init', [ $builder_controller, 'register_routes' ] );
+
+		$sign_in_controller = new \MySiteHand\Api\Sign_In_Controller();
+		$sign_in_controller->init();
 	}
 
 	/**
@@ -356,7 +360,6 @@ class Plugin {
 		add_action( 'wp_ajax_my_site_hand_save_option', [ $this, 'ajax_save_option' ] );
 		add_action( 'wp_ajax_my_site_hand_toggle_ability', [ $this, 'ajax_toggle_ability' ] );
 		add_action( 'wp_ajax_my_site_hand_toggle_module', [ $this, 'ajax_toggle_module' ] );
-		add_action( 'wp_ajax_my_site_hand_run_diagnostic', [ $this, 'ajax_run_diagnostic' ] );
 		add_action( 'wp_ajax_my_site_hand_fix_action', [ $this, 'ajax_fix_action' ] );
 		add_action( 'wp_ajax_my_site_hand_ai_test_connection', [ $this, 'ajax_ai_test_connection' ] );
 	}
@@ -580,33 +583,6 @@ class Plugin {
 	}
 
 	/**
-	 * AJAX: Run a diagnostic test.
-	 *
-	 * @return void
-	 */
-	public function ajax_run_diagnostic(): void {
-		check_ajax_referer( 'my_site_hand_admin', 'nonce' );
-
-		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( [ 'message' => __( 'Permission denied.', 'my-site-hand' ) ], 403 );
-		}
-
-		$test = sanitize_key( wp_unslash( $_POST['test'] ?? '' ) );
-
-		// Simulate diagnostic results.
-		switch ( $test ) {
-			case 'loopback':
-				wp_send_json_success( [ 'message' => __( 'Loopback test passed. Server can communicate with itself.', 'my-site-hand' ) ] );
-				break;
-			case 'discovery':
-				wp_send_json_success( [ 'message' => __( 'Discovery simulation successful. 12 tools identified.', 'my-site-hand' ) ] );
-				break;
-			default:
-				wp_send_json_error( [ 'message' => __( 'Unknown diagnostic test.', 'my-site-hand' ) ], 400 );
-		}
-	}
-
-	/**
 	 * AJAX: Run a system fix action.
 	 *
 	 * @return void
@@ -662,6 +638,7 @@ class Plugin {
 	private function register_cron_callbacks(): void {
 		add_action( 'my_site_hand_cleanup_logs', [ $this->audit_logger, 'cleanup_old_logs' ] );
 		add_action( 'my_site_hand_cleanup_expired_tokens', [ $this->auth_manager, 'delete_expired_tokens' ] );
+		add_action( 'my_site_hand_cleanup_expired_tokens', [ Sign_In::class, 'cleanup' ] );
 		add_action( 'my_site_hand_cleanup_logs', [ $this->site_health_scanner, 'prune_history' ] );
 
 		// Expired share links ride the existing daily cleanup rather than

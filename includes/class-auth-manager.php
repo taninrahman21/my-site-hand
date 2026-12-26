@@ -22,7 +22,7 @@ class Auth_Manager {
 	 *
 	 * @param int                   $user_id User ID who owns this token.
 	 * @param string                $label   Human-readable label.
-	 * @param array<string, mixed>  $options Optional: abilities (array), expires_at (string|null).
+	 * @param array<string, mixed>  $options Optional: access_level (string), abilities (array), expires_at (string|null).
 	 * @return array{token: string, token_id: int} Raw token (show ONCE) + DB id.
 	 */
 	public function generate_token( int $user_id, string $label, array $options = [] ): array {
@@ -32,7 +32,8 @@ class Auth_Manager {
 		$raw_token  = bin2hex( random_bytes( 32 ) );
 		$token_hash = hash( 'sha256', $raw_token );
 
-		$abilities   = $options['abilities'] ?? [ '*' ];
+		$level       = Access_Levels::is_valid( $options['access_level'] ?? null ) ? $options['access_level'] : '';
+		$abilities   = '' !== $level ? Access_Levels::stored_abilities( $level ) : ( $options['abilities'] ?? [ '*' ] );
 		$allowed_ips = isset( $options['allowed_ips'] ) && ! empty( trim( $options['allowed_ips'] ) ) ? trim( $options['allowed_ips'] ) : null;
 		$expires_at  = $options['expires_at'] ?? null;
 
@@ -40,16 +41,17 @@ class Auth_Manager {
 		$wpdb->insert(
 			$wpdb->prefix . 'mysitehand_tokens',
 			[
-				'token_hash'  => $token_hash,
-				'label'       => sanitize_text_field( $label ),
-				'user_id'     => $user_id,
-				'abilities'   => wp_json_encode( $abilities ),
-				'allowed_ips' => $allowed_ips,
-				'expires_at'  => $expires_at,
-				'is_active'   => 1,
-				'created_at'  => current_time( 'mysql' ),
+				'token_hash'   => $token_hash,
+				'label'        => sanitize_text_field( $label ),
+				'user_id'      => $user_id,
+				'abilities'    => wp_json_encode( $abilities ),
+				'access_level' => $level,
+				'allowed_ips'  => $allowed_ips,
+				'expires_at'   => $expires_at,
+				'is_active'    => 1,
+				'created_at'   => current_time( 'mysql' ),
 			],
-			[ '%s', '%s', '%d', '%s', '%s', '%s', '%d', '%s' ]
+			[ '%s', '%s', '%d', '%s', '%s', '%s', '%s', '%d', '%s' ]
 		);
 
 		$token_id = (int) $wpdb->insert_id;
@@ -83,6 +85,9 @@ class Auth_Manager {
 			),
 			ARRAY_A
 		);
+
+		// Not an access key: maybe an app that signed in.
+		$token = $token ?: Sign_In::find_connection( $raw_token );
 
 		if ( ! $token ) {
 			return new \WP_Error( 'invalid_token', __( 'Invalid or revoked token.', 'my-site-hand' ), [ 'status' => 401 ] );
@@ -155,7 +160,36 @@ class Auth_Manager {
 			[ '%d' ]
 		);
 
+		Sign_In::forget( $token_id );
+
 		return false !== $result;
+	}
+
+	/**
+	 * Change what an app may do. Works from its next request.
+	 *
+	 * @param int    $token_id DB token ID.
+	 * @param string $level    One of the Access_Levels constants.
+	 * @return bool True on success.
+	 */
+	public function set_access_level( int $token_id, string $level ): bool {
+		global $wpdb;
+
+		if ( ! Access_Levels::is_valid( $level ) || null === $this->get_token( $token_id ) ) {
+			return false;
+		}
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		return false !== $wpdb->update(
+			$wpdb->prefix . 'mysitehand_tokens',
+			[
+				'access_level' => $level,
+				'abilities'    => wp_json_encode( Access_Levels::stored_abilities( $level ) ),
+			],
+			[ 'id' => $token_id ],
+			[ '%s', '%s' ],
+			[ '%d' ]
+		);
 	}
 
 	/**
@@ -185,6 +219,8 @@ class Auth_Manager {
 			return false;
 		}
 
+		Sign_In::forget( $token_id );
+
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		return false !== $wpdb->delete(
 			$wpdb->prefix . 'mysitehand_tokens',
@@ -205,14 +241,14 @@ class Auth_Manager {
 		if ( 0 === $user_id ) {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 			$tokens = $wpdb->get_results(
-				"SELECT id, label, user_id, abilities, allowed_ips, expires_at, last_used, is_active, created_at FROM {$wpdb->prefix}mysitehand_tokens ORDER BY created_at DESC",
+				"SELECT id, label, user_id, abilities, access_level, source, client_host, allowed_ips, expires_at, last_used, is_active, created_at FROM {$wpdb->prefix}mysitehand_tokens ORDER BY created_at DESC",
 				ARRAY_A
 			);
 		} else {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 			$tokens = $wpdb->get_results(
 				$wpdb->prepare(
-					"SELECT id, label, user_id, abilities, allowed_ips, expires_at, last_used, is_active, created_at FROM {$wpdb->prefix}mysitehand_tokens WHERE user_id = %d ORDER BY created_at DESC",
+					"SELECT id, label, user_id, abilities, access_level, source, client_host, allowed_ips, expires_at, last_used, is_active, created_at FROM {$wpdb->prefix}mysitehand_tokens WHERE user_id = %d ORDER BY created_at DESC",
 					$user_id
 				),
 				ARRAY_A
@@ -331,7 +367,7 @@ class Auth_Manager {
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		$token = $wpdb->get_row(
 			$wpdb->prepare(
-				"SELECT id, label, user_id, abilities, allowed_ips, expires_at, last_used, is_active, created_at FROM {$wpdb->prefix}mysitehand_tokens WHERE id = %d",
+				"SELECT id, label, user_id, abilities, access_level, source, client_host, allowed_ips, expires_at, last_used, is_active, created_at FROM {$wpdb->prefix}mysitehand_tokens WHERE id = %d",
 				$token_id
 			),
 			ARRAY_A
@@ -353,6 +389,7 @@ class Auth_Manager {
 	 */
 	public function delete_all_tokens(): int {
 		global $wpdb;
+		Sign_In::forget_all();
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		return (int) $wpdb->query( "DELETE FROM {$wpdb->prefix}mysitehand_tokens" );
 	}
@@ -365,6 +402,12 @@ class Auth_Manager {
 	 * @return bool True if authorized, false otherwise.
 	 */
 	public function token_can( array $token, string $ability ): bool {
+		$level = (string) ( $token['access_level'] ?? '' );
+
+		if ( '' !== $level && Access_Levels::FULL !== $level ) {
+			return Access_Levels::allows( $level, Plugin::get_instance()->get_abilities_registry()->get( $ability ) );
+		}
+
 		if ( empty( $token['abilities'] ) || ! is_array( $token['abilities'] ) ) {
 			return false;
 		}

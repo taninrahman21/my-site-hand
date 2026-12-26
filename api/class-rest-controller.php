@@ -146,6 +146,11 @@ class Rest_Controller {
 							'required'          => true,
 							'sanitize_callback' => 'sanitize_text_field',
 						],
+						'access_level' => [
+							'type'    => 'string',
+							'enum'    => [ '', 'look', 'drafts', 'full' ],
+							'default' => '',
+						],
 						'abilities'  => [
 							'default'  => [],
 							'type'     => 'array',
@@ -162,11 +167,23 @@ class Rest_Controller {
 			]
 		);
 
-		// DELETE /tokens/{id}.
+		// POST and DELETE /tokens/{id}.
 		register_rest_route(
 			self::NAMESPACE,
 			'/tokens/(?P<id>\d+)',
 			[
+				[
+					'methods'             => 'POST',
+					'callback'            => [ $this, 'update_token' ],
+					'permission_callback' => [ $this, 'require_manage_options' ],
+					'args'                => [
+						'access_level' => [
+							'type'     => 'string',
+							'enum'     => [ 'look', 'drafts', 'full' ],
+							'required' => true,
+						],
+					],
+				],
 				[
 					'methods'             => 'DELETE',
 					'callback'            => [ $this, 'revoke_token' ],
@@ -1666,7 +1683,8 @@ class Rest_Controller {
 		}
 
 		$abilities = array_map( 'sanitize_text_field', (array) $request->get_param( 'abilities' ) );
-		if ( ! in_array( '*', $abilities, true ) && empty( $abilities ) ) {
+		$level     = (string) $request->get_param( 'access_level' );
+		if ( '' === $level && empty( $abilities ) ) {
 			return new \WP_REST_Response( [ 'message' => __( 'Limited access tokens must select at least one ability.', 'my-site-hand' ) ], 400 );
 		}
 
@@ -1683,6 +1701,7 @@ class Rest_Controller {
 		}
 
 		$options = [
+			'access_level' => $level,
 			'abilities'   => $abilities,
 			'expires_at'  => $request->get_param( 'expires_at' ),
 			'allowed_ips' => $allowed_ips_raw,
@@ -1698,6 +1717,20 @@ class Rest_Controller {
 			],
 			201
 		);
+	}
+
+	/**
+	 * POST /tokens/{id} — change what an app may do.
+	 *
+	 * @param \WP_REST_Request $request REST request.
+	 * @return \WP_REST_Response
+	 */
+	public function update_token( \WP_REST_Request $request ): \WP_REST_Response {
+		$saved = $this->auth->set_access_level( absint( $request['id'] ), (string) $request['access_level'] );
+
+		return $saved
+			? new \WP_REST_Response( [ 'saved' => true ], 200 )
+			: new \WP_REST_Response( [ 'message' => __( 'That app is not connected any more. Reload the page.', 'my-site-hand' ) ], 404 );
 	}
 
 	/**
@@ -1781,9 +1814,12 @@ class Rest_Controller {
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fputcsv
 		fputcsv( $output, [ 'ID', 'Token ID', 'User ID', 'Ability', 'Status', 'Duration (ms)', 'IP Address', 'Executed At', 'Summary' ] );
 
+		// A summary can hold a title or comment somebody else wrote, so no cell
+		// may start a spreadsheet formula.
+		$exporter = new \MySiteHand\Report_Exporter();
+
 		foreach ( $logs['logs'] as $log ) {
-			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fputcsv
-			fputcsv( $output, [
+			$cells = [
 				$log['id'],
 				$log['token_id'],
 				$log['user_id'],
@@ -1793,7 +1829,10 @@ class Rest_Controller {
 				$log['ip_address'],
 				$log['executed_at'],
 				$log['result_summary'],
-			] );
+			];
+
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fputcsv
+			fputcsv( $output, array_map( static fn( $cell ): string => $exporter->neutralize_formula( (string) $cell ), $cells ) );
 		}
 
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose

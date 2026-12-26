@@ -3,7 +3,7 @@
  * Plugin Name: My Site Hand
  * Plugin URI:  https://wordpress.org/plugins/my-site-hand
  * Description: Build your site from free starter sites in plain WordPress blocks. Preview it first, undo anytime, no lock-in. Optional AI, an MCP server for Claude, Cursor and VS Code, and a site health scan.
- * Version:     1.4.1
+ * Version:     1.5.0
  * Author:      BuiltByTanin
  * Author URI:  https://github.com/taninrahman21
  * License:     GPL-2.0-or-later
@@ -12,7 +12,7 @@
  * Domain Path: /languages
  * Requires at least: 6.6
  * Requires PHP: 8.1
- * Tested up to: 7.1
+ * Tested up to: 7.2
  *
  * @package My Site Hand
  */
@@ -22,8 +22,8 @@ defined('ABSPATH') || exit;
 /**
  * My Site Hand (AI) Plugin Constants.
  */
-define('MYSITEHAND_VERSION', '1.4.1');
-define('MYSITEHAND_DB_VERSION', '1.3.0');
+define('MYSITEHAND_VERSION', '1.5.0');
+define('MYSITEHAND_DB_VERSION', '1.5.0');
 define('MYSITEHAND_MIN_PHP', '8.1');
 define('MYSITEHAND_PATH', plugin_dir_path(__FILE__));
 define('MYSITEHAND_BASENAME', plugin_basename(__FILE__));
@@ -99,9 +99,12 @@ add_action(
 		if (!get_option('mysitehand_token_abilities_migrated_v1')) {
 			global $wpdb;
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-			$wpdb->query("UPDATE {$wpdb->prefix}mysitehand_tokens SET abilities = '[\"*\"]' WHERE abilities = '' OR abilities = '[]' OR abilities IS NULL");
-			
+			$my_site_hand_widened = $wpdb->query("UPDATE {$wpdb->prefix}mysitehand_tokens SET abilities = '[\"*\"]' WHERE abilities = '' OR abilities = '[]' OR abilities IS NULL");
+
+			// Nothing to review on a new install.
+			if ($my_site_hand_widened) {
 				set_transient('mysitehand_token_migration_notice', 1, WEEK_IN_SECONDS);
+			}
 			update_option('mysitehand_token_abilities_migrated_v1', 1);
 		}
 
@@ -131,7 +134,7 @@ add_action(
 			update_option('mysitehand_show_welcome', true);
 		}
 
-		// Schema upgrade for IP allowlist (Chunk 3).
+		// Schema upgrade after an update.
 		if (version_compare(get_option('mysitehand_db_version', '1.0.0'), MYSITEHAND_DB_VERSION, '<')) {
 			MySiteHand\Installer::create_tables();
 			update_option('mysitehand_db_version', MYSITEHAND_DB_VERSION);

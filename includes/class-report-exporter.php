@@ -163,7 +163,7 @@ class Report_Exporter {
 	 * @param string $value Cell value.
 	 * @return string
 	 */
-	private function neutralize_formula( string $value ): string {
+	public function neutralize_formula( string $value ): string {
 		if ( '' === $value ) {
 			return $value;
 		}

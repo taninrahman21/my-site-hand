@@ -54,6 +54,10 @@ class Installer {
 			label VARCHAR(255) NOT NULL,
 			user_id BIGINT(20) UNSIGNED NOT NULL,
 			abilities LONGTEXT NOT NULL,
+			access_level VARCHAR(20) NOT NULL DEFAULT '',
+			source VARCHAR(20) NOT NULL DEFAULT 'key',
+			client_id CHAR(64) NOT NULL DEFAULT '',
+			client_host VARCHAR(255) NOT NULL DEFAULT '',
 			allowed_ips VARCHAR(500) DEFAULT NULL,
 			expires_at DATETIME DEFAULT NULL,
 			last_used DATETIME DEFAULT NULL,
@@ -65,6 +69,28 @@ class Installer {
 		) {$charset_collate};";
 
 		dbDelta( $sql_tokens );
+
+		// Table: mysitehand_signin.
+		// Codes and tokens of apps that signed in instead of using a key.
+		// Hashes only; expired rows go with the daily clean-up.
+		$table_signin = $wpdb->prefix . 'mysitehand_signin';
+		$sql_signin   = "CREATE TABLE {$table_signin} (
+			id BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+			kind VARCHAR(10) NOT NULL,
+			token_hash CHAR(64) NOT NULL,
+			connection_id BIGINT(20) UNSIGNED NOT NULL DEFAULT 0,
+			family CHAR(32) NOT NULL,
+			data TEXT NOT NULL,
+			expires_at INT(10) UNSIGNED NOT NULL,
+			used_at INT(10) UNSIGNED NOT NULL DEFAULT 0,
+			PRIMARY KEY (id),
+			UNIQUE KEY token_hash (token_hash),
+			KEY connection_id (connection_id),
+			KEY family (family),
+			KEY expires_at (expires_at)
+		) {$charset_collate};";
+
+		dbDelta( $sql_signin );
 
 		// Table: mysitehand_audit_log.
 		$table_audit = $wpdb->prefix . 'mysitehand_audit_log';
