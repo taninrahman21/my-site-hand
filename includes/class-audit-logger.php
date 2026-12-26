@@ -88,6 +88,8 @@ class Audit_Logger {
 	 *   @type int    $token_id     Filter by token ID.
 	 *   @type string $ability_name Filter by ability name.
 	 *   @type string $status       Filter by result status.
+	 *   @type bool   $by_people    Only entries made by a signed-in person, not an AI app.
+	 *   @type array  $exclude_abilities Ability names to leave out.
 	 *   @type string $date_from    ISO 8601 start date.
 	 *   @type string $date_to      ISO 8601 end date.
 	 *   @type int    $per_page     Results per page (default 20).
@@ -108,6 +110,17 @@ class Audit_Logger {
 		if ( ! empty( $filters['token_id'] ) ) {
 			$where[]  = 'token_id = %d';
 			$values[] = (int) $filters['token_id'];
+		}
+
+		// Rows without a token were made by a signed-in person.
+		if ( ! empty( $filters['by_people'] ) ) {
+			$where[] = '( token_id IS NULL OR token_id = 0 )';
+		}
+
+		if ( ! empty( $filters['exclude_abilities'] ) ) {
+			$excluded = array_values( (array) $filters['exclude_abilities'] );
+			$where[]  = 'ability_name NOT IN ( ' . implode( ', ', array_fill( 0, count( $excluded ), '%s' ) ) . ' )';
+			$values   = array_merge( $values, $excluded );
 		}
 
 		if ( ! empty( $filters['ability_name'] ) ) {
@@ -140,13 +153,13 @@ class Audit_Logger {
 
 		$where_sql = $where ? 'WHERE ' . implode( ' AND ', $where ) : '';
 
-		if ( $where ) {
+		if ( $values ) {
 			$query = "SELECT COUNT(*) FROM {$wpdb->prefix}mysitehand_audit_log $where_sql";
 			// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter
 			$total = (int) $wpdb->get_var( $wpdb->prepare( $query, ...$values ) );
 		} else {
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-			$total = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->prefix}mysitehand_audit_log" );
+			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Without values, the conditions are fixed text only.
+			$total = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->prefix}mysitehand_audit_log $where_sql" );
 		}
 
 		// Fetch rows.

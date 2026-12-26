@@ -56,7 +56,9 @@
 		scoreBox: document.getElementById('msh-health-scorebox'),
 		scoreNum: document.getElementById('msh-health-scorenum'),
 		bandLabel: document.getElementById('msh-health-bandlabel'),
-		meta: document.getElementById('msh-health-meta')
+		meta: document.getElementById('msh-health-meta'),
+		headline: document.getElementById('msh-health-headline'),
+		restHead: document.getElementById('msh-health-resthead')
 	};
 
 	var state = {
@@ -132,23 +134,204 @@
 		if (label && typeof countText === 'string') {
 			label.textContent = countText;
 		}
+
+		var name = node.querySelector('.msh-hcheck-name');
+		var total = parseInt(node.getAttribute('data-count') || '0', 10);
+		var text = 'done' === status && total > 0 ? toDo(id, total) : plainName(id);
+
+		if (name && text) {
+			name.textContent = text;
+		}
+	}
+
+	/**
+	 * What to do about a check. Same words as Plain_Words::to_do() in PHP.
+	 */
+	function toDo(id, count) {
+		var text = '';
+
+		switch (id) {
+			case 'broken-links':
+				/* translators: %d: number of broken links */
+				text = _n('Fix %d broken link', 'Fix %d broken links', count, 'my-site-hand');
+				break;
+			case 'site-status':
+				/* translators: %d: number of plugin and WordPress issues */
+				text = _n('Look at %d plugin or WordPress issue', 'Look at %d plugin and WordPress issues', count, 'my-site-hand');
+				break;
+			case 'exposed-files':
+				/* translators: %d: number of files */
+				text = _n('Hide %d file that strangers can open', 'Hide %d files that strangers can open', count, 'my-site-hand');
+				break;
+			case 'missing-alt-text':
+				/* translators: %d: number of images */
+				text = _n('Describe %d image', 'Describe %d images', count, 'my-site-hand');
+				break;
+			case 'missing-meta-description':
+				/* translators: %d: number of pages */
+				text = _n('Write a Google summary for %d page', 'Write Google summaries for %d pages', count, 'my-site-hand');
+				break;
+			case 'accessibility-basics':
+				/* translators: %d: number of places */
+				text = _n('Make %d place easier for everyone to use', 'Make %d places easier for everyone to use', count, 'my-site-hand');
+				break;
+			case 'missing-image-dimensions':
+				/* translators: %d: number of images */
+				text = _n('Stop %d image from making the page jump', 'Stop %d images from making the page jump', count, 'my-site-hand');
+				break;
+			case 'missing-lazy-loading':
+				/* translators: %d: number of images */
+				text = _n('Load %d image only when needed', 'Load %d images only when needed', count, 'my-site-hand');
+				break;
+			case 'large-media':
+				/* translators: %d: number of files */
+				text = _n('Shrink %d large file', 'Shrink %d large files', count, 'my-site-hand');
+				break;
+			case 'orphan-media':
+				/* translators: %d: number of files */
+				text = _n('Tidy up %d unused file', 'Tidy up %d unused files', count, 'my-site-hand');
+				break;
+			case 'thin-content':
+				/* translators: %d: number of pages */
+				text = _n('Add more to %d short page', 'Add more to %d short pages', count, 'my-site-hand');
+				break;
+			case 'xmlrpc-enabled':
+				return __('Close an old login door (XML-RPC)', 'my-site-hand');
+			default:
+				return '';
+		}
+
+		return sprintf(text, count);
+	}
+
+	/** Name of a check with nothing to do. Sent by the server. */
+	function plainName(id) {
+		return (cfg.names && cfg.names[id]) || '';
+	}
+
+	/**
+	 * Count the checks in each part of the page, from what is on screen now.
+	 */
+	function tally() {
+		var out = { first: 0, next: 0, small: 0 };
+
+		el.checks.querySelectorAll('.msh-hcheck').forEach(function (node) {
+			var group = groupOf(node);
+
+			if ('rest' !== group) {
+				out[group] += 1;
+			} else if ('done' === node.getAttribute('data-status') && parseInt(node.getAttribute('data-count') || '0', 10) > 0) {
+				out.small += 1;
+			}
+		});
+
+		return out;
+	}
+
+	/** Same rule as Plain_Words::group() in PHP. */
+	function groupOf(node) {
+		if ('done' !== node.getAttribute('data-status') || parseInt(node.getAttribute('data-count') || '0', 10) < 1) {
+			return 'rest';
+		}
+
+		var severity = node.getAttribute('data-severity');
+
+		if ('critical' === severity) {
+			return 'first';
+		}
+
+		return 'warning' === severity ? 'next' : 'rest';
+	}
+
+	/** Same words as Plain_Words::headline() in PHP. */
+	function renderHeadline() {
+		if (!el.headline) {
+			return;
+		}
+
+		if (state.running) {
+			el.headline.textContent = __('Checking your website…', 'my-site-hand');
+			return;
+		}
+
+		var n = tally();
+
+		if (1 === n.first) {
+			el.headline.textContent = __('Fix one thing first. The rest can wait.', 'my-site-hand');
+		} else if (n.first > 1) {
+			/* translators: %d: number of urgent results, two or more */
+			el.headline.textContent = sprintf(_n('Fix %d thing first. The rest can wait.', 'Fix %d things first. The rest can wait.', n.first, 'my-site-hand'), n.first);
+		} else if (n.next > 0) {
+			el.headline.textContent = __('Nothing urgent. A few things to improve.', 'my-site-hand');
+		} else if (n.small > 0) {
+			el.headline.textContent = __('Your website is in good shape.', 'my-site-hand');
+		} else {
+			el.headline.textContent = __('Everything we checked is fine.', 'my-site-hand');
+		}
+	}
+
+	/**
+	 * Move every check to its part of the page. While a scan runs they all sit
+	 * in one open list, so nothing jumps around under the reader.
+	 */
+	function arrange() {
+		var rest = el.checks.querySelector('[data-group="rest"]');
+
+		el.checks.querySelectorAll('[data-group]').forEach(function (box) {
+			var name = box.getAttribute('data-group');
+			var list = box.querySelector('.msh-rows');
+			var mine = [];
+
+			el.checks.querySelectorAll('.msh-hcheck').forEach(function (node) {
+				if ((state.running ? 'rest' : groupOf(node)) === name) {
+					mine.push(node);
+				}
+			});
+
+			if ('rest' === name && !state.running) {
+				mine.sort(function (a, b) {
+					return (parseInt(b.getAttribute('data-count') || '0', 10) > 0) - (parseInt(a.getAttribute('data-count') || '0', 10) > 0);
+				});
+			}
+
+			mine.forEach(function (node) {
+				list.appendChild(node);
+			});
+
+			if ('rest' !== name) {
+				box.hidden = !mine.length;
+			}
+		});
+
+		if (rest) {
+			var n = tally();
+			rest.open = state.running || !(n.first || n.next);
+		}
+
+		if (el.restHead) {
+			el.restHead.textContent = state.running
+				? __('What we look at', 'my-site-hand')
+				: __('Smaller things and what is already fine', 'my-site-hand');
+		}
+
+		renderHeadline();
 	}
 
 	function countLabel(status, count) {
 		if (status === 'running') {
-			return __('scanning…', 'my-site-hand');
+			return __('Checking…', 'my-site-hand');
 		}
 		if (status === 'skipped') {
-			return __('not applicable', 'my-site-hand');
+			return __('Not needed here', 'my-site-hand');
 		}
 		if (status === 'error') {
-			return __('could not run', 'my-site-hand');
+			return __('Could not check', 'my-site-hand');
 		}
 		if (status === 'pending') {
-			return __('queued', 'my-site-hand');
+			return __('Waiting', 'my-site-hand');
 		}
 		if (!count) {
-			return __('nothing found', 'my-site-hand');
+			return __('Fine', 'my-site-hand');
 		}
 
 		/* translators: %d: number of issues found */
@@ -249,7 +432,7 @@
 		if (el.progressLabel) {
 			el.progressLabel.textContent = sprintf(
 				/* translators: 1: number of checks finished. 2: total number of checks. */
-				__('%1$d of %2$d checks complete', 'my-site-hand'),
+				__('Checked %1$d of %2$d things', 'my-site-hand'),
 				done,
 				total
 			);
@@ -319,6 +502,7 @@
 
 		if (el.scoreBox) {
 			el.scoreBox.className = 'msh-health-scorebox msh-health-scorebox--' + band;
+			el.scoreBox.style.setProperty('--msh-score', String(score));
 		}
 
 		if (el.bandLabel) {
@@ -358,6 +542,7 @@
 
 			setRowStatus(checkId, 'done', countLabel('done', result.issues.length), result.issues.length);
 			renderScore(computeScore());
+			renderHeadline();
 		}
 	};
 
@@ -484,6 +669,28 @@
 		});
 	}
 
+	/**
+	 * The visible way to save a typed fix. Enter does the same.
+	 */
+	function saveButton(li, commit) {
+		var save = document.createElement('button');
+		save.type = 'button';
+		save.className = 'msh-btn msh-hissue-save';
+		save.textContent = __('Save', 'my-site-hand');
+		save.setAttribute(
+			'aria-label',
+			sprintf(
+				/* translators: 1: the prompt or action. 2: the item it applies to. */
+				__('%1$s — %2$s', 'my-site-hand'),
+				save.textContent,
+				issueLabel(li)
+			)
+		);
+		save.addEventListener('click', commit);
+
+		return save;
+	}
+
 	function buildTextFix(li, host) {
 		var fixMeta = meta(li);
 		var isAlt = fixMeta.meta_key === '_wp_attachment_image_alt';
@@ -538,15 +745,20 @@
 			}
 		});
 
-		host.appendChild(input);
+		host.append(input, saveButton(li, commit));
 	}
 
 	function buildUrlFix(li, host) {
 		var input = document.createElement('input');
 		input.type = 'url';
 		input.className = 'msh-hissue-input';
-		input.placeholder = __('Replace with a working URL…', 'my-site-hand');
-		input.setAttribute('aria-label', input.placeholder + ' — ' + issueLabel(li));
+		input.placeholder = __('Paste a link that works…', 'my-site-hand');
+		input.setAttribute('aria-label', sprintf(
+			/* translators: 1: the prompt or action. 2: the item it applies to. */
+			__('%1$s — %2$s', 'my-site-hand'),
+			input.placeholder,
+			issueLabel(li)
+		));
 
 		var saving = false;
 
@@ -566,7 +778,6 @@
 			});
 		}
 
-		input.addEventListener('blur', commit);
 		input.addEventListener('keydown', function (event) {
 			if (event.key === 'Enter') {
 				event.preventDefault();
@@ -574,7 +785,7 @@
 			}
 		});
 
-		host.appendChild(input);
+		host.append(input, saveButton(li, commit));
 	}
 
 	function buildDeleteFix(li, host) {
@@ -786,6 +997,11 @@
 		state.results = {};
 
 		hideError();
+		arrange();
+
+		if (el.meta) {
+			el.meta.textContent = '';
+		}
 
 		if (el.empty) {
 			el.empty.hidden = true;
@@ -840,12 +1056,12 @@
 		}).then(function () {
 			if (state.cancelled) {
 				finish();
-				showError(__('Scan cancelled.', 'my-site-hand'));
+				showError(__('You stopped the checkup, so this list is not complete.', 'my-site-hand'));
 				return null;
 			}
 
 			return requestWithRetry('finalize', { method: 'POST' }).then(function (report) {
-				renderScore(report.score, '');
+				renderScore(report.score, __('Checked just now.', 'my-site-hand'));
 				finish();
 				return null;
 			});
@@ -861,6 +1077,8 @@
 		if (el.progress) {
 			el.progress.hidden = true;
 		}
+
+		arrange();
 	}
 
 	// ---------------------------------------------------------------------
@@ -1087,6 +1305,28 @@
 	}
 
 	decorateAll(document);
+
+	// Home links here as #check-{id}: open that row, wherever it is folded away.
+	if (/^#check-[a-z-]+$/.test(window.location.hash)) {
+		var target = document.getElementById(window.location.hash.slice(1));
+
+		if (target && el.checks.contains(target)) {
+			var fold = target.closest('details');
+
+			if (fold) {
+				fold.open = true;
+			}
+
+			var targetHead = target.querySelector('.msh-hcheck-head');
+
+			if ('true' !== targetHead.getAttribute('aria-expanded')) {
+				targetHead.click();
+			}
+
+			target.scrollIntoView({ block: 'start' });
+			targetHead.focus({ preventScroll: true });
+		}
+	}
 
 	if (root.getAttribute('data-autostart') === '1') {
 		start();

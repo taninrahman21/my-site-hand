@@ -1,0 +1,90 @@
+My Site Hand changelog
+
+= 1.5.0 - 26 December 2026 =
+* **New: Connect AI apps by signing in.** Paste one address into Claude, ChatGPT, Cursor or VS Code, log in and press Allow. No Node.js, no terminal, no key to copy. Existing access keys keep working.
+* **New: Three access levels.** Look only, Write drafts or Full help. Change an app's level at any time without reconnecting it.
+* **New: A simpler admin.** Home, Website, Checkup, AI apps and History replace ten menu items, on desktop and phone.
+* **New: History.** See what you and your AI apps changed, in plain words. The full request log is still there.
+* **Improved:** Checkup (was Site Health) shows what to fix first, with a Save button beside each fix.
+* **Improved:** Connection tests now contact your site for real and tell you what is wrong.
+* **Improved:** Admin fonts load from the plugin, not from Google Fonts.
+* **Changed:** API Tokens is now AI apps, Audit Log is now History, and Abilities is under AI apps, Choose exact actions. Old addresses still work.
+* **Fixed:** "Pause all" (was the MCP server switch) now really stops connected apps.
+* **Fixed:** Products and custom post types deleted by an AI app now go to the trash. Before, they were deleted permanently.
+* **Fixed:** Activity log export works again and is safe to open in a spreadsheet. Log times and date filters follow your site's timezone.
+* **Fixed:** Access keys with an apostrophe in the name can be revoked, and keys with no permissions are no longer shown as having full access.
+* **Fixed:** "Delete all data" on uninstall now removes everything the plugin stored.
+
+= 1.4.1 - 24 December 2026 =
+* **Security:** A token can no longer do more than its WordPress user is allowed to do. Post, page, product, media and user abilities now check the user's permission for each item they change.
+* **Security:** Bulk post updates now require permission to edit every post in the list.
+* **Security:** Abilities you switch off can no longer be called. Update abilities can no longer move posts, products or orders to the trash; use the delete abilities for that.
+* **Security:** Publishing, scheduling, making private and changing the author now need the matching WordPress permissions, for posts, pages and custom post types.
+* **Security:** Drafts, private posts, password-protected content, revisions and post meta are only returned to users allowed to see them, including in post lists, SEO audits, link checks, media lists and product lists.
+* **Security:** Post and product meta can only be written by users allowed to edit it. Protected meta keys are refused and listed in the response.
+* **Security:** Product updates and deletes now check permission for that product, and publishing a product needs permission to publish.
+* **Security:** Changing a user's role now needs permission to manage roles and cannot give a role above your own. User details no longer include protected user meta.
+
+= 1.4.0 - 5 November 2026 =
+* **New: Site Builder.** Build a complete site from a starter site: choose, customize, preview on your own site, then apply. Everything can be undone.
+* **New: ten starter sites.** Business and Agency, Home Services, Fitness and Gym, Salon and Spa, Real Estate, Law Firm, Coach and Consultant, Clinic, Restaurant and Portfolio. Each has five pages, six palettes and five font pairs, built only from core blocks.
+* **New: manual editor.** Business basics fill every page at once. Edit text, rich text, links and images from your media library, with a reset button on every field and section. Changes save automatically to a private draft.
+* **New: custom brand palette.** Pick one colour and get a full palette that is adjusted until all text passes WCAG AA. Or pick all seven colours yourself.
+* **New: design controls.** Light or dark, four corner styles and three spacing sizes, applied to the whole site.
+* **New: page layout controls.** Move, hide and add sections on any page, from a library of ten section types that work with every starter site.
+* **New: live preview** at desktop, tablet and phone sizes, visible only to you, with no changes to your site.
+* **New: Apply and Undo.** Apply shows exactly what will change and takes a snapshot first. Site history keeps the last five builds.
+* **New: Customize my site.** The Site Builder shows which starter site is live, and opens it again with all your edits. Update my site replaces its pages at the same web addresses, with Undo. MCP clients can do the same with `from_live`.
+* **New: optional AI help in the editor.** Fill every section, rewrite one field, suggest colours, or redesign the look and layout from a short description, with your own Claude or OpenAI key. Suggestions always come back for review first.
+* **New: 7 MCP abilities** to list, stage, update, apply and undo starter sites from Claude, Cursor or VS Code, with no AI key needed in the plugin.
+* **New:** After activation you land on the Site Builder gallery instead of Site Health. Site Builder is the first item in the menu, the dashboard opens with "Build your site" and your health score, and a welcome panel offers "Build a site" or "Check my site".
+* **New:** WP-CLI command `wp my-site-hand validate-starter-sites`.
+* **Changed:** Requires WordPress 6.6 or later.
+* The health scan, Quick Fix, reports, AI Bulk Fix and all existing MCP abilities work exactly as before.
+
+= 1.3.0 - 11 October 2026 =
+* **New: AI Bulk Fix.** Generate alt text and meta descriptions for every flagged item at once, review each proposal, edit anything you want to change, then apply only what you approved.
+* **New:** Bring your own Anthropic or OpenAI key, with a daily spend cap and a usage readout.
+* **Fixed:** In Orphan Media, the "Move this file to the trash?" confirmation showed beside the Move to trash button before it was clicked. It now appears only after you click.
+* Everything else is unchanged. The scan, Quick Fix, exports, shared reports and MCP all work exactly as before, with no API key required.
+
+= 1.2.0 - 6 September 2026 =
+* **New: six more checks:** image dimensions, lazy loading, exposed WordPress files, XML-RPC, thin content, and accessibility basics. Twelve checks in total.
+* **New: PDF and CSV export.** Send a client the report without giving them a login.
+* **New: shareable report links** with an expiry you choose. Public reports show scores and counts only, never paths, IDs, versions or plugin names.
+* **New:** Bengali translation, and the plugin is now fully ready for community translation.
+* **Improved:** Score weighting was retuned for twelve checks, so an ordinary site still lands in a usable range rather than being marked critical for having twice as much measured.
+
+= 1.1.0 - 26 August 2026 =
+* **New: Site Health Scan.** One click, no setup. Find broken links, missing alt text, missing meta descriptions, oversized media, orphaned files, and plugin or core health problems.
+* **New: Quick Fix.** Repair issues inline from the report. No AI or API key required.
+* **New:** Score history and trend so you can watch your site improve.
+* **New:** Optional weekly email report. It stays quiet when there is nothing new to say.
+* **New:** Plugin checks now appear in WordPress's own Tools > Site Health.
+* **Improved:** Activation now takes you straight to a scan of your site instead of setup instructions. The MCP connection steps are still there, collapsed on the Dashboard as an optional upgrade.
+* **New:** Redesigned admin interface. The left sidebar is replaced by a brand row and a tab bar, and every page now has a numbered index so you can jump straight to the section you came for.
+* **Improved:** A single accent colour, flat surfaces, and a monospaced type scale make status, counts, and destructive actions easier to read at a glance.
+* **Improved:** The dashboard now surfaces what needs your attention: missing HTTPS, tokens expiring within 30 days, or a stopped endpoint.
+* **Fixed:** The "Trust proxy headers" and "Allow token in URL query string" settings did not save. Both now work.
+* **Fixed:** The settings page could submit itself and blank stored options if you pressed Enter in a text field. Settings save individually as you change them, so the form has been removed.
+
+= 1.0.2 - 24 August 2026 =
+* **Security:** Tokens created without an explicit ability selection no longer default to full access. Existing tokens are migrated automatically and continue to work unchanged.
+* **Security:** API tokens are no longer accepted via URL query string by default. Use the Authorization header instead. An opt-in setting remains available for clients that cannot send headers.
+* **New:** Optional per-token IP allowlist with CIDR range support.
+* **New:** Trusted proxy setting for sites behind Cloudflare or a reverse proxy.
+* **Improved:** Token creation now clearly distinguishes full access from limited access.
+* **Fixed:** Database schema version was not being stored after an upgrade, causing unnecessary schema checks on every page load.
+
+= 1.0.1 - 9 June 2026 =
+* Added a "Suggest a Feature" page so users can submit feature requests directly to the developer's email.
+* Improved email deliverability with dynamic "From" headers and real-time failure log captures.
+* Styled and aligned the admin menu icon in the sidebar with a white background and centered flex alignment.
+* Added automatic redirection to the dashboard immediately upon plugin activation for faster onboarding.
+* Added a "How to Use" shortcut link directly on the Plugins page.
+
+= 1.0.0 =
+* Official Initial Release.
+* Automated zero-config setup for Claude Desktop.
+* Support for Content, SEO (Yoast, RankMath), WooCommerce, and Diagnostics.
+* Secure token management and real-time audit logs.

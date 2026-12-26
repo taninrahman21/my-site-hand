@@ -606,15 +606,15 @@ class Module_Content extends Module_Base {
 			return $this->error( __( 'Post not found.', 'my-site-hand' ), 'not_found' );
 		}
 
-		$result = wp_delete_post( $post_id, $force );
+		$method = $this->trash_or_delete( $post_id, $force );
 
-		if ( ! $result ) {
-			return $this->error( __( 'Failed to delete post.', 'my-site-hand' ) );
+		if ( is_wp_error( $method ) ) {
+			return $method;
 		}
 
 		return [
 			'deleted' => true,
-			'method'  => $force ? 'deleted' : 'trashed',
+			'method'  => $method,
 			'post_id' => $post_id,
 		];
 	}

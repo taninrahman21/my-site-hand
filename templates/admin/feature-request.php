@@ -15,14 +15,12 @@ $my_site_hand_default_email = get_option('admin_email');
 	<div class="msh-main-content">
 		<div class="msh-container">
 
-			<div class="msh-page-head" style="margin-bottom: 26px;">
-				<div class="msh-page-head-info">
-					<p class="msh-eyebrow"><i></i><?php esc_html_e('Roadmap', 'my-site-hand'); ?></p>
-					<h2 class="msh-page-title"><?php esc_html_e('Suggest a feature', 'my-site-hand'); ?></h2>
-					<p class="msh-page-desc"><?php esc_html_e('Tell the developer what is missing. Requests are prioritized by how often they come up, so a specific use case counts for more than a vague wish.', 'my-site-hand'); ?></p>
-				</div>
-				<div class="msh-page-head-actions">
-					<a href="https://github.com/taninrahman21/my-site-hand/issues" target="_blank" rel="noopener noreferrer" class="msh-btn"><?php esc_html_e('Open an issue instead', 'my-site-hand'); ?></a>
+			<?php require MYSITEHAND_PATH . 'templates/partials/help-nav.php'; ?>
+
+			<div class="msh-head">
+				<div>
+					<h1 class="msh-h1"><?php esc_html_e('Suggest an idea', 'my-site-hand'); ?></h1>
+					<p class="msh-lead"><?php esc_html_e('Tell the developer what is missing. A real example of what you want to do helps the most.', 'my-site-hand'); ?></p>
 				</div>
 			</div>
 

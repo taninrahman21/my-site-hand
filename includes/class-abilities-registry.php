@@ -231,6 +231,12 @@ class Abilities_Registry {
 				'properties' => new \stdClass(),
 				'required'   => [],
 			],
+			// Lets the app tell its user apart what only looks and what deletes.
+			'annotations' => [
+				'title'           => $ability['label'] ?? $name,
+				'readOnlyHint'    => ! empty( $ability['annotations']['readonly'] ),
+				'destructiveHint' => ! empty( $ability['annotations']['destructive'] ),
+			],
 		];
 		if ( ! empty( $ability['input_schema']['properties'] ) ) {
 			$schema['inputSchema']['properties'] = $ability['input_schema']['properties'];

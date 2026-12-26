@@ -1,63 +1,35 @@
 <div align="center">
 
-![My Site Hand Banner](https://ps.w.org/my-site-hand/assets/banner-772x250.png?rev=3354882)
+![My Site Hand Banner](https://ps.w.org/my-site-hand/assets/banner-772x250.png)
 
-# My Site Hand (AI)
+# My Site Hand
 
-### Turn Your WordPress Site Into An AI-Operable Command Layer
+### AI website builder and MCP server for WordPress
 
-[![WordPress](https://img.shields.io/badge/WordPress-6.2%2B-21759B?style=flat-square&logo=wordpress&logoColor=white)](https://wordpress.org/plugins/my-site-hand/)
-[![Tested Up To](https://img.shields.io/badge/Tested%20Up%20To-WP%207.0-21759B?style=flat-square&logo=wordpress&logoColor=white)](https://wordpress.org/plugins/my-site-hand/)
+[![WordPress](https://img.shields.io/badge/WordPress-6.6%2B-21759B?style=flat-square&logo=wordpress&logoColor=white)](https://wordpress.org/plugins/my-site-hand/)
 [![PHP](https://img.shields.io/badge/PHP-8.1%2B-777BB4?style=flat-square&logo=php&logoColor=white)](https://php.net)
-[![Version](https://img.shields.io/badge/Version-1.0.0-FF6B35?style=flat-square)](https://wordpress.org/plugins/my-site-hand/)
+[![Version](https://img.shields.io/badge/Version-1.5.0-1B4FD8?style=flat-square)](https://wordpress.org/plugins/my-site-hand/)
 [![License](https://img.shields.io/badge/License-GPL%20v2-green?style=flat-square)](https://www.gnu.org/licenses/gpl-2.0.html)
-[![MCP](https://img.shields.io/badge/Protocol-MCP%20JSON--RPC%202.0-FF6B35?style=flat-square)](https://modelcontextprotocol.io)
-[![Claude](https://img.shields.io/badge/Works%20With-Claude%20Desktop-8B5CF6?style=flat-square)](https://claude.ai)
-[![Cursor](https://img.shields.io/badge/Works%20With-Cursor-00C896?style=flat-square)](https://cursor.sh)
-[![VS Code](https://img.shields.io/badge/Works%20With-VS%20Code-007ACC?style=flat-square&logo=visualstudiocode)](https://code.visualstudio.com)
 
-**[WordPress.org Plugin Page](https://wordpress.org/plugins/my-site-hand/) · [Report Bug](https://github.com/taninrahman21/my-site-hand/issues) · [Request Feature](https://github.com/taninrahman21/my-site-hand/issues)**
+**[WordPress.org page](https://wordpress.org/plugins/my-site-hand/) · [Report a problem or suggest an idea](https://github.com/taninrahman21/my-site-hand/issues)**
 
 </div>
 
 ---
 
-## 🤖 What Is My Site Hand?
+## What it does
 
-**My Site Hand (AI)** is a WordPress plugin that acts as a secure, high-performance bridge between your WordPress site and AI agents like **Claude Desktop**, **Cursor**, and **VS Code**.
+An extra hand for your WordPress site. Build, manage and check it with Claude, ChatGPT or another AI app, or do it by hand.
 
-Built on the **Model Context Protocol (MCP)** using JSON-RPC 2.0, it exposes **45 WordPress abilities** that AI agents can call using natural language — letting AI read, create, update, and manage your WordPress site without you touching the dashboard.
+- **Website.** Ten finished starter sites in plain WordPress blocks. Edit the words, pictures, colours and sections in a private draft, preview it, put it live, undo it. No AI needed and no lock-in.
+- **Checkup.** Twelve checks, a score out of 100, and a list in plain words with what to fix first. Many problems can be fixed right in the list.
+- **AI apps.** An MCP server for Claude, ChatGPT, Cursor, VS Code and other MCP clients. An app connects by signing in, and you choose look only, write drafts or full help. Pause or disconnect it any time.
+- **History.** Everything you and your AI apps changed, plus a full log of every request.
 
-What makes it special is **Zero-Config Setup** — instead of manually editing JSON config files, My Site Hand generates an automated terminal command that configures your AI client instantly on Windows, macOS, or Linux.
-
-```
-You say to Claude:  "Create a blog post about WordPress SEO, set the focus
-                     keyword to 'WordPress tips', and publish it."
-
-Claude calls:       create-post → set-focus-keyword → update-post (publish)
-
-WordPress does it:  ✅ Done. Automatically.
-```
-
----
-
-## ✨ Key Features
-
-- 🔌 **Zero-Config Connection** — One terminal command. No manual JSON editing. Works on Windows, macOS, Linux.
-- 🧠 **45 WordPress Abilities** — Content, WooCommerce, SEO, Media, Diagnostics, and Users
-- 🔐 **SHA-256 Token Security** — Tokens hashed before DB storage. Plain text shown only once.
-- 🎯 **Permission Mapping** — AI actions bound to WordPress user capabilities of the token owner
-- 📊 **Full Audit Logging** — Every AI request logged with ability name, parameters, and timestamp
-- ⚡ **Built-in Rate Limiting** — Configurable hourly and daily request caps per token
-- 🔧 **Granular Module Control** — Enable/disable any of the 5 core modules independently
-- 🛒 **Auto WooCommerce Detection** — WooCommerce module boots automatically when WC is active
-
----
-
-## 📋 The 45 Abilities
+## The 52 Abilities
 
 <details>
-<summary><strong>📝 Content Management (9 abilities)</strong></summary>
+<summary><strong>Content Management (9 abilities)</strong></summary>
 <br>
 
 | Ability | Description |
@@ -75,13 +47,13 @@ WordPress does it:  ✅ Done. Automatically.
 </details>
 
 <details>
-<summary><strong>🔍 SEO Power Tools — Yoast & RankMath (6 abilities)</strong></summary>
+<summary><strong>SEO for Yoast and Rank Math (6 abilities)</strong></summary>
 <br>
 
 | Ability | Description |
 |---------|-------------|
 | `analyze-seo` | Check keyword density, heading hierarchy, link ratios |
-| `set-meta-description` | Update meta description via Yoast SEO or RankMath |
+| `set-meta-description` | Update meta description via Yoast SEO or Rank Math |
 | `set-focus-keyword` | Set focus keyword directly in SEO plugin data |
 | `bulk-seo-audit` | Scan multiple posts for SEO issues at once |
 | `get-sitemap-urls` | Discover all sitemap endpoints |
@@ -90,7 +62,7 @@ WordPress does it:  ✅ Done. Automatically.
 </details>
 
 <details>
-<summary><strong>🛒 WooCommerce — Auto-enabled when WC is active (12 abilities)</strong></summary>
+<summary><strong>WooCommerce (12 abilities)</strong></summary>
 <br>
 
 | Ability | Description |
@@ -99,6 +71,7 @@ WordPress does it:  ✅ Done. Automatically.
 | `woo-get-product` | Get detailed product information |
 | `woo-create-product` | Add new products to catalog |
 | `woo-update-product` | Edit existing product details |
+| `woo-delete-product` | Move a product to the trash |
 | `woo-list-orders` | View all orders with filters |
 | `woo-get-order` | Get full order details |
 | `woo-update-order-status` | Change order state with notes |
@@ -110,13 +83,13 @@ WordPress does it:  ✅ Done. Automatically.
 </details>
 
 <details>
-<summary><strong>🖼️ Media Library (6 abilities)</strong></summary>
+<summary><strong>Media Library (6 abilities)</strong></summary>
 <br>
 
 | Ability | Description |
 |---------|-------------|
 | `list-media` | Browse images, videos, and PDFs |
-| `update-media-alt-text` | Single AI-driven alt text update |
+| `update-media-alt-text` | Single alt text update |
 | `bulk-update-alt-text` | Update alt text across multiple files |
 | `get-unattached-media` | Find files not used in any post |
 | `get-large-media` | Locate heavy files above custom MB threshold |
@@ -125,7 +98,7 @@ WordPress does it:  ✅ Done. Automatically.
 </details>
 
 <details>
-<summary><strong>🩺 Diagnostics & Health (7 abilities)</strong></summary>
+<summary><strong>Diagnostics & Health (7 abilities)</strong></summary>
 <br>
 
 | Ability | Description |
@@ -141,7 +114,7 @@ WordPress does it:  ✅ Done. Automatically.
 </details>
 
 <details>
-<summary><strong>👥 User Management (5 abilities)</strong></summary>
+<summary><strong>User Management (5 abilities)</strong></summary>
 <br>
 
 | Ability | Description |
@@ -154,173 +127,74 @@ WordPress does it:  ✅ Done. Automatically.
 
 </details>
 
+<details>
+<summary><strong>Website builder (7 abilities)</strong></summary>
+<br>
+
+List, read, stage, update, apply and undo starter sites. Applying and undoing need an explicit confirmation.
+
+</details>
+
 ---
 
-## 🚀 Installation & Setup
+## Installation
 
-### Step 1 — Install the Plugin
+Install **My Site Hand** from **Plugins > Add New**, activate it, and choose what you want a hand with.
 
-```bash
-# Option A: From WordPress.org (Recommended)
-# WordPress Admin → Plugins → Add New → Search "My Site Hand" → Install & Activate
+### Connect an AI app
 
-# Option B: Manual Upload
-# Download zip → Plugins → Add New → Upload Plugin → Install & Activate
-```
+1. Open **My Site Hand > AI apps** and press **Connect an AI app**.
+2. Copy the address into your app.
+3. Log in to your website, choose what the app may do and press **Allow**.
 
-### Step 2 — Generate Your API Token
+Signing in is OAuth 2.1 with PKCE, dynamic client registration and client ID metadata documents. It needs HTTPS and pretty permalinks. Apps that cannot sign in use an access key:
 
-1. Go to **WordPress Admin → My Site Hand → API Tokens**
-2. Click **"Generate New Token"** — label it for your AI client
-3. Copy the token immediately — **it's shown only once**
-
-### Step 3 — Zero-Config Connection
-
-My Site Hand generates the exact terminal command for you. Just copy and run it:
-
-```bash
-# The command shown in your dashboard looks like this:
-npx mcp-remote https://yoursite.com/wp-json/msh/v1/mcp?token=YOUR_TOKEN
-
-# Works automatically on:
-# ✅ Windows  ✅ macOS  ✅ Linux
-# Requires Node.js to be installed
-```
-
-### Step 4 — Restart Claude Desktop & Start Talking
-
-```
-"List all my draft posts"
-"Run an SEO audit on my last 10 posts"
-"Show me my WooCommerce store summary for this month"
-"Find all media files larger than 2MB"
-"What's my site health status?"
-"Create a new blog post about [topic] and publish it"
+```json
+{
+  "mcpServers": {
+    "my-site-hand": {
+      "url": "https://example.com/wp-json/my-site-hand/v1/mcp/streamable",
+      "headers": { "Authorization": "Bearer YOUR_TOKEN" }
+    }
+  }
+}
 ```
 
 ---
 
-## 🔐 Security Design
+## Security
 
-Security is a first-class concern in My Site Hand:
-
-| Layer | Implementation |
-|-------|---------------|
-| **Token Storage** | SHA-256 hashed in DB — plain text shown only once on generation |
-| **Permission Mapping** | Every ability checks WordPress capabilities of the token owner |
-| **Rate Limiting** | Configurable hourly + daily caps per token to prevent abuse |
-| **Audit Logging** | Every request logged: ability name, input, user, timestamp |
-| **No External Calls** | Zero data sent to third-party analytics or tracking services |
-| **Broken Link Checker** | Only fires on explicit MCP API call — never runs in background |
-
----
-
-## ⚙️ Plugin Constants
-
-Defined in `my-site-hand.php`:
-
-```php
-define('MYSITEHAND_VERSION', '1.0.0');
-define('MYSITEHAND_DB_VERSION', '1.0.0');
-define('MYSITEHAND_MIN_PHP', '8.1');
-define('MYSITEHAND_PATH', plugin_dir_path(__FILE__));
-define('MYSITEHAND_BASENAME', plugin_basename(__FILE__));
-define('MYSITEHAND_URL', plugin_dir_url(__FILE__));
-```
+| Layer | How it works |
+|-------|--------------|
+| **Signing in** | OAuth 2.1 with PKCE. Tokens last an hour, refresh tokens change on every use, reuse ends the sign-in |
+| **Access levels** | Look only, Write drafts or Full help, checked on every request |
+| **Access keys** | Stored as SHA-256 hashes, shown once, with an optional expiry date and IP allowlist |
+| **Permissions** | Every ability checks the WordPress permissions of the user who connected the app, for each item it touches |
+| **Limits** | Hourly and daily request limits for each token |
+| **Log** | Every request is recorded with its input and result |
+| **Privacy** | No analytics, no tracking, no account |
 
 ---
 
-## 📁 Project Structure
+## Development
+
+No build step: PHP 8.1, vanilla JavaScript and CSS.
 
 ```
-my-site-hand/
-├── admin/                  # Admin UI templates and page controllers
-├── api/                    # MCP JSON-RPC 2.0 endpoint handler
-├── assets/                 # Icons, banners, and compiled frontend assets
-├── includes/               # Core plugin classes
-│   ├── abilities/          # All 45 ability handlers (one file per ability)
-│   ├── auth/               # SHA-256 token generation and validation
-│   ├── logging/            # Audit log system and retention management
-│   └── modules/            # The 5 functional modules + WooCommerce
-├── languages/              # i18n .pot file and translations
-├── templates/              # Admin dashboard page templates
-├── vendor/                 # Composer autoloader and dependencies
-├── my-site-hand.php        # Plugin bootstrap — constants, hooks, boot
-├── composer.json           # PHP dependencies
-├── readme.txt              # WordPress.org readme
-└── uninstall.php           # Clean data removal on uninstall
+admin/          Menu, assets and shared interface parts
+api/            REST routes and sign-in
+includes/       Abilities, checkup, builder, tokens and log
+starter-sites/  The ten starter sites
+templates/      Admin pages
+languages/      Translations
 ```
 
----
-
-## 🛠️ Technical Stack
-
-```
-Backend                 Protocol                  Frontend
-───────                 ────────                  ────────
-PHP 8.1+                MCP (JSON-RPC 2.0)        JavaScript
-WordPress 6.2+          HTTP / SSE Transport       CSS / SCSS
-REST API                mcp-remote (Node.js)       Admin UI (React)
-MySQL                   SHA-256 Auth
-Composer autoload       WordPress Capabilities API
-```
+The classes load through a static Composer classmap in `vendor/composer`. Add new classes there.
 
 ---
 
-## 🗺️ Roadmap
+## Author
 
-- [x] Core MCP bridge with JSON-RPC 2.0
-- [x] 45 abilities across 5 modules
-- [x] WooCommerce auto-detection (module 6)
-- [x] SHA-256 token security with permission mapping
-- [x] Full audit logging with retention settings
-- [x] Zero-config Claude Desktop setup via `mcp-remote`
-- [x] Cross-platform setup (Windows, macOS, Linux)
-- [ ] Webhook support for real-time AI triggers
-- [ ] Multi-site network support
-- [ ] Custom ability builder for developers
-- [ ] VS Code extension for one-click connect
+**Tanin Rahman** · [WordPress.org](https://profiles.wordpress.org/builtbytanin/) · [GitHub](https://github.com/taninrahman21) · [LinkedIn](https://www.linkedin.com/in/taninrahman/)
 
----
-
-## ❓ FAQ
-
-**Do I need to edit any config files manually?**
-No. My Site Hand generates the exact `mcp-remote` command for your site. Copy and run it — done.
-
-**Is Node.js required?**
-Yes, Node.js is required to run the `mcp-remote` utility for the automated connection. It's a one-time setup.
-
-**Can I use this with Cursor or VS Code instead of Claude?**
-Yes. The plugin dashboard provides the MCP Server URL which you can paste directly into Cursor or any MCP-compatible IDE.
-
-**What happens to my data if I uninstall?**
-If enabled in settings, all plugin data including tokens, logs, and options are wiped on uninstall.
-
----
-
-## 👨‍💻 Author
-
-**Tanin Rahman** — Full-Stack WordPress Developer
-Sole developer behind 7 WordPress plugins with 50,000+ combined active installs at bPlugins.
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Tanin%20Rahman-0077B5?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/taninrahman/)
-[![WordPress.org](https://img.shields.io/badge/WordPress.org-builtbytanin-21759B?style=flat-square&logo=wordpress&logoColor=white)](https://profiles.wordpress.org/builtbytanin/)
-[![GitHub](https://img.shields.io/badge/GitHub-taninrahman21-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/taninrahman21)
-
----
-
-## 📄 License
-
-Distributed under the **GPL v2 or later** License.
-See [https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html) for details.
-
----
-
-<div align="center">
-
-**⭐ If My Site Hand saves you time, please star this repo — it helps others discover it.**
-
-*Built with ❤️ by [Tanin Rahman](https://github.com/taninrahman21)*
-
-</div>
+Licensed under the [GPL v2 or later](https://www.gnu.org/licenses/gpl-2.0.html).

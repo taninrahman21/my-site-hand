@@ -170,6 +170,37 @@ abstract class Module_Base {
 	}
 
 	/**
+	 * Move a post to the trash, or delete it for good when forced.
+	 *
+	 * Not wp_delete_post( $id, false ): core only trashes posts and pages that
+	 * way. Every other post type, WooCommerce products included, is deleted
+	 * permanently whatever the second argument says.
+	 *
+	 * @param int  $post_id Post ID.
+	 * @param bool $force   True to delete for good.
+	 * @return string|\WP_Error 'trashed' or 'deleted': what really happened.
+	 */
+	protected function trash_or_delete( int $post_id, bool $force ): string|\WP_Error {
+		$is_file = 'attachment' === get_post_type( $post_id );
+
+		if ( ! $force && ( ! EMPTY_TRASH_DAYS || ( $is_file && ! MEDIA_TRASH ) ) ) {
+			return $this->error( __( 'This site has no trash for this item, so nothing was deleted. Set force to true to delete it for good.', 'my-site-hand' ), 'no_trash' );
+		}
+
+		if ( ! $force && 'trash' === get_post_status( $post_id ) ) {
+			return 'trashed';
+		}
+
+		$result = $force ? wp_delete_post( $post_id, true ) : wp_trash_post( $post_id );
+
+		if ( ! $result ) {
+			return $this->error( __( 'Failed to delete post.', 'my-site-hand' ) );
+		}
+
+		return $force ? 'deleted' : 'trashed';
+	}
+
+	/**
 	 * Check if the given user has a capability.
 	 *
 	 * When user_id is 0, checks the currently logged-in user.

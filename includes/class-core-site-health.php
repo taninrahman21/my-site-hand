@@ -108,7 +108,7 @@ class Core_Site_Health {
 				'color' => 'blue',
 			],
 			'description' => '',
-			'actions'     => $this->action_link( __( 'Open Site Health', 'my-site-hand' ) ),
+			'actions'     => $this->action_link( __( 'Open the checkup', 'my-site-hand' ) ),
 			'test'        => $test_id,
 		];
 
@@ -254,15 +254,15 @@ class Core_Site_Health {
 	private function problem_description( string $check_id, int $count ): string {
 		switch ( $check_id ) {
 			case 'broken-links':
-				return __( 'Visitors following these links land on a page that no longer exists. You can replace them one at a time from the Site Health screen.', 'my-site-hand' );
+				return __( 'Visitors following these links land on a page that no longer exists. You can replace them one at a time on the Checkup page.', 'my-site-hand' );
 			case 'missing-alt-text':
-				return __( 'Screen readers cannot describe these images, and search engines cannot read them. You can write descriptions inline from the Site Health screen.', 'my-site-hand' );
+				return __( 'Screen readers cannot describe these images, and search engines cannot read them. You can write descriptions inline on the Checkup page.', 'my-site-hand' );
 			case 'missing-meta-description':
-				return __( 'Search engines will invent their own snippet for these pages. You can write descriptions inline from the Site Health screen.', 'my-site-hand' );
+				return __( 'Search engines will invent their own snippet for these pages. You can write descriptions inline on the Checkup page.', 'my-site-hand' );
 			case 'large-media':
 				return __( 'These files are large enough to slow down the pages that use them, and they take up storage.', 'my-site-hand' );
 			default:
-				return __( 'Open the Site Health screen for the details.', 'my-site-hand' );
+				return __( 'Open the Checkup page for the details.', 'my-site-hand' );
 		}
 	}
 

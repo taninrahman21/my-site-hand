@@ -86,23 +86,24 @@
 
 			modal.style.display = 'flex';
 
-			// Focus label input after animation.
+			// Focus the first control after the animation.
 			setTimeout(() => {
-				const label = document.getElementById('msh-token-label');
-				if (label) label.focus();
+				const first = document.getElementById('msh-token-label');
+				if (first) first.focus();
 			}, 150);
 		},
 
 		/**
-		 * Close the generate token modal.
+		 * Close the access key modal.
 		 */
 		closeModal: function () {
 			const modal = document.getElementById('msh-generate-modal');
-			if (modal) modal.style.display = 'none';
+			if (!modal) return;
+			modal.style.display = 'none';
 
-			// Reload to show new/revoked tokens in table.
+			// The new app is on the list now.
 			if (generatedToken) {
-				window.location.reload();
+				window.location.href = modal.dataset.done;
 			}
 		},
 
@@ -114,7 +115,7 @@
 
 			if (!label) {
 				if (window.msh && window.msh._showToast) {
-					window.msh._showToast('Label is required.', 'error');
+					window.msh._showToast(__('Give the app a name first.', 'my-site-hand'), 'error');
 				}
 				document.getElementById('msh-token-label')?.focus();
 				return;
@@ -139,10 +140,8 @@
 
 			// Collect checked abilities or set to full access.
 			let abilities = [];
-			const isFull = document.querySelector('input[name="access_type"]:checked')?.value === 'full';
-			if (isFull) {
-				abilities = ['*'];
-			} else {
+			const access = document.querySelector('input[name="access_type"]:checked')?.value;
+			if ('limited' === access) {
 				const abilityCheckboxes = document.querySelectorAll('input[name="abilities[]"]:checked');
 				abilities = Array.from(abilityCheckboxes).map(cb => cb.value);
 			}
@@ -153,6 +152,7 @@
 			// Build payload.
 			const payload = {
 				label: label,
+				access_level: 'limited' === access ? '' : access,
 				abilities: abilities,
 				expires_at: expiresAt,
 				allowed_ips: allowedIpsText
@@ -183,7 +183,7 @@
 					}
 					if (btn) {
 						btn.disabled = false;
-						btn.textContent = __('Generate token', 'my-site-hand');
+						btn.textContent = __('Continue', 'my-site-hand');
 					}
 				});
 		},
@@ -277,10 +277,10 @@
 		 * Handle change of access type (full vs limited).
 		 */
 		onAccessTypeChange: function () {
-			const isFull = document.querySelector('input[name="access_type"]:checked')?.value === 'full';
+			const type = document.querySelector('input[name="access_type"]:checked')?.value;
 			const scopesArea = document.getElementById('msh-scopes-selection-area');
 			if (scopesArea) {
-				scopesArea.style.display = isFull ? 'none' : 'block';
+				scopesArea.style.display = 'limited' === type ? 'block' : 'none';
 			}
 			this.updateSubmitButtonState();
 		},
@@ -293,11 +293,11 @@
 			const btn = document.getElementById('msh-submit-token');
 			if (!btn) return;
 
-			const isFull = document.querySelector('input[name="access_type"]:checked')?.value === 'full';
+			const isLevel = document.querySelector('input[name="access_type"]:checked')?.value !== 'limited';
 			const hasCheckedAbilities = document.querySelectorAll('input[name="abilities[]"]:checked').length > 0;
 			
 			const validationMsg = document.getElementById('msh-scopes-validation-msg');
-			if (!isFull && !hasCheckedAbilities) {
+			if (!isLevel && !hasCheckedAbilities) {
 				if (validationMsg) validationMsg.style.display = 'block';
 			} else {
 				if (validationMsg) validationMsg.style.display = 'none';
@@ -331,7 +331,7 @@
 				ipsMsg.style.display = 'none';
 			}
 
-			if (label && (isFull || hasCheckedAbilities) && ipsValid) {
+			if (label && (isLevel || hasCheckedAbilities) && ipsValid) {
 				btn.disabled = false;
 				btn.classList.remove('msh-btn--disabled');
 			} else {
@@ -410,8 +410,11 @@
 		 * @param {string} label    - Token label for confirmation.
 		 */
 		revokeToken: function (tokenId, label) {
-			const msg = (i18n.confirmRevoke || 'Are you sure you want to revoke this token?')
-				.replace('this token', '"' + label + '"');
+			const msg = sprintf(
+				/* translators: %s: name of an AI app */
+				__('Disconnect "%s"? It stops working right away. What it already did stays in History.', 'my-site-hand'),
+				label
+			);
 
 			if (!confirm(msg)) return;
 
@@ -423,7 +426,7 @@
 				.then(data => {
 					if (data.revoked) {
 						if (window.msh && window.msh._showToast) {
-							window.msh._showToast('Token revoked.');
+							window.msh._showToast(__('Disconnected.', 'my-site-hand'));
 						}
 						setTimeout(() => window.location.reload(), 1000);
 					} else {
@@ -515,6 +518,9 @@
 			const wrapper = document.getElementById('msh-custom-abilities-wrapper');
 			if (wrapper) wrapper.style.display = 'none';
 
+			// The browser puts the radios back but not the area under them.
+			this.onAccessTypeChange();
+
 			// Reset client and OS selection.
 			this.switchClientTab('claude');
 			this.switchOsTab(detectOs());
@@ -540,9 +546,205 @@
 			if (submitBtn) {
 				submitBtn.disabled = true;
 				submitBtn.classList.add('msh-btn--disabled');
-				submitBtn.textContent = __('Generate token', 'my-site-hand');
+				submitBtn.textContent = __('Continue', 'my-site-hand');
 			}
 		}
 	};
+
+	// "What may it do?" on an app: show what a level means, save on request.
+	const showLevel = form => {
+		const picked = form.querySelector('input[name="access_level"]:checked');
+		const level = picked ? picked.value : form.dataset.mshNow;
+		form.querySelectorAll('[data-msh-rules]').forEach(part => {
+			part.hidden = part.dataset.mshRules !== level;
+		});
+		form.querySelector('.msh-app-save').hidden = level === form.dataset.mshNow;
+	};
+
+	document.querySelectorAll('[data-msh-level]').forEach(form => {
+		// The browser may bring back a choice that was never saved.
+		form.reset();
+		showLevel(form);
+		form.addEventListener('change', () => showLevel(form));
+		form.addEventListener('reset', () => setTimeout(() => showLevel(form)));
+
+		form.addEventListener('submit', event => {
+			event.preventDefault();
+
+			const button = form.querySelector('button[type="submit"]');
+			const failed = message => {
+				button.disabled = false;
+				window.msh._showToast(message || i18n.error, 'error');
+			};
+			button.disabled = true;
+
+			fetch(restUrl + 'tokens/' + form.dataset.mshLevel, {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': restNonce },
+				body: JSON.stringify({ access_level: new FormData(form).get('access_level') })
+			})
+				.then(r => r.json().then(data => {
+					if (!r.ok) {
+						failed(data.message);
+						return;
+					}
+					window.msh._showToast(__('Saved. It counts from the next request.', 'my-site-hand'));
+					setTimeout(() => window.location.reload(), 900);
+				}))
+				.catch(() => failed());
+		});
+	});
+
+	// The page "Connect an AI app".
+	const page = document.getElementById('msh-connect');
+	if (!page) return;
+
+	page.querySelectorAll('[data-msh-key]').forEach(button => {
+		button.addEventListener('click', () => window.mshTokens.openGenerateModal());
+	});
+
+	const first = page.querySelector('[data-msh-step="1"]');
+	const steps = page.querySelector('[data-msh-step="2"]');
+	if (!steps) return;
+
+	const known = JSON.parse(page.dataset.known);
+	const status = steps.querySelector('[data-msh-status]');
+	const wait = steps.querySelector('.msh-wait');
+	const see = steps.querySelector('[data-msh-see]');
+	const checkButton = steps.querySelector('[data-msh-check]');
+	const check = document.getElementById('msh-connect-check');
+	let app = '';
+	let name = '';
+	let timer = 0;
+	let looks = 0;
+
+	const show = step => {
+		first.hidden = step !== first;
+		steps.hidden = step !== steps;
+		window.scrollTo(0, 0);
+		step.querySelector('h1').focus({ preventScroll: true });
+	};
+
+	// An app that was allowed before keeps its row, so look at its use as well.
+	const arrived = tokens => tokens.find(token => {
+		if (token.source !== 'signin' || Number(token.is_active) !== 1) return false;
+		if (!(token.id in known)) return true;
+		return token.last_used && token.last_used !== known[token.id]
+			&& token.label.toLowerCase().includes(name.toLowerCase());
+	});
+
+	const look = () => {
+		clearTimeout(timer);
+		if (steps.hidden) return;
+		// After about ten minutes nobody is waiting any more.
+		if (++looks > 150) {
+			status.textContent = __('Still nothing. Reload this page to keep waiting.', 'my-site-hand');
+			return;
+		}
+		const next = () => {
+			clearTimeout(timer);
+			timer = setTimeout(look, 4000);
+		};
+		if (document.hidden) {
+			looks--;
+			next();
+			return;
+		}
+		fetch(restUrl + 'tokens', { headers: { 'X-WP-Nonce': restNonce } })
+			.then(r => (r.ok ? r.json() : { tokens: [] }))
+			.then(data => {
+				const found = arrived(data.tokens || []);
+				if (!found) {
+					next();
+					return;
+				}
+				status.textContent = sprintf(
+					/* translators: %s: name of an AI app */
+					__('%s is connected.', 'my-site-hand'),
+					found.label
+				);
+				wait.classList.add('is-done');
+				see.hidden = false;
+				checkButton.hidden = true;
+				check.hidden = true;
+			})
+			.catch(next);
+	};
+
+	page.querySelectorAll('[data-msh-pick]').forEach(button => {
+		button.addEventListener('click', () => {
+			app = button.dataset.mshPick;
+			name = button.dataset.name;
+			steps.querySelectorAll('[data-msh-app]').forEach(part => {
+				part.hidden = !part.dataset.mshApp.split(' ').includes(app);
+			});
+			steps.querySelector('[data-msh-title]').textContent = sprintf(
+				/* translators: %s: name of an AI app */
+				__('Connect %s', 'my-site-hand'),
+				name
+			);
+			steps.querySelector('[data-msh-say]').textContent = sprintf(
+				/* translators: %s: name of an AI app */
+				__('You log in and choose what %s may do. You can change it later.', 'my-site-hand'),
+				name
+			);
+			status.textContent = sprintf(
+				/* translators: %s: name of an AI app */
+				__('Waiting for %s. This page updates by itself.', 'my-site-hand'),
+				name
+			);
+			wait.classList.remove('is-done');
+			see.hidden = true;
+			checkButton.hidden = false;
+			checkButton.setAttribute('aria-expanded', 'false');
+			check.hidden = true;
+			looks = 0;
+			show(steps);
+			look();
+		});
+	});
+
+	steps.querySelector('[data-msh-again]').addEventListener('click', () => {
+		clearTimeout(timer);
+		show(first);
+	});
+
+	const runCheck = () => {
+		const title = check.querySelector('[data-msh-check-title]');
+		const list = check.querySelector('ul');
+		const again = check.querySelector('[data-msh-check-again]');
+		const line = (good, text) => {
+			const item = document.createElement('li');
+			item.className = good ? 'is-yes' : 'is-no';
+			item.textContent = text;
+			list.append(item);
+		};
+		title.textContent = __('Checking the connection…', 'my-site-hand');
+		list.textContent = '';
+		again.disabled = true;
+
+		const test = (which, good) => window.msh.testConnection(which)
+			.then(result => line(result.ok, result.ok ? good : result.message));
+
+		if (page.dataset.public === '0' && app !== 'cursor' && app !== 'vscode') {
+			line(false, __('This website is not public with https, so an app that works online cannot reach it.', 'my-site-hand'));
+		}
+		test('endpoint', __('Your website answers AI apps.', 'my-site-hand'))
+			.then(() => test('signin', __('Apps can ask you to log in.', 'my-site-hand')))
+			.then(() => {
+				title.textContent = __('We checked the connection for you', 'my-site-hand');
+				again.disabled = false;
+				if (!list.querySelector('.is-no')) {
+					line(true, __('This side is fine. Check that the whole link was pasted, or start again in the app.', 'my-site-hand'));
+				}
+			});
+	};
+
+	checkButton.addEventListener('click', () => {
+		check.hidden = !check.hidden;
+		checkButton.setAttribute('aria-expanded', check.hidden ? 'false' : 'true');
+		if (!check.hidden) runCheck();
+	});
+	check.querySelector('[data-msh-check-again]').addEventListener('click', runCheck);
 
 }());

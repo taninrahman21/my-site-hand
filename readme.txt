@@ -1,342 +1,239 @@
-=== My Site Hand – Free Site Builder with Starter Sites, AI & Undo ===
+=== My Site Hand: AI Website Builder & MCP Server for Claude ===
 Contributors: builtbytanin
-Tags: site builder, starter templates, full site editing, ai, mcp
+Tags: mcp server, claude, chatgpt, ai website builder, starter sites
 Requires at least: 6.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.4.1
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Build your site from free starter sites in plain WordPress blocks. Preview it first, undo anytime, no lock-in. AI and MCP are optional.
+Build and manage your WordPress site with Claude, ChatGPT or by hand. Ten free starter sites, private preview, undo and a site checkup.
 
 == Description ==
 
-**A finished website in minutes, built from plain WordPress blocks that stay yours. Free, with nothing to sign up for.**
+**My Site Hand is an extra hand for your WordPress site.** Ask Claude or ChatGPT to build your website, write your posts and update your store. Or do it all yourself with ten ready-made websites and a simple editor.
 
-Pick a ready-made starter site, change the words, pictures and colours to fit your business, and see the result on your own site before anyone else can. Apply it when you are happy. Undo it, or change it again, whenever you like.
+You connect an AI app by logging in to your own site. There is no Node.js to install, no key to copy and no account to create with us. You decide how much each app may do, and you can disconnect it whenever you want.
 
-My Site Hand is made for small business owners, freelancers and small agencies who build on a block theme such as Twenty Twenty-Five, and who do not want a page builder, a subscription, or a site that breaks when a plugin is removed.
+= What you can do with it =
 
-= Why My Site Hand =
+* Connect Claude, ChatGPT, Cursor, VS Code or another MCP app to WordPress.
+* Build a five-page business website from a starter site, with AI or by hand.
+* See the finished site privately before your visitors do, then put it live.
+* Go back to your previous website with one click.
+* Find broken links, missing alt text and other problems, and fix many of them on the same page.
+* See what you and your AI apps changed.
 
-*   **Free, with no account.** All ten starter sites, the editor, preview, apply and undo cost nothing and need no sign-up. AI is optional and uses your own key, with a daily spend cap.
-*   **No lock-in.** Your site is built only from WordPress core blocks and saved the way the Site Editor saves it. Remove this plugin and your site keeps working, and stays editable in the Site Editor.
-*   **Nothing changes until you say yes.** Choosing, editing and previewing only change a private draft. Your visitors see your current site until you press Apply and confirm.
-*   **Undo anytime, change it later.** A snapshot is taken before every apply, so one click puts your previous site back. Press **Customize my site** to open your live site again with all your edits.
-*   **Works with or without AI.** Every field can be edited by hand. With your own Claude or OpenAI key, AI can write your text, suggest colours, or redesign the look and layout from one sentence. You review every suggestion first.
-*   **Build with your AI assistant.** Claude, Cursor or VS Code can build your site over MCP: choose a starter site, fill it in and send you a preview link. Nothing goes live until you confirm.
+Everything in this plugin is free.
 
-= How it works =
+= Connect Claude to WordPress =
 
-1.  **Choose.** Browse the starter sites and pick the one closest to your business.
-2.  **Customize.** Fill in your business name, phone and address once, and they appear on every page. Edit any heading, paragraph, button or image. Change the look: colours, fonts, light or dark, corner style and spacing. Reorder, hide or add sections on any page. Add your own AI key if you want the words or the design done for you.
-3.  **Preview.** See the whole site on your own WordPress install, on desktop, tablet and phone sizes. Only you can see the preview.
-4.  **Apply.** Confirm, and your pages, header, footer, menu and styles go live together. A snapshot is taken first, so you can undo it at any time.
-5.  **Change it later.** The Site Builder shows which starter site is live. Press **Customize my site** to open it again with all your text, colours and sections, change anything, and press **Update my site**. The new version replaces the old pages at the same web addresses, and Undo brings the old version back.
+1. Go to **My Site Hand > AI apps**, press **Connect an AI app** and pick Claude.
+2. Copy your website's link.
+3. In Claude, open Connectors, press Add, choose **Add custom connector** and paste the link.
+4. Log in to your website, choose what Claude may do and press **Allow**.
 
-= Starter sites included =
+Now ask for something real: "Build me a website for my bakery and send me the preview" or "Write a post about our winter menu and save it as a draft."
 
-Ten starter sites for the most common kinds of business, each with five pages:
+= Connect ChatGPT to WordPress =
 
-*   **Business and Agency.** Services with clear packages, case studies, your team and a contact page.
-*   **Home Services.** For plumbers, electricians, cleaners and handymen. Services, upfront prices and service areas.
-*   **Fitness and Gym.** Classes, memberships with prices, coaches and a free trial offer.
-*   **Salon and Spa.** Hair, skin and nail treatments with prices, your team and easy booking.
-*   **Real Estate.** Featured homes with prices, a guide for sellers and a free valuation offer.
-*   **Law Firm.** Practice areas, your lawyers, clear fees and a free consultation.
-*   **Coach and Consultant.** Programs with prices, your story, client stories and a free intro call.
-*   **Clinic.** For a family doctor, dentist or small practice. Services, team and a new patient guide.
-*   **Restaurant.** A full menu with prices, private dining and opening hours.
-*   **Portfolio.** For a designer, photographer or studio. Selected work, services and contact.
+1. In ChatGPT settings, open Apps, then Advanced settings, and turn on Developer mode.
+2. Create an app, paste your website's link and choose OAuth.
+3. Log in to your website, choose what ChatGPT may do and press **Allow**.
 
-Each starter site has real example text, not "lorem ipsum", its own illustrations, six colour palettes and five font pairs. Every palette passes WCAG AA contrast for text, and a custom palette made from your brand colour is adjusted until it passes too. Fonts are system font stacks, so nothing is loaded from other servers.
+Menu names in ChatGPT can differ by plan.
 
-= Make it look like yours =
+= Connect Cursor, VS Code and other MCP apps =
 
-A starter site is a starting point, not a fixed template. Without writing any code you can:
+The **Connect an AI app** page has the settings ready to copy for Cursor and an install button for VS Code. Any app that supports the Model Context Protocol (MCP) can use the same link. If an app cannot sign in, give it an access key.
 
-*   **Change the colours.** Pick one of six colour sets, start from your brand colour, or choose all seven colours yourself. Text colours that would be hard to read are adjusted just enough to pass WCAG AA.
-*   **Switch to light or dark.** The whole site, header and footer included, follows.
-*   **Change the shape and feel.** Square, soft, rounded or pill corners on buttons, cards and images, and compact, comfortable or airy spacing.
-*   **Change the layout.** On every page, move sections up or down, hide the ones you do not need, and add new ones from a library of ten: features, steps, numbers, testimonial, questions, pricing, team, image with text, call to action and plain text. Added sections take on the site's colours, fonts and corners.
+Claude and ChatGPT work online, so your site must be public and use HTTPS. Apps on your own computer can also reach a local site.
 
-Starter sites use only WordPress core blocks and work with block themes such as Twenty Twenty-Five and Twenty Twenty-Four. If your theme is a classic theme, the Site Builder explains why it needs a block theme and offers to install Twenty Twenty-Five for you, only after you confirm.
+= You decide what the AI may do =
 
-= Optional AI help =
+Pick one of three levels when you connect an app. You can change it later without connecting again.
 
-Bring your own Anthropic (Claude) or OpenAI key and the editor gets four extra buttons:
+* **Look only:** reads your site and answers questions.
+* **Write drafts:** also writes and edits drafts. It cannot publish, delete or change anything your visitors see.
+* **Full help:** does everything you allow, including publishing.
 
-*   **Fill with AI.** Describe your business in a sentence or two and choose a tone. One request writes text for every section.
-*   **Rewrite with AI.** Ask for a new version of any heading or paragraph: shorter, friendlier or more professional.
-*   **Redesign with AI.** Say what you want in plain words, for example "dark and luxurious with gold, and add pricing to the home page". The AI picks from the same safe options you have: colours, light or dark, fonts, corners, spacing, and which sections to show, hide, move or add. You see the list of changes first, and one click undoes the redesign. It can then write text for any sections it added.
-*   **Suggest colours.** Get a brand colour that suits your business, turned into a full palette that passes the contrast check.
+An app can never do more than the WordPress user who connected it. Every action also has its own on and off switch, and **Pause all** stops every app at once.
 
-The details that matter:
+= What an AI app can help with =
 
-*   **Review before save.** Suggestions are shown next to your current text. Only what you accept goes into your draft, and your draft still needs Apply before anything goes live.
-*   **The AI never writes page code.** It only returns text for named fields, and design choices from a fixed list. The plugin checks the length, removes anything unsafe and puts the text into the starter site's blocks itself.
-*   **Your facts stay yours.** Phone, email, address, opening hours and image descriptions are never filled in by AI.
-*   **A daily spend cap** ($1.00 unless you change it) stops AI requests for the day once it is reached. You pay your provider directly. My Site Hand does not charge for AI or resell it.
+There are 40 actions on a normal site and 52 with WooCommerce:
 
-The same key also powers AI Bulk Fix for alt text and meta descriptions in the health scan.
+* Build a website from a starter site and send you a preview link
+* Write, edit and publish posts and pages
+* Update meta descriptions and focus keywords in Yoast SEO and Rank Math
+* Add alt text and find large or unused images
+* Manage products, orders and coupons in WooCommerce
+* Read error logs, plugin updates, scheduled tasks and database size
+* List users and change roles
 
-= MCP server: build and manage your site from Claude, Cursor or VS Code =
+= Build a website by hand, without AI =
 
-My Site Hand is also an **MCP server**. MCP (Model Context Protocol) is the open standard that lets AI assistants such as Claude Desktop, Cursor and VS Code use tools. Connect one, and it can work on your site in plain language:
+Choose the starter site closest to your business:
 
-*   Browse the starter sites, fill in every field, stage a draft and send you the preview link.
-*   Apply a starter site, or undo one, when you tell it to. These abilities say clearly that they change the live site, and they refuse to run without an explicit confirmation.
-*   Draft, edit and publish posts and pages.
-*   Review and update Yoast SEO or Rank Math metadata.
-*   Manage the media library, users and roles.
-*   Read error logs, cron status and site health details.
-*   List orders, low-stock products and coupons in WooCommerce.
+* Business and Agency
+* Home Services
+* Fitness and Gym
+* Salon and Spa
+* Real Estate
+* Law Firm
+* Coach and Consultant
+* Clinic
+* Restaurant
+* Portfolio
 
-Your AI assistant brings its own AI, so no AI key is needed in the plugin. That is 40 abilities on a standard site, or 52 with WooCommerce. Every ability is an individual switch, and every call is written to a searchable audit log.
+Each one has five pages with real example text, its own pictures, six colour sets and five font pairs. Type your business name, phone and address once and they appear on every page. Change any text, button or picture. Pick your brand colour, switch to dark, and move, hide or add sections.
 
-Connecting an assistant needs Node.js on your own computer and HTTPS on your site. The Site Builder, the health scan and Quick Fix need neither.
+Your live website stays the same while you work. Look at the new site on desktop, tablet and phone sizes, then press **Apply to my site**. Open it again later with **Edit website** to change anything.
 
-= Keep your site healthy =
+The pages are made of normal WordPress blocks. If you remove My Site Hand, your website keeps working and you can still edit it in WordPress.
 
-Your first health scan starts by itself when you activate the plugin. About 30 seconds later you have a score out of 100 and a plain-language list of real problems, from twelve checks:
+The builder needs a block theme such as Twenty Twenty-Five. If you use a classic theme, the plugin offers to install one for you and asks first. The checkup and AI apps work with any theme.
 
-*   Broken links, missing alt text, missing meta descriptions (works with Yoast SEO and Rank Math), oversized and unused files.
-*   Plugin and core health, images missing dimensions or lazy loading, exposed WordPress files, XML-RPC, thin content and accessibility basics.
+= Check your site for problems =
 
-Fix problems right in the report with **Quick Fix**: write alt text, replace a dead link, or move an unused file to the trash. Send the report to a client as a PDF, a CSV or a share link with an expiry date. The site can scan itself weekly or monthly and email you only when something changed.
+Press **Start the checkup**. After about 30 seconds you get a score out of 100 and a list that starts with what to fix first. The twelve checks include:
 
-= Privacy and security =
+* Broken links, missing alt text and missing meta descriptions
+* Large images, unused files and images that load too early
+* WordPress and plugin updates, exposed files and XML-RPC
+* Pages with very little text and basic accessibility
 
-*   **Preview is admin-only.** A preview link only works for the administrator who made it, while logged in, and expires after 24 hours. Anyone else who opens it sees your normal site. Preview pages are marked noindex and are never cached.
-*   **Undo is safe.** Undo moves created pages, menus and images to the trash. Nothing is permanently deleted.
-*   Every Site Builder action (stage, discard, apply, undo and each AI request) is recorded in the audit log.
-*   Access tokens are stored as SHA-256 hashes, shown once, scoped to the abilities you choose, and can be restricted to specific IP addresses.
-*   Your AI key stays in your own database, is only sent to the provider you chose, is never shown again or written to logs, and is deleted when you delete the plugin.
-*   Shared reports show scores and counts only, never file names, addresses, server paths or version numbers.
-*   No analytics, no tracking, and no account.
+You can write alt text, replace a broken link or remove an unused file right there. Send a client the report as a PDF, a spreadsheet or a link that expires. Weekly or monthly checks can email you when something changes.
 
-= Translations =
+= Use your own AI key (optional) =
 
-Includes a Bengali (bn_BD) translation, and every string is ready for translation on translate.wordpress.org.
+You do not need a key to connect Claude or ChatGPT. If you want AI buttons inside WordPress, add your own Anthropic or OpenAI key. The website editor can then write your text, suggest colours or redesign a site from one sentence, and the checkup can write missing alt text and meta descriptions. You review every suggestion before it is saved. A daily limit of $1.00, which you can change, stops new requests once it is reached.
+
+= Privacy =
+
+My Site Hand has no tracking and no analytics. AI apps talk to your website directly, with no server of ours in between. They never see your password. Sign-in tokens and access keys are stored only as hashes.
 
 == Installation ==
 
-1.  In your dashboard, go to **Plugins → Add New**, search for **My Site Hand**, then click **Install Now** and **Activate**.
-2.  You land on the **Site Builder** with all ten starter sites. A welcome panel at the top offers **Build a site** or **Check my site**, which starts your first health scan.
-3.  To build a site, open **My Site Hand → Site Builder**, pick a starter site and press **Use this site**.
-
-= Optional: AI help =
-
-1.  Get an API key from Anthropic (console.anthropic.com) or OpenAI (platform.openai.com).
-2.  Go to **My Site Hand → Settings → AI Assistance**, choose your provider and paste the key.
-3.  Click **Test connection**. It is free.
-4.  In the Site Builder editor, use **Redesign with AI**, **Fill with AI**, **Rewrite with AI** or **Suggest colours with AI**. On the Site Health page, use **Fix all with AI**.
-
-= Optional: connect Claude Desktop, Cursor or VS Code =
-
-1.  Go to **My Site Hand → API Tokens** and create a token.
-2.  Open **My Site Hand → How to use** and follow the two copy-and-paste steps for your app.
-3.  Restart your AI app and ask it to build your site from a starter site, or to check your site's health.
+1. In WordPress, go to **Plugins > Add New** and search for **My Site Hand**.
+2. Press **Install Now**, then **Activate**.
+3. Choose what you want a hand with: build a website, improve the one you have, or connect an AI app.
 
 == Frequently Asked Questions ==
 
-= Does it work with my theme? =
-The Site Builder needs a block theme, such as Twenty Twenty-Five or Twenty Twenty-Four, because starter sites save their header, footer and styles through the Site Editor. If your theme is a classic theme, the Site Builder shows a notice and offers to install and activate Twenty Twenty-Five from WordPress.org. It only does this after you confirm, and you can switch back under Appearance → Themes. The health scan, Quick Fix and MCP work with any theme.
-
-= Do I need an AI key? =
-No. Choosing, editing every field, colours, fonts, preview, apply and undo all work without one. A key only adds the optional Fill, Rewrite and Suggest colours buttons, and AI Bulk Fix in the health scan.
-
-= What does Undo restore? =
-Your previous front page setting, site title and tagline, your previous header, footer and global styles, and the page template. The pages, menu and images the starter site created are moved to the trash, where you can still restore them. Edits you made to those pages after applying go to the trash with them. The last five applies are kept in **Site history**, and undoing an older one first undoes any newer ones.
-
-= What happens if I remove the plugin? =
-Your site keeps working exactly as it is. Applied pages, the menu, images, and your header, footer and styles are ordinary WordPress content, and you can keep editing them in the Site Editor. Deleting the plugin removes only its own data: drafts, snapshots and settings.
-
-= What does the AI receive? =
-For **Fill with AI**: the business type, name, description and tone you type, plus the list of fields to fill with their labels, length limits, hints and example text. For **Rewrite with AI**: the field's current text, its label and your business name. For **Suggest colours**: the business type, description and tone. Nothing else from your site is sent, and nothing is sent unless you press one of these buttons. See External Services below.
-
-= Will anything change on my live site while I edit? =
-No. Editing saves a private draft that only you can see. Your site changes only when you press **Apply to my site** and confirm a list of exactly what will change.
-
-= Can I change my site after applying it? =
-
-Yes, as often as you like. Press **Customize my site** in the Site Builder and the live site opens again with everything you set: text, images, colours, fonts, design and sections. Make your changes, preview them, then press **Update my site**. The pages from the previous version go to the trash and the new pages keep the same web addresses, so links keep working. Undo in Site history puts the previous version back. If you edited those pages in the WordPress editor after applying, the Site Builder lists them before you update, so you can copy anything you want to keep.
-
-= What if a page with the same name already exists? =
-Your existing page is kept. The new page gets a number added to its web address, for example /about-2/. The confirmation dialog tells you before you apply.
-
 = Is it free? =
-Yes. The Site Builder, all ten starter sites, the health scan, Quick Fix, exports, share links, scheduled reports and the MCP server are free, with no account and no upsell. The only thing that can cost money is the optional AI help, and only if you add your own key. Your AI provider bills you directly.
 
-= How do I find broken links on my WordPress site? =
-Run the health scan. It checks the links in your 50 most recent posts and pages, lists each broken one with the post it is in, and lets you replace it with a working address right in the report.
+Yes. The builder, all ten starter sites, the checkup, the reports and the AI app connection are free, with no account. Your AI app or AI provider may charge you for its own service.
 
-= Will AI change my site without asking? =
-Never. In the Site Builder, suggestions are shown first and only what you accept goes into your draft. In the health scan, only the alt text and descriptions you approve are saved.
+= What is an MCP server? =
 
-= Where is my AI API key stored? =
-In your own WordPress database. It is only sent to the provider you chose, is never shown again after you save it, is never written to logs or error messages, and is deleted when you delete the plugin.
+MCP is a standard way for AI apps to use other tools. My Site Hand adds an MCP server to your WordPress site, so Claude, ChatGPT and other apps can work on it with your permission.
 
-= Will the scan slow down my site? =
-No. It only runs when you start it, or on the schedule you choose, and it works in small batches so no single request runs long enough to time out.
+= Can AI break my live website? =
 
-= Does this send my data to third-party servers? =
-Not unless you choose to. Starter sites are bundled inside the plugin, so browsing, editing, previewing and applying them makes no outside requests. The optional AI help and the optional Twenty Twenty-Five install are the exceptions, and both only run when you press the button. See External Services below.
+Choose **Write drafts** and it cannot change anything your visitors see. With **Full help** it can publish, edit and delete, so use that level only for an app you trust. Putting a new website live always needs a clear confirmation.
 
-= What AI apps can connect over MCP? =
-Any app that supports the Model Context Protocol, including Claude Desktop, Cursor, VS Code with an MCP extension, and Windsurf.
+= What can I undo? =
 
-= Do I need Node.js? =
-Only to connect an AI assistant over MCP, because the small bridge it uses (mcp-remote) runs on your own computer. Nothing else in the plugin needs it.
+You can undo a website you put live from the builder. Undo brings back your previous front page, header, footer and styles, and moves the new pages to the trash. The last five are kept. Undo does not cover single posts or products edited by an AI app. For posts and pages, use WordPress revisions.
+
+= Do I need Node.js or a terminal? =
+
+No. You only need Node.js if you use Claude Desktop with an access key instead of signing in.
+
+= Why can't Claude or ChatGPT reach my website? =
+
+Your site must be public, use HTTPS and have permalinks set to anything except Plain. A security plugin or firewall can also block the connection. Go to **Help > Fix a connection** and run the tests to see what is wrong.
+
+= Does it work with Elementor or another page builder? =
+
+The checkup and AI apps work next to any theme or page builder. The website builder makes pages with WordPress blocks and needs a block theme.
+
+= Will it replace my existing pages? =
+
+No, your existing pages are kept. If a new page has the same address as an old one, the new address gets a number. Before you apply, you see a list of what will change.
+
+= Will the checkup slow down my site? =
+
+It runs only when you start it or on the schedule you choose, and it works in small steps.
+
+= Where did API Tokens, Abilities and Audit Log go? =
+
+API Tokens is now **AI apps**. Abilities is under AI apps, **Choose exact actions**. Audit Log is now **History**. Your old keys and bookmarks still work.
 
 == Screenshots ==
 
-1. Ten starter sites for real businesses, each with five pages of real example text. Pick the closest one and make it yours.
-2. Choose a starter site from the gallery. Nothing changes on your site until you say yes.
-3. Edit every heading, paragraph, button and image by hand. Type your business name once and it fills every page.
-4. One starter site, any look: colours, fonts, light or dark, corner style and spacing. Every colour passes WCAG AA.
-5. Move, hide or add sections on any page. Added sections match your site's colours, fonts and corners.
-6. Redesign with AI: describe the look you want, review every change, and undo it in one click.
-7. AI writes your text from a short description. You approve every suggestion before it is used.
-8. Preview the whole site on your own WordPress install, at desktop, tablet and phone sizes. Only you can see it.
-9. Before anything goes live, you see exactly what will change. A snapshot is taken first.
-10. Customize my site opens your live site again with all your edits. Update keeps the same web addresses.
-11. Site history keeps your last five builds. Undo moves created content to the trash, never deletes it.
-12. One click and no setup: a health score out of 100 and a plain list of what is wrong on your site.
-13. The dashboard shows your health score and your AI tools side by side.
-14. Optional MCP server: build your site from Claude, Cursor or VS Code. Apply always needs your confirmation.
-15. Every ability is its own switch, and every token is limited to exactly what you allow.
-16. Every build, AI request and MCP call is recorded in the audit log, and can be exported to CSV.
+1. Home shows your website, what to do next, the latest changes and your AI apps.
+2. Choose what you want a hand with: build, improve or connect an AI app.
+3. Your live website and ten starter sites.
+4. Edit the text, buttons and pictures by hand.
+5. Preview the new site on desktop, tablet and phone sizes before it goes live.
+6. The checkup gives a score and shows what to fix first.
+7. Choose what each AI app may do, and disconnect it any time.
+8. History lists what you and your AI apps changed.
+9. Turn single actions on or off for all AI apps.
 
 == Changelog ==
 
+= 1.5.0 - 26 December 2026 =
+* **New: Connect AI apps by signing in.** Paste one address into Claude, ChatGPT, Cursor or VS Code, log in and press Allow. No Node.js, no terminal, no key to copy. Existing access keys keep working.
+* **New: Three access levels.** Look only, Write drafts or Full help. Change an app's level at any time without reconnecting it.
+* **New: A simpler admin.** Home, Website, Checkup, AI apps and History replace ten menu items, on desktop and phone.
+* **New: History.** See what you and your AI apps changed, in plain words. The full request log is still there.
+* **Improved:** Checkup (was Site Health) shows what to fix first, with a Save button beside each fix.
+* **Improved:** Connection tests now contact your site for real and tell you what is wrong.
+* **Improved:** Admin fonts load from the plugin, not from Google Fonts.
+* **Changed:** API Tokens is now AI apps, Audit Log is now History, and Abilities is under AI apps, Choose exact actions. Old addresses still work.
+* **Fixed:** "Pause all" (was the MCP server switch) now really stops connected apps.
+* **Fixed:** Products and custom post types deleted by an AI app now go to the trash. Before, they were deleted permanently.
+* **Fixed:** Activity log export works again and is safe to open in a spreadsheet. Log times and date filters follow your site's timezone.
+* **Fixed:** Access keys with an apostrophe in the name can be revoked, and keys with no permissions are no longer shown as having full access.
+* **Fixed:** "Delete all data" on uninstall now removes everything the plugin stored.
+
 = 1.4.1 - 24 December 2026 =
-*   **Security:** A token can no longer do more than its WordPress user is allowed to do. Post, page, product, media and user abilities now check the user's permission for each item they change.
-*   **Security:** Bulk post updates now require permission to edit every post in the list.
-*   **Security:** Abilities you switch off can no longer be called. Update abilities can no longer move posts, products or orders to the trash; use the delete abilities for that.
-*   **Security:** Publishing, scheduling, making private and changing the author now need the matching WordPress permissions, for posts, pages and custom post types.
-*   **Security:** Drafts, private posts, password-protected content, revisions and post meta are only returned to users allowed to see them, including in post lists, SEO audits, link checks, media lists and product lists.
-*   **Security:** Post and product meta can only be written by users allowed to edit it. Protected meta keys are refused and listed in the response.
-*   **Security:** Product updates and deletes now check permission for that product, and publishing a product needs permission to publish.
-*   **Security:** Changing a user's role now needs permission to manage roles and cannot give a role above your own. User details no longer include protected user meta.
+* **Security:** AI apps can no longer do more than the WordPress user they belong to. Permissions are checked for every item they read or change.
+* **Security:** Actions you switch off can no longer be called.
 
-= 1.4.0 - 5 November 2026 =
-*   **New: Site Builder.** Build a complete site from a starter site: choose, customize, preview on your own site, then apply. Everything can be undone.
-*   **New: ten starter sites.** Business and Agency, Home Services, Fitness and Gym, Salon and Spa, Real Estate, Law Firm, Coach and Consultant, Clinic, Restaurant and Portfolio. Each has five pages, six palettes and five font pairs, built only from core blocks.
-*   **New: manual editor.** Business basics fill every page at once. Edit text, rich text, links and images from your media library, with a reset button on every field and section. Changes save automatically to a private draft.
-*   **New: custom brand palette.** Pick one colour and get a full palette that is adjusted until all text passes WCAG AA. Or pick all seven colours yourself.
-*   **New: design controls.** Light or dark, four corner styles and three spacing sizes, applied to the whole site.
-*   **New: page layout controls.** Move, hide and add sections on any page, from a library of ten section types that work with every starter site.
-*   **New: live preview** at desktop, tablet and phone sizes, visible only to you, with no changes to your site.
-*   **New: Apply and Undo.** Apply shows exactly what will change and takes a snapshot first. Site history keeps the last five builds.
-*   **New: Customize my site.** The Site Builder shows which starter site is live, and opens it again with all your edits. Update my site replaces its pages at the same web addresses, with Undo. MCP clients can do the same with `from_live`.
-*   **New: optional AI help in the editor.** Fill every section, rewrite one field, suggest colours, or redesign the look and layout from a short description, with your own Claude or OpenAI key. Suggestions always come back for review first.
-*   **New: 7 MCP abilities** to list, stage, update, apply and undo starter sites from Claude, Cursor or VS Code, with no AI key needed in the plugin.
-*   **New:** After activation you land on the Site Builder gallery instead of Site Health. Site Builder is the first item in the menu, the dashboard opens with "Build your site" and your health score, and a welcome panel offers "Build a site" or "Check my site".
-*   **New:** WP-CLI command `wp my-site-hand validate-starter-sites`.
-*   **Changed:** Requires WordPress 6.6 or later.
-*   The health scan, Quick Fix, reports, AI Bulk Fix and all existing MCP abilities work exactly as before.
-
-= 1.3.0 - 11 October 2026 =
-*   **New: AI Bulk Fix.** Generate alt text and meta descriptions for every flagged item at once, review each proposal, edit anything you want to change, then apply only what you approved.
-*   **New:** Bring your own Anthropic or OpenAI key, with a daily spend cap and a usage readout.
-*   **Fixed:** In Orphan Media, the "Move this file to the trash?" confirmation showed beside the Move to trash button before it was clicked. It now appears only after you click.
-*   Everything else is unchanged. The scan, Quick Fix, exports, shared reports and MCP all work exactly as before, with no API key required.
-
-= 1.2.0 - 6 September 2026 =
-*   **New: six more checks:** image dimensions, lazy loading, exposed WordPress files, XML-RPC, thin content, and accessibility basics. Twelve checks in total.
-*   **New: PDF and CSV export.** Send a client the report without giving them a login.
-*   **New: shareable report links** with an expiry you choose. Public reports show scores and counts only, never paths, IDs, versions or plugin names.
-*   **New:** Bengali translation, and the plugin is now fully ready for community translation.
-*   **Improved:** Score weighting was retuned for twelve checks, so an ordinary site still lands in a usable range rather than being marked critical for having twice as much measured.
-
-= 1.1.0 - 26 August 2026 =
-*   **New: Site Health Scan.** One click, no setup. Find broken links, missing alt text, missing meta descriptions, oversized media, orphaned files, and plugin or core health problems.
-*   **New: Quick Fix.** Repair issues inline from the report. No AI or API key required.
-*   **New:** Score history and trend so you can watch your site improve.
-*   **New:** Optional weekly email report. It stays quiet when there is nothing new to say.
-*   **New:** Plugin checks now appear in WordPress's own Tools → Site Health.
-*   **Improved:** Activation now takes you straight to a scan of your site instead of setup instructions. The MCP connection steps are still there, collapsed on the Dashboard as an optional upgrade.
-*   **New:** Redesigned admin interface. The left sidebar is replaced by a brand row and a tab bar, and every page now has a numbered index so you can jump straight to the section you came for.
-*   **Improved:** A single accent colour, flat surfaces, and a monospaced type scale make status, counts, and destructive actions easier to read at a glance.
-*   **Improved:** The dashboard now surfaces what needs your attention: missing HTTPS, tokens expiring within 30 days, or a stopped endpoint.
-*   **Fixed:** The "Trust proxy headers" and "Allow token in URL query string" settings did not save. Both now work.
-*   **Fixed:** The settings page could submit itself and blank stored options if you pressed Enter in a text field. Settings save individually as you change them, so the form has been removed.
-
-= 1.0.2 - 24 August 2026 =
-*   **Security:** Tokens created without an explicit ability selection no longer default to full access. Existing tokens are migrated automatically and continue to work unchanged.
-*   **Security:** API tokens are no longer accepted via URL query string by default. Use the Authorization header instead. An opt-in setting remains available for clients that cannot send headers.
-*   **New:** Optional per-token IP allowlist with CIDR range support.
-*   **New:** Trusted proxy setting for sites behind Cloudflare or a reverse proxy.
-*   **Improved:** Token creation now clearly distinguishes full access from limited access.
-*   **Fixed:** Database schema version was not being stored after an upgrade, causing unnecessary schema checks on every page load.
-
-= 1.0.1 - 9 June 2026 =
-*   Added a "Suggest a Feature" page so users can submit feature requests directly to the developer's email.
-*   Improved email deliverability with dynamic "From" headers and real-time failure log captures.
-*   Styled and aligned the admin menu icon in the sidebar with a white background and centered flex alignment.
-*   Added automatic redirection to the dashboard immediately upon plugin activation for faster onboarding.
-*   Added a "How to Use" shortcut link directly on the Plugins page.
-
-= 1.0.0 =
-*   Official Initial Release.
-*   Automated zero-config setup for Claude Desktop.
-*   Support for Content, SEO (Yoast, RankMath), WooCommerce, and Diagnostics.
-*   Secure token management and real-time audit logs.
+Older versions are listed in the [full changelog](https://github.com/taninrahman21/my-site-hand/blob/main/changelog.txt).
 
 == Upgrade Notice ==
 
+= 1.5.0 =
+Connect AI apps by signing in, three access levels and a simpler admin. If you had switched the MCP server off, connected apps now really stop. Your keys, settings and website are kept.
+
 = 1.4.1 =
-Security release. MCP tokens are now strictly limited to what their WordPress user may do. Please update as soon as possible. Your tokens, settings and sites are unchanged.
-
-= 1.4.0 =
-Adds the Site Builder: build a full site from a starter site, preview it on your own site and undo it any time. Requires WordPress 6.6. Your health scans, tokens and MCP connections are unchanged.
-
-= 1.3.0 =
-Adds optional AI bulk fixing for alt text and meta descriptions. Everything from 1.2.0 works exactly as before with no API key. Your existing scans, tokens and MCP connection are untouched.
-
-= 1.2.0 =
-Six new checks including security and accessibility, plus PDF, CSV and shareable report links. Existing scans, tokens and MCP connections are unchanged.
-
-= 1.1.0 =
-Adds a one-click Site Health scan with inline Quick Fix, with no setup and no API key. Your existing MCP connection, tokens and audit history are unchanged. If screens look unstyled after updating, refresh once.
-
-= 1.0.2 =
-Security update. Token permissions are now enforced strictly. Your existing tokens are migrated automatically and will keep working. Please review your tokens after updating to narrow their scope.
+Security release. Please update as soon as possible.
 
 == External Services ==
 
-= Starter sites =
-Starter sites are bundled inside the plugin as data files and images. Browsing, editing, previewing and applying them makes no requests to any outside server. Applying copies the bundled images into your own media library.
+My Site Hand has no analytics and contacts the services below only in the cases described. If you send a message from **Suggest an idea**, it goes to the developer by email, with your site address and the email address you enter.
 
-= Twenty Twenty-Five theme install (optional) =
-Only if your active theme is a classic theme and you press **Install and activate Twenty Twenty-Five** on the Site Builder page and then confirm. The plugin then uses WordPress's own theme installer, which asks the WordPress.org themes API (https://api.wordpress.org/themes/info/) for the theme and downloads it from https://downloads.wordpress.org. This is the same request WordPress makes when you install a theme from Appearance → Themes. No site content is sent. WordPress.org privacy policy: https://wordpress.org/about/privacy/
+= Anthropic API (optional) =
 
-= Link Checker (SEO Module) =
-When the check-broken-links ability is called via the MCP API, this plugin sends HTTP HEAD requests to URLs found in your post content to verify they are reachable. No personal user data is transmitted. Only a standard HTTP request is made to each URL being checked. This is triggered only when explicitly called by an authorized API token holder.
+Used only if you save an Anthropic key and press an AI button. Requests go to https://api.anthropic.com with your key.
 
-= Link Checker (Site Health scan) =
-The Broken Links check in the Site Health scan sends HTTP HEAD requests (and, where a server refuses HEAD, a single ranged GET) to the links found in your 50 most recent published posts and pages, to see whether they still resolve. The request identifies this plugin and your site URL in its user agent. No personal user data is transmitted. Results are cached for 12 hours. This runs when you start a scan from the admin, and during the scheduled scan if you leave that enabled. On sites with more than 500 published posts the link check is skipped on the schedule. Turning scheduled reports off in **My Site Hand → Settings** stops the scheduled scan entirely.
+* **Fill, rewrite and suggest colours:** the business details and tone you type, the text and labels of the fields being written, and their example text.
+* **Redesign:** your request, the starter site's name and design settings, and its page and section names.
+* **Alt text:** the image's file name, title, caption and description, and the title of the page that uses it.
+* **Meta descriptions:** the title, excerpt and up to 1,500 characters of the page's text.
 
-= Requests this plugin makes to your own site =
-The Exposed WordPress Files and XML-RPC checks ask your own site, over HTTP, whether /readme.html, /license.txt, /wp-config-sample.php, /wp-content/debug.log and /xmlrpc.php answer to an anonymous visitor. These are loopback requests to your own domain, not to any third party, and no data is sent in them. Results are cached for 12 hours. If your host blocks loopback requests, both checks report that they could not run rather than reporting your files as safe.
+Testing the key sends no site content. [Terms](https://www.anthropic.com/legal/commercial-terms), [privacy policy](https://www.anthropic.com/legal/privacy).
 
-= AI help: Anthropic API (optional) =
-Only if you add an Anthropic API key in **My Site Hand → Settings → AI Assistance** and choose Anthropic as the provider. Requests go to https://api.anthropic.com/v1/messages and carry your API key in the request header. Nothing is sent until you press an AI button, and nothing at all if no key is stored.
+= OpenAI API (optional) =
 
-*   **Site Builder, Fill with AI:** the business type, name, description and tone you type, and the list of fields to fill with their labels, length limits, hints and example text from the starter site.
-*   **Site Builder, Rewrite with AI:** the field's current text, its label and section, and your business name.
-*   **Site Builder, Suggest colours:** the business type, description and tone you type.
-*   **Site Builder, Redesign with AI:** the request you type, the starter site's name, its current design settings and primary colour, the names of its pages and sections, and the lists of section types and font pairs to choose from.
-*   **AI Bulk Fix:** for images, the file name, title, caption, description and the title of the page using the image; for posts and pages, the title, excerpt and up to 1,500 characters of text.
+Used only if you save an OpenAI key and press an AI button. The same data goes to https://api.openai.com. [Terms](https://openai.com/policies/terms-of-use), [privacy policy](https://openai.com/policies/privacy-policy).
 
-Pressing **Test connection** sends a request to https://api.anthropic.com/v1/models, which carries no site content. Anthropic's terms: https://www.anthropic.com/legal/commercial-terms. Privacy policy: https://www.anthropic.com/legal/privacy
+= The AI app you connect (optional) =
 
-= AI help: OpenAI API (optional) =
-Only if you add an OpenAI API key in **My Site Hand → Settings → AI Assistance** and choose OpenAI as the provider. The same data described above for Anthropic is sent to https://api.openai.com/v1/chat/completions, and **Test connection** sends a request to https://api.openai.com/v1/models. Nothing is sent until you press an AI button, and nothing at all if no key is stored. OpenAI's terms: https://openai.com/policies/terms-of-use. Privacy policy: https://openai.com/policies/privacy-policy
+When you sign in an app, your site may read the app's public identity page, for example on claude.ai, chatgpt.com or vscode.dev, to check its name and return address. The request contains only the standard WordPress user agent, which includes your site address. After you connect an app, it receives the site content it asks for, within the level you chose. Anthropic [terms](https://www.anthropic.com/legal/consumer-terms) and [privacy](https://www.anthropic.com/legal/privacy), OpenAI [terms](https://openai.com/policies/terms-of-use) and [privacy](https://openai.com/policies/privacy-policy), Microsoft [privacy](https://privacy.microsoft.com/privacystatement).
 
-= Shared report links =
-Creating a share link stores a redacted snapshot of your scan in your own database and serves it from your own site at a tokenized URL. Nothing is uploaded anywhere. The page is sent with X-Robots-Tag: noindex, nofollow, every link expires, and you can revoke one at any time.
+= Links in your content =
 
-No data is sent to any third-party analytics or tracking service by this plugin.
+The broken link check requests the links in your posts and pages to see if they still work. It runs when you start a checkup, on your schedule, or when an AI app asks for it. The checkup's requests include your site address in the user agent.
+
+= WordPress.org (optional) =
+
+If you agree to install Twenty Twenty-Five, WordPress downloads it from api.wordpress.org and downloads.wordpress.org. [Privacy policy](https://wordpress.org/about/privacy/).
+
+The checkup also sends requests to your own website to look for exposed files. Claude, ChatGPT and other names and logos belong to their owners. My Site Hand is not made or endorsed by those companies.

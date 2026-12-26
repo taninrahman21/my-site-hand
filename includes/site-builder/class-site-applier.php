@@ -571,7 +571,6 @@ class Site_Applier {
 				'post_status'      => [ 'publish', 'draft', 'auto-draft' ],
 				'name'             => $slug,
 				'posts_per_page'   => 1,
-				'suppress_filters' => true,
 				// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- One lookup, by the same taxonomy core uses for this.
 				'tax_query'        => [
 					[
@@ -932,6 +931,7 @@ class Site_Applier {
 			'starter'    => (string) $snapshot['starter']['name'],
 			'theme'      => (string) $snapshot['theme'],
 			'created_at' => gmdate( 'c', (int) $snapshot['created_at'] ),
+			'user_id'    => (int) ( $snapshot['user_id'] ?? 0 ),
 			'date'       => wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), (int) $snapshot['created_at'] ),
 			'undone_at'  => isset( $snapshot['undone_at'] ) ? gmdate( 'c', (int) $snapshot['undone_at'] ) : null,
 			'pages'      => count( (array) $snapshot['created']['pages'] ),

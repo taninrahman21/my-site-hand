@@ -1,6 +1,6 @@
 <?php
 /**
- * Site Health page template.
+ * Checkup page template.
  *
  * Inspects the USER'S SITE for problems. This is not the AI Audit Log, which
  * records what an AI assistant did and lives in audit-log.php.
@@ -9,6 +9,9 @@
  */
 
 defined('ABSPATH') || exit;
+
+use MySiteHand\Admin\UI;
+use MySiteHand\Plain_Words;
 
 $my_site_hand_scanner = \MySiteHand\Plugin::get_instance()->get_site_health_scanner();
 $my_site_hand_report = $my_site_hand_scanner->get_latest_report();
@@ -20,6 +23,29 @@ $my_site_hand_score = $my_site_hand_has_report ? (int) $my_site_hand_report['sco
 $my_site_hand_band = $my_site_hand_has_report
 	? $my_site_hand_scanner->get_score_band($my_site_hand_score)
 	: ['band' => 'good', 'label' => ''];
+
+// Sort the checks into "fix first", "then improve" and everything else.
+// health-scan.js sorts them again after a scan, by the same rule.
+$my_site_hand_groups = ['first' => [], 'next' => [], 'rest' => []];
+$my_site_hand_small  = 0;
+foreach ($my_site_hand_checks as $my_site_hand_id => $my_site_hand_check) {
+	$my_site_hand_entry = $my_site_hand_report['checks'][$my_site_hand_id] ?? null;
+	$my_site_hand_count = (int) ($my_site_hand_entry['issue_count'] ?? 0);
+	$my_site_hand_group = Plain_Words::group((string) ($my_site_hand_entry['status'] ?? 'pending'), $my_site_hand_check->get_severity(), $my_site_hand_count);
+
+	$my_site_hand_groups[$my_site_hand_group][$my_site_hand_id] = $my_site_hand_check;
+	if ('rest' === $my_site_hand_group && $my_site_hand_count > 0) {
+		$my_site_hand_small++;
+	}
+}
+// In the last group, small findings come before what is already fine.
+uksort($my_site_hand_groups['rest'], static fn($a, $b) =>
+	(($my_site_hand_report['checks'][$b]['issue_count'] ?? 0) > 0) <=> (($my_site_hand_report['checks'][$a]['issue_count'] ?? 0) > 0));
+
+$my_site_hand_group_heads = [
+	'first' => [__('Fix first', 'my-site-hand'), __('This stops visitors or puts your website at risk.', 'my-site-hand')],
+	'next'  => [__('Then improve these', 'my-site-hand'), __('Each one makes your website easier to use or find.', 'my-site-hand')],
+];
 
 // Export links are followed, not fetched, so both nonces travel in the query
 // string. Two, because they do two different jobs: _wpnonce is what keeps REST
@@ -102,32 +128,25 @@ endif;
 
 	<div class="msh-main-content">
 		<div class="msh-container">
-			<?php require MYSITEHAND_PATH . 'templates/partials/welcome.php'; ?>
-
 			<div class="msh-health" id="msh-health" data-has-report="<?php echo $my_site_hand_has_report ? '1' : '0'; ?>"
 				data-autostart="<?php echo $my_site_hand_autostart ? '1' : '0'; ?>">
 
 				<!-- Empty state: no scan has ever run -->
 				<div class="msh-health-empty" id="msh-health-empty" <?php echo $my_site_hand_has_report ? 'hidden' : ''; ?>>
 					<div class="msh-health-empty-inner">
-						<svg class="msh-health-empty-icon" width="34" height="34" viewBox="0 0 24 24" fill="none"
-							stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true">
-							<circle cx="11" cy="11" r="7"></circle>
-							<line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-						</svg>
-						<h2 class="msh-health-empty-title"><?php esc_html_e('Scan your site', 'my-site-hand'); ?></h2>
-						<p class="msh-health-empty-body">
-							<?php esc_html_e('Find broken links, missing SEO data, and health issues in about 30 seconds.', 'my-site-hand'); ?>
+						<span class="msh-tile"><?php UI::icon('checkup', 24); ?></span>
+						<h1 class="msh-h1"><?php esc_html_e('Let us look over your website', 'my-site-hand'); ?></h1>
+						<p class="msh-lead">
+							<?php esc_html_e('We look for broken links, images nobody described and pages that are hard to find on Google. It takes about 30 seconds and changes nothing.', 'my-site-hand'); ?>
 						</p>
 						<button type="button" class="msh-btn msh-btn--primary msh-health-start" data-msh-health-start>
-							<?php esc_html_e('Scan My Site', 'my-site-hand'); ?>
+							<?php esc_html_e('Start the checkup', 'my-site-hand'); ?>
 						</button>
-						<p class="msh-health-empty-note"><?php esc_html_e('No setup required', 'my-site-hand'); ?></p>
 						<?php if ((bool) get_option('mysitehand_weekly_report_enabled', true)): ?>
 							<p class="msh-health-empty-disclosure"><?php
 							printf(
 								/* translators: %s: link to the settings page */
-								esc_html__('This site will also scan itself on a schedule and email you when your score changes. You can turn that off in %s.', 'my-site-hand'),
+								esc_html__('We also check now and then on our own, and email you when something changes. You can turn that off in %s.', 'my-site-hand'),
 								'<a href="' . esc_url(admin_url('admin.php?page=my-site-hand-settings')) . '">' . esc_html__('Settings', 'my-site-hand') . '</a>'
 							);
 							?></p>
@@ -138,34 +157,26 @@ endif;
 				<!-- Score card: shown once a report exists -->
 				<div class="msh-health-summary" id="msh-health-summary" <?php echo $my_site_hand_has_report ? '' : 'hidden'; ?>>
 					<div class="msh-health-scorebox msh-health-scorebox--<?php echo esc_attr($my_site_hand_band['band']); ?>"
-						id="msh-health-scorebox">
+						id="msh-health-scorebox" style="--msh-score: <?php echo esc_attr((string) $my_site_hand_score); ?>">
 						<span class="msh-health-scorenum" id="msh-health-scorenum"><?php echo esc_html((string) $my_site_hand_score); ?></span>
-						<span class="msh-health-scoreof"><?php esc_html_e('/ 100', 'my-site-hand'); ?></span>
+						<span class="msh-health-scoreof"><?php esc_html_e('out of 100', 'my-site-hand'); ?></span>
 					</div>
 
 					<div class="msh-health-summary-text">
-						<p class="msh-health-bandlabel" id="msh-health-bandlabel"><?php echo esc_html($my_site_hand_band['label']); ?></p>
-						<p class="msh-health-meta" id="msh-health-meta">
-							<?php
-							if ($my_site_hand_has_report) {
-								printf(
-									/* translators: %s: human readable time difference, e.g. "5 minutes" */
-									esc_html__('Last scanned %s ago', 'my-site-hand'),
-									esc_html(human_time_diff((int) $my_site_hand_report['generated_at'], time()))
-								);
-
-								if (null !== $my_site_hand_report['previous_score']) {
-									$my_site_hand_delta = $my_site_hand_score - (int) $my_site_hand_report['previous_score'];
-									echo ' · ';
-									printf(
-										/* translators: %s: signed score change, e.g. "+6" */
-										esc_html__('%s since your last scan', 'my-site-hand'),
-										esc_html(($my_site_hand_delta >= 0 ? '+' : '') . $my_site_hand_delta)
-									);
-								}
-							}
-							?>
-						</p>
+						<h1 class="msh-h1" id="msh-health-headline"><?php
+						echo esc_html($my_site_hand_has_report
+							? Plain_Words::headline(count($my_site_hand_groups['first']), count($my_site_hand_groups['next']), $my_site_hand_small)
+							: __('Checking your website…', 'my-site-hand'));
+						?></h1>
+						<p class="msh-lead" id="msh-health-meta"><?php
+						if ($my_site_hand_has_report) {
+							printf(
+								/* translators: %s: human readable time difference, e.g. "5 minutes" */
+								esc_html__('Checked %s ago.', 'my-site-hand'),
+								esc_html(human_time_diff((int) $my_site_hand_report['generated_at'], time()))
+							);
+						}
+						?></p>
 
 						<?php
 						$my_site_hand_trend = $my_site_hand_history;
@@ -174,36 +185,29 @@ endif;
 					</div>
 
 					<div class="msh-health-summary-actions">
-						<button type="button" class="msh-btn msh-btn--primary" data-msh-health-start>
-							<?php esc_html_e('Scan Again', 'my-site-hand'); ?>
+						<button type="button" class="msh-btn" data-msh-health-start>
+							<?php esc_html_e('Check again', 'my-site-hand'); ?>
 						</button>
-
-						<a class="msh-btn msh-btn--ghost" id="msh-health-print"
-							href="<?php echo esc_url($my_site_hand_print_url); ?>"
-							target="_blank" rel="noopener noreferrer"
-							title="<?php esc_attr_e('Opens a printable page and your browser\'s print dialog. Choose "Save as PDF" as the destination.', 'my-site-hand'); ?>">
-							<?php esc_html_e('Download PDF', 'my-site-hand'); ?>
-						</a>
-
-						<a class="msh-btn msh-btn--ghost" id="msh-health-csv"
-							href="<?php echo esc_url($my_site_hand_csv_url); ?>">
-							<?php esc_html_e('Export CSV', 'my-site-hand'); ?>
-						</a>
-
-						<button type="button" class="msh-btn msh-btn--ghost" id="msh-health-share-toggle"
+						<button type="button" class="msh-btn" id="msh-health-share-toggle"
 							aria-expanded="false" aria-controls="msh-health-share">
-							<?php esc_html_e('Share', 'my-site-hand'); ?>
+							<?php esc_html_e('Share report', 'my-site-hand'); ?>
 						</button>
 					</div>
-
-					<p class="msh-health-exportnote">
-						<?php esc_html_e('"Download PDF" uses your browser\'s own print-to-PDF — pick "Save as PDF" in the dialog that opens.', 'my-site-hand'); ?>
-					</p>
 				</div>
 
 				<!-- Share: creates a public, read-only link to a redacted copy -->
 				<div class="msh-health-share" id="msh-health-share" hidden>
-					<h2 class="msh-health-share-title"><?php esc_html_e('Share this report', 'my-site-hand'); ?></h2>
+					<h2 class="msh-h2"><?php esc_html_e('Save the report', 'my-site-hand'); ?></h2>
+					<div class="msh-actions">
+						<a class="msh-btn" id="msh-health-print"
+							href="<?php echo esc_url($my_site_hand_print_url); ?>"
+							target="_blank" rel="noopener noreferrer"><?php esc_html_e('Download PDF', 'my-site-hand'); ?></a>
+						<a class="msh-btn" id="msh-health-csv"
+							href="<?php echo esc_url($my_site_hand_csv_url); ?>"><?php esc_html_e('Download as a spreadsheet', 'my-site-hand'); ?></a>
+					</div>
+					<p class="msh-small"><?php esc_html_e('For the PDF, choose "Save as PDF" in the print window that opens.', 'my-site-hand'); ?></p>
+
+					<h2 class="msh-h2 msh-health-share-title"><?php esc_html_e('Send someone a link', 'my-site-hand'); ?></h2>
 
 					<div class="msh-health-share-disclosure">
 						<p class="msh-health-share-lead">
@@ -229,7 +233,7 @@ endif;
 							</div>
 						</div>
 						<p class="msh-health-share-note">
-							<?php esc_html_e('The link shows a copy taken at the moment you create it, so re-scanning your site will not change what you already sent.', 'my-site-hand'); ?>
+							<?php esc_html_e('The link shows a copy taken at the moment you create it, so checking your website again will not change what you already sent.', 'my-site-hand'); ?>
 						</p>
 					</div>
 
@@ -257,7 +261,7 @@ endif;
 					<!-- Shown once, immediately after creation, and never again -->
 					<div class="msh-health-share-fresh" id="msh-health-share-fresh" hidden>
 						<p class="msh-health-share-once">
-							<?php esc_html_e('Copy this link now. For the same reason API tokens are shown once, it is not stored anywhere and cannot be shown again.', 'my-site-hand'); ?>
+							<?php esc_html_e('Copy this link now. It is not stored anywhere and cannot be shown again.', 'my-site-hand'); ?>
 						</p>
 						<div class="msh-health-share-freshrow">
 							<input type="text" id="msh-health-share-url" readonly value="">
@@ -321,34 +325,59 @@ endif;
 
 				<p class="msh-health-error" id="msh-health-error" role="alert" hidden></p>
 
-				<!-- Check rows -->
-				<ul class="msh-health-checks" id="msh-health-checks">
-					<?php foreach ($my_site_hand_checks as $my_site_hand_id => $my_site_hand_check):
+				<!-- Check rows. All of them stay inside this box: the scripts look them up here. -->
+				<div class="msh-health-checks" id="msh-health-checks">
+				<?php foreach ($my_site_hand_groups as $my_site_hand_group => $my_site_hand_group_checks): ?>
+					<?php if ('rest' === $my_site_hand_group): ?>
+						<details class="msh-panel msh-fold" data-group="rest" <?php echo $my_site_hand_groups['first'] || $my_site_hand_groups['next'] ? '' : 'open'; ?>>
+							<summary><?php UI::icon('check', 20); ?><span id="msh-health-resthead"><?php
+							echo $my_site_hand_has_report
+								? esc_html__('Smaller things and what is already fine', 'my-site-hand')
+								: esc_html__('What we look at', 'my-site-hand');
+							?></span><?php UI::icon('chevron', 20); ?></summary>
+							<ul class="msh-rows">
+					<?php else: ?>
+						<section class="msh-panel msh-panel--<?php echo esc_attr($my_site_hand_group); ?>" data-group="<?php echo esc_attr($my_site_hand_group); ?>" <?php echo $my_site_hand_group_checks ? '' : 'hidden'; ?>>
+							<h2 class="msh-h2"><?php echo esc_html($my_site_hand_group_heads[$my_site_hand_group][0]); ?></h2>
+							<p class="msh-small"><?php echo esc_html($my_site_hand_group_heads[$my_site_hand_group][1]); ?></p>
+							<ul class="msh-rows">
+					<?php endif; ?>
+					<?php foreach ($my_site_hand_group_checks as $my_site_hand_id => $my_site_hand_check):
 						$my_site_hand_entry = $my_site_hand_has_report && isset($my_site_hand_report['checks'][$my_site_hand_id])
 							? $my_site_hand_report['checks'][$my_site_hand_id]
 							: null;
 						$my_site_hand_status = $my_site_hand_entry['status'] ?? 'pending';
 						$my_site_hand_count = (int) ($my_site_hand_entry['issue_count'] ?? 0);
+						$my_site_hand_found = 'done' === $my_site_hand_status && $my_site_hand_count > 0;
+						$my_site_hand_name = $my_site_hand_found
+							? Plain_Words::to_do((string) $my_site_hand_id, $my_site_hand_count)
+							: Plain_Words::name((string) $my_site_hand_id);
+						// Show the most urgent one open, unless it is a long list.
+						$my_site_hand_open = 'first' === $my_site_hand_group && $my_site_hand_count <= 5
+							&& array_key_first($my_site_hand_group_checks) === $my_site_hand_id;
 						?>
-						<li class="msh-hcheck" data-check="<?php echo esc_attr($my_site_hand_id); ?>"
+						<li id="check-<?php echo esc_attr($my_site_hand_id); ?>" class="msh-hcheck" data-check="<?php echo esc_attr($my_site_hand_id); ?>"
 							data-status="<?php echo esc_attr($my_site_hand_status); ?>"
 							data-severity="<?php echo esc_attr($my_site_hand_check->get_severity()); ?>"
 							data-count="<?php echo esc_attr((string) $my_site_hand_count); ?>">
 
-							<button type="button" class="msh-hcheck-head" aria-expanded="false"
+							<button type="button" class="msh-hcheck-head" aria-expanded="<?php echo $my_site_hand_open ? 'true' : 'false'; ?>"
 								aria-controls="msh-hcheck-body-<?php echo esc_attr($my_site_hand_id); ?>">
-								<span class="msh-hcheck-state" aria-hidden="true"></span>
-								<span class="msh-hcheck-name"><?php echo esc_html($my_site_hand_check->get_label()); ?></span>
+								<span class="msh-tile msh-hcheck-tile"><?php UI::icon(Plain_Words::icon((string) $my_site_hand_id), 22); ?></span>
+								<span class="msh-row-text">
+									<strong class="msh-hcheck-name"><?php echo esc_html($my_site_hand_name ?: $my_site_hand_check->get_label()); ?></strong>
+									<span><?php echo esc_html(Plain_Words::why((string) $my_site_hand_id) ?: $my_site_hand_check->get_description()); ?></span>
+								</span>
 								<span class="msh-hcheck-count">
 									<?php
 									if (null === $my_site_hand_entry) {
 										echo '';
 									} elseif ('skipped' === $my_site_hand_status) {
-										esc_html_e('not applicable', 'my-site-hand');
+										esc_html_e('Not needed here', 'my-site-hand');
 									} elseif ('error' === $my_site_hand_status) {
-										esc_html_e('could not run', 'my-site-hand');
+										esc_html_e('Could not check', 'my-site-hand');
 									} elseif (0 === $my_site_hand_count) {
-										esc_html_e('nothing found', 'my-site-hand');
+										esc_html_e('Fine', 'my-site-hand');
 									} else {
 										printf(
 											/* translators: %d: number of issues found */
@@ -358,13 +387,10 @@ endif;
 									}
 									?>
 								</span>
-								<svg class="msh-hcheck-chev" width="14" height="14" viewBox="0 0 24 24" fill="none"
-									stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
-									<polyline points="6 9 12 15 18 9"></polyline>
-								</svg>
+								<span class="msh-btn msh-hcheck-open" aria-hidden="true"><?php echo esc_html(Plain_Words::button((string) $my_site_hand_id)); ?></span>
 							</button>
 
-							<div class="msh-hcheck-body" id="msh-hcheck-body-<?php echo esc_attr($my_site_hand_id); ?>" hidden>
+							<div class="msh-hcheck-body" id="msh-hcheck-body-<?php echo esc_attr($my_site_hand_id); ?>" <?php echo $my_site_hand_open ? '' : 'hidden'; ?>>
 								<p class="msh-hcheck-desc"><?php echo esc_html($my_site_hand_check->get_description()); ?></p>
 <?php /* AI Bulk Fix. Column 0 on purpose: with no API key this line must emit nothing, not even indentation. */ if ($my_site_hand_ai_ready && in_array($my_site_hand_id, \MySiteHand\Bulk_Fix_Manager::SUPPORTED_CHECKS, true) && $my_site_hand_check->is_applicable()) { require MYSITEHAND_PATH . 'templates/partials/ai-bulk-fix.php'; } ?>
 
@@ -379,7 +405,7 @@ endif;
 											<?php
 											printf(
 												/* translators: 1: number of issues shown, 2: total issues found */
-												esc_html__('Showing the first %1$d of %2$d. Fix these and scan again to see more.', 'my-site-hand'),
+												esc_html__('Showing the first %1$d of %2$d. Fix these and check again to see more.', 'my-site-hand'),
 												count($my_site_hand_entry['issues']),
 												(int) $my_site_hand_entry['issue_count']
 											);
@@ -392,7 +418,10 @@ endif;
 							</div>
 						</li>
 					<?php endforeach; ?>
-				</ul>
+							</ul>
+					<?php echo 'rest' === $my_site_hand_group ? '</details>' : '</section>'; ?>
+				<?php endforeach; ?>
+				</div>
 
 			</div>
 
