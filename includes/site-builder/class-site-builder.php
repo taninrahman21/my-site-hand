@@ -20,6 +20,15 @@ defined( 'ABSPATH' ) || exit;
 class Site_Builder {
 
 	/**
+	 * Starter sites earlier versions had. Websites made from them stay as
+	 * they are; only the visual editor needs the package.
+	 *
+	 * @var array<int, string>
+	 */
+	private const RETIRED = [ 'agency', 'clinic', 'coach', 'fitness', 'home-services', 'law', 'portfolio', 'real-estate', 'restaurant', 'salon' ];
+
+
+	/**
 	 * Starter site packages.
 	 *
 	 * @var Starter_Site_Library
@@ -80,6 +89,14 @@ class Site_Builder {
 				'version'     => (string) ( $manifest['version'] ?? '' ),
 				'pages'       => array_column( $site->get_pages(), 'title' ),
 				'screenshots' => $site->get_screenshot_urls(),
+				'palettes'    => array_map(
+					static fn( $p ) => [
+						'id'     => (string) $p['id'],
+						'name'   => (string) ( $p['name'] ?? $p['id'] ),
+						'colors' => array_intersect_key( (array) $p['colors'], array_flip( [ 'base', 'accent', 'primary' ] ) ),
+					],
+					$site->get_palettes()
+				),
 			];
 		}
 
@@ -120,11 +137,33 @@ class Site_Builder {
 			'groups'         => $schema['groups'],
 			'slots'          => $this->format_slots( $site, $schema['slots'] ),
 			'palettes'       => $site->get_palettes(),
-			'font_pairs'     => $site->get_font_pairs(),
+			'font_pairs'     => $this->format_font_pairs( $site ),
 			'navigation'     => $site->get_navigation(),
 			'section_types'  => $this->section_types(),
 			'design_options' => Site_Build::DESIGN_OPTIONS,
+			'piece_types'    => Section_Elements::types(),
+			'style_options'  => Section_Composer::STYLES,
 		];
+	}
+
+	/**
+	 * Font pairs, with a URL for every bundled font file so the editor can
+	 * show each pair in its own fonts.
+	 *
+	 * @param Starter_Site $site Package.
+	 * @return array<int, array<string, mixed>>
+	 */
+	private function format_font_pairs( Starter_Site $site ): array {
+		$pairs = $site->get_font_pairs();
+		foreach ( $pairs as &$pair ) {
+			foreach ( [ 'heading', 'body' ] as $role ) {
+				foreach ( (array) ( $pair[ $role ]['files'] ?? [] ) as $i => $file ) {
+					$pair[ $role ]['files'][ $i ]['url'] = $site->asset_url( (string) $file['file'] );
+				}
+			}
+		}
+		unset( $pair );
+		return $pairs;
 	}
 
 	/**
@@ -140,7 +179,7 @@ class Site_Builder {
 					'label'       => $t['label'],
 					'description' => $t['description'],
 				],
-				$this->library->get_section_types()
+				array_filter( $this->library->get_section_types(), static fn( $t ) => 'map' !== $t['type'] || Section_Elements::available( 'map' ) )
 			)
 		);
 	}
@@ -165,30 +204,58 @@ class Site_Builder {
 
 		$site  = $this->library->get( $details['slug'] );
 		$state = Site_Build::normalize( $site, $staged['state'] );
-		$types = $this->library->get_section_types();
+
+		$details['page_list']     = [];
+		$details['removed_pages'] = [];
+		foreach ( Site_Build::pages( $site, $state, true ) as $page ) {
+			$details[ $page['removed'] ? 'removed_pages' : 'page_list' ][] = [
+				'slug'          => $page['slug'],
+				'title'         => $page['title'],
+				'is_front_page' => $page['is_front_page'],
+				'added'         => $page['added'],
+			];
+		}
+		$details['menu']        = Site_Build::menu( $site, $state );
+		$details['page_starts'] = array_map( static fn( $start ) => array_diff_key( $start, [ 'sections' => 1 ] ), Site_Pages::starts() );
+		$details['unused']      = Site_Build::unused_slots( $site, $state );
 
 		$details['groups'] = Site_Build::groups( $site, $state );
 		$details['slots']  = $this->format_slots( $site, array_values( Site_Build::slots( $site, $state ) ) );
 
-		$labels = [];
-		foreach ( $site->get_pages() as $page ) {
-			foreach ( $page['sections'] as $section ) {
-				$labels[ $page['slug'] ][ $section['id'] ] = $section['label'];
-			}
-		}
-
 		$layout = [];
 		foreach ( $state['layout'] as $page => $entries ) {
+			$layout[ $page ] = [];
 			foreach ( $entries as $entry ) {
-				$entry['label']    = ! empty( $entry['type'] )
-					? (string) ( $types[ $entry['type'] ]['label'] ?? $entry['type'] )
-					: (string) ( $labels[ $page ][ $entry['id'] ] ?? $entry['id'] );
+				$entry['label']    = Site_Build::section_label( $site, (string) $page, $entry );
+				$entry['photo']    = str_starts_with( ltrim( Section_Composer::compile( $site, (string) $page, $entry )['markup'] ), '<!-- wp:cover' );
 				$layout[ $page ][] = $entry;
 			}
 		}
 		$details['layout'] = $layout;
+		$details['live']   = '' !== $state['based_on'] ? $this->live_state( $site ) : null;
 
 		return $details;
+	}
+
+	/**
+	 * What visitors see now, in the same shape as the draft, so the editor
+	 * can list every change before the site is updated.
+	 *
+	 * @param Starter_Site $site Package of the draft.
+	 * @return array{state: array<string, mixed>, images: array<string, mixed>}|null Null when it is not known.
+	 */
+	private function live_state( Starter_Site $site ): ?array {
+		$live = \MySiteHand\Plugin::get_instance()->get_site_applier()->live();
+		if ( null === $live || ! is_array( $live['state'] ?? null ) || $site->get_slug() !== (string) $live['starter']['slug'] ) {
+			return null;
+		}
+
+		$state = Site_Build::normalize( $site, $live['state'] );
+
+		return [
+			'state'  => $state,
+			'images' => $this->image_previews( $site, $state ),
+		];
 	}
 
 	/**
@@ -206,7 +273,7 @@ class Site_Builder {
 				'group'   => (string) $slot['group'],
 				'type'    => (string) $slot['type'],
 				'label'   => (string) ( $slot['label'] ?? $slot['id'] ),
-				'default' => 'image' === $slot['type'] ? $site->asset_url( (string) $slot['default'] ) : (string) $slot['default'],
+				'default' => 'image' === $slot['type'] && '' !== $slot['default'] ? $site->asset_url( (string) $slot['default'] ) : (string) $slot['default'],
 			];
 			if ( isset( $slot['max'] ) ) {
 				$entry['max'] = (int) $slot['max'];
@@ -291,8 +358,8 @@ class Site_Builder {
 	 * Change the user's staged build.
 	 *
 	 * @param int                  $user_id User id.
-	 * @param array<string, mixed> $changes values, reset, palette, font_pair, custom_color.
-	 * @return array<string, mixed>|\WP_Error The staged summary.
+	 * @param array<string, mixed> $changes values, reset, palette, font_pair, custom_color, design, layout, pages, site, and op: one change to a section's structure or the list of pages.
+	 * @return array<string, mixed>|\WP_Error The staged summary, with "focus" after an op: what it made or changed.
 	 */
 	public function update( int $user_id, array $changes ) {
 		$staged = $this->staged->get( $user_id );
@@ -306,8 +373,18 @@ class Site_Builder {
 		}
 
 		$state = Site_Build::apply_changes( $site, $staged['state'], $changes );
+		if ( empty( $changes['op'] ) || ! is_array( $changes['op'] ) ) {
+			return $this->save( $user_id, $site, $state );
+		}
 
-		return $this->save( $user_id, $site, $state );
+		$op     = array_map( static fn( $value ) => is_scalar( $value ) ? $value : '', $changes['op'] ) + [ 'do' => '' ];
+		$result = str_starts_with( (string) $op['do'], 'page-' ) ? Site_Pages::change( $site, $state, $op ) : Section_Composer::change( $site, $state, $op );
+		if ( is_wp_error( $result ) ) {
+			return $result;
+		}
+
+		$saved = $this->save( $user_id, $site, Site_Build::normalize( $site, $result['state'] ) );
+		return is_wp_error( $saved ) ? $saved : $saved + [ 'focus' => $result['focus'] ];
 	}
 
 	/**
@@ -359,8 +436,11 @@ class Site_Builder {
 		if ( null === $site ) {
 			return new \WP_Error(
 				'mysitehand_unknown_starter_site',
-				/* translators: %s: starter site slug */
-				sprintf( __( 'There is no starter site called "%s".', 'my-site-hand' ), $slug ),
+				in_array( $slug, self::RETIRED, true )
+					/* translators: %s: starter site slug */
+					? sprintf( __( 'The starter site "%s" is no longer part of the plugin. A website made from it keeps working, and you can edit its pages in WordPress.', 'my-site-hand' ), $slug )
+					/* translators: %s: starter site slug */
+					: sprintf( __( 'There is no starter site called "%s".', 'my-site-hand' ), $slug ),
 				[ 'status' => 404 ]
 			);
 		}
@@ -403,12 +483,16 @@ class Site_Builder {
 	 *
 	 * @param Starter_Site         $site  Package.
 	 * @param array<string, mixed> $state State.
-	 * @return array<string, string> Slot id => URL.
+	 * @return array<string, string|array<int, string>> Slot id => URL, or a list of them for a gallery.
 	 */
 	private function image_previews( Starter_Site $site, array $state ): array {
-		$out = [];
+		$out   = [];
+		$slots = Site_Build::slots( $site, $state );
 		foreach ( $state['values'] as $id => $value ) {
-			if ( 'image' === ( Site_Build::slots( $site, $state )[ $id ]['type'] ?? '' ) ) {
+			$type = $slots[ $id ]['type'] ?? '';
+			if ( 'images' === $type ) {
+				$out[ $id ] = array_values( array_filter( array_map( static fn( $one ) => wp_get_attachment_image_url( $one, 'thumbnail' ), wp_parse_id_list( (string) $value ) ) ) );
+			} elseif ( 'image' === $type ) {
 				$url = wp_get_attachment_image_url( (int) $value, 'medium' );
 				if ( $url ) {
 					$out[ $id ] = $url;

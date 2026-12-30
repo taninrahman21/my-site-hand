@@ -94,6 +94,13 @@ class Site_Builder_Controller {
 							'required'          => true,
 							'sanitize_callback' => 'sanitize_key',
 						],
+						'palette' => [
+							'type'              => 'string',
+							'sanitize_callback' => 'sanitize_key',
+						],
+						'values'  => [
+							'type' => 'object',
+						],
 					],
 				],
 				[
@@ -163,6 +170,15 @@ class Site_Builder_Controller {
 						'confirm' => [
 							'type'     => 'boolean',
 							'required' => true,
+						],
+						// For what was also changed in WordPress.
+						'choices' => [
+							'type'                 => 'object',
+							'default'              => [],
+							'additionalProperties' => [
+								'type' => 'string',
+								'enum' => [ 'keep', 'replace' ],
+							],
 						],
 					],
 				],
@@ -352,6 +368,15 @@ class Site_Builder_Controller {
 			'layout'       => [
 				'type' => 'object',
 			],
+			'pages'        => [
+				'type' => 'object',
+			],
+			'site'         => [
+				'type' => 'object',
+			],
+			'op'           => [
+				'type' => 'object',
+			],
 		];
 	}
 
@@ -364,7 +389,7 @@ class Site_Builder_Controller {
 	private function changes_from( \WP_REST_Request $request ): array {
 		$changes = [];
 
-		foreach ( [ 'values', 'reset', 'palette', 'font_pair', 'custom_color', 'design', 'layout' ] as $key ) {
+		foreach ( [ 'values', 'reset', 'palette', 'font_pair', 'custom_color', 'design', 'layout', 'pages', 'site', 'op' ] as $key ) {
 			if ( null !== $request->get_param( $key ) ) {
 				$changes[ $key ] = $request->get_param( $key );
 			}
@@ -420,7 +445,11 @@ class Site_Builder_Controller {
 	 */
 	public function create_staged( \WP_REST_Request $request ) {
 		$slug   = (string) $request['slug'];
-		$result = $this->builder()->stage( get_current_user_id(), $slug );
+		$result = $this->builder()->stage(
+			get_current_user_id(),
+			$slug,
+			array_intersect_key( $this->changes_from( $request ), array_flip( [ 'palette', 'values' ] ) )
+		);
 
 		$this->log(
 			'my-site-hand/stage-starter-site',
@@ -445,8 +474,16 @@ class Site_Builder_Controller {
 	 */
 	public function update_staged( \WP_REST_Request $request ) {
 		$result = $this->builder()->update( get_current_user_id(), $this->changes_from( $request ) );
+		if ( is_wp_error( $result ) ) {
+			return $result;
+		}
 
-		return is_wp_error( $result ) ? $result : rest_ensure_response( [ 'staged' => $this->staged_payload() ] );
+		$out = [ 'staged' => $this->staged_payload() ];
+		if ( isset( $result['focus'] ) ) {
+			$out['focus']  = $result['focus'];
+			$out['schema'] = $this->builder()->get_editor_schema( get_current_user_id() );
+		}
+		return rest_ensure_response( $out );
 	}
 
 	/**
@@ -512,18 +549,23 @@ class Site_Builder_Controller {
 		}
 
 		$staged = $this->staged_payload();
-		$result = Plugin::get_instance()->get_site_applier()->apply( get_current_user_id() );
+		$result = Plugin::get_instance()->get_site_applier()->apply( get_current_user_id(), (array) $request['choices'] );
 
 		$this->log(
 			'my-site-hand/apply-staged-site',
 			[ 'slug' => $staged['slug'] ?? '' ],
 			$result,
-			is_wp_error( $result ) ? '' : sprintf(
+			is_wp_error( $result ) ? '' : ( 'update' === $result['kind'] ? sprintf(
+				/* translators: 1: starter site name, 2: list of what changed */
+				__( 'Updated the live %1$s site: %2$s. A snapshot was taken for Undo.', 'my-site-hand' ),
+				$result['starter'],
+				$result['changed'] ? implode( ', ', $result['changed'] ) : __( 'site details', 'my-site-hand' )
+			) : sprintf(
 				/* translators: 1: starter site name, 2: number of pages */
 				__( 'Applied the %1$s starter site: %2$d pages published, header, footer and styles saved. A snapshot was taken for Undo.', 'my-site-hand' ),
 				$result['starter'],
 				$result['pages']
-			)
+			) )
 		);
 
 		return is_wp_error( $result ) ? $result : rest_ensure_response(
@@ -594,7 +636,7 @@ class Site_Builder_Controller {
 			$result,
 			is_wp_error( $result ) ? '' : sprintf(
 				/* translators: %d: number of builds undone */
-				_n( 'Undid %d starter site build. Created pages, menu and images were moved to the trash.', 'Undid %d starter site builds. Created pages, menus and images were moved to the trash.', count( $result['undone'] ), 'my-site-hand' ),
+				_n( 'Undid %d website change. Anything it created was moved to the trash.', 'Undid %d website changes. Anything they created was moved to the trash.', count( $result['undone'] ), 'my-site-hand' ),
 				count( $result['undone'] )
 			)
 		);

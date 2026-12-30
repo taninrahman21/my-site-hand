@@ -20,6 +20,7 @@ defined( 'ABSPATH' ) || exit;
  * Token forms:
  *   {{group.field}}   a text, richtext, url or color slot
  *   {{image:name}}    an image slot (its id includes the "image:" prefix)
+ *   {{link:id}}       where the button or link with that text goes
  *   {{page:slug}}     the URL of a page in the same starter site (not a slot)
  *
  * Escaping contexts:
@@ -56,7 +57,17 @@ class Slot_Renderer {
 		'url'      => [ 'html', 'attr', 'json' ],
 		'image'    => [ 'attr', 'json' ],
 		'color'    => [ 'attr', 'json' ],
+		'link'     => [ 'attr', 'json' ],
+		'images'   => [ 'json' ],
+		'icon'     => [ 'json' ],
 	];
+
+	/**
+	 * Most pictures in one gallery.
+	 *
+	 * @var int
+	 */
+	public const MAX_GALLERY = 30;
 
 	/**
 	 * Tags allowed in richtext slots: bold, italic, links and line breaks.
@@ -114,6 +125,18 @@ class Slot_Renderer {
 				$clean = (string) sanitize_hex_color( (string) $value );
 				break;
 
+			case 'link':
+				$clean = self::sanitize_link( (string) $value );
+				break;
+
+			case 'images':
+				$clean = implode( ',', array_slice( array_filter( wp_parse_id_list( (string) $value ), 'wp_attachment_is_image' ), 0, self::MAX_GALLERY ) );
+				break;
+
+			case 'icon':
+				$clean = preg_match( '#^core/[a-z0-9-]{1,60}$#', (string) $value ) ? (string) $value : '';
+				break;
+
 			case 'text':
 			default:
 				$clean = sanitize_text_field( (string) $value );
@@ -124,6 +147,50 @@ class Slot_Renderer {
 		}
 
 		return '' === $clean ? null : $clean;
+	}
+
+	/**
+	 * Clean where a link goes.
+	 *
+	 * "page:slug" is a page of the same site, whatever its address turns out
+	 * to be. "new:" in front opens it in a new tab. A plain email address or
+	 * phone number becomes a link that writes or calls.
+	 *
+	 * @param string $value Raw value.
+	 * @return string '' when it is not something to link to.
+	 */
+	public static function sanitize_link( string $value ): string {
+		$value = trim( $value );
+		$new   = '';
+		if ( str_starts_with( $value, 'new:' ) ) {
+			$new   = 'new:';
+			$value = trim( substr( $value, 4 ) );
+		}
+
+		if ( preg_match( '/^page:-?[a-z0-9][a-z0-9_-]*$/', $value ) ) {
+			return $new . $value;
+		}
+		if ( preg_match( '/^#[A-Za-z0-9_-]*$/', $value ) ) {
+			return $value;
+		}
+
+		if ( is_email( $value ) ) {
+			$value = 'mailto:' . $value;
+		} elseif ( preg_match( '/^\+?[\d\s().\/-]{6,24}$/', $value ) ) {
+			$value = 'tel:' . preg_replace( '/[^\d+]/', '', $value );
+		} elseif ( ! preg_match( '#^(/[^/]|[a-z][a-z0-9+.-]*:)#i', $value ) ) {
+			// "example.com" is a web address; "next month" is not.
+			if ( ! preg_match( '#^[^\s/]+\.[^\s/]{2,}(/\S*)?$#', $value ) ) {
+				return '';
+			}
+			$value = 'https://' . $value;
+		}
+
+		$url = esc_url_raw( $value, [ 'http', 'https', 'mailto', 'tel', 'sms' ] );
+		if ( '' === $url ) {
+			return '';
+		}
+		return ( preg_match( '#^(https?:|/)#i', $url ) ? $new : '' ) . $url;
 	}
 
 	/**
@@ -180,6 +247,51 @@ class Slot_Renderer {
 		}
 
 		return $output . substr( $markup, $offset );
+	}
+
+	/**
+	 * Mark every piece of text and every picture with the slot it shows, so
+	 * the editor can offer to change it on the page.
+	 *
+	 * Only used for the owner's private preview while editing. Works on the
+	 * template before any value is filled in, so values never pass through
+	 * here, and the marked result is never stored or applied.
+	 *
+	 * @param string                              $markup Block markup with tokens.
+	 * @param array<string, array<string, mixed>> $slots  Slots keyed by id.
+	 * @return string
+	 */
+	public static function mark_for_editing( string $markup, array $slots ): string {
+		$output = '';
+		$offset = 0;
+
+		foreach ( self::token_contexts( $markup ) as $token ) {
+			$type = $slots[ $token['name'] ]['type'] ?? '';
+			if ( 'html' !== $token['context'] || ! in_array( $type, [ 'text', 'richtext' ], true ) ) {
+				continue;
+			}
+			$output .= substr( $markup, $offset, $token['offset'] - $offset );
+			$output .= '<span data-msh-slot="' . esc_attr( $token['name'] ) . '">' . $token['raw'] . '</span>';
+			$offset  = $token['offset'] + strlen( $token['raw'] );
+		}
+		$markup = $output . substr( $markup, $offset );
+		$markup = Section_Elements::mark( $markup );
+		$markup = (string) preg_replace( '/<a\b(?=[^>]*\shref="\{\{\s*(link:[a-z0-9_.:-]+)\s*\}\}")/i', '<a data-msh-link="$1"', $markup );
+
+		return (string) preg_replace_callback(
+			'/<img\b[^>]*>/i',
+			static function ( array $match ): string {
+				$marks = '';
+				if ( preg_match( '/\ssrc="\{\{\s*(image:[a-z0-9_.:-]+)\s*\}\}"/i', $match[0], $src ) ) {
+					$marks .= ' data-msh-image="' . esc_attr( strtolower( $src[1] ) ) . '"';
+				}
+				if ( preg_match( '/\salt="\{\{\s*([a-z0-9_.:-]+)\s*\}\}"/i', $match[0], $alt ) ) {
+					$marks .= ' data-msh-alt="' . esc_attr( strtolower( $alt[1] ) ) . '"';
+				}
+				return '<img' . $marks . substr( $match[0], 4 );
+			},
+			$markup
+		);
 	}
 
 	/**
@@ -268,7 +380,7 @@ class Slot_Renderer {
 		$value = $values[ $name ] ?? null;
 
 		if ( 'image' === $type ) {
-			$url = $value ? (string) wp_get_attachment_image_url( (int) $value, 'large' ) : '';
+			$url = $value ? (string) wp_get_attachment_image_url( (int) $value, self::image_size( $slot ) ) : '';
 			if ( '' === $url ) {
 				$asset_url = $context['asset_url'] ?? null;
 				$url       = is_callable( $asset_url ) ? (string) $asset_url( (string) ( $slot['default'] ?? '' ) ) : '';
@@ -276,11 +388,61 @@ class Slot_Renderer {
 			return self::escape( $url, 'url', $where );
 		}
 
+		if ( 'link' === $type ) {
+			return self::render_link( (string) ( $value ?? '' ), (string) ( $slot['default'] ?? '' ), $where, $slots, $values, $context );
+		}
+
 		if ( null === $value || '' === $value ) {
 			$value = self::sanitize_value( $slot, $slot['default'] ?? '' ) ?? '';
 		}
 
 		return self::escape( (string) $value, $type, $where );
+	}
+
+	/**
+	 * Render where a link goes.
+	 *
+	 * @param string                              $value   Sanitized value, or ''.
+	 * @param string                              $preset  The package's own address; may hold tokens.
+	 * @param string                              $where   Escaping context.
+	 * @param array<string, array<string, mixed>> $slots   Slots keyed by id.
+	 * @param array<string, string|int>           $values  Sanitized values.
+	 * @param array<string, mixed>                $context Rendering context.
+	 * @return string
+	 */
+	private static function render_link( string $value, string $preset, string $where, array $slots, array $values, array $context ): string {
+		$own  = '' !== $value;
+		$link = $own ? $value : $preset;
+		$new  = str_starts_with( $link, 'new:' );
+		$link = $new ? substr( $link, 4 ) : $link;
+
+		if ( str_starts_with( $link, 'page:' ) ) {
+			$out = self::render_token( $link, $where, $slots, $values, $context );
+		} elseif ( $own ) {
+			$out = self::escape( $link, 'url', $where );
+		} else {
+			$out = (string) preg_replace_callback(
+				self::TOKEN_PATTERN,
+				static fn( $m ) => self::render_token( strtolower( $m[1] ), $where, $slots, $values, $context ),
+				$link
+			);
+		}
+
+		// The token sits in href="", so this closes it and adds two more.
+		return $new && 'attr' === $where ? $out . '" target="_blank" rel="noreferrer noopener' : $out;
+	}
+
+	/**
+	 * Image size a slot is shown at.
+	 *
+	 * "large" (1024px) suits content images. Full-screen pictures ask for
+	 * "full" with "size": "full" in slots.json, or they would look blurry.
+	 *
+	 * @param array<string, mixed> $slot Slot definition.
+	 * @return string
+	 */
+	public static function image_size( array $slot ): string {
+		return 'full' === ( $slot['size'] ?? '' ) ? 'full' : 'large';
 	}
 
 	/**

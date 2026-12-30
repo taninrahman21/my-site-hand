@@ -80,7 +80,11 @@ class Module_Site_Builder extends Module_Base {
 			],
 			'layout'       => [
 				'type'        => 'object',
-				'description' => 'Optional. Page slug => complete ordered list of sections. Page sections: {"id": "<section id>", "hidden": false}. Add a library section with {"id": "new", "type": "<type>"}. Section ids and library types come from get-starter-site. Added sections bring new slots ("<page>.<id>.<field>") you can then fill.',
+				'description' => 'Optional. Page slug => complete ordered list of sections. Page sections: {"id": "<section id>", "hidden": false}. Add a library section with {"id": "new", "type": "<type>"}. Section ids and library types come from get-starter-site. Added sections bring new slots ("<page>.<id>.<field>") you can then fill. A section can also carry "style": {"bg": base|surface|accent|primary|contrast, "space": none|small|medium|large, "align": left|center|right}; leave a key out for the section\'s own look.',
+			],
+			'site'         => [
+				'type'        => 'object',
+				'description' => 'Optional. menu: ordered list of {"label", "link"}, or null for the starter site\'s own menu. social: list of profile addresses shown in the footer. logo_size: logo width in pixels (the logo itself is the image slot "image:site.logo"). A link is "page:<page slug>", a web address, an email address or a phone number; put "new:" in front to open it in a new tab. Slots of type link take the same values.',
 			],
 		];
 
@@ -112,7 +116,7 @@ class Module_Site_Builder extends Module_Base {
 					'properties' => [
 						'slug' => [
 							'type'        => 'string',
-							'description' => 'Starter site slug, e.g. clinic.',
+							'description' => 'Starter site slug, e.g. dental-clinic.',
 						],
 					],
 					'required'   => [ 'slug' ],
@@ -130,7 +134,7 @@ class Module_Site_Builder extends Module_Base {
 			'my-site-hand/stage-starter-site',
 			[
 				'label'               => __( 'Stage Starter Site', 'my-site-hand' ),
-				'description'         => __( 'Start a private draft from a starter site, with optional slot values, palette and fonts. Replaces your previous draft. Does NOT change the live site. Set from_live to true instead of a slug to continue the site that is live now, with the text, colours and sections it was applied with; applying that draft replaces its pages instead of adding a second set. Returns a preview URL that works in a browser where you are logged in to WordPress as this user.', 'my-site-hand' ),
+				'description'         => __( 'Start a private draft from a starter site, with optional slot values, palette and fonts. Replaces your previous draft. Does NOT change the live site. Set from_live to true instead of a slug to continue the site that is live now, with the text, colours and sections it was applied with; applying that draft updates the same pages, and only the ones that changed. "edited" lists what was changed in WordPress since, so the draft shows something different there. Returns a preview URL that works in a browser where you are logged in to WordPress as this user.', 'my-site-hand' ),
 				'input_schema'        => [
 					'type'       => 'object',
 					'properties' => [
@@ -163,6 +167,10 @@ class Module_Site_Builder extends Module_Base {
 							'items'       => [ 'type' => 'string' ],
 							'description' => 'Slot ids to put back to their default.',
 						],
+						'op'    => [
+							'type'        => 'object',
+							'description' => 'Optional. One change to the pages or to a section, applied after everything else: {"do": "page-add", "title": "...", "from": "blank|about|services|pricing|gallery|contact|copy:<page slug>", "menu": true}, {"do": "page-rename", "page": "<slug>", "title": "..."}, {"do": "page-remove", "page": "<slug>"}, {"do": "page-restore", "page": "<slug>"}, or {"do": "duplicate", "page": "<slug>", "section": "<section id>"}.',
+						],
 					],
 				],
 				'execute_callback'    => [ $this, 'execute_update' ],
@@ -178,7 +186,7 @@ class Module_Site_Builder extends Module_Base {
 			'my-site-hand/apply-staged-site',
 			[
 				'label'               => __( 'Apply Staged Site', 'my-site-hand' ),
-				'description'         => __( 'CHANGES THE LIVE SITE. Publishes the draft: creates and publishes its pages, sets the front page, site title and tagline, replaces the header, footer and global styles of the active block theme, creates a menu and adds images to the media library. A snapshot is taken first so restore-snapshot can undo it. Requires "confirm": true. Ask the site owner before calling this.', 'my-site-hand' ),
+				'description'         => __( 'CHANGES THE LIVE SITE. Publishes the draft: creates and publishes its pages, sets the front page, site title and tagline, replaces the header, footer and global styles of the active block theme, creates a menu and adds images to the media library. A draft made with from_live updates the live pages in place and touches only what changed in the draft. If something was also changed in WordPress, nothing is applied and the error lists it: ask the site owner which version to keep, then call again with "choices". A snapshot is taken first so restore-snapshot can undo it. Requires "confirm": true. Ask the site owner before calling this.', 'my-site-hand' ),
 				'input_schema'        => [
 					'type'       => 'object',
 					'properties' => [
@@ -187,6 +195,14 @@ class Module_Site_Builder extends Module_Base {
 						'confirm' => [
 							'const'       => true,
 							'description' => 'Must be the JSON value true. Confirms the site owner agreed to change the live site.',
+						],
+						'choices' => [
+							'type'                 => 'object',
+							'description'          => 'Only after a conflict error: the key it gave (for example "page:home") => "keep" for the version on the site or "replace" for the draft.',
+							'additionalProperties' => [
+								'type' => 'string',
+								'enum' => [ 'keep', 'replace' ],
+							],
 						],
 					],
 					'required'   => [ 'confirm' ],
@@ -205,7 +221,7 @@ class Module_Site_Builder extends Module_Base {
 			'my-site-hand/list-snapshots',
 			[
 				'label'               => __( 'List Site Snapshots', 'my-site-hand' ),
-				'description'         => __( 'List the last five starter site applies (date, starter site, applied or undone) with the snapshot id needed by restore-snapshot. Read only.', 'my-site-hand' ),
+				'description'         => __( 'List the last five times a website was put live or updated (date, starter site, what changed, applied or undone) with the snapshot id needed by restore-snapshot. Read only.', 'my-site-hand' ),
 				'input_schema'        => [
 					'type'       => 'object',
 					'properties' => [],
@@ -223,7 +239,7 @@ class Module_Site_Builder extends Module_Base {
 			'my-site-hand/restore-snapshot',
 			[
 				'label'               => __( 'Restore Site Snapshot', 'my-site-hand' ),
-				'description'         => __( 'CHANGES THE LIVE SITE. Undoes a starter site apply: restores the previous front page, title, tagline, header, footer and global styles, and moves the pages, menu and images it created to the trash (nothing is permanently deleted). Later applies are undone first. Requires "confirm": true.', 'my-site-hand' ),
+				'description'         => __( 'CHANGES THE LIVE SITE. Undoes a starter site apply: restores the previous front page, title, tagline, header, footer and global styles, puts the earlier content back on pages it updated, and moves the pages, menu and images it created to the trash (nothing is permanently deleted). Later applies are undone first. Requires "confirm": true.', 'my-site-hand' ),
 				'input_schema'        => [
 					'type'       => 'object',
 					'properties' => [
@@ -279,7 +295,7 @@ class Module_Site_Builder extends Module_Base {
 	 * @return array<string, mixed>
 	 */
 	private function changes( array $input ): array {
-		return array_intersect_key( $input, array_flip( [ 'values', 'reset', 'palette', 'font_pair', 'custom_color', 'design', 'layout' ] ) );
+		return array_intersect_key( $input, array_flip( [ 'values', 'reset', 'palette', 'font_pair', 'custom_color', 'design', 'layout', 'pages', 'site', 'op' ] ) );
 	}
 
 	/**
@@ -293,6 +309,8 @@ class Module_Site_Builder extends Module_Base {
 
 		$schema = Plugin::get_instance()->get_site_builder()->get_editor_schema( $this->user_id );
 		if ( ! is_wp_error( $schema ) ) {
+			$staged['page_list']   = $schema['page_list'];
+			$staged['menu']        = $schema['menu'];
 			$staged['layout']      = $schema['layout'];
 			$staged['added_slots'] = array_values( array_filter( $schema['slots'], static fn( $slot ) => (bool) preg_match( '/\.x\d+[.:]|\.x\d+$/', $slot['id'] ) ) );
 		}
@@ -380,7 +398,7 @@ class Module_Site_Builder extends Module_Base {
 			return $this->error( __( 'Applying changes the live site, so "confirm": true is required. Ask the site owner first.', 'my-site-hand' ), 'confirm_required' );
 		}
 
-		$result = Plugin::get_instance()->get_site_applier()->apply( $this->user_id );
+		$result = Plugin::get_instance()->get_site_applier()->apply( $this->user_id, array_map( 'strval', array_filter( (array) ( $input['choices'] ?? [] ), 'is_string' ) ) );
 
 		return is_wp_error( $result ) ? $result : $this->success( $result, __( 'Applied. Use restore-snapshot with this id to undo.', 'my-site-hand' ) );
 	}

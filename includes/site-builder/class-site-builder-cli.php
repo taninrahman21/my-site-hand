@@ -39,7 +39,7 @@ class Site_Builder_CLI {
 	 * ## EXAMPLES
 	 *
 	 *     wp my-site-hand validate-starter-sites
-	 *     wp my-site-hand validate-starter-sites clinic --dump=/tmp/starter-sites
+	 *     wp my-site-hand validate-starter-sites dental-clinic --dump=/tmp/starter-sites
 	 *
 	 * @subcommand validate-starter-sites
 	 *

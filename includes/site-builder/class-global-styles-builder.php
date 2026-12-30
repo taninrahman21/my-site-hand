@@ -70,9 +70,10 @@ class Global_Styles_Builder {
 	 * @param array<string, string> $colors    Palette slug => hex.
 	 * @param array<string, mixed>  $font_pair Font pair from fonts.json.
 	 * @param array<string, mixed>  $design    Design choices (corners, spacing).
+	 * @param callable|null         $font_url  Maps a bundled font file to its URL. Default: the file in the package.
 	 * @return array<string, mixed> theme.json data.
 	 */
-	public static function build( Starter_Site $site, array $colors, array $font_pair, array $design = [] ): array {
+	public static function build( Starter_Site $site, array $colors, array $font_pair, array $design = [], ?callable $font_url = null ): array {
 		$styles = $site->get_global_styles();
 		$theme  = self::theme_settings();
 
@@ -89,13 +90,33 @@ class Global_Styles_Builder {
 		}
 
 		$families = [];
+		$extras   = [];
 		foreach ( [ 'heading', 'body' ] as $role ) {
-			$families[] = [
+			$family = [
 				'slug'       => $role,
 				'name'       => 'heading' === $role ? __( 'Headings', 'my-site-hand' ) : __( 'Body', 'my-site-hand' ),
 				'fontFamily' => self::clean_font_stack( (string) ( $font_pair[ $role ]['fontFamily'] ?? '' ) ),
 			];
+			$faces  = self::font_faces( $font_pair[ $role ] ?? [], $font_url ?? [ $site, 'asset_url' ] );
+			$name   = trim( explode( ',', $family['fontFamily'] )[0], " '\"" );
+			foreach ( $faces as $face ) {
+				if ( $face['fontFamily'] === $name ) {
+					$family['fontFace'][] = $face;
+					continue;
+				}
+				// WordPress names every face after its family, so a third font
+				// (handwriting, say) has to be a family of its own.
+				$slug                            = sanitize_title( $face['fontFamily'] );
+				$extras[ $slug ]               ??= [
+					'slug'       => $slug,
+					'name'       => $face['fontFamily'],
+					'fontFamily' => '"' . $face['fontFamily'] . '", ' . $family['fontFamily'],
+				];
+				$extras[ $slug ]['fontFace'][]   = $face;
+			}
+			$families[] = $family;
 		}
+		$families = array_merge( $families, array_values( $extras ) );
 
 		$settings = (array) ( $styles['settings'] ?? [] );
 
@@ -144,6 +165,41 @@ class Global_Styles_Builder {
 		$styles['isGlobalStylesUserThemeJSON'] = true;
 
 		return $styles;
+	}
+
+	/**
+	 * Font faces for the font files a pair ships with.
+	 *
+	 * WordPress prints @font-face rules for these itself, the same way it
+	 * does for fonts from the Font Library.
+	 *
+	 * @param array<string, mixed> $font     Heading or body font from fonts.json.
+	 * @param callable             $font_url Maps a package-relative file to its URL.
+	 * @return array<int, array<string, mixed>>
+	 */
+	private static function font_faces( array $font, callable $font_url ): array {
+		$stack = self::clean_font_stack( (string) ( $font['fontFamily'] ?? '' ) );
+		$name  = trim( explode( ',', $stack )[0], " '\"" );
+		$faces = [];
+
+		foreach ( (array) ( $font['files'] ?? [] ) as $file ) {
+			// A file may name its own family: a third font (handwriting, say)
+			// that the site's CSS uses, whatever pair is chosen.
+			$own  = trim( (string) preg_replace( '/[^A-Za-z0-9 \-]/', '', (string) ( $file['family'] ?? '' ) ) );
+			$face = [
+				'fontFamily'  => '' === $own ? $name : $own,
+				'fontWeight'  => (string) preg_replace( '/[^0-9 ]/', '', (string) ( $file['weight'] ?? '400' ) ),
+				'fontStyle'   => 'italic' === ( $file['style'] ?? '' ) ? 'italic' : 'normal',
+				'fontDisplay' => 'swap',
+				'src'         => [ esc_url_raw( (string) $font_url( (string) ( $file['file'] ?? '' ) ) ) ],
+			];
+			if ( ! empty( $file['range'] ) ) {
+				$face['unicodeRange'] = (string) preg_replace( '/[^a-fA-F0-9U+\-, ?]/', '', (string) $file['range'] );
+			}
+			$faces[] = $face;
+		}
+
+		return $faces;
 	}
 
 	/**

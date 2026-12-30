@@ -54,6 +54,13 @@ class Starter_Site_Validator {
 	private const IMAGE_SOFT_LIMIT = 200 * KB_IN_BYTES;
 
 	/**
+	 * Largest bundled font file, in bytes.
+	 *
+	 * @var int
+	 */
+	private const FONT_LIMIT = 60 * KB_IN_BYTES;
+
+	/**
 	 * Errors for the package being validated.
 	 *
 	 * @var array<int, string>
@@ -150,7 +157,7 @@ class Starter_Site_Validator {
 				if ( ! str_starts_with( $id, 's.x' ) && ! str_starts_with( $id, 'image:s.x' ) ) {
 					$errors[] = "$type: slot \"$id\" must start with s.x or image:s.x";
 				}
-				if ( '' === trim( (string) ( $slot['default'] ?? '' ) ) ) {
+				if ( '' === trim( (string) ( $slot['default'] ?? '' ) ) && empty( $slot['hint'] ) && 'images' !== ( $slot['type'] ?? '' ) ) {
 					$errors[] = "$type: slot \"$id\" needs a default";
 				}
 				if ( 'image' === ( $slot['type'] ?? '' ) && null === Starter_Site::safe_path( trailingslashit( wp_normalize_path( Starter_Site_Library::get_base_dir() . Starter_Site_Library::SECTION_LIBRARY ) ), (string) preg_replace( '/^lib:/', '', (string) $slot['default'] ) ) ) {
@@ -162,7 +169,8 @@ class Starter_Site_Validator {
 			$used = [];
 			foreach ( Slot_Renderer::token_contexts( $markup ) as $token ) {
 				$name = $token['name'];
-				if ( 'page:-last' === $name ) {
+				// Every starter site has its business details.
+				if ( 'page:-last' === $name || str_starts_with( $name, 'biz.' ) ) {
 					continue;
 				}
 				if ( ! isset( $slots[ $name ] ) ) {
@@ -357,6 +365,15 @@ class Starter_Site_Validator {
 				if ( empty( $pair[ $role ]['fontFamily'] ) ) {
 					$this->errors[] = "fonts.json: \"$id\" has no $role fontFamily";
 				}
+				foreach ( (array) ( $pair[ $role ]['files'] ?? [] ) as $file ) {
+					$relative = (string) ( $file['file'] ?? '' );
+					$path     = $site->resolve_path( $relative );
+					if ( null === $path || ! preg_match( '#^fonts/[a-z0-9-]+\.woff2$#', $relative ) ) {
+						$this->errors[] = "fonts.json: \"$id\" $role font must be a .woff2 file in fonts/ ($relative)";
+					} elseif ( filesize( $path ) > self::FONT_LIMIT ) {
+						$this->errors[] = "$relative: font file is over " . self::FONT_LIMIT / KB_IN_BYTES . ' KB';
+					}
+				}
 			}
 		}
 
@@ -451,6 +468,9 @@ class Starter_Site_Validator {
 			}
 
 			$default = $slot['default'] ?? null;
+			if ( '' === $default && ! empty( $slot['optional'] ) ) {
+				continue;
+			}
 			if ( ! is_string( $default ) || '' === trim( $default ) ) {
 				$this->errors[] = "slots.json: \"$id\" needs a non-empty default";
 				continue;
@@ -563,7 +583,7 @@ class Starter_Site_Validator {
 
 			$stages = [
 				'raw'      => $markup,
-				'resolved' => $resolved[ $relative ] ?? '',
+				'resolved' => Section_Elements::expand( $resolved[ $relative ] ?? '' ),
 			];
 
 			foreach ( $stages as $stage => $content ) {
@@ -604,7 +624,11 @@ class Starter_Site_Validator {
 
 			$names[ $name ] = ( $names[ $name ] ?? 0 ) + 1;
 
-			if ( ! str_starts_with( $name, 'core/' ) ) {
+			// Swapped for core blocks, or for the plugin's own contact form.
+			if ( Section_Elements::BLOCK === $name && 'raw' === $stage ) {
+				continue;
+			}
+			if ( ! str_starts_with( $name, 'core/' ) && Contact_Form::BLOCK !== $name ) {
 				$this->errors[] = "$relative ($stage): non-core block $name";
 			} elseif ( 'raw' === $stage && ! \WP_Block_Type_Registry::get_instance()->is_registered( $name ) ) {
 				$this->errors[] = "$relative: $name is not a registered core block on this WordPress version";
@@ -689,11 +713,16 @@ class Starter_Site_Validator {
 			}
 		}
 
+		if ( glob( $site->get_dir() . 'fonts/*.woff2' ) && ! glob( $site->get_dir() . 'fonts/*.txt' ) ) {
+			$this->errors[] = 'fonts/: bundled fonts need their licence text (.txt) next to them';
+		}
+
 		// Nothing executable anywhere in the package.
 		$iterator = new \RecursiveIteratorIterator( new \RecursiveDirectoryIterator( $site->get_dir(), \FilesystemIterator::SKIP_DOTS ) );
 		foreach ( $iterator as $file ) {
-			if ( ! preg_match( '/\.(json|html|webp|jpg|png)$/i', $file->getFilename() ) ) {
-				$this->errors[] = 'unexpected file type: ' . str_replace( $site->get_dir(), '', wp_normalize_path( $file->getPathname() ) );
+			$relative = str_replace( $site->get_dir(), '', wp_normalize_path( $file->getPathname() ) );
+			if ( ! preg_match( '#\.(json|html|webp|jpg|png)$|^fonts/[^/]+\.(woff2|txt)$#i', $relative ) ) {
+				$this->errors[] = 'unexpected file type: ' . $relative;
 			}
 		}
 	}

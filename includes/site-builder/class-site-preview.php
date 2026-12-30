@@ -50,11 +50,41 @@ class Site_Preview {
 	public const FRAME_VAR = 'msh_frame';
 
 	/**
+	 * Query var set when the framed preview is the editor itself: text and
+	 * pictures are marked so they can be changed on the page.
+	 *
+	 * @var string
+	 */
+	public const EDIT_VAR = 'msh_edit';
+
+	/**
 	 * Query var for the standalone device view: desktop, tablet or mobile.
 	 *
 	 * @var string
 	 */
 	public const DEVICE_VAR = 'msh_device';
+
+	/**
+	 * Query var showing a starter site that is not a draft yet: its slug. The
+	 * design picker uses it, so people see the real pages and not a picture.
+	 *
+	 * @var string
+	 */
+	public const LOOK_VAR = 'msh_look';
+
+	/**
+	 * Query var with the palette of a look.
+	 *
+	 * @var string
+	 */
+	public const LOOK_PALETTE_VAR = 'msh_palette';
+
+	/**
+	 * Query var with the key of a look, and the nonce action behind it.
+	 *
+	 * @var string
+	 */
+	public const LOOK_KEY_VAR = 'msh_key';
 
 	/**
 	 * Token lifetime.
@@ -126,6 +156,12 @@ class Site_Preview {
 	 */
 	public function init(): void {
 		if ( is_admin() || wp_doing_ajax() || wp_doing_cron() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
+			return;
+		}
+
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Checked in maybe_look().
+		if ( isset( $_GET[ self::LOOK_VAR ], $_GET[ self::LOOK_KEY_VAR ] ) ) {
+			add_action( 'wp', [ $this, 'maybe_look' ], 0 );
 			return;
 		}
 
@@ -214,6 +250,8 @@ class Site_Preview {
 			[
 				'page_urls' => $this->page_urls( $token ),
 				'nav_mode'  => 'links',
+				'edit'      => $this->is_editing(),
+				'preview'   => true,
 			]
 		);
 
@@ -229,12 +267,79 @@ class Site_Preview {
 	}
 
 	/**
+	 * Address of a starter site as it would look here, in its first palette.
+	 * The picker adds the slug and the palette. Nothing is staged or saved.
+	 *
+	 * @return string
+	 */
+	public function look_url(): string {
+		return add_query_arg( self::LOOK_KEY_VAR, wp_create_nonce( self::LOOK_VAR ), home_url( '/' ) );
+	}
+
+	/**
+	 * Show a starter site that is not a draft, for the design picker.
+	 *
+	 * @return void
+	 */
+	public function maybe_look(): void {
+		$key = sanitize_text_field( wp_unslash( (string) ( $_GET[ self::LOOK_KEY_VAR ] ?? '' ) ) );
+		if ( ! wp_verify_nonce( $key, self::LOOK_VAR ) || ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+
+		$site = $this->builder->get_site( sanitize_key( wp_unslash( (string) ( $_GET[ self::LOOK_VAR ] ?? '' ) ) ) );
+		if ( is_wp_error( $site ) ) {
+			return;
+		}
+
+		$palette = sanitize_key( wp_unslash( (string) ( $_GET[ self::LOOK_PALETTE_VAR ] ?? '' ) ) );
+		$state   = Site_Build::apply_changes( $site, Site_Build::default_state( $site ), '' === $palette ? [] : [ 'palette' => $palette ] );
+		$urls    = [];
+
+		foreach ( Site_Build::pages( $site, $state ) as $page ) {
+			$args = [
+				self::LOOK_VAR         => $site->get_slug(),
+				self::LOOK_PALETTE_VAR => $palette,
+				self::LOOK_KEY_VAR     => $key,
+				self::FRAME_VAR        => '1',
+			];
+			if ( ! $page['is_front_page'] ) {
+				$args[ self::PAGE_VAR ] = $page['slug'];
+			}
+			$urls[ $page['slug'] ] = add_query_arg( $args, home_url( '/' ) );
+		}
+
+		$this->build = Site_Build::resolve(
+			$site,
+			$state,
+			[
+				'page_urls' => $urls,
+				'nav_mode'  => 'links',
+				'preview'   => true,
+			]
+		);
+
+		$this->isolate_caches();
+		$this->add_filters( false );
+	}
+
+	/**
 	 * Whether this request is an active preview.
 	 *
 	 * @return bool
 	 */
 	public function is_active(): bool {
 		return null !== $this->build;
+	}
+
+	/**
+	 * Whether this request is the editor's own frame.
+	 *
+	 * @return bool
+	 */
+	private function is_editing(): bool {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only display flags.
+		return isset( $_GET[ self::EDIT_VAR ], $_GET[ self::FRAME_VAR ] );
 	}
 
 	/**
@@ -251,13 +356,16 @@ class Site_Preview {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only display flag.
 		$frame = isset( $_GET[ self::FRAME_VAR ] );
 
-		foreach ( $site ? $site->get_pages() : [] as $page ) {
+		foreach ( $site ? Site_Build::pages( $site, $staged['state'] ) : [] as $page ) {
 			$args = [ self::TOKEN_VAR => $token ];
 			if ( ! $page['is_front_page'] ) {
 				$args[ self::PAGE_VAR ] = $page['slug'];
 			}
 			if ( $frame ) {
 				$args[ self::FRAME_VAR ] = '1';
+			}
+			if ( $this->is_editing() ) {
+				$args[ self::EDIT_VAR ] = '1';
 			}
 			$urls[ $page['slug'] ] = add_query_arg( $args, home_url( '/' ) );
 		}
@@ -288,15 +396,20 @@ class Site_Preview {
 	/**
 	 * All the request-scoped overrides.
 	 *
+	 * @param bool $with_bar Whether this is a draft, which has the preview bar.
 	 * @return void
 	 */
-	private function add_filters(): void {
+	private function add_filters( bool $with_bar = true ): void {
 		add_filter( 'wp_robots', 'wp_robots_no_robots' );
 		add_filter( 'show_admin_bar', '__return_false' );
 
 		add_filter( 'wp_theme_json_data_user', [ $this, 'filter_user_styles' ], 999 );
 		add_filter( 'pre_option_blogname', [ $this, 'filter_blogname' ] );
 		add_filter( 'pre_option_blogdescription', [ $this, 'filter_blogdescription' ] );
+
+		if ( $this->build['settings']['site_logo'] ) {
+			add_filter( 'pre_option_site_logo', fn(): int => (int) $this->build['settings']['site_logo'] );
+		}
 
 		add_filter( 'pre_render_block', [ $this, 'render_template_part' ], 10, 2 );
 		add_filter( 'pre_get_block_template', [ $this, 'filter_block_template' ], 10, 3 );
@@ -305,6 +418,17 @@ class Site_Preview {
 
 		add_action( 'template_redirect', [ $this, 'route' ], 0 );
 		add_filter( 'template_include', [ $this, 'use_staged_template' ], 99 );
+
+		if ( $this->is_editing() ) {
+			add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_editing' ] );
+			// Leave marked text exactly as it was typed, with its own quotes.
+			add_filter( 'no_texturize_tags', static fn( $tags ) => array_merge( (array) $tags, [ 'span' ] ) );
+			return;
+		}
+
+		if ( ! $with_bar ) {
+			return;
+		}
 
 		add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_bar' ] );
 		add_action( 'wp_footer', [ $this, 'render_bar' ], 99 );
@@ -574,6 +698,28 @@ class Site_Preview {
 		$_wp_current_template_id      = get_stylesheet() . '//' . $slug; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
 
 		return ABSPATH . WPINC . '/template-canvas.php';
+	}
+
+	/**
+	 * The script that makes the page itself editable. It only talks to the
+	 * editor around it, which does all the saving.
+	 *
+	 * @return void
+	 */
+	public function enqueue_editing(): void {
+		$page  = $this->requested_page();
+		$admin = wp_parse_url( admin_url() );
+
+		wp_enqueue_script( 'msh-rich-text', MYSITEHAND_URL . 'assets/js/rich-text.js', [], MYSITEHAND_VERSION, true );
+		wp_enqueue_script( 'msh-preview-edit', MYSITEHAND_URL . 'assets/js/preview-edit.js', [ 'msh-rich-text' ], MYSITEHAND_VERSION, true );
+		wp_localize_script(
+			'msh-preview-edit',
+			'mshEdit',
+			[
+				'page'   => $page ? $page['slug'] : '',
+				'origin' => ( $admin['scheme'] ?? 'http' ) . '://' . ( $admin['host'] ?? '' ) . ( isset( $admin['port'] ) ? ':' . $admin['port'] : '' ),
+			]
+		);
 	}
 
 	/**

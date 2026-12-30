@@ -304,18 +304,12 @@ class Site_Builder_AI {
 		$types            = Site_Build::library()->get_section_types();
 		$request          = sanitize_textarea_field( mb_substr( $request, 0, 600 ) );
 
-		$labels = [];
-		foreach ( $site->get_pages() as $page ) {
-			foreach ( $page['sections'] as $section ) {
-				$labels[ $page['slug'] ][ $section['id'] ] = $section['label'];
-			}
-		}
-
 		$pages = [];
-		foreach ( $state['layout'] as $slug => $entries ) {
-			$items = [];
+		foreach ( array_column( Site_Build::pages( $site, $state ), 'slug' ) as $slug ) {
+			$items   = [];
+			$entries = $state['layout'][ $slug ];
 			foreach ( $entries as $entry ) {
-				$label   = ! empty( $entry['type'] ) ? ( $types[ $entry['type'] ]['label'] ?? $entry['type'] ) . ' (added)' : ( $labels[ $slug ][ $entry['id'] ] ?? $entry['id'] );
+				$label   = Site_Build::section_label( $site, (string) $slug, $entry ) . ( ! empty( $entry['type'] ) ? ' (added)' : '' );
 				$items[] = $entry['id'] . ' = ' . $label . ( ! empty( $entry['hidden'] ) ? ' [hidden]' : '' );
 			}
 			$pages[] = $slug . ': ' . implode( '; ', $items );
@@ -421,7 +415,7 @@ class Site_Builder_AI {
 					}
 				}
 			}
-			$normal = Site_Build::normalize_layout( $site, [ $slug => $entries ] )[ $slug ];
+			$normal = Site_Build::normalize_layout( $site, [ $slug => $entries ], $state['pages'], $state['layout'] )[ $slug ];
 			if ( $normal !== $state['layout'][ $slug ] ) {
 				$changes['layout'][ $slug ] = $normal;
 			}
@@ -470,12 +464,22 @@ class Site_Builder_AI {
 	 * @return array<string, array<string, mixed>>
 	 */
 	private function writable_slots( Starter_Site $site, array $state ): array {
+		$unused  = Site_Build::unused_slots( $site, $state );
+		$removed = $state['pages']['removed'] ?? [];
+
 		return array_filter(
 			Site_Build::slots( $site, $state ),
-			static function ( array $slot, string $id ): bool {
+			static function ( array $slot, string $id ) use ( $unused, $removed ): bool {
+				if ( in_array( $id, $unused, true ) || in_array( strtok( (string) ( $slot['group'] ?? '' ), '/' ), $removed, true ) ) {
+					return false;
+				}
+				// Addresses, not words.
+				if ( preg_match( '/\.(to|address)$/', $id ) && '' === (string) $slot['default'] ) {
+					return false;
+				}
 				return in_array( $slot['type'] ?? '', [ 'text', 'richtext' ], true )
 					&& ! in_array( $id, self::FACT_SLOTS, true )
-					&& ! str_ends_with( $id, '_alt' );
+					&& ! preg_match( '/[._]alt\d*$/', $id );
 			},
 			ARRAY_FILTER_USE_BOTH
 		);

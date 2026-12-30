@@ -17,7 +17,7 @@ $my_site_hand_block_theme = wp_is_block_theme();
 	<?php require MYSITEHAND_PATH . 'templates/partials/header.php'; ?>
 
 	<div class="msh-main-content">
-		<div class="msh-container msh-sb">
+		<div class="msh-sb msh-sb--stage">
 
 			<?php if (!$my_site_hand_block_theme): ?>
 				<div class="msh-sb-notice" id="msh-sb-theme-notice">
