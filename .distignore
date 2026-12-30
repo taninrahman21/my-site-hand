@@ -8,7 +8,6 @@
 /tests
 /node_modules
 wp-cli.phar
-composer.json
 composer.lock
 phpunit.xml
 phpunit.xml.dist

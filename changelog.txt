@@ -1,5 +1,34 @@
 My Site Hand changelog
 
+= 1.6.0 - 30 December 2026 =
+Ten new websites, editing right on the page, and a way back for every important change.
+
+Website builder
+* **New: Ten complete website templates.** Shop, restaurant, AI startup, portfolio, hotel, design and build studio, academy, clinic, law firm and travel company. Each has six to twelve pages, its own movement, its own pictures and six colour sets.
+* **New: Edit on the page.** Click a text, picture or button and change it where it is, in desktop, tablet or phone size. Visitors see nothing until you press Update website.
+* **New: Build your own sections.** Add, duplicate, move, hide or remove sections, and fill them with headings, text, buttons, pictures, galleries, videos, icons, maps, lines or a contact form.
+* **New: Pages and menu.** Add, rename and delete pages, change the menu, set the logo size and add social links in the editor. Deleted pages go to the trash.
+* **New: Contact form.** Messages reach you by email and are kept under My Site Hand > Messages.
+* **New: Update a live website.** Only what you changed is updated, and pages keep their address. If a page was also changed in WordPress, you choose which version to keep.
+* **Changed:** The ten older starter sites are gone. A website you built with one stays online as it is, and you edit it in WordPress.
+
+History and undo
+* **New: Put back.** Undo a single change to a post, page, alt text, meta description, focus keyword or user role, also one made by an AI app, and do it again if you change your mind. Anything edited since then is left alone.
+
+Checkup
+* **New: Checkup on the page.** Problems appear as numbers on your real website, beside the list of what to fix first.
+* **Improved:** A repaired problem leaves the report at once, and comes back if you undo the repair.
+* **Fixed:** Turning off the report emails now works on sites where the setting had never been saved.
+
+AI apps
+* **Improved:** Claude, Cursor and VS Code open with everything filled in. ChatGPT needs one paste.
+* **Improved:** A clearer page for allowing an app, with "Look only" chosen first.
+* **New for AI apps:** They can add pages, change the menu and settle conflicts in a website draft.
+* **Fixed:** Block settings and backslashes are kept when an AI app or the checkup edits pages, alt text or meta descriptions.
+
+Admin
+* **Improved:** Three places instead of five: Website, AI apps and History. Home and Checkup are now part of Website. Old addresses still work.
+
 = 1.5.0 - 26 December 2026 =
 * **New: Connect AI apps by signing in.** Paste one address into Claude, ChatGPT, Cursor or VS Code, log in and press Allow. No Node.js, no terminal, no key to copy. Existing access keys keep working.
 * **New: Three access levels.** Look only, Write drafts or Full help. Change an app's level at any time without reconnecting it.
