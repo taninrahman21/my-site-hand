@@ -54,6 +54,9 @@ class Access_Levels {
 			self::LOOK   => [
 				'label'  => __( 'Look only', 'my-site-hand' ),
 				'text'   => __( 'Reads your website and answers questions.', 'my-site-hand' ),
+				'say'    => class_exists( 'WooCommerce' )
+					? __( 'It can read your pages, pictures, people, orders and settings, and tell you what it finds. It cannot change anything.', 'my-site-hand' )
+					: __( 'It can read your pages, posts, pictures, people and settings, and tell you what it finds. It cannot change anything.', 'my-site-hand' ),
 				'can'    => array_values(
 					array_filter(
 						[
@@ -70,6 +73,7 @@ class Access_Levels {
 			self::DRAFTS => [
 				'label'  => __( 'Write drafts', 'my-site-hand' ),
 				'text'   => __( 'Prepares work. You put it live.', 'my-site-hand' ),
+				'say'    => __( 'It can read everything, and write posts and pages. They stay drafts until you publish them. It cannot publish, delete or touch your live website.', 'my-site-hand' ),
 				'can'    => [
 					__( 'Everything in Look only', 'my-site-hand' ),
 					__( 'Write and edit drafts', 'my-site-hand' ),
@@ -83,6 +87,7 @@ class Access_Levels {
 			self::FULL   => [
 				'label'  => __( 'Full help', 'my-site-hand' ),
 				'text'   => __( 'Does the work for you, live. Can also delete.', 'my-site-hand' ),
+				'say'    => __( 'It can write, publish, delete and change your live website and what people may do on it. Every change is listed in History. It cannot do more than your own account.', 'my-site-hand' ),
 				'can'    => [
 					__( 'Everything in Write drafts', 'my-site-hand' ),
 					__( 'Publish and update live pages', 'my-site-hand' ),

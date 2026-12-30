@@ -4,7 +4,7 @@
  *
  * Only ever included when an API key is configured and the check is one AI may
  * fix. Expects $my_site_hand_id (check id) and $my_site_hand_entry (stored
- * report row, or null) from templates/admin/health.php.
+ * report row, or null) from templates/partials/checkup.php.
  *
  * The review panel itself is built by assets/js/health-ai-fix.js.
  *

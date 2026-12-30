@@ -226,7 +226,7 @@ class Module_Media extends Module_Base {
 			return $this->error( __( 'Attachment not found.', 'my-site-hand' ), 'not_found' );
 		}
 
-		update_post_meta( $attachment_id, '_wp_attachment_image_alt', $alt_text );
+		update_post_meta( $attachment_id, '_wp_attachment_image_alt', wp_slash( $alt_text ) );
 
 		return [
 			'updated'       => true,

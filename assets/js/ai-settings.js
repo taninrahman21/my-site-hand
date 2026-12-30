@@ -79,6 +79,7 @@
 		var providerId = el.provider.value;
 
 		fillModels(providerId);
+		card.classList.toggle('is-on', !!providerId);
 
 		// The provider has to be stored before the model, because the server
 		// only accepts a model the stored provider actually offers.
@@ -122,15 +123,19 @@
 	el.replace.addEventListener('click', showEntry);
 
 	el.remove.addEventListener('click', function () {
-		if (!window.confirm(__('Remove the stored API key? AI bulk fixing will disappear until you add one again.', 'my-site-hand'))) {
-			return;
-		}
-
-		window.msh.saveOption('mysitehand_ai_api_key', '').then(function (data) {
-			if (data) {
-				el.mask.textContent = '';
-				showEntry();
+		window.msh.ask(
+			__('Remove the API key? Words are no longer suggested until you add one again.', 'my-site-hand'),
+			__('Remove', 'my-site-hand')
+		).then(function (yes) {
+			if (!yes) {
+				return;
 			}
+			window.msh.saveOption('mysitehand_ai_api_key', '').then(function (data) {
+				if (data) {
+					el.mask.textContent = '';
+					showEntry();
+				}
+			});
 		});
 	});
 

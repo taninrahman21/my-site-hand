@@ -1,6 +1,6 @@
 <?php
 /**
- * AI apps: who may help on this website, and what each one may do.
+ * AI apps: who may help on this website, and how much each one may do.
  *
  * @package MySiteHand
  */
@@ -21,21 +21,24 @@ $my_site_hand_tokens   = array_values(array_filter(
 ));
 $my_site_hand_serving  = (bool) get_option('mysitehand_enabled', true);
 $my_site_hand_levels   = Access_Levels::all();
+$my_site_hand_poses    = [
+	Access_Levels::LOOK   => 'one',
+	Access_Levels::DRAFTS => 'three',
+	Access_Levels::FULL   => 'open',
+];
 $my_site_hand_blocked  = Sign_In::blocked_by();
 $my_site_hand_page     = admin_url('admin.php?page=my-site-hand-tokens');
-// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only picks which view to show.
+$my_site_hand_exact    = admin_url('admin.php?page=my-site-hand-abilities');
+// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Only picks what to show.
 $my_site_hand_adding   = isset($_GET['connect']);
+$my_site_hand_new      = isset($_GET['msh-new']) ? absint($_GET['msh-new']) : 0;
+// phpcs:enable WordPress.Security.NonceVerification.Recommended
 
 $my_site_hand_disabled_abs = (array) get_option('mysitehand_disabled_abilities', []);
 $my_site_hand_abilities    = array_filter(
 	$my_site_hand_registry->get_all(),
 	static fn($a) => !in_array($a['name'], $my_site_hand_disabled_abs, true)
 );
-
-$my_site_hand_working = count(array_filter(
-	$my_site_hand_tokens,
-	static fn($t) => empty($t['expires_at']) || strtotime($t['expires_at']) >= time()
-));
 
 $my_site_hand_copy_icon = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
 
@@ -57,214 +60,176 @@ $my_site_hand_svg_allowed = [
 		'height' => [],
 	],
 ];
+
+// Connecting is a page of its own when somebody comes here only for that.
+$my_site_hand_shown = $my_site_hand_adding ? [] : $my_site_hand_tokens;
 ?>
 <div class="msh-wrap">
 	<?php require MYSITEHAND_PATH . 'templates/partials/header.php'; ?>
 
-	<div class="msh-main-content">
-		<?php if ($my_site_hand_adding): ?>
-			<?php require MYSITEHAND_PATH . 'templates/partials/connect-app.php'; ?>
-		<?php else: ?>
-		<div class="msh-container">
+	<div class="msh-apps<?php echo $my_site_hand_shown ? '' : ' is-empty'; ?>">
+		<div class="msh-pagehead">
+			<div>
+				<?php if ($my_site_hand_adding && $my_site_hand_tokens): ?>
+					<a class="msh-back" href="<?php echo esc_url($my_site_hand_page); ?>"><?php esc_html_e('AI apps', 'my-site-hand'); ?></a>
+				<?php endif; ?>
+				<h1><?php
+				if (!$my_site_hand_shown) {
+					esc_html_e('Let an AI app lend a hand', 'my-site-hand');
+				} elseif (!$my_site_hand_serving) {
+					esc_html_e('All AI apps are paused', 'my-site-hand');
+				} else {
+					esc_html_e('You decide how much each app may do', 'my-site-hand');
+				}
+				?></h1>
+				<p><?php
+				if (!$my_site_hand_shown) {
+					esc_html_e('Pick the one you already use. You choose what it may do, and you can stop it any time.', 'my-site-hand');
+				} elseif (!$my_site_hand_serving) {
+					esc_html_e('Nothing is lost. Let them work again when you are ready.', 'my-site-hand');
+				} else {
+					esc_html_e('More fingers, more help. Change it any time.', 'my-site-hand');
+				}
+				?></p>
+			</div>
+			<?php if ($my_site_hand_shown || !$my_site_hand_serving): ?>
+				<button type="button" class="msh-btn<?php echo $my_site_hand_serving ? '' : ' msh-btn--primary'; ?>" data-msh-serve="<?php echo $my_site_hand_serving ? '0' : '1'; ?>"><?php
+				echo $my_site_hand_serving ? esc_html__('Pause them all', 'my-site-hand') : esc_html__('Let them work again', 'my-site-hand');
+				?></button>
+			<?php endif; ?>
+		</div>
 
-			<div class="msh-head">
-				<div>
-					<h1 class="msh-h1"><?php
-					if (!$my_site_hand_serving) {
-						esc_html_e('All AI apps are paused.', 'my-site-hand');
-					} elseif (0 === $my_site_hand_working) {
-						esc_html_e('Let your AI app help here.', 'my-site-hand');
-					} elseif (1 === $my_site_hand_working) {
-						esc_html_e('One AI app can help on your website.', 'my-site-hand');
+		<?php if (!is_ssl() && $my_site_hand_shown): ?>
+			<p class="msh-strip"><?php
+			if ('https' === $my_site_hand_blocked) {
+				esc_html_e('This website does not use https, so others on the network can read what an AI app sends and receives, and new apps cannot sign in. Ask your host for a free certificate.', 'my-site-hand');
+			} else {
+				esc_html_e('This website does not use https. That is fine on your own computer. Turn it on before the website goes online.', 'my-site-hand');
+			}
+			?></p>
+		<?php endif; ?>
+
+		<div id="msh-tok-list">
+		<?php foreach ($my_site_hand_shown as $my_site_hand_token):
+			$my_site_hand_id      = (int) $my_site_hand_token['id'];
+			$my_site_hand_label   = (string) $my_site_hand_token['label'];
+			$my_site_hand_expires = !empty($my_site_hand_token['expires_at']) ? (int) strtotime($my_site_hand_token['expires_at']) : 0;
+			$my_site_hand_expired = $my_site_hand_expires && $my_site_hand_expires < time();
+			$my_site_hand_used    = !empty($my_site_hand_token['last_used']) ? date_create($my_site_hand_token['last_used'], wp_timezone()) : null;
+			$my_site_hand_access  = Plain_Words::access($my_site_hand_token, $my_site_hand_registry);
+			$my_site_hand_known   = isset($my_site_hand_levels[$my_site_hand_access['level']]);
+			$my_site_hand_pose    = $my_site_hand_poses[$my_site_hand_access['level']] ?? 'three';
+			?>
+			<section class="msh-helper<?php echo $my_site_hand_expired || !$my_site_hand_serving ? ' is-paused' : ''; ?>" aria-label="<?php echo esc_attr($my_site_hand_label); ?>">
+				<div class="msh-pose" aria-hidden="true"><img src="<?php echo esc_url(MYSITEHAND_URL . 'assets/img/hand-' . $my_site_hand_pose . '.webp'); ?>" alt=""></div>
+				<div class="msh-helper-text">
+					<h2><?php UI::avatar($my_site_hand_label, true, 'signin' === $my_site_hand_token['source'] ? (string) $my_site_hand_token['client_host'] : ''); ?><span><?php
+					if ($my_site_hand_expired) {
+						/* translators: %s: name of an AI app */
+						printf(esc_html__('%s has no access any more', 'my-site-hand'), esc_html($my_site_hand_label));
+					} elseif (!$my_site_hand_serving) {
+						/* translators: %s: name of an AI app */
+						printf(esc_html__('%s is paused', 'my-site-hand'), esc_html($my_site_hand_label));
 					} else {
+						echo esc_html($my_site_hand_label);
+					}
+					?></span></h2>
+
+					<?php if ($my_site_hand_expired): ?>
+						<p class="msh-can"><?php esc_html_e('Its time ran out. Connect it again if you still use it.', 'my-site-hand'); ?></p>
+					<?php else: ?>
+						<div class="msh-lvl" role="group" data-msh-token="<?php echo esc_attr((string) $my_site_hand_id); ?>" aria-label="<?php
+						/* translators: %s: name of an AI app */
+						echo esc_attr(sprintf(__('What %s may do', 'my-site-hand'), $my_site_hand_label));
+						?>">
+							<?php foreach ($my_site_hand_levels as $my_site_hand_level => $my_site_hand_info): ?>
+								<button type="button" data-level="<?php echo esc_attr($my_site_hand_level); ?>" data-pose="<?php echo esc_url(MYSITEHAND_URL . 'assets/img/hand-' . $my_site_hand_poses[$my_site_hand_level] . '.webp'); ?>" data-say="<?php echo esc_attr($my_site_hand_info['say']); ?>" aria-pressed="<?php echo $my_site_hand_access['level'] === $my_site_hand_level ? 'true' : 'false'; ?>"><?php echo esc_html($my_site_hand_info['label']); ?></button>
+							<?php endforeach; ?>
+						</div>
+						<p class="msh-can" aria-live="polite"><?php
+						if ($my_site_hand_known) {
+							echo esc_html($my_site_hand_levels[$my_site_hand_access['level']]['say']);
+						} else {
+							echo esc_html($my_site_hand_access['text'] . ' ' . __('Picking one of the three replaces this.', 'my-site-hand'));
+						}
+						?></p>
+					<?php endif; ?>
+
+					<p class="msh-did"><?php
+					if ($my_site_hand_new === $my_site_hand_id) {
+						esc_html_e('Connected just now. Ask it something, for example: “What should I fix on my website?”', 'my-site-hand');
+					} elseif ($my_site_hand_used) {
 						printf(
-							/* translators: %d: number of AI apps, two or more */
-							esc_html(_n('%d AI app can help on your website.', '%d AI apps can help on your website.', $my_site_hand_working, 'my-site-hand')),
-							(int) $my_site_hand_working
+							/* translators: %s: time difference, e.g. "2 days" */
+							esc_html__('Last helped %s ago.', 'my-site-hand'),
+							esc_html(human_time_diff($my_site_hand_used->getTimestamp()))
+						);
+					} else {
+						esc_html_e('Has not helped yet.', 'my-site-hand');
+					}
+					if ($my_site_hand_expires && !$my_site_hand_expired) {
+						echo ' ';
+						printf(
+							/* translators: %s: date */
+							esc_html__('Access stops on %s.', 'my-site-hand'),
+							esc_html(wp_date((string) get_option('date_format'), $my_site_hand_expires))
 						);
 					}
-					?></h1>
-					<p class="msh-lead"><?php
-					echo $my_site_hand_serving
-						? esc_html__('You decide what each app may do, in plain words.', 'my-site-hand')
-						: esc_html__('Nothing is lost. Turn them back on when you are ready.', 'my-site-hand');
+					if ('signin' === $my_site_hand_token['source']) {
+						echo ' ';
+						if ('' !== $my_site_hand_token['client_host']) {
+							printf(
+								/* translators: %s: domain, e.g. claude.ai */
+								esc_html__('Signed in through %s.', 'my-site-hand'),
+								esc_html($my_site_hand_token['client_host'])
+							);
+						} else {
+							esc_html_e('Signed in on a computer.', 'my-site-hand');
+						}
+					}
+					if (!empty($my_site_hand_token['allowed_ips'])) {
+						echo ' ';
+						printf(
+							/* translators: %s: comma-separated list of allowed IPs */
+							esc_html__('Only from: %s', 'my-site-hand'),
+							esc_html($my_site_hand_token['allowed_ips'])
+						);
+					}
 					?></p>
+
+					<div class="msh-actions">
+						<a class="msh-textlink" href="<?php echo esc_url(admin_url('admin.php?page=my-site-hand-audit&who=' . $my_site_hand_id)); ?>"><?php esc_html_e('See what it did', 'my-site-hand'); ?><span class="screen-reader-text"> (<?php echo esc_html($my_site_hand_label); ?>)</span></a>
+						<button type="button" class="msh-textlink" onclick="mshTokens.revokeToken(<?php echo absint($my_site_hand_id); ?>, <?php echo esc_attr((string) wp_json_encode($my_site_hand_label)); ?>)"><?php esc_html_e('Disconnect', 'my-site-hand'); ?><span class="screen-reader-text"> (<?php echo esc_html($my_site_hand_label); ?>)</span></button>
+					</div>
 				</div>
-				<?php if ($my_site_hand_tokens || !$my_site_hand_serving): ?>
-					<button type="button" class="msh-btn<?php echo $my_site_hand_serving ? '' : ' msh-btn--primary'; ?>" data-msh-serve="<?php echo $my_site_hand_serving ? '0' : '1'; ?>">
-						<?php UI::icon($my_site_hand_serving ? 'pause' : 'play', 18); ?>
-						<?php echo $my_site_hand_serving ? esc_html__('Pause all', 'my-site-hand') : esc_html__('Turn back on', 'my-site-hand'); ?>
-					</button>
-				<?php endif; ?>
-			</div>
-
-			<?php if (!is_ssl()): ?>
-				<p class="msh-note msh-note--warn"><?php esc_html_e('This website does not use https, so others on the network can read what an AI app sends and receives. Ask your host for a free certificate before you connect an app.', 'my-site-hand'); ?></p>
-			<?php endif; ?>
-
-			<div class="msh-stack" id="msh-tok-list">
-				<?php foreach ($my_site_hand_tokens as $my_site_hand_token):
-					$my_site_hand_label   = (string) $my_site_hand_token['label'];
-					$my_site_hand_expires = !empty($my_site_hand_token['expires_at']) ? (int) strtotime($my_site_hand_token['expires_at']) : 0;
-					$my_site_hand_expired = $my_site_hand_expires && $my_site_hand_expires < time();
-					$my_site_hand_used    = !empty($my_site_hand_token['last_used']) ? date_create($my_site_hand_token['last_used'], wp_timezone()) : null;
-					$my_site_hand_access  = Plain_Words::access($my_site_hand_token, $my_site_hand_registry);
-					?>
-					<section class="msh-panel msh-app" aria-label="<?php echo esc_attr($my_site_hand_label); ?>">
-						<div class="msh-row msh-row--plain">
-							<?php UI::avatar($my_site_hand_label, true, (string) $my_site_hand_token['client_host']); ?>
-							<div class="msh-row-text">
-								<h2 class="msh-h2"><?php echo esc_html($my_site_hand_label); ?></h2>
-								<span><?php
-								if ($my_site_hand_used) {
-									printf(
-										/* translators: %s: time difference, e.g. "2 days" */
-										esc_html__('Last helped %s ago.', 'my-site-hand'),
-										esc_html(human_time_diff($my_site_hand_used->getTimestamp()))
-									);
-								} else {
-									esc_html_e('Has not helped yet.', 'my-site-hand');
-								}
-								if ($my_site_hand_expires && !$my_site_hand_expired) {
-									echo ' ';
-									printf(
-										/* translators: %s: date */
-										esc_html__('Access stops on %s.', 'my-site-hand'),
-										esc_html(wp_date((string) get_option('date_format'), $my_site_hand_expires))
-									);
-								}
-								if ('signin' === $my_site_hand_token['source']) {
-									echo ' ';
-									if ('' !== $my_site_hand_token['client_host']) {
-										printf(
-											/* translators: %s: domain, e.g. claude.ai */
-											esc_html__('Signed in through %s.', 'my-site-hand'),
-											esc_html($my_site_hand_token['client_host'])
-										);
-									} else {
-										esc_html_e('Signed in on a computer.', 'my-site-hand');
-									}
-								}
-								?></span>
-							</div>
-							<?php if ($my_site_hand_expired): ?>
-								<span class="msh-pill msh-pill--bad"><?php esc_html_e('Access ended', 'my-site-hand'); ?></span>
-							<?php elseif (!$my_site_hand_serving): ?>
-								<span class="msh-pill msh-pill--warn"><?php esc_html_e('Paused', 'my-site-hand'); ?></span>
-							<?php elseif ($my_site_hand_used): ?>
-								<span class="msh-pill msh-pill--ok"><?php esc_html_e('Connected', 'my-site-hand'); ?></span>
-							<?php else: ?>
-								<span class="msh-pill"><?php esc_html_e('Waiting for first use', 'my-site-hand'); ?></span>
-							<?php endif; ?>
-						</div>
-
-						<?php if ($my_site_hand_expired): ?>
-							<p class="msh-app-now"><?php esc_html_e('Connect it again if you still use it.', 'my-site-hand'); ?></p>
-						<?php else: ?>
-							<form class="msh-app-level" data-msh-level="<?php echo absint($my_site_hand_token['id']); ?>" data-msh-now="<?php echo esc_attr($my_site_hand_access['level']); ?>">
-								<h3 class="msh-h3"><?php
-								printf(
-									/* translators: %s: name of an AI app */
-									esc_html__('What may %s do?', 'my-site-hand'),
-									esc_html($my_site_hand_label)
-								);
-								?></h3>
-								<div class="msh-levels" role="radiogroup" aria-label="<?php esc_attr_e('What may it do?', 'my-site-hand'); ?>">
-									<?php foreach ($my_site_hand_levels as $my_site_hand_level => $my_site_hand_info): ?>
-										<label class="msh-choice">
-											<input type="radio" name="access_level" value="<?php echo esc_attr($my_site_hand_level); ?>" required <?php checked($my_site_hand_access['level'], $my_site_hand_level); ?> />
-											<span><strong><?php echo esc_html($my_site_hand_info['label']); ?></strong><?php echo esc_html($my_site_hand_info['text']); ?></span>
-										</label>
-									<?php endforeach; ?>
-								</div>
-
-								<?php if (!isset($my_site_hand_levels[$my_site_hand_access['level']])): ?>
-									<p class="msh-app-now" data-msh-rules="<?php echo esc_attr($my_site_hand_access['level']); ?>"><b><?php echo esc_html($my_site_hand_access['label']); ?>.</b> <?php echo esc_html($my_site_hand_access['text']); ?> <?php esc_html_e('Picking one of the three replaces this.', 'my-site-hand'); ?></p>
-								<?php endif; ?>
-								<?php foreach ($my_site_hand_levels as $my_site_hand_level => $my_site_hand_info): ?>
-									<div class="msh-rules" data-msh-rules="<?php echo esc_attr($my_site_hand_level); ?>"<?php echo $my_site_hand_access['level'] === $my_site_hand_level ? '' : ' hidden'; ?>>
-										<div>
-											<p><?php esc_html_e('It can', 'my-site-hand'); ?></p>
-											<ul>
-												<?php foreach ($my_site_hand_info['can'] as $my_site_hand_rule): ?>
-													<li class="is-yes"><?php UI::icon('check', 20); ?><?php echo esc_html($my_site_hand_rule); ?></li>
-												<?php endforeach; ?>
-											</ul>
-										</div>
-										<div>
-											<p><?php esc_html_e('It cannot', 'my-site-hand'); ?></p>
-											<ul>
-												<?php foreach ($my_site_hand_info['cannot'] as $my_site_hand_rule): ?>
-													<li class="is-no"><?php UI::icon('cross', 20); ?><?php echo esc_html($my_site_hand_rule); ?></li>
-												<?php endforeach; ?>
-											</ul>
-										</div>
-									</div>
-								<?php endforeach; ?>
-
-								<div class="msh-app-save" hidden>
-									<button type="submit" class="msh-btn msh-btn--primary"><?php esc_html_e('Save', 'my-site-hand'); ?></button>
-									<button type="reset" class="msh-btn"><?php esc_html_e('Cancel', 'my-site-hand'); ?></button>
-									<span><?php esc_html_e('Not saved yet.', 'my-site-hand'); ?></span>
-								</div>
-							</form>
-						<?php endif; ?>
-
-						<?php if (!empty($my_site_hand_token['allowed_ips'])): ?>
-							<p class="msh-small"><?php
-							printf(
-								/* translators: %s: comma-separated list of allowed IPs */
-								esc_html__('Only from: %s', 'my-site-hand'),
-								esc_html($my_site_hand_token['allowed_ips'])
-							);
-							?></p>
-						<?php endif; ?>
-
-						<div class="msh-between msh-app-foot">
-							<a class="msh-textlink" href="<?php echo esc_url(admin_url('admin.php?page=my-site-hand-audit&who=' . (int) $my_site_hand_token['id'])); ?>"><?php
-							printf(
-								/* translators: %s: name of an AI app */
-								esc_html__('See what %s changed', 'my-site-hand'),
-								esc_html($my_site_hand_label)
-							);
-							?></a>
-							<div class="msh-app-more">
-								<a class="msh-textlink msh-textlink--quiet" href="<?php echo esc_url(admin_url('admin.php?page=my-site-hand-abilities')); ?>"><?php esc_html_e('Choose exact actions', 'my-site-hand'); ?></a>
-								<button type="button" class="msh-textlink msh-textlink--bad"
-									onclick="mshTokens.revokeToken(<?php echo absint($my_site_hand_token['id']); ?>, <?php echo esc_attr((string) wp_json_encode($my_site_hand_label)); ?>)"><?php esc_html_e('Disconnect', 'my-site-hand'); ?></button>
-							</div>
-						</div>
-					</section>
-				<?php endforeach; ?>
-
-				<a class="msh-add" href="<?php echo esc_url($my_site_hand_page . '&connect=1'); ?>">
-					<span class="msh-avatars"><?php UI::avatar('Claude', true); ?><?php UI::avatar('ChatGPT', true); ?></span>
-					<span class="msh-row-text">
-						<strong><?php echo $my_site_hand_tokens ? esc_html__('Connect another AI app', 'my-site-hand') : esc_html__('Connect an AI app', 'my-site-hand'); ?></strong>
-						<span><?php esc_html_e('Claude, ChatGPT, Cursor and others. Takes about a minute.', 'my-site-hand'); ?></span>
-					</span>
-					<?php UI::icon('arrow', 20); ?>
-				</a>
-
-				<p class="msh-small msh-app-limits"><?php
-				printf(
-					/* translators: 1: number of allowed actions, 2: total number of actions */
-					esc_html__('%1$d of %2$d actions are turned on. An action you turn off is off for every AI app.', 'my-site-hand'),
-					(int) count($my_site_hand_abilities),
-					(int) count($my_site_hand_registry->get_all())
-				);
-				?>
-				<?php if (!$my_site_hand_tokens): ?>
-					<a href="<?php echo esc_url(admin_url('admin.php?page=my-site-hand-abilities')); ?>"><?php esc_html_e('Choose exact actions', 'my-site-hand'); ?></a>
-				<?php endif; ?>
-				</p>
-			</div>
+			</section>
+		<?php endforeach; ?>
 		</div>
-		<?php endif; ?>
+
+		<?php
+		// The strip above already asks for https, so it is not asked twice.
+		if ('https' !== $my_site_hand_blocked || !$my_site_hand_shown) {
+			require MYSITEHAND_PATH . 'templates/partials/doors.php';
+		}
+		?>
+
+		<div class="msh-apps-end">
+			<p><?php
+			printf(
+				/* translators: 1: number of allowed actions, 2: total number of actions, 3: opening link tag, 4: closing link tag */
+				esc_html__('%1$d of %2$d actions are on for AI apps. %3$sChoose exact actions%4$s', 'my-site-hand'),
+				(int) count($my_site_hand_abilities),
+				(int) count($my_site_hand_registry->get_all()),
+				'<a href="' . esc_url($my_site_hand_exact) . '">',
+				'</a>'
+			);
+			?></p>
+			<p><?php esc_html_e('An app that cannot sign in can use an access key.', 'my-site-hand'); ?> <button type="button" class="msh-textlink" data-msh-key><?php esc_html_e('Make a key', 'my-site-hand'); ?></button></p>
+			<?php require MYSITEHAND_PATH . 'templates/partials/connect-steps.php'; ?>
+		</div>
 	</div>
 
-	<?php if ($my_site_hand_adding): ?>
-	<!-- Generate Token Modal -->
+	<!-- Access key -->
 	<div id="msh-generate-modal" class="msh-modal-overlay" style="display:none;" role="dialog" aria-modal="true"
 		data-done="<?php echo esc_url($my_site_hand_page); ?>" aria-label="<?php esc_attr_e('Connect with an access key', 'my-site-hand'); ?>">
 		<div class="msh-modal">
@@ -291,7 +256,7 @@ $my_site_hand_svg_allowed = [
 							<div class="msh-choices" role="radiogroup" aria-labelledby="msh-access-label">
 								<?php foreach ($my_site_hand_levels as $my_site_hand_level => $my_site_hand_info): ?>
 									<label class="msh-choice">
-										<input type="radio" name="access_type" value="<?php echo esc_attr($my_site_hand_level); ?>" <?php checked(Access_Levels::DRAFTS, $my_site_hand_level); ?> onchange="mshTokens.onAccessTypeChange()" />
+										<input type="radio" name="access_type" value="<?php echo esc_attr($my_site_hand_level); ?>" <?php checked(Access_Levels::LOOK, $my_site_hand_level); ?> onchange="mshTokens.onAccessTypeChange()" />
 										<span><strong><?php echo esc_html($my_site_hand_info['label']); ?></strong><?php echo esc_html($my_site_hand_info['text']); ?></span>
 									</label>
 								<?php endforeach; ?>
@@ -551,8 +516,6 @@ $my_site_hand_svg_allowed = [
 			</div>
 		</div>
 	</div>
-
-	<?php endif; ?>
 
 	<?php require MYSITEHAND_PATH . 'templates/partials/footer.php'; ?>
 </div>

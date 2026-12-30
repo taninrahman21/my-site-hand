@@ -105,6 +105,7 @@ class Installer {
 			ip_address VARCHAR(45) NOT NULL,
 			user_agent VARCHAR(500) DEFAULT NULL,
 			duration_ms INT(11) DEFAULT NULL,
+			change_json LONGTEXT DEFAULT NULL,
 			executed_at DATETIME NOT NULL,
 			PRIMARY KEY (id),
 			KEY ability_name (ability_name),

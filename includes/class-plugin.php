@@ -90,6 +90,13 @@ class Plugin {
 	private ?Site_Health_Scanner $site_health_scanner = null;
 
 	/**
+	 * What changes replaced, and how to put it back.
+	 *
+	 * @var Way_Back|null
+	 */
+	private ?Way_Back $way_back = null;
+
+	/**
 	 * Scheduled health report instance.
 	 *
 	 * @var Health_Reporter|null
@@ -179,6 +186,8 @@ class Plugin {
 		$this->cache_manager      = new Cache_Manager();
 
 		$this->site_health_scanner = new Site_Health_Scanner( $this->cache_manager );
+		$this->way_back            = new Way_Back( $this->site_health_scanner );
+		$this->way_back->init();
 		$this->health_reporter     = new Health_Reporter( $this->site_health_scanner );
 		$this->health_reporter->init();
 
@@ -195,6 +204,8 @@ class Plugin {
 		$this->site_preview->init();
 
 		$this->site_applier = new Site_Applier( $this->site_builder );
+		( new Site_Edit_Links( $this->site_applier ) )->init();
+		( new Contact_Form() )->init();
 
 		// Make services accessible globally via plugin instance.
 		Error_Handler::init();
@@ -577,6 +588,12 @@ class Plugin {
 			$option_value = sanitize_text_field( $option_value );
 		}
 
+		// WordPress does not store "off" for an option that was never stored,
+		// and reports are on until somebody says otherwise.
+		if ( 'mysitehand_weekly_report_enabled' === $option_name ) {
+			add_option( $option_name, true );
+		}
+
 		update_option( $option_name, $option_value );
 
 		wp_send_json_success( [ 'saved' => true ] );
@@ -684,6 +701,15 @@ class Plugin {
 	 */
 	public function get_auth_manager(): Auth_Manager {
 		return $this->auth_manager;
+	}
+
+	/**
+	 * Get the keeper of what changes replaced.
+	 *
+	 * @return Way_Back
+	 */
+	public function get_way_back(): Way_Back {
+		return $this->way_back;
 	}
 
 	/**

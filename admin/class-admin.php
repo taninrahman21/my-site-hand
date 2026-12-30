@@ -81,6 +81,7 @@ class Admin
 		add_action('admin_head', [$this, 'render_admin_menu_icon_css']);
 		add_filter('submenu_file', [$this, 'collapse_submenu']);
 		add_filter('plugin_action_links_' . MYSITEHAND_BASENAME, [$this, 'add_plugin_action_links']);
+		add_filter('plugin_row_meta', [$this, 'add_plugin_row_link'], 10, 2);
 	}
 
 	/**
@@ -94,10 +95,20 @@ class Admin
 		// served from the browser cache.
 		$icon = add_query_arg('ver', MYSITEHAND_VERSION, MYSITEHAND_URL . 'assets/logo.png');
 
-		// Main menu page.
+		$waiting = \MySiteHand\Plain_Words::waiting();
+
+		// Main menu page. The number says how many things need the owner.
 		$this->page_hooks[] = add_menu_page(
 			__('My Site Hand', 'my-site-hand'),
-			__('My Site Hand', 'my-site-hand'),
+			__('My Site Hand', 'my-site-hand') . ($waiting ? sprintf(
+				' <span class="awaiting-mod count-%1$d"><span class="pending-count" aria-hidden="true">%1$d</span><span class="screen-reader-text">%2$s</span></span>',
+				$waiting,
+				esc_html(sprintf(
+					/* translators: %d: number of things to do */
+					_n('%d thing needs you', '%d things need you', $waiting, 'my-site-hand'),
+					$waiting
+				))
+			) : ''),
 			'manage_options',
 			'my-site-hand',
 			[$this, 'render_dashboard'],
@@ -105,18 +116,23 @@ class Admin
 			80
 		);
 
-		// The five places, in the order of the bar at the top of every page.
-		$this->add_page('my-site-hand', __('Home', 'my-site-hand'), [$this, 'render_dashboard']);
-		$this->add_page('my-site-hand-builder', __('Website', 'my-site-hand'), [$this, 'render_site_builder']);
-		$this->add_page('my-site-hand-health', __('Checkup', 'my-site-hand'), [$this, 'render_health']);
+		// The places in the bar at the top of every page.
+		$website = $this->add_page('my-site-hand', __('Website', 'my-site-hand'), [$this, 'render_dashboard']);
 		$this->add_page('my-site-hand-tokens', __('AI apps', 'my-site-hand'), [$this, 'render_tokens']);
 		$this->add_page('my-site-hand-audit', __('History', 'my-site-hand'), [$this, 'render_audit_log']);
 		$this->add_page('my-site-hand-settings', __('Settings', 'my-site-hand'), [$this, 'render_settings']);
 		$this->add_page('my-site-hand-documentation', __('Help', 'my-site-hand'), [$this, 'render_documentation']);
 
-		// Reached from inside those places. Same addresses as before 1.5.0, so
-		// bookmarks and links keep working; collapse_submenu() keeps them out
-		// of the WordPress menu.
+		$builder = $this->add_page('my-site-hand-builder', __('Website', 'my-site-hand'), [$this, 'render_site_builder']);
+		$health  = $this->add_page('my-site-hand-health', __('Checkup', 'my-site-hand'), [$this, 'render_dashboard']);
+
+		add_action('load-' . $website, [$this, 'open_picker_first']);
+		add_action('load-' . $builder, [$this, 'open_website']);
+		add_action('load-' . $health, [$this, 'open_website']);
+
+		// Reached from inside those places. The addresses never change, so
+		// bookmarks and links keep working; collapse_submenu() keeps all of
+		// them out of the WordPress menu, which has one entry.
 		$this->add_page('my-site-hand-abilities', __('Exact actions', 'my-site-hand'), [$this, 'render_abilities']);
 		$this->add_page('my-site-hand-tools', __('Fix a connection', 'my-site-hand'), [$this, 'render_tools']);
 		$this->add_page('my-site-hand-feature-request', __('Suggest an idea', 'my-site-hand'), [$this, 'render_feature_request']);
@@ -128,11 +144,11 @@ class Admin
 	 * @param string   $slug     Page slug.
 	 * @param string   $label    Menu label, also used for the browser title.
 	 * @param callable $callback Render callback.
-	 * @return void
+	 * @return string Hook of the page.
 	 */
-	private function add_page(string $slug, string $label, callable $callback): void
+	private function add_page(string $slug, string $label, callable $callback): string
 	{
-		$this->page_hooks[] = add_submenu_page(
+		$hook = (string) add_submenu_page(
 			'my-site-hand',
 			/* translators: %s: page name */
 			sprintf(__('%s - My Site Hand', 'my-site-hand'), $label),
@@ -141,11 +157,67 @@ class Admin
 			$slug,
 			$callback
 		);
+
+		$this->page_hooks[] = $hook;
+
+		return $hook;
 	}
 
 	/**
-	 * Leave the inner pages out of the WordPress menu and highlight the place
-	 * they belong to instead.
+	 * On the very first visit there is nothing to show yet, so start with the
+	 * designs. Anyone with a website, a draft or a checkup skips this.
+	 *
+	 * @return void
+	 */
+	public function open_picker_first(): void
+	{
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only picks which screen to show.
+		if (isset($_GET['msh-autoscan'])
+			|| !current_user_can('manage_options')
+			|| !get_option('mysitehand_show_welcome')
+			|| get_user_meta(get_current_user_id(), 'mysitehand_welcome_dismissed', true)
+		) {
+			return;
+		}
+
+		$plugin = \MySiteHand\Plugin::get_instance();
+		if (null !== $plugin->get_site_health_scanner()->get_latest_report()
+			|| $plugin->get_site_applier()->live_summary()
+			|| $plugin->get_site_builder()->get_staged(get_current_user_id())
+		) {
+			return;
+		}
+
+		wp_safe_redirect(admin_url('admin.php?page=my-site-hand-builder&view=gallery'));
+		exit;
+	}
+
+	/**
+	 * The old Checkup and Website addresses open the Website screen. The
+	 * builder keeps its own page only while a design or the editor is open.
+	 *
+	 * @return void
+	 */
+	public function open_website(): void
+	{
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Only picks which screen to show.
+		if (array_intersect(['view', 'msh-edit', 'msh-undo', 'msh-action'], array_keys($_GET))) {
+			return;
+		}
+
+		$url = admin_url('admin.php?page=my-site-hand');
+		if (isset($_GET['msh-autoscan'])) {
+			$url = add_query_arg('msh-autoscan', '1', $url);
+		}
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended
+
+		wp_safe_redirect($url);
+		exit;
+	}
+
+	/**
+	 * Leave the pages out of the WordPress menu: the bar at the top of every
+	 * page already has them, and the same list twice only takes space.
 	 *
 	 * Runs on submenu_file, just before the menu is printed: WordPress has
 	 * checked access and built the page title by then, and both need the entry.
@@ -155,14 +227,23 @@ class Admin
 	 */
 	public function collapse_submenu($submenu_file)
 	{
-		foreach (array_keys(UI::parents()) as $slug) {
-			remove_submenu_page('my-site-hand', $slug);
-		}
-
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read only, to highlight a menu entry.
 		$page = isset($_GET['page']) ? sanitize_key(wp_unslash($_GET['page'])) : '';
 
-		return UI::parents()[$page] ?? $submenu_file;
+		global $submenu;
+
+		$ours = array_keys(UI::places() + UI::side_places() + UI::parents());
+		$rest = array_diff(array_column((array) ($submenu['my-site-hand'] ?? []), 2), $ours);
+
+		foreach ($ours as $slug) {
+			// WordPress opens the first entry that is left. With Messages in
+			// the list, the plugin itself has to stay first.
+			if (!$rest || 'my-site-hand' !== $slug) {
+				remove_submenu_page('my-site-hand', $slug);
+			}
+		}
+
+		return in_array($page, $ours, true) ? 'my-site-hand' : $submenu_file;
 	}
 
 	/**
@@ -196,6 +277,14 @@ class Admin
 			MYSITEHAND_VERSION
 		);
 
+		// The look introduced in 1.6.0: the website itself is the screen.
+		wp_enqueue_style(
+			'mysitehand-hand',
+			MYSITEHAND_URL . 'assets/css/hand.css',
+			['mysitehand-shell'],
+			MYSITEHAND_VERSION
+		);
+
 		// Admin JS.
 		wp_enqueue_script(
 			'mysitehand-admin',
@@ -206,6 +295,17 @@ class Admin
 		);
 
 		$this->set_script_translations('mysitehand-admin');
+
+		// AI apps, History, Settings and Help: the small things they do.
+		wp_enqueue_script(
+			'msh-places',
+			MYSITEHAND_URL . 'assets/js/places.js',
+			['mysitehand-admin', 'wp-i18n'],
+			MYSITEHAND_VERSION,
+			true
+		);
+
+		$this->set_script_translations('msh-places');
 
 		// Token Manager JS.
 		wp_enqueue_script(
@@ -231,8 +331,8 @@ class Admin
 			$this->set_script_translations('msh-dashboard-connect');
 		}
 
-		// Site Health scan JS.
-		if (str_contains($hook, 'my-site-hand-health')) {
+		// The Website screen: the site itself with the checkup beside it.
+		if ('toplevel_page_my-site-hand' === $hook) {
 			wp_enqueue_script(
 				'msh-health-scan',
 				MYSITEHAND_URL . 'assets/js/health-scan.js',
@@ -257,6 +357,16 @@ class Admin
 					'names' => $this->check_names(),
 				]
 			);
+
+			wp_enqueue_script(
+				'msh-website',
+				MYSITEHAND_URL . 'assets/js/website.js',
+				['msh-health-scan', 'wp-i18n'],
+				MYSITEHAND_VERSION,
+				true
+			);
+
+			$this->set_script_translations('msh-website');
 
 			$this->enqueue_ai_bulk_fix();
 		}
@@ -337,14 +447,25 @@ class Admin
 		wp_enqueue_style(
 			'msh-site-builder',
 			MYSITEHAND_URL . 'assets/css/site-builder.css',
-			['mysitehand-shell'],
+			['mysitehand-hand'],
 			MYSITEHAND_VERSION
 		);
+
+		wp_register_script('msh-rich-text', MYSITEHAND_URL . 'assets/js/rich-text.js', [], MYSITEHAND_VERSION, true);
+		wp_enqueue_style('msh-page-editor', MYSITEHAND_URL . 'assets/css/page-editor.css', ['msh-site-builder'], MYSITEHAND_VERSION);
+		wp_register_script('msh-page-panel', MYSITEHAND_URL . 'assets/js/page-panel.js', ['wp-i18n', 'msh-rich-text'], MYSITEHAND_VERSION, true);
+		$this->set_script_translations('msh-page-panel');
+		wp_register_script('msh-page-editor', MYSITEHAND_URL . 'assets/js/page-editor.js', ['wp-i18n', 'msh-rich-text', 'msh-page-panel'], MYSITEHAND_VERSION, true);
+		$this->set_script_translations('msh-page-editor');
+		wp_register_script('msh-site-parts', MYSITEHAND_URL . 'assets/js/site-parts.js', ['wp-i18n'], MYSITEHAND_VERSION, true);
+		$this->set_script_translations('msh-site-parts');
+		wp_register_script('msh-pick', MYSITEHAND_URL . 'assets/js/pick.js', ['wp-i18n'], MYSITEHAND_VERSION, true);
+		$this->set_script_translations('msh-pick');
 
 		wp_enqueue_script(
 			'msh-site-builder',
 			MYSITEHAND_URL . 'assets/js/site-builder.js',
-			['mysitehand-admin', 'wp-i18n'],
+			['mysitehand-admin', 'wp-i18n', 'msh-rich-text', 'msh-page-editor', 'msh-site-parts', 'msh-pick'],
 			MYSITEHAND_VERSION,
 			true
 		);
@@ -368,7 +489,18 @@ class Admin
 					'settingsUrl'   => admin_url('admin.php?page=my-site-hand-settings'),
 					'siteName'      => get_bloginfo('name'),
 					'homeUrl'       => home_url('/'),
+					'lookUrl'       => $plugin->get_site_preview()->look_url(),
+					'websiteUrl'    => admin_url('admin.php?page=my-site-hand'),
+					'appsUrl'       => admin_url('admin.php?page=my-site-hand-tokens'),
+					'isFirst'       => get_option('mysitehand_show_welcome')
+						&& !get_user_meta($user_id, 'mysitehand_welcome_dismissed', true)
+						&& null === $plugin->get_site_health_scanner()->get_latest_report()
+						&& !$plugin->get_site_applier()->live_summary(),
+					'imagesUrl'     => MYSITEHAND_URL . 'assets/img/',
+					'mediaUrl'      => rest_url('wp/v2/media'),
+					'pagesUrl'      => admin_url('edit.php?post_type=page'),
 					'siteEditorUrl' => admin_url('site-editor.php'),
+					'icons'         => \MySiteHand\Section_Elements::icons(),
 					'ai'            => $this->site_builder_ai_data($plugin->get_ai_manager()),
 				]
 			)
@@ -578,7 +710,7 @@ class Admin
 	// -------------------------------------------------------------------------
 
 	/**
-	 * Render the dashboard page.
+	 * Render the Website screen.
 	 *
 	 * @return void
 	 */
@@ -601,22 +733,6 @@ class Admin
 			wp_die(esc_html__('You do not have permission to access this page.', 'my-site-hand'));
 		}
 		require MYSITEHAND_PATH . 'templates/admin/site-builder.php';
-	}
-
-	/**
-	 * Render the Site Health page.
-	 *
-	 * Note: this inspects the user's site. It is not the AI Audit Log, which
-	 * lives at templates/admin/audit-log.php.
-	 *
-	 * @return void
-	 */
-	public function render_health(): void
-	{
-		if (!current_user_can('manage_options')) {
-			wp_die(esc_html__('You do not have permission to access this page.', 'my-site-hand'));
-		}
-		require MYSITEHAND_PATH . 'templates/admin/health.php';
 	}
 
 	/**
@@ -808,10 +924,10 @@ class Admin
 	}
 
 	/**
-	 * Redirect to Home on plugin activation.
+	 * Open the plugin after activation.
 	 *
-	 * Home shows the welcome choice first: build a website, check this one, or
-	 * connect an AI app. Nothing runs by itself on arrival.
+	 * The first visit starts with the designs, with a way to check the website
+	 * that is already here or to connect an AI app. Nothing runs by itself.
 	 *
 	 * @return void
 	 */
@@ -885,6 +1001,26 @@ class Admin
 			esc_html__('Open', 'my-site-hand')
 		);
 		array_unshift($links, $open_link);
+		return $links;
+	}
+
+	/**
+	 * Add a link to the plugin's website under its description on the plugins page.
+	 *
+	 * @param array  $links Links in the row.
+	 * @param string $file  Plugin the row is about.
+	 * @return array
+	 */
+	public function add_plugin_row_link(array $links, string $file): array
+	{
+		if (MYSITEHAND_BASENAME === $file) {
+			$links[] = sprintf(
+				'<a href="%1$s" target="_blank" rel="noopener">%2$s<span class="screen-reader-text"> %3$s</span></a>',
+				esc_url(UI::tour_url('plugins')),
+				esc_html__('See what it can do', 'my-site-hand'),
+				esc_html__('(opens in a new tab)', 'my-site-hand')
+			);
+		}
 		return $links;
 	}
 }

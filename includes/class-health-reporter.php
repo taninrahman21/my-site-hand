@@ -537,6 +537,8 @@ class Health_Reporter {
 			);
 		}
 
+		// WordPress does not store "off" for an option that was never stored.
+		add_option( 'mysitehand_weekly_report_enabled', true );
 		update_option( 'mysitehand_weekly_report_enabled', false );
 		$this->sync_schedule();
 

@@ -363,7 +363,8 @@ class Module_Content extends Module_Base {
 			return $this->error( __( 'You are not allowed to create posts as another user.', 'my-site-hand' ), 'forbidden' );
 		}
 
-		$post_id = wp_insert_post( $post_data, true );
+		// Slashed, because WordPress takes one level away. Block settings need it.
+		$post_id = wp_insert_post( wp_slash( $post_data ), true );
 
 		if ( is_wp_error( $post_id ) ) {
 			return $post_id;
@@ -518,7 +519,7 @@ class Module_Content extends Module_Base {
 			$post_data['tags_input'] = array_map( 'sanitize_text_field', (array) $input['tags'] );
 		}
 
-		$result = wp_update_post( $post_data, true );
+		$result = wp_update_post( wp_slash( $post_data ), true );
 
 		if ( is_wp_error( $result ) ) {
 			return $result;

@@ -383,6 +383,77 @@ class Site_Health_Scanner {
 	}
 
 	/**
+	 * Take one repaired problem out of the stored report.
+	 *
+	 * Without this a repaired problem would come back with the next page load
+	 * and stay until the next scan.
+	 *
+	 * @param string               $check_id Check ID.
+	 * @param array<string, mixed> $meta     fix_meta of the issue, or its object as 'id'.
+	 * @return array<string, mixed>|null The issue, or null when it is not in the report.
+	 */
+	public function settle_issue( string $check_id, array $meta ): ?array {
+		$report = $this->get_latest_report();
+		$object = (int) ( $meta['attachment_id'] ?? $meta['post_id'] ?? $meta['id'] ?? 0 );
+
+		foreach ( (array) ( $report['checks'][ $check_id ]['issues'] ?? [] ) as $at => $issue ) {
+			$fix  = (array) ( $issue['fix_meta'] ?? [] );
+			$same = $object > 0 && $object === (int) ( $fix['attachment_id'] ?? $fix['post_id'] ?? $issue['object_id'] ?? 0 )
+				&& ( ! isset( $meta['old_url'] ) || $meta['old_url'] === ( $fix['old_url'] ?? null ) );
+
+			if ( $same ) {
+				array_splice( $report['checks'][ $check_id ]['issues'], $at, 1 );
+				$this->restore_counts( $report, $check_id, -1 );
+				return $issue;
+			}
+		}
+
+		return null;
+	}
+
+	/**
+	 * Put a problem back into the stored report, after its repair was undone.
+	 *
+	 * @param string               $check_id Check ID.
+	 * @param array<string, mixed> $issue    Issue from settle_issue().
+	 * @return void
+	 */
+	public function unsettle_issue( string $check_id, array $issue ): void {
+		$report = $this->get_latest_report();
+
+		if ( ! isset( $report['checks'][ $check_id ] ) || in_array( $issue, $report['checks'][ $check_id ]['issues'], true ) ) {
+			return;
+		}
+
+		array_unshift( $report['checks'][ $check_id ]['issues'], $issue );
+		$this->restore_counts( $report, $check_id, 1 );
+	}
+
+	/**
+	 * Count again after one problem left or came back, and store the report.
+	 *
+	 * @param array<string, mixed> $report   Report.
+	 * @param string               $check_id Check ID.
+	 * @param int                  $by       1 or -1.
+	 * @return void
+	 */
+	private function restore_counts( array $report, string $check_id, int $by ): void {
+		$check = &$report['checks'][ $check_id ];
+
+		$check['issue_count'] = max( count( $check['issues'] ), (int) $check['issue_count'] + $by );
+
+		// With a shortened list the full deduction is not known here.
+		if ( empty( $check['truncated'] ) && $this->counts_toward_score( (string) $check['status'] ) ) {
+			$check['deduction'] = $this->calculate_deduction( (string) $check['severity'], $check['issues'] );
+			$report['score']    = max( 0, 100 - (int) array_sum( array_column( $report['checks'], 'deduction' ) ) );
+			$report['band']     = $this->get_score_band( $report['score'] )['band'];
+		}
+		unset( $check );
+
+		update_option( self::REPORT_OPTION, $report, false );
+	}
+
+	/**
 	 * Calculate the overall score from run-state-shaped check results.
 	 *
 	 * @param array<string, array<string, mixed>> $check_results Keyed by check id.

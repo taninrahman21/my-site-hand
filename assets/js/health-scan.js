@@ -58,7 +58,8 @@
 		bandLabel: document.getElementById('msh-health-bandlabel'),
 		meta: document.getElementById('msh-health-meta'),
 		headline: document.getElementById('msh-health-headline'),
-		restHead: document.getElementById('msh-health-resthead')
+		restHead: document.getElementById('msh-health-resthead'),
+		fine: document.getElementById('msh-health-allfine')
 	};
 
 	var state = {
@@ -250,23 +251,24 @@
 		}
 
 		if (state.running) {
-			el.headline.textContent = __('Checking your website…', 'my-site-hand');
+			el.headline.textContent = __('Looking around…', 'my-site-hand');
 			return;
 		}
 
 		var n = tally();
+		var count = n.first + n.next;
 
-		if (1 === n.first) {
-			el.headline.textContent = __('Fix one thing first. The rest can wait.', 'my-site-hand');
-		} else if (n.first > 1) {
-			/* translators: %d: number of urgent results, two or more */
-			el.headline.textContent = sprintf(_n('Fix %d thing first. The rest can wait.', 'Fix %d things first. The rest can wait.', n.first, 'my-site-hand'), n.first);
-		} else if (n.next > 0) {
-			el.headline.textContent = __('Nothing urgent. A few things to improve.', 'my-site-hand');
-		} else if (n.small > 0) {
-			el.headline.textContent = __('Your website is in good shape.', 'my-site-hand');
+		if (el.fine) {
+			el.fine.hidden = count > 0;
+		}
+
+		if (count < 1) {
+			el.headline.textContent = __('Live, and nothing needs you', 'my-site-hand');
+		} else if (1 === count) {
+			el.headline.textContent = __('Live, and one thing needs you', 'my-site-hand');
 		} else {
-			el.headline.textContent = __('Everything we checked is fine.', 'my-site-hand');
+			/* translators: %d: number of things to do, two or more */
+			el.headline.textContent = sprintf(_n('Live, and %d thing needs you', 'Live, and %d things need you', count, 'my-site-hand'), count);
 		}
 	}
 
@@ -304,8 +306,8 @@
 		});
 
 		if (rest) {
-			var n = tally();
-			rest.open = state.running || !(n.first || n.next);
+			rest.hidden = false;
+			rest.open = state.running;
 		}
 
 		if (el.restHead) {
@@ -411,7 +413,7 @@
 			link.href = issue.link;
 			link.target = '_blank';
 			link.rel = 'noopener noreferrer';
-			link.textContent = __('Open', 'my-site-hand');
+			link.textContent = __('Open in WordPress', 'my-site-hand');
 			li.appendChild(link);
 		}
 
@@ -651,6 +653,7 @@
 		}).then(function (response) {
 			setFixState(li, 'saved', __('Saved', 'my-site-hand'));
 			markResolved(li);
+			document.dispatchEvent(new CustomEvent('msh-health:fixed', { detail: { row: li } }));
 
 			if (onSuccess) {
 				onSuccess(response);
@@ -1063,6 +1066,7 @@
 			return requestWithRetry('finalize', { method: 'POST' }).then(function (report) {
 				renderScore(report.score, __('Checked just now.', 'my-site-hand'));
 				finish();
+				document.dispatchEvent(new CustomEvent('msh-health:done'));
 				return null;
 			});
 		}).catch(function () {
@@ -1306,7 +1310,7 @@
 
 	decorateAll(document);
 
-	// Home links here as #check-{id}: open that row, wherever it is folded away.
+	// Emails and WordPress link here as #check-{id}: open that row, wherever it is folded away.
 	if (/^#check-[a-z-]+$/.test(window.location.hash)) {
 		var target = document.getElementById(window.location.hash.slice(1));
 
