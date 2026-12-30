@@ -18,6 +18,64 @@
 
 defined('ABSPATH') || exit;
 
+
+if (!function_exists('mysitehand_fs')) {
+	/**
+	 * Freemius: optional usage data, asked for once and off until allowed.
+	 *
+	 * @return Freemius
+	 */
+	function mysitehand_fs()
+	{
+		global $mysitehand_fs;
+
+		if (!isset($mysitehand_fs)) {
+			// Include Freemius SDK.
+			require_once __DIR__ . '/vendor/freemius/start.php';
+
+			$mysitehand_fs = fs_dynamic_init(
+				[
+					'id' => '51922',
+					'slug' => 'my-site-hand',
+					'type' => 'plugin',
+					'public_key' => 'pk_099016f76ef5fc525745e60775d4c',
+					'is_premium' => false,
+					'has_addons' => false,
+					'has_paid_plans' => false,
+					'is_org_compliant' => true,
+					'menu' => [
+						'slug' => 'my-site-hand',
+						'first-path' => 'admin.php?page=my-site-hand-builder&view=gallery',
+						'account' => false,
+						'contact' => false,
+						'support' => false,
+					],
+				]
+			);
+		}
+
+		return $mysitehand_fs;
+	}
+
+	// Init Freemius.
+	mysitehand_fs();
+
+	// The icon on its screen. Without this, Freemius copies one into its own
+	// folder inside the plugin.
+	mysitehand_fs()->add_filter(
+		'plugin_icon',
+		static function () {
+			return MYSITEHAND_PATH . 'assets/logo.png';
+		}
+	);
+
+	// Feedback on deactivation carries no name or email unless the person asks for it.
+	mysitehand_fs()->add_filter('default_to_anonymous_feedback', '__return_true');
+
+	// Signal that SDK was initiated.
+	do_action('mysitehand_fs_loaded');
+}
+
 /**
  * My Site Hand (AI) Plugin Constants.
  */
@@ -51,61 +109,7 @@ if (version_compare(PHP_VERSION, MYSITEHAND_MIN_PHP, '<')) {
 	return;
 }
 
-if ( ! function_exists( 'mysitehand_fs' ) ) {
-	/**
-	 * Freemius: optional usage data, asked for once and off until allowed.
-	 *
-	 * @return Freemius
-	 */
-	function mysitehand_fs() {
-		global $mysitehand_fs;
 
-		if ( ! isset( $mysitehand_fs ) ) {
-			// Include Freemius SDK.
-			require_once __DIR__ . '/vendor/freemius/start.php';
-
-			$mysitehand_fs = fs_dynamic_init(
-				[
-					'id'               => '51922',
-					'slug'             => 'my-site-hand',
-					'type'             => 'plugin',
-					'public_key'       => 'pk_099016f76ef5fc525745e60775d4c',
-					'is_premium'       => false,
-					'has_addons'       => false,
-					'has_paid_plans'   => false,
-					'is_org_compliant' => true,
-					'menu'             => [
-						'slug'       => 'my-site-hand',
-						'first-path' => 'admin.php?page=my-site-hand-builder&view=gallery',
-						'account'    => false,
-						'contact'    => false,
-						'support'    => false,
-					],
-				]
-			);
-		}
-
-		return $mysitehand_fs;
-	}
-
-	// Init Freemius.
-	mysitehand_fs();
-
-	// The icon on its screen. Without this, Freemius copies one into its own
-	// folder inside the plugin.
-	mysitehand_fs()->add_filter(
-		'plugin_icon',
-		static function () {
-			return MYSITEHAND_PATH . 'assets/logo.png';
-		}
-	);
-
-	// Feedback on deactivation carries no name or email unless the person asks for it.
-	mysitehand_fs()->add_filter( 'default_to_anonymous_feedback', '__return_true' );
-
-	// Signal that SDK was initiated.
-	do_action( 'mysitehand_fs_loaded' );
-}
 
 /**
  * Require autoloader and vendor setup.
