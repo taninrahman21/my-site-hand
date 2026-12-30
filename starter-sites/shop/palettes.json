@@ -1,0 +1,82 @@
+{
+	"palettes": [
+		{
+			"id": "clay",
+			"name": "Warm clay",
+			"colors": {
+				"base": "#f6efe6",
+				"surface": "#efe4d6",
+				"accent": "#dfcfbc",
+				"contrast": "#2a201a",
+				"muted": "#6b5748",
+				"primary": "#94401f",
+				"on-primary": "#ffffff"
+			}
+		},
+		{
+			"id": "sage",
+			"name": "Garden sage",
+			"colors": {
+				"base": "#f5f5ee",
+				"surface": "#e9ebde",
+				"accent": "#d3d8c2",
+				"contrast": "#20261b",
+				"muted": "#535c49",
+				"primary": "#4c5f35",
+				"on-primary": "#ffffff"
+			}
+		},
+		{
+			"id": "evening",
+			"name": "Evening",
+			"colors": {
+				"base": "#1c1512",
+				"surface": "#271d18",
+				"accent": "#3a2b23",
+				"contrast": "#f5e9da",
+				"muted": "#c0ab98",
+				"primary": "#e79a63",
+				"on-primary": "#1c1512"
+			}
+		},
+		{
+			"id": "porcelain",
+			"name": "Porcelain blue",
+			"colors": {
+				"base": "#f8f9fa",
+				"surface": "#eaeff3",
+				"accent": "#d3dde5",
+				"contrast": "#18222b",
+				"muted": "#4c5b68",
+				"primary": "#2b5478",
+				"on-primary": "#ffffff"
+			}
+		},
+		{
+			"id": "rosewood",
+			"name": "Rosewood",
+			"colors": {
+				"base": "#fbf4f2",
+				"surface": "#f4e5e1",
+				"accent": "#e7cbc5",
+				"contrast": "#2b1a1c",
+				"muted": "#6c5053",
+				"primary": "#8a2f42",
+				"on-primary": "#ffffff"
+			}
+		},
+		{
+			"id": "ink",
+			"name": "Paper and ink",
+			"colors": {
+				"base": "#ffffff",
+				"surface": "#f4f3f1",
+				"accent": "#e2e0dc",
+				"contrast": "#161514",
+				"muted": "#57534e",
+				"primary": "#1f1d1b",
+				"on-primary": "#ffffff"
+			}
+		}
+	]
+}

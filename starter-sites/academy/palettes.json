@@ -1,0 +1,82 @@
+{
+	"palettes": [
+		{
+			"id": "butter",
+			"name": "Butter and cobalt",
+			"colors": {
+				"base": "#fffbec",
+				"surface": "#fff1c2",
+				"accent": "#ffd74d",
+				"contrast": "#141c4d",
+				"muted": "#4e5478",
+				"primary": "#1b3fd6",
+				"on-primary": "#ffffff"
+			}
+		},
+		{
+			"id": "mint",
+			"name": "Mint and forest",
+			"colors": {
+				"base": "#f8fdf9",
+				"surface": "#e2f5ea",
+				"accent": "#a8e0c3",
+				"contrast": "#0f2b22",
+				"muted": "#476057",
+				"primary": "#0f6b4b",
+				"on-primary": "#ffffff"
+			}
+		},
+		{
+			"id": "bubblegum",
+			"name": "Bubblegum",
+			"colors": {
+				"base": "#fff9fa",
+				"surface": "#ffe6eb",
+				"accent": "#ffbccb",
+				"contrast": "#3a1026",
+				"muted": "#714d5f",
+				"primary": "#b51f52",
+				"on-primary": "#ffffff"
+			}
+		},
+		{
+			"id": "chalkboard",
+			"name": "Chalkboard",
+			"colors": {
+				"base": "#14241f",
+				"surface": "#1d332c",
+				"accent": "#2f5145",
+				"contrast": "#f6f3e4",
+				"muted": "#b0c2b8",
+				"primary": "#ffd74d",
+				"on-primary": "#14241f"
+			}
+		},
+		{
+			"id": "orange",
+			"name": "Orange peel",
+			"colors": {
+				"base": "#fffaf4",
+				"surface": "#ffecd8",
+				"accent": "#ffc794",
+				"contrast": "#33190a",
+				"muted": "#6e5546",
+				"primary": "#b84309",
+				"on-primary": "#ffffff"
+			}
+		},
+		{
+			"id": "paper",
+			"name": "Plain paper",
+			"colors": {
+				"base": "#ffffff",
+				"surface": "#f4f5f8",
+				"accent": "#dfe3ee",
+				"contrast": "#12162a",
+				"muted": "#54596f",
+				"primary": "#2443c4",
+				"on-primary": "#ffffff"
+			}
+		}
+	]
+}

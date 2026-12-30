@@ -1,0 +1,414 @@
+{
+	"slug": "dental-clinic",
+	"name": "Clinic and dentist",
+	"category": "health",
+	"description": "A warm site for a dentist or a small clinic. A line walks visitors through their first visit as they scroll. A page for each treatment with honest answers, the team, prices and a form to ask for a time.",
+	"version": "1.0.0",
+	"pages": [
+		{
+			"slug": "home",
+			"title": "Home",
+			"sections": [
+				{
+					"id": "hero",
+					"label": "Opening",
+					"file": "pages/home/hero.html"
+				},
+				{
+					"id": "care",
+					"label": "Treatments",
+					"file": "pages/home/care.html"
+				},
+				{
+					"id": "visit",
+					"label": "Your first visit",
+					"file": "pages/home/visit.html"
+				},
+				{
+					"id": "promises",
+					"label": "Promises",
+					"file": "pages/home/promises.html"
+				},
+				{
+					"id": "voice",
+					"label": "What people say",
+					"file": "pages/home/voice.html"
+				},
+				{
+					"id": "cta",
+					"label": "Call to action",
+					"file": "pages/home/cta.html"
+				}
+			],
+			"template": "starter-full-width",
+			"is_front_page": true
+		},
+		{
+			"slug": "treatments",
+			"title": "Treatments",
+			"sections": [
+				{
+					"id": "intro",
+					"label": "Introduction",
+					"file": "pages/treatments/intro.html"
+				},
+				{
+					"id": "treatments",
+					"label": "Treatments",
+					"file": "pages/treatments/treatments.html"
+				},
+				{
+					"id": "questions",
+					"label": "Questions",
+					"file": "pages/treatments/questions.html"
+				},
+				{
+					"id": "cta",
+					"label": "Call to action",
+					"file": "pages/treatments/cta.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "check-up",
+			"title": "Check-up",
+			"sections": [
+				{
+					"id": "care",
+					"label": "The treatment",
+					"file": "pages/check-up/care.html"
+				},
+				{
+					"id": "hurt",
+					"label": "Does it hurt?",
+					"file": "pages/check-up/hurt.html"
+				},
+				{
+					"id": "steps",
+					"label": "What happens",
+					"file": "pages/check-up/steps.html"
+				},
+				{
+					"id": "questions",
+					"label": "Questions",
+					"file": "pages/check-up/questions.html"
+				},
+				{
+					"id": "more",
+					"label": "Other treatments",
+					"file": "pages/check-up/more.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "cleaning",
+			"title": "Cleaning",
+			"sections": [
+				{
+					"id": "care",
+					"label": "The treatment",
+					"file": "pages/cleaning/care.html"
+				},
+				{
+					"id": "hurt",
+					"label": "Does it hurt?",
+					"file": "pages/cleaning/hurt.html"
+				},
+				{
+					"id": "steps",
+					"label": "What happens",
+					"file": "pages/cleaning/steps.html"
+				},
+				{
+					"id": "questions",
+					"label": "Questions",
+					"file": "pages/cleaning/questions.html"
+				},
+				{
+					"id": "more",
+					"label": "Other treatments",
+					"file": "pages/cleaning/more.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "fillings",
+			"title": "Fillings",
+			"sections": [
+				{
+					"id": "care",
+					"label": "The treatment",
+					"file": "pages/fillings/care.html"
+				},
+				{
+					"id": "hurt",
+					"label": "Does it hurt?",
+					"file": "pages/fillings/hurt.html"
+				},
+				{
+					"id": "steps",
+					"label": "What happens",
+					"file": "pages/fillings/steps.html"
+				},
+				{
+					"id": "questions",
+					"label": "Questions",
+					"file": "pages/fillings/questions.html"
+				},
+				{
+					"id": "more",
+					"label": "Other treatments",
+					"file": "pages/fillings/more.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "children",
+			"title": "Children",
+			"sections": [
+				{
+					"id": "care",
+					"label": "The treatment",
+					"file": "pages/children/care.html"
+				},
+				{
+					"id": "hurt",
+					"label": "Does it hurt?",
+					"file": "pages/children/hurt.html"
+				},
+				{
+					"id": "steps",
+					"label": "What happens",
+					"file": "pages/children/steps.html"
+				},
+				{
+					"id": "questions",
+					"label": "Questions",
+					"file": "pages/children/questions.html"
+				},
+				{
+					"id": "more",
+					"label": "Other treatments",
+					"file": "pages/children/more.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "whitening",
+			"title": "Whitening",
+			"sections": [
+				{
+					"id": "care",
+					"label": "The treatment",
+					"file": "pages/whitening/care.html"
+				},
+				{
+					"id": "hurt",
+					"label": "Does it hurt?",
+					"file": "pages/whitening/hurt.html"
+				},
+				{
+					"id": "steps",
+					"label": "What happens",
+					"file": "pages/whitening/steps.html"
+				},
+				{
+					"id": "questions",
+					"label": "Questions",
+					"file": "pages/whitening/questions.html"
+				},
+				{
+					"id": "more",
+					"label": "Other treatments",
+					"file": "pages/whitening/more.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "straight-teeth",
+			"title": "Straight teeth",
+			"sections": [
+				{
+					"id": "care",
+					"label": "The treatment",
+					"file": "pages/straight-teeth/care.html"
+				},
+				{
+					"id": "hurt",
+					"label": "Does it hurt?",
+					"file": "pages/straight-teeth/hurt.html"
+				},
+				{
+					"id": "steps",
+					"label": "What happens",
+					"file": "pages/straight-teeth/steps.html"
+				},
+				{
+					"id": "questions",
+					"label": "Questions",
+					"file": "pages/straight-teeth/questions.html"
+				},
+				{
+					"id": "more",
+					"label": "Other treatments",
+					"file": "pages/straight-teeth/more.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "first-visit",
+			"title": "Your first visit",
+			"sections": [
+				{
+					"id": "intro",
+					"label": "Introduction",
+					"file": "pages/first-visit/intro.html"
+				},
+				{
+					"id": "room",
+					"label": "The room",
+					"file": "pages/first-visit/room.html"
+				},
+				{
+					"id": "times",
+					"label": "The visit in minutes",
+					"file": "pages/first-visit/times.html"
+				},
+				{
+					"id": "bring",
+					"label": "What to bring",
+					"file": "pages/first-visit/bring.html"
+				},
+				{
+					"id": "questions",
+					"label": "Questions",
+					"file": "pages/first-visit/questions.html"
+				},
+				{
+					"id": "cta",
+					"label": "Call to action",
+					"file": "pages/first-visit/cta.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "team",
+			"title": "The team",
+			"sections": [
+				{
+					"id": "intro",
+					"label": "Introduction",
+					"file": "pages/team/intro.html"
+				},
+				{
+					"id": "list",
+					"label": "The team",
+					"file": "pages/team/list.html"
+				},
+				{
+					"id": "join",
+					"label": "Working here",
+					"file": "pages/team/join.html"
+				},
+				{
+					"id": "cta",
+					"label": "Call to action",
+					"file": "pages/team/cta.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "prices",
+			"title": "Prices",
+			"sections": [
+				{
+					"id": "intro",
+					"label": "Introduction",
+					"file": "pages/prices/intro.html"
+				},
+				{
+					"id": "treatments",
+					"label": "Treatments",
+					"file": "pages/prices/treatments.html"
+				},
+				{
+					"id": "pay",
+					"label": "Ways to pay",
+					"file": "pages/prices/pay.html"
+				},
+				{
+					"id": "questions",
+					"label": "Questions",
+					"file": "pages/prices/questions.html"
+				},
+				{
+					"id": "cta",
+					"label": "Call to action",
+					"file": "pages/prices/cta.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "book",
+			"title": "Ask for a time",
+			"sections": [
+				{
+					"id": "form",
+					"label": "Ask for a time",
+					"file": "pages/book/form.html"
+				},
+				{
+					"id": "urgent",
+					"label": "If it hurts now",
+					"file": "pages/book/urgent.html"
+				}
+			],
+			"template": "starter-full-width"
+		}
+	],
+	"template_parts": {
+		"header": "parts/header.html",
+		"footer": "parts/footer.html"
+	},
+	"templates": {
+		"starter-full-width": {
+			"title": "Full width, no title",
+			"file": "templates/starter-full-width.html"
+		}
+	},
+	"global_styles": "styles.json",
+	"palettes": "palettes.json",
+	"font_pairs": "fonts.json",
+	"navigation": [
+		{
+			"label": "Treatments",
+			"page": "treatments"
+		},
+		{
+			"label": "Your first visit",
+			"page": "first-visit"
+		},
+		{
+			"label": "The team",
+			"page": "team"
+		},
+		{
+			"label": "Prices",
+			"page": "prices"
+		}
+	],
+	"slots_schema": "slots.json",
+	"screenshots": [
+		"screenshots/home.webp"
+	]
+}

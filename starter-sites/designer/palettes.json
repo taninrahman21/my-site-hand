@@ -1,0 +1,82 @@
+{
+	"palettes": [
+		{
+			"id": "gallery",
+			"name": "Gallery white",
+			"colors": {
+				"base": "#ffffff",
+				"surface": "#f3f3f0",
+				"accent": "#dfdfd9",
+				"contrast": "#0d0d0c",
+				"muted": "#5a5a55",
+				"primary": "#1f3fd6",
+				"on-primary": "#ffffff"
+			}
+		},
+		{
+			"id": "tomato",
+			"name": "Tomato",
+			"colors": {
+				"base": "#fdfbf8",
+				"surface": "#f5f0e9",
+				"accent": "#e6dccf",
+				"contrast": "#16110e",
+				"muted": "#61574f",
+				"primary": "#c0301a",
+				"on-primary": "#ffffff"
+			}
+		},
+		{
+			"id": "forest",
+			"name": "Forest",
+			"colors": {
+				"base": "#fbfcf9",
+				"surface": "#eff2ea",
+				"accent": "#d5dccb",
+				"contrast": "#0d130f",
+				"muted": "#525c53",
+				"primary": "#15573b",
+				"on-primary": "#ffffff"
+			}
+		},
+		{
+			"id": "sun",
+			"name": "Black and sun",
+			"colors": {
+				"base": "#0e0e0d",
+				"surface": "#1a1a18",
+				"accent": "#32322e",
+				"contrast": "#f6f5ef",
+				"muted": "#aaa99f",
+				"primary": "#f5bd1f",
+				"on-primary": "#0e0e0d"
+			}
+		},
+		{
+			"id": "blush",
+			"name": "Blush",
+			"colors": {
+				"base": "#fdf6f6",
+				"surface": "#f8e6e8",
+				"accent": "#efc9ce",
+				"contrast": "#1a0f12",
+				"muted": "#665055",
+				"primary": "#1f3fd6",
+				"on-primary": "#ffffff"
+			}
+		},
+		{
+			"id": "ink",
+			"name": "Ink",
+			"colors": {
+				"base": "#ffffff",
+				"surface": "#f4f4f4",
+				"accent": "#e0e0e0",
+				"contrast": "#0a0a0a",
+				"muted": "#565656",
+				"primary": "#111111",
+				"on-primary": "#ffffff"
+			}
+		}
+	]
+}

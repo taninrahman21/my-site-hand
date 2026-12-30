@@ -1,0 +1,82 @@
+{
+	"palettes": [
+		{
+			"id": "oxblood",
+			"name": "Ivory and oxblood",
+			"colors": {
+				"base": "#f8f1e2",
+				"surface": "#efe5d0",
+				"accent": "#d9c6a3",
+				"contrast": "#241a18",
+				"muted": "#66574f",
+				"primary": "#741824",
+				"on-primary": "#fbf5e9"
+			}
+		},
+		{
+			"id": "navy",
+			"name": "Paper and navy",
+			"colors": {
+				"base": "#f8f5ee",
+				"surface": "#ebe7dc",
+				"accent": "#cfc8b6",
+				"contrast": "#131b2c",
+				"muted": "#575f70",
+				"primary": "#1c2f5c",
+				"on-primary": "#f8f5ee"
+			}
+		},
+		{
+			"id": "bottle",
+			"name": "Bottle green",
+			"colors": {
+				"base": "#f6f3e6",
+				"surface": "#e8e5d2",
+				"accent": "#cbc8a6",
+				"contrast": "#16211b",
+				"muted": "#57625a",
+				"primary": "#17442f",
+				"on-primary": "#f6f3e6"
+			}
+		},
+		{
+			"id": "ink",
+			"name": "Ink",
+			"colors": {
+				"base": "#fbfaf7",
+				"surface": "#efede8",
+				"accent": "#d6d2c9",
+				"contrast": "#141414",
+				"muted": "#5c5a56",
+				"primary": "#1f1f1f",
+				"on-primary": "#fbfaf7"
+			}
+		},
+		{
+			"id": "plum",
+			"name": "Plum",
+			"colors": {
+				"base": "#faf4f1",
+				"surface": "#f0e4e0",
+				"accent": "#dcc3bd",
+				"contrast": "#28151f",
+				"muted": "#6b5560",
+				"primary": "#5a1f45",
+				"on-primary": "#faf4f1"
+			}
+		},
+		{
+			"id": "library",
+			"name": "Library at night",
+			"colors": {
+				"base": "#1c1413",
+				"surface": "#291d1b",
+				"accent": "#4d3833",
+				"contrast": "#f6ecd9",
+				"muted": "#c0ada0",
+				"primary": "#e3b36b",
+				"on-primary": "#1c1413"
+			}
+		}
+	]
+}

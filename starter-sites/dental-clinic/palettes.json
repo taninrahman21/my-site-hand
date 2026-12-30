@@ -1,0 +1,82 @@
+{
+	"palettes": [
+		{
+			"id": "peach",
+			"name": "Peach and leaf",
+			"colors": {
+				"base": "#fffaf5",
+				"surface": "#fdeadd",
+				"accent": "#f9cdb4",
+				"contrast": "#14332a",
+				"muted": "#4f665d",
+				"primary": "#1d5240",
+				"on-primary": "#ffffff"
+			}
+		},
+		{
+			"id": "mint",
+			"name": "Fresh mint",
+			"colors": {
+				"base": "#f8fdfb",
+				"surface": "#e3f4ec",
+				"accent": "#b9dccb",
+				"contrast": "#102e2b",
+				"muted": "#476460",
+				"primary": "#0c5f5c",
+				"on-primary": "#ffffff"
+			}
+		},
+		{
+			"id": "sky",
+			"name": "Clear sky",
+			"colors": {
+				"base": "#fafcff",
+				"surface": "#e6f0fc",
+				"accent": "#bcd6f5",
+				"contrast": "#11264a",
+				"muted": "#4d5f7d",
+				"primary": "#1b4d9b",
+				"on-primary": "#ffffff"
+			}
+		},
+		{
+			"id": "lilac",
+			"name": "Lilac",
+			"colors": {
+				"base": "#fdfbff",
+				"surface": "#f0e9fa",
+				"accent": "#d9c8f0",
+				"contrast": "#2a1a45",
+				"muted": "#655879",
+				"primary": "#5b3596",
+				"on-primary": "#ffffff"
+			}
+		},
+		{
+			"id": "clay",
+			"name": "Clay",
+			"colors": {
+				"base": "#fffaf7",
+				"surface": "#f8e8df",
+				"accent": "#eec3ae",
+				"contrast": "#3b1d14",
+				"muted": "#735547",
+				"primary": "#94391f",
+				"on-primary": "#ffffff"
+			}
+		},
+		{
+			"id": "evening",
+			"name": "Evening",
+			"colors": {
+				"base": "#10241e",
+				"surface": "#18332b",
+				"accent": "#285043",
+				"contrast": "#fbf1e8",
+				"muted": "#b3c6bd",
+				"primary": "#f9cdb4",
+				"on-primary": "#10241e"
+			}
+		}
+	]
+}

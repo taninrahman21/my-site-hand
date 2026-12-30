@@ -1,0 +1,3818 @@
+{
+	"groups": [
+		{
+			"id": "site/basics",
+			"page": "site",
+			"label": "Business basics"
+		},
+		{
+			"id": "site/trip-tea",
+			"page": "site",
+			"label": "Trip 1: The Tea Train"
+		},
+		{
+			"id": "site/trip-desert",
+			"page": "site",
+			"label": "Trip 2: The Desert Road"
+		},
+		{
+			"id": "site/trip-cabins",
+			"page": "site",
+			"label": "Trip 3: Three Red Cabins"
+		},
+		{
+			"id": "site/trip-high",
+			"page": "site",
+			"label": "Trip 4: The High Path"
+		},
+		{
+			"id": "site/trip-boats",
+			"page": "site",
+			"label": "Trip 5: Two Small Boats"
+		},
+		{
+			"id": "site/trip-engine",
+			"page": "site",
+			"label": "Trip 6: The Old Engine"
+		},
+		{
+			"id": "site/header",
+			"page": "site",
+			"label": "Header"
+		},
+		{
+			"id": "site/footer",
+			"page": "site",
+			"label": "Footer"
+		},
+		{
+			"id": "home/hero",
+			"page": "home",
+			"label": "Opening"
+		},
+		{
+			"id": "home/trips",
+			"page": "home",
+			"label": "Trips"
+		},
+		{
+			"id": "home/day",
+			"page": "home",
+			"label": "One day on the way"
+		},
+		{
+			"id": "home/why",
+			"page": "home",
+			"label": "Why slow"
+		},
+		{
+			"id": "home/quote",
+			"page": "home",
+			"label": "What people say"
+		},
+		{
+			"id": "home/cta",
+			"page": "home",
+			"label": "Call to action"
+		},
+		{
+			"id": "trips/intro",
+			"page": "trips",
+			"label": "Introduction"
+		},
+		{
+			"id": "trips/list",
+			"page": "trips",
+			"label": "All trips"
+		},
+		{
+			"id": "trips/questions",
+			"page": "trips",
+			"label": "Questions"
+		},
+		{
+			"id": "trips/cta",
+			"page": "trips",
+			"label": "Call to action"
+		},
+		{
+			"id": "tea-train/trip",
+			"page": "tea-train",
+			"label": "The trip"
+		},
+		{
+			"id": "tea-train/facts",
+			"page": "tea-train",
+			"label": "In short"
+		},
+		{
+			"id": "tea-train/days",
+			"page": "tea-train",
+			"label": "Day by day"
+		},
+		{
+			"id": "tea-train/inside",
+			"page": "tea-train",
+			"label": "What is in the price"
+		},
+		{
+			"id": "tea-train/more",
+			"page": "tea-train",
+			"label": "Other trips"
+		},
+		{
+			"id": "desert-road/trip",
+			"page": "desert-road",
+			"label": "The trip"
+		},
+		{
+			"id": "desert-road/facts",
+			"page": "desert-road",
+			"label": "In short"
+		},
+		{
+			"id": "desert-road/days",
+			"page": "desert-road",
+			"label": "Day by day"
+		},
+		{
+			"id": "desert-road/inside",
+			"page": "desert-road",
+			"label": "What is in the price"
+		},
+		{
+			"id": "desert-road/more",
+			"page": "desert-road",
+			"label": "Other trips"
+		},
+		{
+			"id": "red-cabins/trip",
+			"page": "red-cabins",
+			"label": "The trip"
+		},
+		{
+			"id": "red-cabins/facts",
+			"page": "red-cabins",
+			"label": "In short"
+		},
+		{
+			"id": "red-cabins/days",
+			"page": "red-cabins",
+			"label": "Day by day"
+		},
+		{
+			"id": "red-cabins/inside",
+			"page": "red-cabins",
+			"label": "What is in the price"
+		},
+		{
+			"id": "red-cabins/more",
+			"page": "red-cabins",
+			"label": "Other trips"
+		},
+		{
+			"id": "high-path/trip",
+			"page": "high-path",
+			"label": "The trip"
+		},
+		{
+			"id": "high-path/facts",
+			"page": "high-path",
+			"label": "In short"
+		},
+		{
+			"id": "high-path/days",
+			"page": "high-path",
+			"label": "Day by day"
+		},
+		{
+			"id": "high-path/inside",
+			"page": "high-path",
+			"label": "What is in the price"
+		},
+		{
+			"id": "high-path/more",
+			"page": "high-path",
+			"label": "Other trips"
+		},
+		{
+			"id": "two-boats/trip",
+			"page": "two-boats",
+			"label": "The trip"
+		},
+		{
+			"id": "two-boats/facts",
+			"page": "two-boats",
+			"label": "In short"
+		},
+		{
+			"id": "two-boats/days",
+			"page": "two-boats",
+			"label": "Day by day"
+		},
+		{
+			"id": "two-boats/inside",
+			"page": "two-boats",
+			"label": "What is in the price"
+		},
+		{
+			"id": "two-boats/more",
+			"page": "two-boats",
+			"label": "Other trips"
+		},
+		{
+			"id": "old-engine/trip",
+			"page": "old-engine",
+			"label": "The trip"
+		},
+		{
+			"id": "old-engine/facts",
+			"page": "old-engine",
+			"label": "In short"
+		},
+		{
+			"id": "old-engine/days",
+			"page": "old-engine",
+			"label": "Day by day"
+		},
+		{
+			"id": "old-engine/inside",
+			"page": "old-engine",
+			"label": "What is in the price"
+		},
+		{
+			"id": "old-engine/more",
+			"page": "old-engine",
+			"label": "Other trips"
+		},
+		{
+			"id": "how-we-travel/intro",
+			"page": "how-we-travel",
+			"label": "Introduction"
+		},
+		{
+			"id": "how-we-travel/ways",
+			"page": "how-we-travel",
+			"label": "Three ways"
+		},
+		{
+			"id": "how-we-travel/questions",
+			"page": "how-we-travel",
+			"label": "Questions"
+		},
+		{
+			"id": "how-we-travel/cta",
+			"page": "how-we-travel",
+			"label": "Call to action"
+		},
+		{
+			"id": "guides/intro",
+			"page": "guides",
+			"label": "Introduction"
+		},
+		{
+			"id": "guides/list",
+			"page": "guides",
+			"label": "The guides"
+		},
+		{
+			"id": "guides/join",
+			"page": "guides",
+			"label": "Become a guide"
+		},
+		{
+			"id": "guides/cta",
+			"page": "guides",
+			"label": "Call to action"
+		},
+		{
+			"id": "good-to-know/intro",
+			"page": "good-to-know",
+			"label": "Introduction"
+		},
+		{
+			"id": "good-to-know/pack",
+			"page": "good-to-know",
+			"label": "What to pack"
+		},
+		{
+			"id": "good-to-know/money",
+			"page": "good-to-know",
+			"label": "Money"
+		},
+		{
+			"id": "good-to-know/questions",
+			"page": "good-to-know",
+			"label": "Questions"
+		},
+		{
+			"id": "good-to-know/cta",
+			"page": "good-to-know",
+			"label": "Call to action"
+		},
+		{
+			"id": "plan-a-trip/form",
+			"page": "plan-a-trip",
+			"label": "Ask for a place"
+		},
+		{
+			"id": "plan-a-trip/list",
+			"page": "plan-a-trip",
+			"label": "The trips"
+		}
+	],
+	"slots": [
+		{
+			"id": "site.title",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Site title",
+			"default": "Longway",
+			"max": 60,
+			"hint": "Shown in the header, browser tab and search results."
+		},
+		{
+			"id": "site.tagline",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Tagline",
+			"default": "Slow trips by train, boat and foot",
+			"max": 100
+		},
+		{
+			"id": "biz.name",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Business name",
+			"default": "Longway",
+			"max": 80
+		},
+		{
+			"id": "biz.phone",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Phone",
+			"default": "(555) 017-2264",
+			"max": 32
+		},
+		{
+			"id": "biz.email",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Email",
+			"default": "hello@longway.example",
+			"max": 80
+		},
+		{
+			"id": "biz.address",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Address",
+			"default": "Platform 4, Old Station, Oakford",
+			"max": 120
+		},
+		{
+			"id": "biz.hours",
+			"group": "site/basics",
+			"type": "richtext",
+			"label": "Office hours",
+			"default": "Monday to Friday, 9 to 5<br>We answer slower when we are up a mountain",
+			"max": 240,
+			"hint": "One line per item."
+		},
+		{
+			"id": "trip.tea.name",
+			"group": "site/trip-tea",
+			"type": "text",
+			"label": "Name",
+			"default": "The Tea Train",
+			"max": 40,
+			"hint": "Changes everywhere this trip appears."
+		},
+		{
+			"id": "trip.tea.days",
+			"group": "site/trip-tea",
+			"type": "text",
+			"label": "How long",
+			"default": "8 days",
+			"max": 24,
+			"hint": "Changes everywhere this trip appears."
+		},
+		{
+			"id": "trip.tea.by",
+			"group": "site/trip-tea",
+			"type": "text",
+			"label": "How you travel",
+			"default": "Train and foot",
+			"max": 40,
+			"hint": "Changes everywhere this trip appears."
+		},
+		{
+			"id": "trip.tea.price",
+			"group": "site/trip-tea",
+			"type": "text",
+			"label": "Price",
+			"default": "$1,490",
+			"max": 24,
+			"hint": "Changes everywhere this trip appears."
+		},
+		{
+			"id": "trip.tea.when",
+			"group": "site/trip-tea",
+			"type": "text",
+			"label": "Months",
+			"default": "January to April",
+			"max": 40,
+			"hint": "Changes everywhere this trip appears."
+		},
+		{
+			"id": "trip.tea.line",
+			"group": "site/trip-tea",
+			"type": "text",
+			"label": "Short line",
+			"default": "Green hills, slow wheels, a lot of tea.",
+			"max": 90
+		},
+		{
+			"id": "image:trip.tea",
+			"group": "site/trip-tea",
+			"type": "image",
+			"label": "Poster picture",
+			"default": "assets/tea.webp",
+			"hint": "A tall picture. The name is printed over the top."
+		},
+		{
+			"id": "trip.tea.alt",
+			"group": "site/trip-tea",
+			"type": "text",
+			"label": "Poster picture description",
+			"default": "A narrow red path between bright green tea bushes",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "trip.desert.name",
+			"group": "site/trip-desert",
+			"type": "text",
+			"label": "Name",
+			"default": "The Desert Road",
+			"max": 40,
+			"hint": "Changes everywhere this trip appears."
+		},
+		{
+			"id": "trip.desert.days",
+			"group": "site/trip-desert",
+			"type": "text",
+			"label": "How long",
+			"default": "7 days",
+			"max": 24,
+			"hint": "Changes everywhere this trip appears."
+		},
+		{
+			"id": "trip.desert.by",
+			"group": "site/trip-desert",
+			"type": "text",
+			"label": "How you travel",
+			"default": "Bus and foot",
+			"max": 40,
+			"hint": "Changes everywhere this trip appears."
+		},
+		{
+			"id": "trip.desert.price",
+			"group": "site/trip-desert",
+			"type": "text",
+			"label": "Price",
+			"default": "$1,320",
+			"max": 24,
+			"hint": "Changes everywhere this trip appears."
+		},
+		{
+			"id": "trip.desert.when",
+			"group": "site/trip-desert",
+			"type": "text",
+			"label": "Months",
+			"default": "October to March",
+			"max": 40,
+			"hint": "Changes everywhere this trip appears."
+		},
+		{
+			"id": "trip.desert.line",
+			"group": "site/trip-desert",
+			"type": "text",
+			"label": "Short line",
+			"default": "Clay towns, spice, and very loud silence.",
+			"max": 90
+		},
+		{
+			"id": "image:trip.desert",
+			"group": "site/trip-desert",
+			"type": "image",
+			"label": "Poster picture",
+			"default": "assets/desert.webp",
+			"hint": "A tall picture. The name is printed over the top."
+		},
+		{
+			"id": "trip.desert.alt",
+			"group": "site/trip-desert",
+			"type": "text",
+			"label": "Poster picture description",
+			"default": "A clay town on a hill above palm trees and a river",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "trip.cabins.name",
+			"group": "site/trip-cabins",
+			"type": "text",
+			"label": "Name",
+			"default": "Three Red Cabins",
+			"max": 40,
+			"hint": "Changes everywhere this trip appears."
+		},
+		{
+			"id": "trip.cabins.days",
+			"group": "site/trip-cabins",
+			"type": "text",
+			"label": "How long",
+			"default": "6 days",
+			"max": 24,
+			"hint": "Changes everywhere this trip appears."
+		},
+		{
+			"id": "trip.cabins.by",
+			"group": "site/trip-cabins",
+			"type": "text",
+			"label": "How you travel",
+			"default": "Boat and foot",
+			"max": 40,
+			"hint": "Changes everywhere this trip appears."
+		},
+		{
+			"id": "trip.cabins.price",
+			"group": "site/trip-cabins",
+			"type": "text",
+			"label": "Price",
+			"default": "$1,680",
+			"max": 24,
+			"hint": "Changes everywhere this trip appears."
+		},
+		{
+			"id": "trip.cabins.when",
+			"group": "site/trip-cabins",
+			"type": "text",
+			"label": "Months",
+			"default": "May to September",
+			"max": 40,
+			"hint": "Changes everywhere this trip appears."
+		},
+		{
+			"id": "trip.cabins.line",
+			"group": "site/trip-cabins",
+			"type": "text",
+			"label": "Short line",
+			"default": "Cold water, warm stove, no signal.",
+			"max": 90
+		},
+		{
+			"id": "image:trip.cabins",
+			"group": "site/trip-cabins",
+			"type": "image",
+			"label": "Poster picture",
+			"default": "assets/cabins.webp",
+			"hint": "A tall picture. The name is printed over the top."
+		},
+		{
+			"id": "trip.cabins.alt",
+			"group": "site/trip-cabins",
+			"type": "text",
+			"label": "Poster picture description",
+			"default": "Red and yellow wooden cabins by the water below grey mountains",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "trip.high.name",
+			"group": "site/trip-high",
+			"type": "text",
+			"label": "Name",
+			"default": "The High Path",
+			"max": 40,
+			"hint": "Changes everywhere this trip appears."
+		},
+		{
+			"id": "trip.high.days",
+			"group": "site/trip-high",
+			"type": "text",
+			"label": "How long",
+			"default": "9 days",
+			"max": 24,
+			"hint": "Changes everywhere this trip appears."
+		},
+		{
+			"id": "trip.high.by",
+			"group": "site/trip-high",
+			"type": "text",
+			"label": "How you travel",
+			"default": "On foot",
+			"max": 40,
+			"hint": "Changes everywhere this trip appears."
+		},
+		{
+			"id": "trip.high.price",
+			"group": "site/trip-high",
+			"type": "text",
+			"label": "Price",
+			"default": "$1,890",
+			"max": 24,
+			"hint": "Changes everywhere this trip appears."
+		},
+		{
+			"id": "trip.high.when",
+			"group": "site/trip-high",
+			"type": "text",
+			"label": "Months",
+			"default": "September to November",
+			"max": 40,
+			"hint": "Changes everywhere this trip appears."
+		},
+		{
+			"id": "trip.high.line",
+			"group": "site/trip-high",
+			"type": "text",
+			"label": "Short line",
+			"default": "Up slowly. Down slower.",
+			"max": 90
+		},
+		{
+			"id": "image:trip.high",
+			"group": "site/trip-high",
+			"type": "image",
+			"label": "Poster picture",
+			"default": "assets/boots.webp",
+			"hint": "A tall picture. The name is printed over the top."
+		},
+		{
+			"id": "trip.high.alt",
+			"group": "site/trip-high",
+			"type": "text",
+			"label": "Poster picture description",
+			"default": "Walking boots on golden grass in front of a snowy mountain",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "trip.boats.name",
+			"group": "site/trip-boats",
+			"type": "text",
+			"label": "Name",
+			"default": "Two Small Boats",
+			"max": 40,
+			"hint": "Changes everywhere this trip appears."
+		},
+		{
+			"id": "trip.boats.days",
+			"group": "site/trip-boats",
+			"type": "text",
+			"label": "How long",
+			"default": "5 days",
+			"max": 24,
+			"hint": "Changes everywhere this trip appears."
+		},
+		{
+			"id": "trip.boats.by",
+			"group": "site/trip-boats",
+			"type": "text",
+			"label": "How you travel",
+			"default": "Rowing boat",
+			"max": 40,
+			"hint": "Changes everywhere this trip appears."
+		},
+		{
+			"id": "trip.boats.price",
+			"group": "site/trip-boats",
+			"type": "text",
+			"label": "Price",
+			"default": "$980",
+			"max": 24,
+			"hint": "Changes everywhere this trip appears."
+		},
+		{
+			"id": "trip.boats.when",
+			"group": "site/trip-boats",
+			"type": "text",
+			"label": "Months",
+			"default": "June to September",
+			"max": 40,
+			"hint": "Changes everywhere this trip appears."
+		},
+		{
+			"id": "trip.boats.line",
+			"group": "site/trip-boats",
+			"type": "text",
+			"label": "Short line",
+			"default": "You row, the river does the rest.",
+			"max": 90
+		},
+		{
+			"id": "image:trip.boats",
+			"group": "site/trip-boats",
+			"type": "image",
+			"label": "Poster picture",
+			"default": "assets/boats.webp",
+			"hint": "A tall picture. The name is printed over the top."
+		},
+		{
+			"id": "trip.boats.alt",
+			"group": "site/trip-boats",
+			"type": "text",
+			"label": "Poster picture description",
+			"default": "Two wooden rowing boats on a blue lake",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "trip.engine.name",
+			"group": "site/trip-engine",
+			"type": "text",
+			"label": "Name",
+			"default": "The Old Engine",
+			"max": 40,
+			"hint": "Changes everywhere this trip appears."
+		},
+		{
+			"id": "trip.engine.days",
+			"group": "site/trip-engine",
+			"type": "text",
+			"label": "How long",
+			"default": "4 days",
+			"max": 24,
+			"hint": "Changes everywhere this trip appears."
+		},
+		{
+			"id": "trip.engine.by",
+			"group": "site/trip-engine",
+			"type": "text",
+			"label": "How you travel",
+			"default": "Steam train",
+			"max": 40,
+			"hint": "Changes everywhere this trip appears."
+		},
+		{
+			"id": "trip.engine.price",
+			"group": "site/trip-engine",
+			"type": "text",
+			"label": "Price",
+			"default": "$760",
+			"max": 24,
+			"hint": "Changes everywhere this trip appears."
+		},
+		{
+			"id": "trip.engine.when",
+			"group": "site/trip-engine",
+			"type": "text",
+			"label": "Months",
+			"default": "May to October",
+			"max": 40,
+			"hint": "Changes everywhere this trip appears."
+		},
+		{
+			"id": "trip.engine.line",
+			"group": "site/trip-engine",
+			"type": "text",
+			"label": "Short line",
+			"default": "Coal, whistles, and grown-ups waving.",
+			"max": 90
+		},
+		{
+			"id": "image:trip.engine",
+			"group": "site/trip-engine",
+			"type": "image",
+			"label": "Poster picture",
+			"default": "assets/engine.webp",
+			"hint": "A tall picture. The name is printed over the top."
+		},
+		{
+			"id": "trip.engine.alt",
+			"group": "site/trip-engine",
+			"type": "text",
+			"label": "Poster picture description",
+			"default": "A steam train with red wagons in a green valley",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "header.cta",
+			"group": "site/header",
+			"type": "text",
+			"label": "Header button",
+			"default": "Ask for a place",
+			"max": 24
+		},
+		{
+			"id": "footer.about",
+			"group": "site/footer",
+			"type": "text",
+			"label": "About text",
+			"default": "Small groups, slow trains, good lunches. We have never once hurried.",
+			"max": 120
+		},
+		{
+			"id": "footer.trips_heading",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Trips heading",
+			"default": "Trips",
+			"max": 40
+		},
+		{
+			"id": "footer.more_heading",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Links heading",
+			"default": "Longway",
+			"max": 40
+		},
+		{
+			"id": "footer.link_how_we_travel",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Link: How we travel",
+			"default": "How we travel",
+			"max": 40
+		},
+		{
+			"id": "footer.link_guides",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Link: Guides",
+			"default": "Guides",
+			"max": 40
+		},
+		{
+			"id": "footer.link_good_to_know",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Link: Good to know",
+			"default": "Good to know",
+			"max": 40
+		},
+		{
+			"id": "footer.link_plan_a_trip",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Link: Ask for a place",
+			"default": "Ask for a place",
+			"max": 40
+		},
+		{
+			"id": "footer.contact_heading",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Contact heading",
+			"default": "The office",
+			"max": 40
+		},
+		{
+			"id": "footer.legal",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Small print",
+			"default": "The long way is the nice way.",
+			"max": 120
+		},
+		{
+			"id": "home.hero.heading",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Heading",
+			"default": "Take the long way",
+			"max": 26,
+			"hint": "Three or four short words. They stand behind the mountain."
+		},
+		{
+			"id": "image:home.hero-picture",
+			"group": "home/hero",
+			"type": "image",
+			"label": "Mountain picture",
+			"default": "assets/mountain.webp",
+			"size": "full",
+			"hint": "A picture with the sky cut away (see-through), so the words show behind it. PNG or WebP, at least 1700 pixels."
+		},
+		{
+			"id": "home.hero.picture_alt",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Mountain picture description",
+			"default": "A snowy peak behind a hillside of red autumn forest",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "home.hero.subheading",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Text under heading",
+			"default": "Small trips by train, boat and foot, for people who look out of the window.",
+			"max": 140
+		},
+		{
+			"id": "home.hero.cta_primary",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Main button",
+			"default": "See the trips",
+			"max": 28
+		},
+		{
+			"id": "home.trips.heading",
+			"group": "home/trips",
+			"type": "text",
+			"label": "Heading",
+			"default": "Six ways to be late",
+			"max": 40
+		},
+		{
+			"id": "home.trips.link",
+			"group": "home/trips",
+			"type": "text",
+			"label": "Link text",
+			"default": "All trips",
+			"max": 40
+		},
+		{
+			"id": "home.day.heading",
+			"group": "home/day",
+			"type": "text",
+			"label": "Heading",
+			"default": "One day, start to stars",
+			"max": 40
+		},
+		{
+			"id": "image:home.day-stop1",
+			"group": "home/day",
+			"type": "image",
+			"label": "Stop 1 picture",
+			"default": "assets/window.webp"
+		},
+		{
+			"id": "home.day.stop1_alt",
+			"group": "home/day",
+			"type": "text",
+			"label": "Stop 1 picture description",
+			"default": "River and hills seen through a train window",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "home.day.stop1_time",
+			"group": "home/day",
+			"type": "text",
+			"label": "Time 1",
+			"default": "6:10",
+			"max": 12
+		},
+		{
+			"id": "home.day.stop1_title",
+			"group": "home/day",
+			"type": "text",
+			"label": "Stop 1",
+			"default": "The first train",
+			"max": 50
+		},
+		{
+			"id": "home.day.stop1_text",
+			"group": "home/day",
+			"type": "text",
+			"label": "Stop 1 text",
+			"default": "Coffee from a flask. The guard knows our names by now.",
+			"max": 160
+		},
+		{
+			"id": "image:home.day-stop2",
+			"group": "home/day",
+			"type": "image",
+			"label": "Stop 2 picture",
+			"default": "assets/tea-road.webp"
+		},
+		{
+			"id": "home.day.stop2_alt",
+			"group": "home/day",
+			"type": "text",
+			"label": "Stop 2 picture description",
+			"default": "A road winding through green tea hills",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "home.day.stop2_time",
+			"group": "home/day",
+			"type": "text",
+			"label": "Time 2",
+			"default": "9:40",
+			"max": 12
+		},
+		{
+			"id": "home.day.stop2_title",
+			"group": "home/day",
+			"type": "text",
+			"label": "Stop 2",
+			"default": "On foot",
+			"max": 50
+		},
+		{
+			"id": "home.day.stop2_text",
+			"group": "home/day",
+			"type": "text",
+			"label": "Stop 2 text",
+			"default": "The path starts behind the station. It always does.",
+			"max": 160
+		},
+		{
+			"id": "image:home.day-stop3",
+			"group": "home/day",
+			"type": "image",
+			"label": "Stop 3 picture",
+			"default": "assets/tea-cup.webp"
+		},
+		{
+			"id": "home.day.stop3_alt",
+			"group": "home/day",
+			"type": "text",
+			"label": "Stop 3 picture description",
+			"default": "A hand holding up a glass of tea in front of the mountains",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "home.day.stop3_time",
+			"group": "home/day",
+			"type": "text",
+			"label": "Time 3",
+			"default": "13:00",
+			"max": 12
+		},
+		{
+			"id": "home.day.stop3_title",
+			"group": "home/day",
+			"type": "text",
+			"label": "Stop 3",
+			"default": "Lunch, two hours of it",
+			"max": 50
+		},
+		{
+			"id": "home.day.stop3_text",
+			"group": "home/day",
+			"type": "text",
+			"label": "Stop 3 text",
+			"default": "A blanket, a view, and somebody's grandmother's recipe.",
+			"max": 160
+		},
+		{
+			"id": "image:home.day-stop4",
+			"group": "home/day",
+			"type": "image",
+			"label": "Stop 4 picture",
+			"default": "assets/sun.webp"
+		},
+		{
+			"id": "home.day.stop4_alt",
+			"group": "home/day",
+			"type": "text",
+			"label": "Stop 4 picture description",
+			"default": "The sun going down over a calm sea",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "home.day.stop4_time",
+			"group": "home/day",
+			"type": "text",
+			"label": "Time 4",
+			"default": "19:45",
+			"max": 12
+		},
+		{
+			"id": "home.day.stop4_title",
+			"group": "home/day",
+			"type": "text",
+			"label": "Stop 4",
+			"default": "The sun does its thing",
+			"max": 50
+		},
+		{
+			"id": "home.day.stop4_text",
+			"group": "home/day",
+			"type": "text",
+			"label": "Stop 4 text",
+			"default": "Nobody talks. Somebody always claps.",
+			"max": 160
+		},
+		{
+			"id": "image:home.day-stop5",
+			"group": "home/day",
+			"type": "image",
+			"label": "Stop 5 picture",
+			"default": "assets/stars.webp"
+		},
+		{
+			"id": "home.day.stop5_alt",
+			"group": "home/day",
+			"type": "text",
+			"label": "Stop 5 picture description",
+			"default": "The milky way above dark trees",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "home.day.stop5_time",
+			"group": "home/day",
+			"type": "text",
+			"label": "Time 5",
+			"default": "22:30",
+			"max": 12
+		},
+		{
+			"id": "home.day.stop5_title",
+			"group": "home/day",
+			"type": "text",
+			"label": "Stop 5",
+			"default": "Lamps out",
+			"max": 50
+		},
+		{
+			"id": "home.day.stop5_text",
+			"group": "home/day",
+			"type": "text",
+			"label": "Stop 5 text",
+			"default": "Then you see how many there really are.",
+			"max": 160
+		},
+		{
+			"id": "home.why.heading",
+			"group": "home/why",
+			"type": "text",
+			"label": "Heading",
+			"default": "What you get for going slow",
+			"max": 60
+		},
+		{
+			"id": "home.why.item1_value",
+			"group": "home/why",
+			"type": "text",
+			"label": "Big word 1",
+			"default": "12",
+			"max": 14
+		},
+		{
+			"id": "home.why.item1_text",
+			"group": "home/why",
+			"type": "text",
+			"label": "Text 1",
+			"default": "People at most. You will know everyone by the second soup.",
+			"max": 140
+		},
+		{
+			"id": "home.why.item2_value",
+			"group": "home/why",
+			"type": "text",
+			"label": "Big word 2",
+			"default": "0",
+			"max": 14
+		},
+		{
+			"id": "home.why.item2_text",
+			"group": "home/why",
+			"type": "text",
+			"label": "Text 2",
+			"default": "Flights between stops. The way there is the trip.",
+			"max": 140
+		},
+		{
+			"id": "home.why.item3_value",
+			"group": "home/why",
+			"type": "text",
+			"label": "Big word 3",
+			"default": "1 bag",
+			"max": 14
+		},
+		{
+			"id": "home.why.item3_text",
+			"group": "home/why",
+			"type": "text",
+			"label": "Text 3",
+			"default": "Per person. If you cannot carry it, you do not need it.",
+			"max": 140
+		},
+		{
+			"id": "image:home.quote-picture",
+			"group": "home/quote",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/boots.webp"
+		},
+		{
+			"id": "home.quote.picture_alt",
+			"group": "home/quote",
+			"type": "text",
+			"label": "Picture description",
+			"default": "Walking boots on golden grass in front of a snowy mountain",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "home.quote.quote",
+			"group": "home/quote",
+			"type": "text",
+			"label": "Quote",
+			"default": "I took eleven books. I read four pages. I looked out of the window for eight days.",
+			"max": 220
+		},
+		{
+			"id": "home.quote.name",
+			"group": "home/quote",
+			"type": "text",
+			"label": "Name",
+			"default": "Henrik, The Tea Train",
+			"max": 60
+		},
+		{
+			"id": "image:home.cta-picture",
+			"group": "home/cta",
+			"type": "image",
+			"label": "Background picture",
+			"default": "assets/stars.webp",
+			"size": "full"
+		},
+		{
+			"id": "home.cta.picture_alt",
+			"group": "home/cta",
+			"type": "text",
+			"label": "Background picture description",
+			"default": "The milky way above dark trees",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "home.cta.heading",
+			"group": "home/cta",
+			"type": "text",
+			"label": "Heading",
+			"default": "Come along",
+			"max": 24
+		},
+		{
+			"id": "home.cta.text",
+			"group": "home/cta",
+			"type": "text",
+			"label": "Text",
+			"default": "Twelve seats a trip. Tell us which window you want.",
+			"max": 120
+		},
+		{
+			"id": "home.cta.button",
+			"group": "home/cta",
+			"type": "text",
+			"label": "Button text",
+			"default": "Ask for a place",
+			"max": 32
+		},
+		{
+			"id": "trips.intro.heading",
+			"group": "trips/intro",
+			"type": "text",
+			"label": "Heading",
+			"default": "Pick a window",
+			"max": 24
+		},
+		{
+			"id": "trips.intro.lead",
+			"group": "trips/intro",
+			"type": "text",
+			"label": "Intro text",
+			"default": "Six trips, four to nine days. All of them small, all of them slow, all of them with proper lunches.",
+			"max": 260
+		},
+		{
+			"id": "trips.questions.heading",
+			"group": "trips/questions",
+			"type": "text",
+			"label": "Heading",
+			"default": "Which one is for me?",
+			"max": 40
+		},
+		{
+			"id": "trips.questions.q1",
+			"group": "trips/questions",
+			"type": "text",
+			"label": "Question 1",
+			"default": "I am not very fit",
+			"max": 140
+		},
+		{
+			"id": "trips.questions.a1",
+			"group": "trips/questions",
+			"type": "richtext",
+			"label": "Answer 1",
+			"default": "The Tea Train and The Old Engine. The hardest part is the stairs to the platform.",
+			"max": 480
+		},
+		{
+			"id": "trips.questions.q2",
+			"group": "trips/questions",
+			"type": "text",
+			"label": "Question 2",
+			"default": "I want to be alone",
+			"max": 140
+		},
+		{
+			"id": "trips.questions.a2",
+			"group": "trips/questions",
+			"type": "richtext",
+			"label": "Answer 2",
+			"default": "Three Red Cabins, in September. Eight people come, and you will see them at dinner.",
+			"max": 480
+		},
+		{
+			"id": "trips.questions.q3",
+			"group": "trips/questions",
+			"type": "text",
+			"label": "Question 3",
+			"default": "I am bringing a teenager",
+			"max": 140
+		},
+		{
+			"id": "trips.questions.a3",
+			"group": "trips/questions",
+			"type": "richtext",
+			"label": "Answer 3",
+			"default": "Two Small Boats. They complain on day one and cry on day five.",
+			"max": 480
+		},
+		{
+			"id": "image:trips.cta-picture",
+			"group": "trips/cta",
+			"type": "image",
+			"label": "Background picture",
+			"default": "assets/stars.webp",
+			"size": "full"
+		},
+		{
+			"id": "trips.cta.picture_alt",
+			"group": "trips/cta",
+			"type": "text",
+			"label": "Background picture description",
+			"default": "The milky way above dark trees",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "trips.cta.heading",
+			"group": "trips/cta",
+			"type": "text",
+			"label": "Heading",
+			"default": "Still looking?",
+			"max": 24
+		},
+		{
+			"id": "trips.cta.text",
+			"group": "trips/cta",
+			"type": "text",
+			"label": "Text",
+			"default": "Tell us what you liked last time. We are good at guessing.",
+			"max": 120
+		},
+		{
+			"id": "trips.cta.button",
+			"group": "trips/cta",
+			"type": "text",
+			"label": "Button text",
+			"default": "Ask for a place",
+			"max": 32
+		},
+		{
+			"id": "image:tea-train.trip-picture",
+			"group": "tea-train/trip",
+			"type": "image",
+			"label": "Wide picture",
+			"default": "assets/tea-wide.webp",
+			"size": "full",
+			"hint": "A wide picture, at least 1800 pixels."
+		},
+		{
+			"id": "tea-train.trip.picture_alt",
+			"group": "tea-train/trip",
+			"type": "text",
+			"label": "Wide picture description",
+			"default": "A wide tea field in the morning mist",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "tea-train.facts.days_label",
+			"group": "tea-train/facts",
+			"type": "text",
+			"label": "How long label",
+			"default": "How long",
+			"max": 30
+		},
+		{
+			"id": "tea-train.facts.by_label",
+			"group": "tea-train/facts",
+			"type": "text",
+			"label": "How label",
+			"default": "How",
+			"max": 30
+		},
+		{
+			"id": "tea-train.facts.when_label",
+			"group": "tea-train/facts",
+			"type": "text",
+			"label": "When label",
+			"default": "When",
+			"max": 30
+		},
+		{
+			"id": "tea-train.facts.price_label",
+			"group": "tea-train/facts",
+			"type": "text",
+			"label": "From label",
+			"default": "From",
+			"max": 30
+		},
+		{
+			"id": "tea-train.facts.lead",
+			"group": "tea-train/facts",
+			"type": "text",
+			"label": "Intro text",
+			"default": "The slowest train in the hills has open doors and a man who sells peanuts. We get off where it is prettiest, which is almost everywhere.",
+			"max": 320
+		},
+		{
+			"id": "tea-train.facts.button",
+			"group": "tea-train/facts",
+			"type": "text",
+			"label": "Button text",
+			"default": "Ask for a place",
+			"max": 28
+		},
+		{
+			"id": "tea-train.days.heading",
+			"group": "tea-train/days",
+			"type": "text",
+			"label": "Heading",
+			"default": "Day by day",
+			"max": 24
+		},
+		{
+			"id": "image:tea-train.days-picture1",
+			"group": "tea-train/days",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/tea-road.webp"
+		},
+		{
+			"id": "tea-train.days.picture1_alt",
+			"group": "tea-train/days",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A road winding through tea hills under a wide sky",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "tea-train.days.day1",
+			"group": "tea-train/days",
+			"type": "text",
+			"label": "Day 1",
+			"default": "Day 1",
+			"max": 24
+		},
+		{
+			"id": "tea-train.days.day1_title",
+			"group": "tea-train/days",
+			"type": "text",
+			"label": "Day 1 title",
+			"default": "Arrive, and do nothing",
+			"max": 50
+		},
+		{
+			"id": "tea-train.days.day1_text",
+			"group": "tea-train/days",
+			"type": "text",
+			"label": "Day 1 text",
+			"default": "Shoes off. Dinner is at the long table, and you may fall asleep in it.",
+			"max": 200
+		},
+		{
+			"id": "tea-train.days.day2",
+			"group": "tea-train/days",
+			"type": "text",
+			"label": "Day 2",
+			"default": "Day 2",
+			"max": 24
+		},
+		{
+			"id": "tea-train.days.day2_title",
+			"group": "tea-train/days",
+			"type": "text",
+			"label": "Day 2 title",
+			"default": "The blue train",
+			"max": 50
+		},
+		{
+			"id": "tea-train.days.day2_text",
+			"group": "tea-train/days",
+			"type": "text",
+			"label": "Day 2 text",
+			"default": "Six hours, forty tunnels, no hurry.",
+			"max": 200
+		},
+		{
+			"id": "tea-train.days.day3",
+			"group": "tea-train/days",
+			"type": "text",
+			"label": "Day 3",
+			"default": "Days 3 and 4",
+			"max": 24
+		},
+		{
+			"id": "tea-train.days.day3_title",
+			"group": "tea-train/days",
+			"type": "text",
+			"label": "Day 3 title",
+			"default": "Between the bushes",
+			"max": 50
+		},
+		{
+			"id": "tea-train.days.day3_text",
+			"group": "tea-train/days",
+			"type": "text",
+			"label": "Day 3 text",
+			"default": "We walk with the pickers in the morning and drink what they picked in the afternoon.",
+			"max": 200
+		},
+		{
+			"id": "tea-train.days.day4",
+			"group": "tea-train/days",
+			"type": "text",
+			"label": "Day 4",
+			"default": "Days 5 and 6",
+			"max": 24
+		},
+		{
+			"id": "tea-train.days.day4_title",
+			"group": "tea-train/days",
+			"type": "text",
+			"label": "Day 4 title",
+			"default": "The road down",
+			"max": 50
+		},
+		{
+			"id": "tea-train.days.day4_text",
+			"group": "tea-train/days",
+			"type": "text",
+			"label": "Day 4 text",
+			"default": "By bus, with music. You will know the songs by the second hour.",
+			"max": 200
+		},
+		{
+			"id": "tea-train.days.day5",
+			"group": "tea-train/days",
+			"type": "text",
+			"label": "Day 5",
+			"default": "Days 7 and 8",
+			"max": 24
+		},
+		{
+			"id": "tea-train.days.day5_title",
+			"group": "tea-train/days",
+			"type": "text",
+			"label": "Day 5 title",
+			"default": "One more cup",
+			"max": 50
+		},
+		{
+			"id": "tea-train.days.day5_text",
+			"group": "tea-train/days",
+			"type": "text",
+			"label": "Day 5 text",
+			"default": "A last breakfast on the porch, then the night train home.",
+			"max": 200
+		},
+		{
+			"id": "image:tea-train.inside-picture",
+			"group": "tea-train/inside",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/tea-cup.webp"
+		},
+		{
+			"id": "tea-train.inside.picture_alt",
+			"group": "tea-train/inside",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A hand holding up a glass of tea in front of snowy mountains",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "tea-train.inside.heading",
+			"group": "tea-train/inside",
+			"type": "text",
+			"label": "Heading",
+			"default": "It is all in there",
+			"max": 40
+		},
+		{
+			"id": "tea-train.inside.item1",
+			"group": "tea-train/inside",
+			"type": "text",
+			"label": "Included 1",
+			"default": "Every bed, every train, every boat",
+			"max": 100
+		},
+		{
+			"id": "tea-train.inside.item2",
+			"group": "tea-train/inside",
+			"type": "text",
+			"label": "Included 2",
+			"default": "Breakfast, lunch, and dinner on most nights",
+			"max": 100
+		},
+		{
+			"id": "tea-train.inside.item3",
+			"group": "tea-train/inside",
+			"type": "text",
+			"label": "Included 3",
+			"default": "A guide who has done it at least twenty times",
+			"max": 100
+		},
+		{
+			"id": "tea-train.inside.item4",
+			"group": "tea-train/inside",
+			"type": "text",
+			"label": "Included 4",
+			"default": "Tea at strange hours",
+			"max": 100
+		},
+		{
+			"id": "tea-train.inside.not",
+			"group": "tea-train/inside",
+			"type": "text",
+			"label": "Not included",
+			"default": "Not in the price: getting to the start, insurance, and the third dessert.",
+			"max": 160
+		},
+		{
+			"id": "tea-train.more.heading",
+			"group": "tea-train/more",
+			"type": "text",
+			"label": "Heading",
+			"default": "Or go somewhere else",
+			"max": 40
+		},
+		{
+			"id": "image:desert-road.trip-picture",
+			"group": "desert-road/trip",
+			"type": "image",
+			"label": "Wide picture",
+			"default": "assets/desert-wide.webp",
+			"size": "full",
+			"hint": "A wide picture, at least 1800 pixels."
+		},
+		{
+			"id": "desert-road.trip.picture_alt",
+			"group": "desert-road/trip",
+			"type": "text",
+			"label": "Wide picture description",
+			"default": "An old clay town glowing in the evening sun",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "desert-road.facts.days_label",
+			"group": "desert-road/facts",
+			"type": "text",
+			"label": "How long label",
+			"default": "How long",
+			"max": 30
+		},
+		{
+			"id": "desert-road.facts.by_label",
+			"group": "desert-road/facts",
+			"type": "text",
+			"label": "How label",
+			"default": "How",
+			"max": 30
+		},
+		{
+			"id": "desert-road.facts.when_label",
+			"group": "desert-road/facts",
+			"type": "text",
+			"label": "When label",
+			"default": "When",
+			"max": 30
+		},
+		{
+			"id": "desert-road.facts.price_label",
+			"group": "desert-road/facts",
+			"type": "text",
+			"label": "From label",
+			"default": "From",
+			"max": 30
+		},
+		{
+			"id": "desert-road.facts.lead",
+			"group": "desert-road/facts",
+			"type": "text",
+			"label": "Intro text",
+			"default": "The road goes from the blue town over the mountains and stops where the sand starts. There we get out, and nobody says anything for a while.",
+			"max": 320
+		},
+		{
+			"id": "desert-road.facts.button",
+			"group": "desert-road/facts",
+			"type": "text",
+			"label": "Button text",
+			"default": "Ask for a place",
+			"max": 28
+		},
+		{
+			"id": "desert-road.days.heading",
+			"group": "desert-road/days",
+			"type": "text",
+			"label": "Heading",
+			"default": "Day by day",
+			"max": 24
+		},
+		{
+			"id": "image:desert-road.days-picture1",
+			"group": "desert-road/days",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/arch.webp"
+		},
+		{
+			"id": "desert-road.days.picture1_alt",
+			"group": "desert-road/days",
+			"type": "text",
+			"label": "Picture description",
+			"default": "An old town seen through a round brick arch",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "desert-road.days.day1",
+			"group": "desert-road/days",
+			"type": "text",
+			"label": "Day 1",
+			"default": "Day 1",
+			"max": 24
+		},
+		{
+			"id": "desert-road.days.day1_title",
+			"group": "desert-road/days",
+			"type": "text",
+			"label": "Day 1 title",
+			"default": "Through the gate",
+			"max": 50
+		},
+		{
+			"id": "desert-road.days.day1_text",
+			"group": "desert-road/days",
+			"type": "text",
+			"label": "Day 1 text",
+			"default": "We meet under the big arch. Get lost first, dinner after.",
+			"max": 200
+		},
+		{
+			"id": "desert-road.days.day2",
+			"group": "desert-road/days",
+			"type": "text",
+			"label": "Day 2",
+			"default": "Day 2",
+			"max": 24
+		},
+		{
+			"id": "desert-road.days.day2_title",
+			"group": "desert-road/days",
+			"type": "text",
+			"label": "Day 2 title",
+			"default": "The market",
+			"max": 50
+		},
+		{
+			"id": "desert-road.days.day2_text",
+			"group": "desert-road/days",
+			"type": "text",
+			"label": "Day 2 text",
+			"default": "You learn to smell the difference between four kinds of cumin.",
+			"max": 200
+		},
+		{
+			"id": "desert-road.days.day3",
+			"group": "desert-road/days",
+			"type": "text",
+			"label": "Day 3",
+			"default": "Days 3 and 4",
+			"max": 24
+		},
+		{
+			"id": "desert-road.days.day3_title",
+			"group": "desert-road/days",
+			"type": "text",
+			"label": "Day 3 title",
+			"default": "The clay town",
+			"max": 50
+		},
+		{
+			"id": "desert-road.days.day3_text",
+			"group": "desert-road/days",
+			"type": "text",
+			"label": "Day 3 text",
+			"default": "We sleep inside the walls. The stairs are steep and the bread is hot.",
+			"max": 200
+		},
+		{
+			"id": "desert-road.days.day4",
+			"group": "desert-road/days",
+			"type": "text",
+			"label": "Day 4",
+			"default": "Days 5 and 6",
+			"max": 24
+		},
+		{
+			"id": "desert-road.days.day4_title",
+			"group": "desert-road/days",
+			"type": "text",
+			"label": "Day 4 title",
+			"default": "Sand",
+			"max": 50
+		},
+		{
+			"id": "desert-road.days.day4_text",
+			"group": "desert-road/days",
+			"type": "text",
+			"label": "Day 4 text",
+			"default": "Two hours on foot, one night outside, more stars than you ordered.",
+			"max": 200
+		},
+		{
+			"id": "desert-road.days.day5",
+			"group": "desert-road/days",
+			"type": "text",
+			"label": "Day 5",
+			"default": "Day 7",
+			"max": 24
+		},
+		{
+			"id": "desert-road.days.day5_title",
+			"group": "desert-road/days",
+			"type": "text",
+			"label": "Day 5 title",
+			"default": "Back, with sand in everything",
+			"max": 50
+		},
+		{
+			"id": "desert-road.days.day5_text",
+			"group": "desert-road/days",
+			"type": "text",
+			"label": "Day 5 text",
+			"default": "It will fall out of your books for years.",
+			"max": 200
+		},
+		{
+			"id": "image:desert-road.inside-picture",
+			"group": "desert-road/inside",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/spices.webp"
+		},
+		{
+			"id": "desert-road.inside.picture_alt",
+			"group": "desert-road/inside",
+			"type": "text",
+			"label": "Picture description",
+			"default": "Tall cones of spices at a market stall",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "desert-road.inside.heading",
+			"group": "desert-road/inside",
+			"type": "text",
+			"label": "Heading",
+			"default": "It is all in there",
+			"max": 40
+		},
+		{
+			"id": "desert-road.inside.item1",
+			"group": "desert-road/inside",
+			"type": "text",
+			"label": "Included 1",
+			"default": "Every bed, every train, every boat",
+			"max": 100
+		},
+		{
+			"id": "desert-road.inside.item2",
+			"group": "desert-road/inside",
+			"type": "text",
+			"label": "Included 2",
+			"default": "Breakfast, lunch, and dinner on most nights",
+			"max": 100
+		},
+		{
+			"id": "desert-road.inside.item3",
+			"group": "desert-road/inside",
+			"type": "text",
+			"label": "Included 3",
+			"default": "A guide who has done it at least twenty times",
+			"max": 100
+		},
+		{
+			"id": "desert-road.inside.item4",
+			"group": "desert-road/inside",
+			"type": "text",
+			"label": "Included 4",
+			"default": "Tea at strange hours",
+			"max": 100
+		},
+		{
+			"id": "desert-road.inside.not",
+			"group": "desert-road/inside",
+			"type": "text",
+			"label": "Not included",
+			"default": "Not in the price: getting to the start, insurance, and the third dessert.",
+			"max": 160
+		},
+		{
+			"id": "desert-road.more.heading",
+			"group": "desert-road/more",
+			"type": "text",
+			"label": "Heading",
+			"default": "Or go somewhere else",
+			"max": 40
+		},
+		{
+			"id": "image:red-cabins.trip-picture",
+			"group": "red-cabins/trip",
+			"type": "image",
+			"label": "Wide picture",
+			"default": "assets/cabins-wide.webp",
+			"size": "full",
+			"hint": "A wide picture, at least 1800 pixels."
+		},
+		{
+			"id": "red-cabins.trip.picture_alt",
+			"group": "red-cabins/trip",
+			"type": "text",
+			"label": "Wide picture description",
+			"default": "Three wooden cabins on a grassy shore",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "red-cabins.facts.days_label",
+			"group": "red-cabins/facts",
+			"type": "text",
+			"label": "How long label",
+			"default": "How long",
+			"max": 30
+		},
+		{
+			"id": "red-cabins.facts.by_label",
+			"group": "red-cabins/facts",
+			"type": "text",
+			"label": "How label",
+			"default": "How",
+			"max": 30
+		},
+		{
+			"id": "red-cabins.facts.when_label",
+			"group": "red-cabins/facts",
+			"type": "text",
+			"label": "When label",
+			"default": "When",
+			"max": 30
+		},
+		{
+			"id": "red-cabins.facts.price_label",
+			"group": "red-cabins/facts",
+			"type": "text",
+			"label": "From label",
+			"default": "From",
+			"max": 30
+		},
+		{
+			"id": "red-cabins.facts.lead",
+			"group": "red-cabins/facts",
+			"type": "text",
+			"label": "Intro text",
+			"default": "Two are red and one is yellow, and people argue about the name every year. There is a stove, a boat, and a fish that has been avoiding us since 2016.",
+			"max": 320
+		},
+		{
+			"id": "red-cabins.facts.button",
+			"group": "red-cabins/facts",
+			"type": "text",
+			"label": "Button text",
+			"default": "Ask for a place",
+			"max": 28
+		},
+		{
+			"id": "red-cabins.days.heading",
+			"group": "red-cabins/days",
+			"type": "text",
+			"label": "Heading",
+			"default": "Day by day",
+			"max": 24
+		},
+		{
+			"id": "image:red-cabins.days-picture1",
+			"group": "red-cabins/days",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/snow.webp"
+		},
+		{
+			"id": "red-cabins.days.picture1_alt",
+			"group": "red-cabins/days",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A snowy town between dark water and mountains",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "red-cabins.days.day1",
+			"group": "red-cabins/days",
+			"type": "text",
+			"label": "Day 1",
+			"default": "Day 1",
+			"max": 24
+		},
+		{
+			"id": "red-cabins.days.day1_title",
+			"group": "red-cabins/days",
+			"type": "text",
+			"label": "Day 1 title",
+			"default": "The last boat",
+			"max": 50
+		},
+		{
+			"id": "red-cabins.days.day1_text",
+			"group": "red-cabins/days",
+			"type": "text",
+			"label": "Day 1 text",
+			"default": "It leaves at five. Do not miss it, there is really no other boat.",
+			"max": 200
+		},
+		{
+			"id": "red-cabins.days.day2",
+			"group": "red-cabins/days",
+			"type": "text",
+			"label": "Day 2",
+			"default": "Days 2 and 3",
+			"max": 24
+		},
+		{
+			"id": "red-cabins.days.day2_title",
+			"group": "red-cabins/days",
+			"type": "text",
+			"label": "Day 2 title",
+			"default": "The shore",
+			"max": 50
+		},
+		{
+			"id": "red-cabins.days.day2_text",
+			"group": "red-cabins/days",
+			"type": "text",
+			"label": "Day 2 text",
+			"default": "Long walks in good socks. Soup at every end.",
+			"max": 200
+		},
+		{
+			"id": "red-cabins.days.day3",
+			"group": "red-cabins/days",
+			"type": "text",
+			"label": "Day 3",
+			"default": "Day 4",
+			"max": 24
+		},
+		{
+			"id": "red-cabins.days.day3_title",
+			"group": "red-cabins/days",
+			"type": "text",
+			"label": "Day 3 title",
+			"default": "The fish",
+			"max": 50
+		},
+		{
+			"id": "red-cabins.days.day3_text",
+			"group": "red-cabins/days",
+			"type": "text",
+			"label": "Day 3 text",
+			"default": "We try again.",
+			"max": 200
+		},
+		{
+			"id": "red-cabins.days.day4",
+			"group": "red-cabins/days",
+			"type": "text",
+			"label": "Day 4",
+			"default": "Day 5",
+			"max": 24
+		},
+		{
+			"id": "red-cabins.days.day4_title",
+			"group": "red-cabins/days",
+			"type": "text",
+			"label": "Day 4 title",
+			"default": "Above the town",
+			"max": 50
+		},
+		{
+			"id": "red-cabins.days.day4_text",
+			"group": "red-cabins/days",
+			"type": "text",
+			"label": "Day 4 text",
+			"default": "Up through the snow for the view, down for the cinnamon buns.",
+			"max": 200
+		},
+		{
+			"id": "red-cabins.days.day5",
+			"group": "red-cabins/days",
+			"type": "text",
+			"label": "Day 5",
+			"default": "Day 6",
+			"max": 24
+		},
+		{
+			"id": "red-cabins.days.day5_title",
+			"group": "red-cabins/days",
+			"type": "text",
+			"label": "Day 5 title",
+			"default": "Home",
+			"max": 50
+		},
+		{
+			"id": "red-cabins.days.day5_text",
+			"group": "red-cabins/days",
+			"type": "text",
+			"label": "Day 5 text",
+			"default": "You will miss the stove by Tuesday.",
+			"max": 200
+		},
+		{
+			"id": "image:red-cabins.inside-picture",
+			"group": "red-cabins/inside",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/sun.webp"
+		},
+		{
+			"id": "red-cabins.inside.picture_alt",
+			"group": "red-cabins/inside",
+			"type": "text",
+			"label": "Picture description",
+			"default": "The sun going down over a calm sea",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "red-cabins.inside.heading",
+			"group": "red-cabins/inside",
+			"type": "text",
+			"label": "Heading",
+			"default": "It is all in there",
+			"max": 40
+		},
+		{
+			"id": "red-cabins.inside.item1",
+			"group": "red-cabins/inside",
+			"type": "text",
+			"label": "Included 1",
+			"default": "Every bed, every train, every boat",
+			"max": 100
+		},
+		{
+			"id": "red-cabins.inside.item2",
+			"group": "red-cabins/inside",
+			"type": "text",
+			"label": "Included 2",
+			"default": "Breakfast, lunch, and dinner on most nights",
+			"max": 100
+		},
+		{
+			"id": "red-cabins.inside.item3",
+			"group": "red-cabins/inside",
+			"type": "text",
+			"label": "Included 3",
+			"default": "A guide who has done it at least twenty times",
+			"max": 100
+		},
+		{
+			"id": "red-cabins.inside.item4",
+			"group": "red-cabins/inside",
+			"type": "text",
+			"label": "Included 4",
+			"default": "Tea at strange hours",
+			"max": 100
+		},
+		{
+			"id": "red-cabins.inside.not",
+			"group": "red-cabins/inside",
+			"type": "text",
+			"label": "Not included",
+			"default": "Not in the price: getting to the start, insurance, and the third dessert.",
+			"max": 160
+		},
+		{
+			"id": "red-cabins.more.heading",
+			"group": "red-cabins/more",
+			"type": "text",
+			"label": "Heading",
+			"default": "Or go somewhere else",
+			"max": 40
+		},
+		{
+			"id": "image:high-path.trip-picture",
+			"group": "high-path/trip",
+			"type": "image",
+			"label": "Wide picture",
+			"default": "assets/peak-wide.webp",
+			"size": "full",
+			"hint": "A wide picture, at least 1800 pixels."
+		},
+		{
+			"id": "high-path.trip.picture_alt",
+			"group": "high-path/trip",
+			"type": "text",
+			"label": "Wide picture description",
+			"default": "A snowy peak above a red autumn forest",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "high-path.facts.days_label",
+			"group": "high-path/facts",
+			"type": "text",
+			"label": "How long label",
+			"default": "How long",
+			"max": 30
+		},
+		{
+			"id": "high-path.facts.by_label",
+			"group": "high-path/facts",
+			"type": "text",
+			"label": "How label",
+			"default": "How",
+			"max": 30
+		},
+		{
+			"id": "high-path.facts.when_label",
+			"group": "high-path/facts",
+			"type": "text",
+			"label": "When label",
+			"default": "When",
+			"max": 30
+		},
+		{
+			"id": "high-path.facts.price_label",
+			"group": "high-path/facts",
+			"type": "text",
+			"label": "From label",
+			"default": "From",
+			"max": 30
+		},
+		{
+			"id": "high-path.facts.lead",
+			"group": "high-path/facts",
+			"type": "text",
+			"label": "Intro text",
+			"default": "You do not have to be fast, you have to like walking. We carry little, sleep in huts, and stop whenever somebody says: look.",
+			"max": 320
+		},
+		{
+			"id": "high-path.facts.button",
+			"group": "high-path/facts",
+			"type": "text",
+			"label": "Button text",
+			"default": "Ask for a place",
+			"max": 28
+		},
+		{
+			"id": "high-path.days.heading",
+			"group": "high-path/days",
+			"type": "text",
+			"label": "Heading",
+			"default": "Day by day",
+			"max": 24
+		},
+		{
+			"id": "image:high-path.days-picture1",
+			"group": "high-path/days",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/ridge.webp"
+		},
+		{
+			"id": "high-path.days.picture1_alt",
+			"group": "high-path/days",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A walker with a red backpack on a snowy ridge",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "high-path.days.day1",
+			"group": "high-path/days",
+			"type": "text",
+			"label": "Day 1",
+			"default": "Days 1 and 2",
+			"max": 24
+		},
+		{
+			"id": "high-path.days.day1_title",
+			"group": "high-path/days",
+			"type": "text",
+			"label": "Day 1 title",
+			"default": "Getting used to it",
+			"max": 50
+		},
+		{
+			"id": "high-path.days.day1_text",
+			"group": "high-path/days",
+			"type": "text",
+			"label": "Day 1 text",
+			"default": "Short walks, big dinners. Your legs are allowed to complain.",
+			"max": 200
+		},
+		{
+			"id": "high-path.days.day2",
+			"group": "high-path/days",
+			"type": "text",
+			"label": "Day 2",
+			"default": "Days 3 and 4",
+			"max": 24
+		},
+		{
+			"id": "high-path.days.day2_title",
+			"group": "high-path/days",
+			"type": "text",
+			"label": "Day 2 title",
+			"default": "The red forest",
+			"max": 50
+		},
+		{
+			"id": "high-path.days.day2_text",
+			"group": "high-path/days",
+			"type": "text",
+			"label": "Day 2 text",
+			"default": "Up through the last trees. The hut has eleven beds and one guitar.",
+			"max": 200
+		},
+		{
+			"id": "high-path.days.day3",
+			"group": "high-path/days",
+			"type": "text",
+			"label": "Day 3",
+			"default": "Days 5 and 6",
+			"max": 24
+		},
+		{
+			"id": "high-path.days.day3_title",
+			"group": "high-path/days",
+			"type": "text",
+			"label": "Day 3 title",
+			"default": "The ridge",
+			"max": 50
+		},
+		{
+			"id": "high-path.days.day3_text",
+			"group": "high-path/days",
+			"type": "text",
+			"label": "Day 3 text",
+			"default": "The early start, the famous photo, the cold nose.",
+			"max": 200
+		},
+		{
+			"id": "high-path.days.day4",
+			"group": "high-path/days",
+			"type": "text",
+			"label": "Day 4",
+			"default": "Day 7",
+			"max": 24
+		},
+		{
+			"id": "high-path.days.day4_title",
+			"group": "high-path/days",
+			"type": "text",
+			"label": "Day 4 title",
+			"default": "A day of nothing",
+			"max": 50
+		},
+		{
+			"id": "high-path.days.day4_text",
+			"group": "high-path/days",
+			"type": "text",
+			"label": "Day 4 text",
+			"default": "Boots off. We mean it.",
+			"max": 200
+		},
+		{
+			"id": "high-path.days.day5",
+			"group": "high-path/days",
+			"type": "text",
+			"label": "Day 5",
+			"default": "Days 8 and 9",
+			"max": 24
+		},
+		{
+			"id": "high-path.days.day5_title",
+			"group": "high-path/days",
+			"type": "text",
+			"label": "Day 5 title",
+			"default": "Down to the lake",
+			"max": 50
+		},
+		{
+			"id": "high-path.days.day5_text",
+			"group": "high-path/days",
+			"type": "text",
+			"label": "Day 5 text",
+			"default": "And straight in, for those who dare.",
+			"max": 200
+		},
+		{
+			"id": "image:high-path.inside-picture",
+			"group": "high-path/inside",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/lake.webp"
+		},
+		{
+			"id": "high-path.inside.picture_alt",
+			"group": "high-path/inside",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A person on a big rock looking out over the mountains",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "high-path.inside.heading",
+			"group": "high-path/inside",
+			"type": "text",
+			"label": "Heading",
+			"default": "It is all in there",
+			"max": 40
+		},
+		{
+			"id": "high-path.inside.item1",
+			"group": "high-path/inside",
+			"type": "text",
+			"label": "Included 1",
+			"default": "Every bed, every train, every boat",
+			"max": 100
+		},
+		{
+			"id": "high-path.inside.item2",
+			"group": "high-path/inside",
+			"type": "text",
+			"label": "Included 2",
+			"default": "Breakfast, lunch, and dinner on most nights",
+			"max": 100
+		},
+		{
+			"id": "high-path.inside.item3",
+			"group": "high-path/inside",
+			"type": "text",
+			"label": "Included 3",
+			"default": "A guide who has done it at least twenty times",
+			"max": 100
+		},
+		{
+			"id": "high-path.inside.item4",
+			"group": "high-path/inside",
+			"type": "text",
+			"label": "Included 4",
+			"default": "Tea at strange hours",
+			"max": 100
+		},
+		{
+			"id": "high-path.inside.not",
+			"group": "high-path/inside",
+			"type": "text",
+			"label": "Not included",
+			"default": "Not in the price: getting to the start, insurance, and the third dessert.",
+			"max": 160
+		},
+		{
+			"id": "high-path.more.heading",
+			"group": "high-path/more",
+			"type": "text",
+			"label": "Heading",
+			"default": "Or go somewhere else",
+			"max": 40
+		},
+		{
+			"id": "image:two-boats.trip-picture",
+			"group": "two-boats/trip",
+			"type": "image",
+			"label": "Wide picture",
+			"default": "assets/boats-wide.webp",
+			"size": "full",
+			"hint": "A wide picture, at least 1800 pixels."
+		},
+		{
+			"id": "two-boats.trip.picture_alt",
+			"group": "two-boats/trip",
+			"type": "text",
+			"label": "Wide picture description",
+			"default": "A deep blue lake below a forest",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "two-boats.facts.days_label",
+			"group": "two-boats/facts",
+			"type": "text",
+			"label": "How long label",
+			"default": "How long",
+			"max": 30
+		},
+		{
+			"id": "two-boats.facts.by_label",
+			"group": "two-boats/facts",
+			"type": "text",
+			"label": "How label",
+			"default": "How",
+			"max": 30
+		},
+		{
+			"id": "two-boats.facts.when_label",
+			"group": "two-boats/facts",
+			"type": "text",
+			"label": "When label",
+			"default": "When",
+			"max": 30
+		},
+		{
+			"id": "two-boats.facts.price_label",
+			"group": "two-boats/facts",
+			"type": "text",
+			"label": "From label",
+			"default": "From",
+			"max": 30
+		},
+		{
+			"id": "two-boats.facts.lead",
+			"group": "two-boats/facts",
+			"type": "text",
+			"label": "Intro text",
+			"default": "Two boats, eight people, and a river that has never hurried in its life. No experience needed. If you can stir soup, you can row.",
+			"max": 320
+		},
+		{
+			"id": "two-boats.facts.button",
+			"group": "two-boats/facts",
+			"type": "text",
+			"label": "Button text",
+			"default": "Ask for a place",
+			"max": 28
+		},
+		{
+			"id": "two-boats.days.heading",
+			"group": "two-boats/days",
+			"type": "text",
+			"label": "Heading",
+			"default": "Day by day",
+			"max": 24
+		},
+		{
+			"id": "image:two-boats.days-picture1",
+			"group": "two-boats/days",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/sun.webp"
+		},
+		{
+			"id": "two-boats.days.picture1_alt",
+			"group": "two-boats/days",
+			"type": "text",
+			"label": "Picture description",
+			"default": "The sun going down over calm water",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "two-boats.days.day1",
+			"group": "two-boats/days",
+			"type": "text",
+			"label": "Day 1",
+			"default": "Day 1",
+			"max": 24
+		},
+		{
+			"id": "two-boats.days.day1_title",
+			"group": "two-boats/days",
+			"type": "text",
+			"label": "Day 1 title",
+			"default": "Left, right, left",
+			"max": 50
+		},
+		{
+			"id": "two-boats.days.day1_text",
+			"group": "two-boats/days",
+			"type": "text",
+			"label": "Day 1 text",
+			"default": "An hour of going in circles. Then it clicks.",
+			"max": 200
+		},
+		{
+			"id": "two-boats.days.day2",
+			"group": "two-boats/days",
+			"type": "text",
+			"label": "Day 2",
+			"default": "Day 2",
+			"max": 24
+		},
+		{
+			"id": "two-boats.days.day2_title",
+			"group": "two-boats/days",
+			"type": "text",
+			"label": "Day 2 title",
+			"default": "The wide water",
+			"max": 50
+		},
+		{
+			"id": "two-boats.days.day2_text",
+			"group": "two-boats/days",
+			"type": "text",
+			"label": "Day 2 text",
+			"default": "Lunch on an island that is ours until three.",
+			"max": 200
+		},
+		{
+			"id": "two-boats.days.day3",
+			"group": "two-boats/days",
+			"type": "text",
+			"label": "Day 3",
+			"default": "Day 3",
+			"max": 24
+		},
+		{
+			"id": "two-boats.days.day3_title",
+			"group": "two-boats/days",
+			"type": "text",
+			"label": "Day 3 title",
+			"default": "The village",
+			"max": 50
+		},
+		{
+			"id": "two-boats.days.day3_text",
+			"group": "two-boats/days",
+			"type": "text",
+			"label": "Day 3 text",
+			"default": "They know us there. There will be a dance, and you will be in it.",
+			"max": 200
+		},
+		{
+			"id": "two-boats.days.day4",
+			"group": "two-boats/days",
+			"type": "text",
+			"label": "Day 4",
+			"default": "Day 4",
+			"max": 24
+		},
+		{
+			"id": "two-boats.days.day4_title",
+			"group": "two-boats/days",
+			"type": "text",
+			"label": "Day 4 title",
+			"default": "The long day",
+			"max": 50
+		},
+		{
+			"id": "two-boats.days.day4_text",
+			"group": "two-boats/days",
+			"type": "text",
+			"label": "Day 4 text",
+			"default": "Twelve miles, two swims, one very good sleep.",
+			"max": 200
+		},
+		{
+			"id": "two-boats.days.day5",
+			"group": "two-boats/days",
+			"type": "text",
+			"label": "Day 5",
+			"default": "Day 5",
+			"max": 24
+		},
+		{
+			"id": "two-boats.days.day5_title",
+			"group": "two-boats/days",
+			"type": "text",
+			"label": "Day 5 title",
+			"default": "The harbour",
+			"max": 50
+		},
+		{
+			"id": "two-boats.days.day5_text",
+			"group": "two-boats/days",
+			"type": "text",
+			"label": "Day 5 text",
+			"default": "We hand back the boats. Somebody always cries.",
+			"max": 200
+		},
+		{
+			"id": "image:two-boats.inside-picture",
+			"group": "two-boats/inside",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/lake.webp"
+		},
+		{
+			"id": "two-boats.inside.picture_alt",
+			"group": "two-boats/inside",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A person on a big rock looking out over the mountains",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "two-boats.inside.heading",
+			"group": "two-boats/inside",
+			"type": "text",
+			"label": "Heading",
+			"default": "It is all in there",
+			"max": 40
+		},
+		{
+			"id": "two-boats.inside.item1",
+			"group": "two-boats/inside",
+			"type": "text",
+			"label": "Included 1",
+			"default": "Every bed, every train, every boat",
+			"max": 100
+		},
+		{
+			"id": "two-boats.inside.item2",
+			"group": "two-boats/inside",
+			"type": "text",
+			"label": "Included 2",
+			"default": "Breakfast, lunch, and dinner on most nights",
+			"max": 100
+		},
+		{
+			"id": "two-boats.inside.item3",
+			"group": "two-boats/inside",
+			"type": "text",
+			"label": "Included 3",
+			"default": "A guide who has done it at least twenty times",
+			"max": 100
+		},
+		{
+			"id": "two-boats.inside.item4",
+			"group": "two-boats/inside",
+			"type": "text",
+			"label": "Included 4",
+			"default": "Tea at strange hours",
+			"max": 100
+		},
+		{
+			"id": "two-boats.inside.not",
+			"group": "two-boats/inside",
+			"type": "text",
+			"label": "Not included",
+			"default": "Not in the price: getting to the start, insurance, and the third dessert.",
+			"max": 160
+		},
+		{
+			"id": "two-boats.more.heading",
+			"group": "two-boats/more",
+			"type": "text",
+			"label": "Heading",
+			"default": "Or go somewhere else",
+			"max": 40
+		},
+		{
+			"id": "image:old-engine.trip-picture",
+			"group": "old-engine/trip",
+			"type": "image",
+			"label": "Wide picture",
+			"default": "assets/engine-wide.webp",
+			"size": "full",
+			"hint": "A wide picture, at least 1800 pixels."
+		},
+		{
+			"id": "old-engine.trip.picture_alt",
+			"group": "old-engine/trip",
+			"type": "text",
+			"label": "Wide picture description",
+			"default": "A steam train crossing a green meadow",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "old-engine.facts.days_label",
+			"group": "old-engine/facts",
+			"type": "text",
+			"label": "How long label",
+			"default": "How long",
+			"max": 30
+		},
+		{
+			"id": "old-engine.facts.by_label",
+			"group": "old-engine/facts",
+			"type": "text",
+			"label": "How label",
+			"default": "How",
+			"max": 30
+		},
+		{
+			"id": "old-engine.facts.when_label",
+			"group": "old-engine/facts",
+			"type": "text",
+			"label": "When label",
+			"default": "When",
+			"max": 30
+		},
+		{
+			"id": "old-engine.facts.price_label",
+			"group": "old-engine/facts",
+			"type": "text",
+			"label": "From label",
+			"default": "From",
+			"max": 30
+		},
+		{
+			"id": "old-engine.facts.lead",
+			"group": "old-engine/facts",
+			"type": "text",
+			"label": "Intro text",
+			"default": "She is almost a hundred years old and climbs better than most of us. You ride in the open wagon and arrive with soot on your nose.",
+			"max": 320
+		},
+		{
+			"id": "old-engine.facts.button",
+			"group": "old-engine/facts",
+			"type": "text",
+			"label": "Button text",
+			"default": "Ask for a place",
+			"max": 28
+		},
+		{
+			"id": "old-engine.days.heading",
+			"group": "old-engine/days",
+			"type": "text",
+			"label": "Heading",
+			"default": "Day by day",
+			"max": 24
+		},
+		{
+			"id": "image:old-engine.days-picture1",
+			"group": "old-engine/days",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/window.webp"
+		},
+		{
+			"id": "old-engine.days.picture1_alt",
+			"group": "old-engine/days",
+			"type": "text",
+			"label": "Picture description",
+			"default": "River and hills seen through a train window",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "old-engine.days.day1",
+			"group": "old-engine/days",
+			"type": "text",
+			"label": "Day 1",
+			"default": "Day 1",
+			"max": 24
+		},
+		{
+			"id": "old-engine.days.day1_title",
+			"group": "old-engine/days",
+			"type": "text",
+			"label": "Day 1 title",
+			"default": "The engine shed",
+			"max": 50
+		},
+		{
+			"id": "old-engine.days.day1_text",
+			"group": "old-engine/days",
+			"type": "text",
+			"label": "Day 1 text",
+			"default": "Meet the driver, the fireman, and the cat who runs the place.",
+			"max": 200
+		},
+		{
+			"id": "old-engine.days.day2",
+			"group": "old-engine/days",
+			"type": "text",
+			"label": "Day 2",
+			"default": "Day 2",
+			"max": 24
+		},
+		{
+			"id": "old-engine.days.day2_title",
+			"group": "old-engine/days",
+			"type": "text",
+			"label": "Day 2 title",
+			"default": "Up the pass",
+			"max": 50
+		},
+		{
+			"id": "old-engine.days.day2_text",
+			"group": "old-engine/days",
+			"type": "text",
+			"label": "Day 2 text",
+			"default": "Six hours to the top. You could walk faster, and you would miss everything.",
+			"max": 200
+		},
+		{
+			"id": "old-engine.days.day3",
+			"group": "old-engine/days",
+			"type": "text",
+			"label": "Day 3",
+			"default": "Day 3",
+			"max": 24
+		},
+		{
+			"id": "old-engine.days.day3_title",
+			"group": "old-engine/days",
+			"type": "text",
+			"label": "Day 3 title",
+			"default": "The other side",
+			"max": 50
+		},
+		{
+			"id": "old-engine.days.day3_text",
+			"group": "old-engine/days",
+			"type": "text",
+			"label": "Day 3 text",
+			"default": "A town with one hotel, one bar and one piano.",
+			"max": 200
+		},
+		{
+			"id": "old-engine.days.day4",
+			"group": "old-engine/days",
+			"type": "text",
+			"label": "Day 4",
+			"default": "Day 4",
+			"max": 24
+		},
+		{
+			"id": "old-engine.days.day4_title",
+			"group": "old-engine/days",
+			"type": "text",
+			"label": "Day 4 title",
+			"default": "Down again",
+			"max": 50
+		},
+		{
+			"id": "old-engine.days.day4_text",
+			"group": "old-engine/days",
+			"type": "text",
+			"label": "Day 4 text",
+			"default": "They let you pull the whistle. Yes, everyone.",
+			"max": 200
+		},
+		{
+			"id": "image:old-engine.inside-picture",
+			"group": "old-engine/inside",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/street.webp"
+		},
+		{
+			"id": "old-engine.inside.picture_alt",
+			"group": "old-engine/inside",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A steep old street with yellow houses",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "old-engine.inside.heading",
+			"group": "old-engine/inside",
+			"type": "text",
+			"label": "Heading",
+			"default": "It is all in there",
+			"max": 40
+		},
+		{
+			"id": "old-engine.inside.item1",
+			"group": "old-engine/inside",
+			"type": "text",
+			"label": "Included 1",
+			"default": "Every bed, every train, every boat",
+			"max": 100
+		},
+		{
+			"id": "old-engine.inside.item2",
+			"group": "old-engine/inside",
+			"type": "text",
+			"label": "Included 2",
+			"default": "Breakfast, lunch, and dinner on most nights",
+			"max": 100
+		},
+		{
+			"id": "old-engine.inside.item3",
+			"group": "old-engine/inside",
+			"type": "text",
+			"label": "Included 3",
+			"default": "A guide who has done it at least twenty times",
+			"max": 100
+		},
+		{
+			"id": "old-engine.inside.item4",
+			"group": "old-engine/inside",
+			"type": "text",
+			"label": "Included 4",
+			"default": "Tea at strange hours",
+			"max": 100
+		},
+		{
+			"id": "old-engine.inside.not",
+			"group": "old-engine/inside",
+			"type": "text",
+			"label": "Not included",
+			"default": "Not in the price: getting to the start, insurance, and the third dessert.",
+			"max": 160
+		},
+		{
+			"id": "old-engine.more.heading",
+			"group": "old-engine/more",
+			"type": "text",
+			"label": "Heading",
+			"default": "Or go somewhere else",
+			"max": 40
+		},
+		{
+			"id": "how-we-travel.intro.heading",
+			"group": "how-we-travel/intro",
+			"type": "text",
+			"label": "Heading",
+			"default": "The way there is the trip",
+			"max": 40
+		},
+		{
+			"id": "how-we-travel.intro.lead",
+			"group": "how-we-travel/intro",
+			"type": "text",
+			"label": "Intro text",
+			"default": "We started because of a missed plane. The train took two days longer and was the best part.",
+			"max": 260
+		},
+		{
+			"id": "image:how-we-travel.ways-item1",
+			"group": "how-we-travel/ways",
+			"type": "image",
+			"label": "Picture 1",
+			"default": "assets/engine.webp"
+		},
+		{
+			"id": "how-we-travel.ways.item1_alt",
+			"group": "how-we-travel/ways",
+			"type": "text",
+			"label": "Picture 1 description",
+			"default": "A steam train with red wagons in a green valley",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "how-we-travel.ways.item1_title",
+			"group": "how-we-travel/ways",
+			"type": "text",
+			"label": "Way 1",
+			"default": "By train",
+			"max": 40
+		},
+		{
+			"id": "how-we-travel.ways.item1_text",
+			"group": "how-we-travel/ways",
+			"type": "text",
+			"label": "Way 1 text",
+			"default": "You can stand up, eat an egg, and meet a stranger. We book window seats, all of them, and swap at lunch.",
+			"max": 300
+		},
+		{
+			"id": "image:how-we-travel.ways-item2",
+			"group": "how-we-travel/ways",
+			"type": "image",
+			"label": "Picture 2",
+			"default": "assets/boats.webp"
+		},
+		{
+			"id": "how-we-travel.ways.item2_alt",
+			"group": "how-we-travel/ways",
+			"type": "text",
+			"label": "Picture 2 description",
+			"default": "Two wooden rowing boats on a blue lake",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "how-we-travel.ways.item2_title",
+			"group": "how-we-travel/ways",
+			"type": "text",
+			"label": "Way 2",
+			"default": "By boat",
+			"max": 40
+		},
+		{
+			"id": "how-we-travel.ways.item2_text",
+			"group": "how-we-travel/ways",
+			"type": "text",
+			"label": "Way 2 text",
+			"default": "Small ones, that know the harbour master. If the weather says no, we play cards and go tomorrow.",
+			"max": 300
+		},
+		{
+			"id": "image:how-we-travel.ways-item3",
+			"group": "how-we-travel/ways",
+			"type": "image",
+			"label": "Picture 3",
+			"default": "assets/ridge.webp"
+		},
+		{
+			"id": "how-we-travel.ways.item3_alt",
+			"group": "how-we-travel/ways",
+			"type": "text",
+			"label": "Picture 3 description",
+			"default": "A walker with a red backpack on a snowy ridge",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "how-we-travel.ways.item3_title",
+			"group": "how-we-travel/ways",
+			"type": "text",
+			"label": "Way 3",
+			"default": "On foot",
+			"max": 40
+		},
+		{
+			"id": "how-we-travel.ways.item3_text",
+			"group": "how-we-travel/ways",
+			"type": "text",
+			"label": "Way 3 text",
+			"default": "Ten miles on a big day, four on a small one. A car takes the bags, so you only carry the biscuits.",
+			"max": 300
+		},
+		{
+			"id": "how-we-travel.questions.heading",
+			"group": "how-we-travel/questions",
+			"type": "text",
+			"label": "Heading",
+			"default": "But is it not...",
+			"max": 40
+		},
+		{
+			"id": "how-we-travel.questions.q1",
+			"group": "how-we-travel/questions",
+			"type": "text",
+			"label": "Question 1",
+			"default": "Slow?",
+			"max": 140
+		},
+		{
+			"id": "how-we-travel.questions.a1",
+			"group": "how-we-travel/questions",
+			"type": "richtext",
+			"label": "Answer 1",
+			"default": "Yes. That is what you are paying for.",
+			"max": 480
+		},
+		{
+			"id": "how-we-travel.questions.q2",
+			"group": "how-we-travel/questions",
+			"type": "text",
+			"label": "Question 2",
+			"default": "Uncomfortable?",
+			"max": 140
+		},
+		{
+			"id": "how-we-travel.questions.a2",
+			"group": "how-we-travel/questions",
+			"type": "richtext",
+			"label": "Answer 2",
+			"default": "Beds are real beds. Two nights a trip are simpler, and they are the ones people talk about later.",
+			"max": 480
+		},
+		{
+			"id": "how-we-travel.questions.q3",
+			"group": "how-we-travel/questions",
+			"type": "text",
+			"label": "Question 3",
+			"default": "Better for the planet?",
+			"max": 140
+		},
+		{
+			"id": "how-we-travel.questions.a3",
+			"group": "how-we-travel/questions",
+			"type": "richtext",
+			"label": "Answer 3",
+			"default": "Much better than flying, though not perfect. We count it for each trip and tell you the number if you ask.",
+			"max": 480
+		},
+		{
+			"id": "image:how-we-travel.cta-picture",
+			"group": "how-we-travel/cta",
+			"type": "image",
+			"label": "Background picture",
+			"default": "assets/stars.webp",
+			"size": "full"
+		},
+		{
+			"id": "how-we-travel.cta.picture_alt",
+			"group": "how-we-travel/cta",
+			"type": "text",
+			"label": "Background picture description",
+			"default": "The milky way above dark trees",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "how-we-travel.cta.heading",
+			"group": "how-we-travel/cta",
+			"type": "text",
+			"label": "Heading",
+			"default": "Miss a plane with us",
+			"max": 40
+		},
+		{
+			"id": "how-we-travel.cta.text",
+			"group": "how-we-travel/cta",
+			"type": "text",
+			"label": "Text",
+			"default": "On purpose, this time.",
+			"max": 40
+		},
+		{
+			"id": "how-we-travel.cta.button",
+			"group": "how-we-travel/cta",
+			"type": "text",
+			"label": "Button text",
+			"default": "Ask for a place",
+			"max": 32
+		},
+		{
+			"id": "guides.intro.heading",
+			"group": "guides/intro",
+			"type": "text",
+			"label": "Heading",
+			"default": "They know a shortcut",
+			"max": 40
+		},
+		{
+			"id": "guides.intro.lead",
+			"group": "guides/intro",
+			"type": "text",
+			"label": "Intro text",
+			"default": "And they will not tell you. Four guides, all of whom came along as guests first.",
+			"max": 260
+		},
+		{
+			"id": "guides.list.name1",
+			"group": "guides/list",
+			"type": "text",
+			"label": "Name 1",
+			"default": "Noor Haddad",
+			"max": 40
+		},
+		{
+			"id": "guides.list.role1",
+			"group": "guides/list",
+			"type": "text",
+			"label": "Trips 1",
+			"default": "The Desert Road",
+			"max": 70
+		},
+		{
+			"id": "guides.list.about1",
+			"group": "guides/list",
+			"type": "text",
+			"label": "About 1",
+			"default": "Noor can find north with a teaspoon. She packs one spare scarf for whoever forgot theirs, and someone always did.",
+			"max": 320
+		},
+		{
+			"id": "guides.list.name2",
+			"group": "guides/list",
+			"type": "text",
+			"label": "Name 2",
+			"default": "Tomasz Zielny",
+			"max": 40
+		},
+		{
+			"id": "guides.list.role2",
+			"group": "guides/list",
+			"type": "text",
+			"label": "Trips 2",
+			"default": "The Tea Train, The Old Engine",
+			"max": 70
+		},
+		{
+			"id": "guides.list.about2",
+			"group": "guides/list",
+			"type": "text",
+			"label": "About 2",
+			"default": "Tomasz has a timetable from 1974 and believes it still applies. So far he is mostly right.",
+			"max": 320
+		},
+		{
+			"id": "guides.list.name3",
+			"group": "guides/list",
+			"type": "text",
+			"label": "Name 3",
+			"default": "Ingrid Moe",
+			"max": 40
+		},
+		{
+			"id": "guides.list.role3",
+			"group": "guides/list",
+			"type": "text",
+			"label": "Trips 3",
+			"default": "Three Red Cabins, Two Small Boats",
+			"max": 70
+		},
+		{
+			"id": "guides.list.about3",
+			"group": "guides/list",
+			"type": "text",
+			"label": "About 3",
+			"default": "Ingrid grew up on a boat and finds land a bit stiff. Her soup is the reason people come back.",
+			"max": 320
+		},
+		{
+			"id": "guides.list.name4",
+			"group": "guides/list",
+			"type": "text",
+			"label": "Name 4",
+			"default": "Pasang Lama",
+			"max": 40
+		},
+		{
+			"id": "guides.list.role4",
+			"group": "guides/list",
+			"type": "text",
+			"label": "Trips 4",
+			"default": "The High Path",
+			"max": 70
+		},
+		{
+			"id": "guides.list.about4",
+			"group": "guides/list",
+			"type": "text",
+			"label": "About 4",
+			"default": "Pasang walks at the back, always. He says the front is for people who are not looking.",
+			"max": 320
+		},
+		{
+			"id": "image:guides.join-picture",
+			"group": "guides/join",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/street.webp"
+		},
+		{
+			"id": "guides.join.picture_alt",
+			"group": "guides/join",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A steep old street with yellow houses",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "guides.join.heading",
+			"group": "guides/join",
+			"type": "text",
+			"label": "Heading",
+			"default": "We need one more",
+			"max": 40
+		},
+		{
+			"id": "guides.join.text",
+			"group": "guides/join",
+			"type": "text",
+			"label": "Text",
+			"default": "Somebody who likes people before coffee, knows a few songs, and never says: hurry up. Come on a trip first, on us.",
+			"max": 300
+		},
+		{
+			"id": "guides.join.link",
+			"group": "guides/join",
+			"type": "text",
+			"label": "Link text",
+			"default": "Write to us",
+			"max": 40
+		},
+		{
+			"id": "image:guides.cta-picture",
+			"group": "guides/cta",
+			"type": "image",
+			"label": "Background picture",
+			"default": "assets/stars.webp",
+			"size": "full"
+		},
+		{
+			"id": "guides.cta.picture_alt",
+			"group": "guides/cta",
+			"type": "text",
+			"label": "Background picture description",
+			"default": "The milky way above dark trees",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "guides.cta.heading",
+			"group": "guides/cta",
+			"type": "text",
+			"label": "Heading",
+			"default": "Walk with them",
+			"max": 24
+		},
+		{
+			"id": "guides.cta.text",
+			"group": "guides/cta",
+			"type": "text",
+			"label": "Text",
+			"default": "They are nicer than the map.",
+			"max": 60
+		},
+		{
+			"id": "guides.cta.button",
+			"group": "guides/cta",
+			"type": "text",
+			"label": "Button text",
+			"default": "Ask for a place",
+			"max": 32
+		},
+		{
+			"id": "good-to-know.intro.heading",
+			"group": "good-to-know/intro",
+			"type": "text",
+			"label": "Heading",
+			"default": "Before you pack",
+			"max": 24
+		},
+		{
+			"id": "good-to-know.intro.lead",
+			"group": "good-to-know/intro",
+			"type": "text",
+			"label": "Intro text",
+			"default": "The short version: bring good shoes, one bag, and a book you will not read.",
+			"max": 260
+		},
+		{
+			"id": "good-to-know.pack.item1_title",
+			"group": "good-to-know/pack",
+			"type": "text",
+			"label": "Card 1 title",
+			"default": "In the bag",
+			"max": 24
+		},
+		{
+			"id": "good-to-know.pack.item1_text",
+			"group": "good-to-know/pack",
+			"type": "text",
+			"label": "Card 1 text",
+			"default": "Shoes you have already argued with. A warm layer, a rain layer, a swimsuit. A cup.",
+			"max": 160
+		},
+		{
+			"id": "good-to-know.pack.item2_title",
+			"group": "good-to-know/pack",
+			"type": "text",
+			"label": "Card 2 title",
+			"default": "Not in the bag",
+			"max": 24
+		},
+		{
+			"id": "good-to-know.pack.item2_text",
+			"group": "good-to-know/pack",
+			"type": "text",
+			"label": "Card 2 text",
+			"default": "A hair dryer, a drone, and more than two pairs of trousers. You will wear one.",
+			"max": 160
+		},
+		{
+			"id": "good-to-know.pack.item3_title",
+			"group": "good-to-know/pack",
+			"type": "text",
+			"label": "Card 3 title",
+			"default": "In your pocket",
+			"max": 24
+		},
+		{
+			"id": "good-to-know.pack.item3_text",
+			"group": "good-to-know/pack",
+			"type": "text",
+			"label": "Card 3 text",
+			"default": "Your passport, some small coins, and biscuits for the guard.",
+			"max": 120
+		},
+		{
+			"id": "good-to-know.money.heading",
+			"group": "good-to-know/money",
+			"type": "text",
+			"label": "Heading",
+			"default": "How paying works",
+			"max": 40
+		},
+		{
+			"id": "good-to-know.money.item1",
+			"group": "good-to-know/money",
+			"type": "text",
+			"label": "Step 1",
+			"default": "Today",
+			"max": 24
+		},
+		{
+			"id": "good-to-know.money.item1_title",
+			"group": "good-to-know/money",
+			"type": "text",
+			"label": "Step 1 title",
+			"default": "You ask for a place",
+			"max": 60
+		},
+		{
+			"id": "good-to-know.money.item1_text",
+			"group": "good-to-know/money",
+			"type": "text",
+			"label": "Step 1 text",
+			"default": "It costs nothing. We hold it for a week.",
+			"max": 200
+		},
+		{
+			"id": "good-to-know.money.item2",
+			"group": "good-to-know/money",
+			"type": "text",
+			"label": "Step 2",
+			"default": "This week",
+			"max": 24
+		},
+		{
+			"id": "good-to-know.money.item2_title",
+			"group": "good-to-know/money",
+			"type": "text",
+			"label": "Step 2 title",
+			"default": "You pay a fifth",
+			"max": 60
+		},
+		{
+			"id": "good-to-know.money.item2_text",
+			"group": "good-to-know/money",
+			"type": "text",
+			"label": "Step 2 text",
+			"default": "That is when the window seat is yours.",
+			"max": 200
+		},
+		{
+			"id": "good-to-know.money.item3",
+			"group": "good-to-know/money",
+			"type": "text",
+			"label": "Step 3",
+			"default": "Two months before",
+			"max": 24
+		},
+		{
+			"id": "good-to-know.money.item3_title",
+			"group": "good-to-know/money",
+			"type": "text",
+			"label": "Step 3 title",
+			"default": "You pay the rest",
+			"max": 60
+		},
+		{
+			"id": "good-to-know.money.item3_text",
+			"group": "good-to-know/money",
+			"type": "text",
+			"label": "Step 3 text",
+			"default": "In one go or in three parts, as you like.",
+			"max": 200
+		},
+		{
+			"id": "good-to-know.money.item4",
+			"group": "good-to-know/money",
+			"type": "text",
+			"label": "Step 4",
+			"default": "If you cannot come",
+			"max": 24
+		},
+		{
+			"id": "good-to-know.money.item4_title",
+			"group": "good-to-know/money",
+			"type": "text",
+			"label": "Step 4 title",
+			"default": "We are kind about it",
+			"max": 60
+		},
+		{
+			"id": "good-to-know.money.item4_text",
+			"group": "good-to-know/money",
+			"type": "text",
+			"label": "Step 4 text",
+			"default": "Until two months before, you get everything back. After that, you can give your place to a friend.",
+			"max": 200
+		},
+		{
+			"id": "good-to-know.questions.heading",
+			"group": "good-to-know/questions",
+			"type": "text",
+			"label": "Heading",
+			"default": "People also ask",
+			"max": 24
+		},
+		{
+			"id": "good-to-know.questions.q1",
+			"group": "good-to-know/questions",
+			"type": "text",
+			"label": "Question 1",
+			"default": "I am coming alone. Is that strange?",
+			"max": 140
+		},
+		{
+			"id": "good-to-know.questions.a1",
+			"group": "good-to-know/questions",
+			"type": "richtext",
+			"label": "Answer 1",
+			"default": "Half of every group comes alone. By lunch nobody remembers who.",
+			"max": 480
+		},
+		{
+			"id": "good-to-know.questions.q2",
+			"group": "good-to-know/questions",
+			"type": "text",
+			"label": "Question 2",
+			"default": "I do not eat meat, or fish, or nuts",
+			"max": 140
+		},
+		{
+			"id": "good-to-know.questions.a2",
+			"group": "good-to-know/questions",
+			"type": "richtext",
+			"label": "Answer 2",
+			"default": "Tell us when you book and we cook for you. Properly, not a sad salad.",
+			"max": 480
+		},
+		{
+			"id": "good-to-know.questions.q3",
+			"group": "good-to-know/questions",
+			"type": "text",
+			"label": "Question 3",
+			"default": "Do I need insurance?",
+			"max": 140
+		},
+		{
+			"id": "good-to-know.questions.a3",
+			"group": "good-to-know/questions",
+			"type": "richtext",
+			"label": "Answer 3",
+			"default": "Yes, one that covers illness and getting home. We do not sell it, but we can tell you what to look for.",
+			"max": 480
+		},
+		{
+			"id": "good-to-know.questions.q4",
+			"group": "good-to-know/questions",
+			"type": "text",
+			"label": "Question 4",
+			"default": "What if it rains?",
+			"max": 140
+		},
+		{
+			"id": "good-to-know.questions.a4",
+			"group": "good-to-know/questions",
+			"type": "richtext",
+			"label": "Answer 4",
+			"default": "Then it rains. We know the good cafes.",
+			"max": 480
+		},
+		{
+			"id": "image:good-to-know.cta-picture",
+			"group": "good-to-know/cta",
+			"type": "image",
+			"label": "Background picture",
+			"default": "assets/stars.webp",
+			"size": "full"
+		},
+		{
+			"id": "good-to-know.cta.picture_alt",
+			"group": "good-to-know/cta",
+			"type": "text",
+			"label": "Background picture description",
+			"default": "The milky way above dark trees",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "good-to-know.cta.heading",
+			"group": "good-to-know/cta",
+			"type": "text",
+			"label": "Heading",
+			"default": "Ready when you are",
+			"max": 40
+		},
+		{
+			"id": "good-to-know.cta.text",
+			"group": "good-to-know/cta",
+			"type": "text",
+			"label": "Text",
+			"default": "The next train leaves soon. There is always a next train.",
+			"max": 120
+		},
+		{
+			"id": "good-to-know.cta.button",
+			"group": "good-to-know/cta",
+			"type": "text",
+			"label": "Button text",
+			"default": "Ask for a place",
+			"max": 32
+		},
+		{
+			"id": "plan-a-trip.form.heading",
+			"group": "plan-a-trip/form",
+			"type": "text",
+			"label": "Heading",
+			"default": "Window or aisle?",
+			"max": 40
+		},
+		{
+			"id": "plan-a-trip.form.lead",
+			"group": "plan-a-trip/form",
+			"type": "text",
+			"label": "Intro text",
+			"default": "Tell us which trip, which month and how many of you. We write back within two days, and we hold your place for a week.",
+			"max": 280
+		},
+		{
+			"id": "plan-a-trip.form.phone_label",
+			"group": "plan-a-trip/form",
+			"type": "text",
+			"label": "Call label",
+			"default": "Call",
+			"max": 30
+		},
+		{
+			"id": "plan-a-trip.form.email_label",
+			"group": "plan-a-trip/form",
+			"type": "text",
+			"label": "Write label",
+			"default": "Write",
+			"max": 30
+		},
+		{
+			"id": "plan-a-trip.form.address_label",
+			"group": "plan-a-trip/form",
+			"type": "text",
+			"label": "Find us label",
+			"default": "Find us",
+			"max": 30
+		},
+		{
+			"id": "plan-a-trip.form.hours_label",
+			"group": "plan-a-trip/form",
+			"type": "text",
+			"label": "Open label",
+			"default": "Open",
+			"max": 30
+		},
+		{
+			"id": "plan-a-trip.form.to",
+			"group": "plan-a-trip/form",
+			"type": "text",
+			"label": "Send messages to",
+			"default": "",
+			"max": 100,
+			"hint": "An email address. Leave empty to use the one WordPress has for your site.",
+			"optional": true
+		},
+		{
+			"id": "plan-a-trip.form.form_button",
+			"group": "plan-a-trip/form",
+			"type": "text",
+			"label": "Form button",
+			"default": "Ask for a place",
+			"max": 40
+		},
+		{
+			"id": "plan-a-trip.form.thanks",
+			"group": "plan-a-trip/form",
+			"type": "text",
+			"label": "Message after sending",
+			"default": "Got it. Put the kettle on, we write back within two days.",
+			"max": 200
+		}
+	]
+}

@@ -1,0 +1,2885 @@
+{
+	"groups": [
+		{
+			"id": "site/basics",
+			"page": "site",
+			"label": "Business basics"
+		},
+		{
+			"id": "site/area-work",
+			"page": "site",
+			"label": "Area 1: Work"
+		},
+		{
+			"id": "site/area-home",
+			"page": "site",
+			"label": "Area 2: Home and land"
+		},
+		{
+			"id": "site/area-family",
+			"page": "site",
+			"label": "Area 3: Family"
+		},
+		{
+			"id": "site/area-business",
+			"page": "site",
+			"label": "Area 4: Business"
+		},
+		{
+			"id": "site/area-wills",
+			"page": "site",
+			"label": "Area 5: Wills"
+		},
+		{
+			"id": "site/area-fight",
+			"page": "site",
+			"label": "Area 6: Disputes"
+		},
+		{
+			"id": "site/header",
+			"page": "site",
+			"label": "Header"
+		},
+		{
+			"id": "site/footer",
+			"page": "site",
+			"label": "Footer"
+		},
+		{
+			"id": "home/hero",
+			"page": "home",
+			"label": "Opening"
+		},
+		{
+			"id": "home/sentence",
+			"page": "home",
+			"label": "Crossed-out sentence"
+		},
+		{
+			"id": "home/sentence-two",
+			"page": "home",
+			"label": "Crossed-out sentence 2"
+		},
+		{
+			"id": "home/areas",
+			"page": "home",
+			"label": "What we do"
+		},
+		{
+			"id": "home/numbers",
+			"page": "home",
+			"label": "Numbers"
+		},
+		{
+			"id": "home/quote",
+			"page": "home",
+			"label": "What people say"
+		},
+		{
+			"id": "home/cta",
+			"page": "home",
+			"label": "Call to action"
+		},
+		{
+			"id": "what-we-do/intro",
+			"page": "what-we-do",
+			"label": "Introduction"
+		},
+		{
+			"id": "what-we-do/list",
+			"page": "what-we-do",
+			"label": "All areas"
+		},
+		{
+			"id": "what-we-do/questions",
+			"page": "what-we-do",
+			"label": "Questions"
+		},
+		{
+			"id": "what-we-do/cta",
+			"page": "what-we-do",
+			"label": "Call to action"
+		},
+		{
+			"id": "work/area",
+			"page": "work",
+			"label": "The area"
+		},
+		{
+			"id": "work/sentence",
+			"page": "work",
+			"label": "Crossed-out sentence"
+		},
+		{
+			"id": "work/when",
+			"page": "work",
+			"label": "When to call"
+		},
+		{
+			"id": "work/steps",
+			"page": "work",
+			"label": "How it goes"
+		},
+		{
+			"id": "work/price",
+			"page": "work",
+			"label": "Fixed price"
+		},
+		{
+			"id": "work/more",
+			"page": "work",
+			"label": "Other areas"
+		},
+		{
+			"id": "home-and-land/area",
+			"page": "home-and-land",
+			"label": "The area"
+		},
+		{
+			"id": "home-and-land/sentence",
+			"page": "home-and-land",
+			"label": "Crossed-out sentence"
+		},
+		{
+			"id": "home-and-land/when",
+			"page": "home-and-land",
+			"label": "When to call"
+		},
+		{
+			"id": "home-and-land/steps",
+			"page": "home-and-land",
+			"label": "How it goes"
+		},
+		{
+			"id": "home-and-land/price",
+			"page": "home-and-land",
+			"label": "Fixed price"
+		},
+		{
+			"id": "home-and-land/more",
+			"page": "home-and-land",
+			"label": "Other areas"
+		},
+		{
+			"id": "family/area",
+			"page": "family",
+			"label": "The area"
+		},
+		{
+			"id": "family/sentence",
+			"page": "family",
+			"label": "Crossed-out sentence"
+		},
+		{
+			"id": "family/when",
+			"page": "family",
+			"label": "When to call"
+		},
+		{
+			"id": "family/steps",
+			"page": "family",
+			"label": "How it goes"
+		},
+		{
+			"id": "family/price",
+			"page": "family",
+			"label": "Fixed price"
+		},
+		{
+			"id": "family/more",
+			"page": "family",
+			"label": "Other areas"
+		},
+		{
+			"id": "business/area",
+			"page": "business",
+			"label": "The area"
+		},
+		{
+			"id": "business/sentence",
+			"page": "business",
+			"label": "Crossed-out sentence"
+		},
+		{
+			"id": "business/when",
+			"page": "business",
+			"label": "When to call"
+		},
+		{
+			"id": "business/steps",
+			"page": "business",
+			"label": "How it goes"
+		},
+		{
+			"id": "business/price",
+			"page": "business",
+			"label": "Fixed price"
+		},
+		{
+			"id": "business/more",
+			"page": "business",
+			"label": "Other areas"
+		},
+		{
+			"id": "wills/area",
+			"page": "wills",
+			"label": "The area"
+		},
+		{
+			"id": "wills/sentence",
+			"page": "wills",
+			"label": "Crossed-out sentence"
+		},
+		{
+			"id": "wills/when",
+			"page": "wills",
+			"label": "When to call"
+		},
+		{
+			"id": "wills/steps",
+			"page": "wills",
+			"label": "How it goes"
+		},
+		{
+			"id": "wills/price",
+			"page": "wills",
+			"label": "Fixed price"
+		},
+		{
+			"id": "wills/more",
+			"page": "wills",
+			"label": "Other areas"
+		},
+		{
+			"id": "disputes/area",
+			"page": "disputes",
+			"label": "The area"
+		},
+		{
+			"id": "disputes/sentence",
+			"page": "disputes",
+			"label": "Crossed-out sentence"
+		},
+		{
+			"id": "disputes/when",
+			"page": "disputes",
+			"label": "When to call"
+		},
+		{
+			"id": "disputes/steps",
+			"page": "disputes",
+			"label": "How it goes"
+		},
+		{
+			"id": "disputes/price",
+			"page": "disputes",
+			"label": "Fixed price"
+		},
+		{
+			"id": "disputes/more",
+			"page": "disputes",
+			"label": "Other areas"
+		},
+		{
+			"id": "dictionary/intro",
+			"page": "dictionary",
+			"label": "Introduction"
+		},
+		{
+			"id": "dictionary/words",
+			"page": "dictionary",
+			"label": "Dictionary"
+		},
+		{
+			"id": "dictionary/books",
+			"page": "dictionary",
+			"label": "Missing a word?"
+		},
+		{
+			"id": "dictionary/cta",
+			"page": "dictionary",
+			"label": "Call to action"
+		},
+		{
+			"id": "people/intro",
+			"page": "people",
+			"label": "Introduction"
+		},
+		{
+			"id": "people/cups",
+			"page": "people",
+			"label": "Picture"
+		},
+		{
+			"id": "people/list",
+			"page": "people",
+			"label": "The people"
+		},
+		{
+			"id": "people/cta",
+			"page": "people",
+			"label": "Call to action"
+		},
+		{
+			"id": "fees/intro",
+			"page": "fees",
+			"label": "Introduction"
+		},
+		{
+			"id": "fees/list",
+			"page": "fees",
+			"label": "Fixed prices"
+		},
+		{
+			"id": "fees/cards",
+			"page": "fees",
+			"label": "Good to know"
+		},
+		{
+			"id": "fees/questions",
+			"page": "fees",
+			"label": "Questions"
+		},
+		{
+			"id": "fees/cta",
+			"page": "fees",
+			"label": "Call to action"
+		},
+		{
+			"id": "contact/form",
+			"page": "contact",
+			"label": "Contact form"
+		},
+		{
+			"id": "contact/bring",
+			"page": "contact",
+			"label": "Before you come"
+		}
+	],
+	"slots": [
+		{
+			"id": "site.title",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Site title",
+			"default": "Pell & Rowan",
+			"max": 60,
+			"hint": "Shown in the header, browser tab and search results."
+		},
+		{
+			"id": "site.tagline",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Tagline",
+			"default": "Lawyers who write in plain words",
+			"max": 100
+		},
+		{
+			"id": "biz.name",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Business name",
+			"default": "Pell & Rowan",
+			"max": 80
+		},
+		{
+			"id": "biz.phone",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Phone",
+			"default": "(555) 012-4180",
+			"max": 32
+		},
+		{
+			"id": "biz.email",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Email",
+			"default": "hello@pellrowan.example",
+			"max": 80
+		},
+		{
+			"id": "biz.address",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Address",
+			"default": "14 Chancel Row, Eastport",
+			"max": 120
+		},
+		{
+			"id": "biz.hours",
+			"group": "site/basics",
+			"type": "richtext",
+			"label": "Office hours",
+			"default": "Monday to Friday, 9 to 5:30<br>Evenings if you ask",
+			"max": 240,
+			"hint": "One line per item."
+		},
+		{
+			"id": "area.work.name",
+			"group": "site/area-work",
+			"type": "text",
+			"label": "Name",
+			"default": "Work",
+			"max": 40,
+			"hint": "Changes everywhere this area appears."
+		},
+		{
+			"id": "area.work.line",
+			"group": "site/area-work",
+			"type": "text",
+			"label": "Short line",
+			"default": "Contracts, dismissal, and the meeting you were not told about.",
+			"max": 90
+		},
+		{
+			"id": "area.work.price",
+			"group": "site/area-work",
+			"type": "text",
+			"label": "Fixed price",
+			"default": "$450",
+			"max": 24
+		},
+		{
+			"id": "image:area.work",
+			"group": "site/area-work",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/work.webp",
+			"hint": "An object on a plain background the colour of the page looks best."
+		},
+		{
+			"id": "area.work.alt",
+			"group": "site/area-work",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A dark red leather briefcase with brass clips",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "area.home.name",
+			"group": "site/area-home",
+			"type": "text",
+			"label": "Name",
+			"default": "Home and land",
+			"max": 40,
+			"hint": "Changes everywhere this area appears."
+		},
+		{
+			"id": "area.home.line",
+			"group": "site/area-home",
+			"type": "text",
+			"label": "Short line",
+			"default": "Buying, selling, and the neighbour's fence.",
+			"max": 90
+		},
+		{
+			"id": "area.home.price",
+			"group": "site/area-home",
+			"type": "text",
+			"label": "Fixed price",
+			"default": "$1,800",
+			"max": 24
+		},
+		{
+			"id": "image:area.home",
+			"group": "site/area-home",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/home.webp",
+			"hint": "An object on a plain background the colour of the page looks best."
+		},
+		{
+			"id": "area.home.alt",
+			"group": "site/area-home",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A large brass key with a dark red paper tag",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "area.family.name",
+			"group": "site/area-family",
+			"type": "text",
+			"label": "Name",
+			"default": "Family",
+			"max": 40,
+			"hint": "Changes everywhere this area appears."
+		},
+		{
+			"id": "area.family.line",
+			"group": "site/area-family",
+			"type": "text",
+			"label": "Short line",
+			"default": "Before, during and after.",
+			"max": 90
+		},
+		{
+			"id": "area.family.price",
+			"group": "site/area-family",
+			"type": "text",
+			"label": "Fixed price",
+			"default": "$280",
+			"max": 24
+		},
+		{
+			"id": "image:area.family",
+			"group": "site/area-family",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/family.webp",
+			"hint": "An object on a plain background the colour of the page looks best."
+		},
+		{
+			"id": "area.family.alt",
+			"group": "site/area-family",
+			"type": "text",
+			"label": "Picture description",
+			"default": "Three brass rings, one standing and two lying down",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "area.business.name",
+			"group": "site/area-business",
+			"type": "text",
+			"label": "Name",
+			"default": "Business",
+			"max": 40,
+			"hint": "Changes everywhere this area appears."
+		},
+		{
+			"id": "area.business.line",
+			"group": "site/area-business",
+			"type": "text",
+			"label": "Short line",
+			"default": "Starting one, sharing one, selling one.",
+			"max": 90
+		},
+		{
+			"id": "area.business.price",
+			"group": "site/area-business",
+			"type": "text",
+			"label": "Fixed price",
+			"default": "$1,200",
+			"max": 24
+		},
+		{
+			"id": "image:area.business",
+			"group": "site/area-business",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/business.webp",
+			"hint": "An object on a plain background the colour of the page looks best."
+		},
+		{
+			"id": "area.business.alt",
+			"group": "site/area-business",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A dark red rubber stamp standing on a signed agreement",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "area.wills.name",
+			"group": "site/area-wills",
+			"type": "text",
+			"label": "Name",
+			"default": "Wills",
+			"max": 40,
+			"hint": "Changes everywhere this area appears."
+		},
+		{
+			"id": "area.wills.line",
+			"group": "site/area-wills",
+			"type": "text",
+			"label": "Short line",
+			"default": "One page now saves them a year later.",
+			"max": 90
+		},
+		{
+			"id": "area.wills.price",
+			"group": "site/area-wills",
+			"type": "text",
+			"label": "Fixed price",
+			"default": "$390",
+			"max": 24
+		},
+		{
+			"id": "image:area.wills",
+			"group": "site/area-wills",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/wills.webp",
+			"hint": "An object on a plain background the colour of the page looks best."
+		},
+		{
+			"id": "area.wills.alt",
+			"group": "site/area-wills",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A cream envelope with a dark red wax seal and a fountain pen",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "area.fight.name",
+			"group": "site/area-fight",
+			"type": "text",
+			"label": "Name",
+			"default": "Disputes",
+			"max": 40,
+			"hint": "Changes everywhere this area appears."
+		},
+		{
+			"id": "area.fight.line",
+			"group": "site/area-fight",
+			"type": "text",
+			"label": "Short line",
+			"default": "We prefer a good letter to a long war.",
+			"max": 90
+		},
+		{
+			"id": "area.fight.price",
+			"group": "site/area-fight",
+			"type": "text",
+			"label": "Fixed price",
+			"default": "$350",
+			"max": 24
+		},
+		{
+			"id": "image:area.fight",
+			"group": "site/area-fight",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/disputes.webp",
+			"hint": "An object on a plain background the colour of the page looks best."
+		},
+		{
+			"id": "area.fight.alt",
+			"group": "site/area-fight",
+			"type": "text",
+			"label": "Picture description",
+			"default": "Two chess kings, one white and one dark red, facing each other",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "header.cta",
+			"group": "site/header",
+			"type": "text",
+			"label": "Header button",
+			"default": "Write to us",
+			"max": 24
+		},
+		{
+			"id": "footer.about",
+			"group": "site/footer",
+			"type": "text",
+			"label": "About text",
+			"default": "Lawyers in Eastport since 1987. We still answer the phone.",
+			"max": 120
+		},
+		{
+			"id": "footer.link_what_we_do",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Link: What we do",
+			"default": "What we do",
+			"max": 40
+		},
+		{
+			"id": "footer.link_dictionary",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Link: Dictionary",
+			"default": "Dictionary",
+			"max": 40
+		},
+		{
+			"id": "footer.link_people",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Link: People",
+			"default": "People",
+			"max": 40
+		},
+		{
+			"id": "footer.link_fees",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Link: Fees",
+			"default": "Fees",
+			"max": 40
+		},
+		{
+			"id": "footer.link_contact",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Link: Contact",
+			"default": "Contact",
+			"max": 40
+		},
+		{
+			"id": "footer.legal",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Small print",
+			"default": "This website is information, not legal advice. For advice, call us. We are nice.",
+			"max": 140
+		},
+		{
+			"id": "home.hero.heading",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Heading",
+			"default": "Difficult days, plain words",
+			"max": 44,
+			"hint": "Three to five words look best."
+		},
+		{
+			"id": "image:home.hero-picture",
+			"group": "home/hero",
+			"type": "image",
+			"label": "Opening picture",
+			"default": "assets/desk.webp",
+			"size": "full",
+			"hint": "A wide picture on a plain background the colour of the page, at least 1900 pixels."
+		},
+		{
+			"id": "home.hero.picture_alt",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Opening picture description",
+			"default": "A desk with old books, a stamp, a stack of papers with a pen, a sealed envelope and a brass key",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "home.hero.subheading",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Text under heading",
+			"default": "We are lawyers for people who did not plan on needing one. You will understand everything we send you.",
+			"max": 180
+		},
+		{
+			"id": "home.hero.cta_primary",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Main button",
+			"default": "Write to us",
+			"max": 28
+		},
+		{
+			"id": "home.hero.cta_secondary",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Second button",
+			"default": "What we do",
+			"max": 28
+		},
+		{
+			"id": "home.sentence.old",
+			"group": "home/sentence",
+			"type": "text",
+			"label": "The legal sentence",
+			"default": "Notwithstanding anything to the contrary contained herein, the Employer shall, in the event of incapacity of the Employee arising from illness or injury, continue to remit the Remuneration for a period not exceeding twelve (12) consecutive weeks.",
+			"max": 320,
+			"hint": "It is crossed out while people scroll."
+		},
+		{
+			"id": "home.sentence.new",
+			"group": "home/sentence",
+			"type": "text",
+			"label": "In plain words",
+			"default": "If you are ill, you still get paid.",
+			"max": 120
+		},
+		{
+			"id": "home.sentence-two.old",
+			"group": "home/sentence-two",
+			"type": "text",
+			"label": "The legal sentence",
+			"default": "The Lessee shall surrender the Premises in the condition in which they were received, reasonable wear and tear and damage by the elements excepted, failing which the Deposit shall be forfeited in whole or in part.",
+			"max": 320,
+			"hint": "It is crossed out while people scroll."
+		},
+		{
+			"id": "home.sentence-two.new",
+			"group": "home/sentence-two",
+			"type": "text",
+			"label": "In plain words",
+			"default": "Clean the oven and you get your money back.",
+			"max": 120
+		},
+		{
+			"id": "home.areas.heading",
+			"group": "home/areas",
+			"type": "text",
+			"label": "Heading",
+			"default": "Six things we know by heart",
+			"max": 60
+		},
+		{
+			"id": "home.areas.link",
+			"group": "home/areas",
+			"type": "text",
+			"label": "Link text",
+			"default": "All of it, explained",
+			"max": 40
+		},
+		{
+			"id": "home.numbers.item1_value",
+			"group": "home/numbers",
+			"type": "text",
+			"label": "Number 1",
+			"default": "1987",
+			"max": 12
+		},
+		{
+			"id": "home.numbers.item1_text",
+			"group": "home/numbers",
+			"type": "text",
+			"label": "Number 1 text",
+			"default": "The year Ada Pell got tired of long letters.",
+			"max": 120
+		},
+		{
+			"id": "home.numbers.item2_value",
+			"group": "home/numbers",
+			"type": "text",
+			"label": "Number 2",
+			"default": "1 page",
+			"max": 12
+		},
+		{
+			"id": "home.numbers.item2_text",
+			"group": "home/numbers",
+			"type": "text",
+			"label": "Number 2 text",
+			"default": "The longest answer you will get from us. The rest goes in the back.",
+			"max": 120
+		},
+		{
+			"id": "home.numbers.item3_value",
+			"group": "home/numbers",
+			"type": "text",
+			"label": "Number 3",
+			"default": "7 in 10",
+			"max": 12
+		},
+		{
+			"id": "home.numbers.item3_text",
+			"group": "home/numbers",
+			"type": "text",
+			"label": "Number 3 text",
+			"default": "Disputes that end with one letter and no judge.",
+			"max": 120
+		},
+		{
+			"id": "home.quote.quote",
+			"group": "home/quote",
+			"type": "text",
+			"label": "Quote",
+			"default": "I read the letter from Pell & Rowan to my mother on the phone. She is 84. She said: good, and what is for dinner?",
+			"max": 240
+		},
+		{
+			"id": "home.quote.name",
+			"group": "home/quote",
+			"type": "text",
+			"label": "Name",
+			"default": "Teo, sold his late father's house",
+			"max": 60
+		},
+		{
+			"id": "home.cta.heading",
+			"group": "home/cta",
+			"type": "text",
+			"label": "Heading",
+			"default": "Send us the letter",
+			"max": 40
+		},
+		{
+			"id": "home.cta.text",
+			"group": "home/cta",
+			"type": "text",
+			"label": "Text",
+			"default": "The one on the kitchen table. We will tell you what it says, and if you need us at all.",
+			"max": 160
+		},
+		{
+			"id": "home.cta.button",
+			"group": "home/cta",
+			"type": "text",
+			"label": "Button text",
+			"default": "Write to us",
+			"max": 32
+		},
+		{
+			"id": "image:home.cta-picture",
+			"group": "home/cta",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/seal.webp"
+		},
+		{
+			"id": "home.cta.picture_alt",
+			"group": "home/cta",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A dark red wax seal with an ampersand on a cream envelope",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "what-we-do.intro.heading",
+			"group": "what-we-do/intro",
+			"type": "text",
+			"label": "Heading",
+			"default": "What we do",
+			"max": 24
+		},
+		{
+			"id": "what-we-do.intro.lead",
+			"group": "what-we-do/intro",
+			"type": "text",
+			"label": "Intro text",
+			"default": "Six areas, one way of working: we read it, we explain it, we fix it. If you need something else, we know who to call.",
+			"max": 260
+		},
+		{
+			"id": "what-we-do.questions.heading",
+			"group": "what-we-do/questions",
+			"type": "text",
+			"label": "Heading",
+			"default": "Not on the list?",
+			"max": 40
+		},
+		{
+			"id": "what-we-do.questions.q1",
+			"group": "what-we-do/questions",
+			"type": "text",
+			"label": "Question 1",
+			"default": "Do you do criminal law?",
+			"max": 140
+		},
+		{
+			"id": "what-we-do.questions.a1",
+			"group": "what-we-do/questions",
+			"type": "richtext",
+			"label": "Answer 1",
+			"default": "No, but we know two people who do it very well. Call and we give you a name straight away.",
+			"max": 480
+		},
+		{
+			"id": "what-we-do.questions.q2",
+			"group": "what-we-do/questions",
+			"type": "text",
+			"label": "Question 2",
+			"default": "Can you just read something for me?",
+			"max": 140
+		},
+		{
+			"id": "what-we-do.questions.a2",
+			"group": "what-we-do/questions",
+			"type": "richtext",
+			"label": "Answer 2",
+			"default": "Yes. It is half of what we do. Send it and we tell you the price before we start.",
+			"max": 480
+		},
+		{
+			"id": "what-we-do.questions.q3",
+			"group": "what-we-do/questions",
+			"type": "text",
+			"label": "Question 3",
+			"default": "Do I need a lawyer at all?",
+			"max": 140
+		},
+		{
+			"id": "what-we-do.questions.a3",
+			"group": "what-we-do/questions",
+			"type": "richtext",
+			"label": "Answer 3",
+			"default": "Often you do not. We say so in the first call, and that call is free.",
+			"max": 480
+		},
+		{
+			"id": "what-we-do.cta.heading",
+			"group": "what-we-do/cta",
+			"type": "text",
+			"label": "Heading",
+			"default": "Not sure where you fit?",
+			"max": 40
+		},
+		{
+			"id": "what-we-do.cta.text",
+			"group": "what-we-do/cta",
+			"type": "text",
+			"label": "Text",
+			"default": "Tell us what happened, in any order. Sorting it is our job.",
+			"max": 120
+		},
+		{
+			"id": "what-we-do.cta.button",
+			"group": "what-we-do/cta",
+			"type": "text",
+			"label": "Button text",
+			"default": "Write to us",
+			"max": 32
+		},
+		{
+			"id": "image:what-we-do.cta-picture",
+			"group": "what-we-do/cta",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/seal.webp"
+		},
+		{
+			"id": "what-we-do.cta.picture_alt",
+			"group": "what-we-do/cta",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A dark red wax seal with an ampersand on a cream envelope",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "work.area.lead",
+			"group": "work/area",
+			"type": "text",
+			"label": "Intro text",
+			"default": "Something changed at work and the letter is three pages long. Bring it. We will tell you what it says, what it does not say, and what to do before Friday.",
+			"max": 300
+		},
+		{
+			"id": "work.area.button",
+			"group": "work/area",
+			"type": "text",
+			"label": "Button text",
+			"default": "Write to us",
+			"max": 28
+		},
+		{
+			"id": "work.sentence.old",
+			"group": "work/sentence",
+			"type": "text",
+			"label": "The legal sentence",
+			"default": "The Employee shall, notwithstanding the cessation of the aforementioned engagement, remain bound by the covenants set forth in Schedule 4.",
+			"max": 320,
+			"hint": "It is crossed out while people scroll."
+		},
+		{
+			"id": "work.sentence.new",
+			"group": "work/sentence",
+			"type": "text",
+			"label": "In plain words",
+			"default": "You cannot work for a competitor for six months. We think that is too long.",
+			"max": 120
+		},
+		{
+			"id": "work.when.heading",
+			"group": "work/when",
+			"type": "text",
+			"label": "Heading",
+			"default": "Call us when",
+			"max": 24
+		},
+		{
+			"id": "work.when.item1",
+			"group": "work/when",
+			"type": "text",
+			"label": "Reason 1",
+			"default": "You have been let go, or feel it coming",
+			"max": 100
+		},
+		{
+			"id": "work.when.item2",
+			"group": "work/when",
+			"type": "text",
+			"label": "Reason 2",
+			"default": "You are asked to sign something quickly",
+			"max": 100
+		},
+		{
+			"id": "work.when.item3",
+			"group": "work/when",
+			"type": "text",
+			"label": "Reason 3",
+			"default": "Your job changed and your pay did not",
+			"max": 100
+		},
+		{
+			"id": "work.when.item4",
+			"group": "work/when",
+			"type": "text",
+			"label": "Reason 4",
+			"default": "You want to leave and take your clients with you",
+			"max": 100
+		},
+		{
+			"id": "work.steps.heading",
+			"group": "work/steps",
+			"type": "text",
+			"label": "Heading",
+			"default": "How it goes",
+			"max": 24
+		},
+		{
+			"id": "work.steps.step1_num",
+			"group": "work/steps",
+			"type": "text",
+			"label": "Number 1",
+			"default": "1",
+			"max": 6
+		},
+		{
+			"id": "work.steps.step1_title",
+			"group": "work/steps",
+			"type": "text",
+			"label": "Step 1",
+			"default": "Do not sign yet",
+			"max": 50
+		},
+		{
+			"id": "work.steps.step1_text",
+			"group": "work/steps",
+			"type": "text",
+			"label": "Step 1 text",
+			"default": "Almost every deadline in a letter like that can move by a week. We ask.",
+			"max": 120
+		},
+		{
+			"id": "work.steps.step2_num",
+			"group": "work/steps",
+			"type": "text",
+			"label": "Number 2",
+			"default": "2",
+			"max": 6
+		},
+		{
+			"id": "work.steps.step2_title",
+			"group": "work/steps",
+			"type": "text",
+			"label": "Step 2",
+			"default": "We read it",
+			"max": 50
+		},
+		{
+			"id": "work.steps.step2_text",
+			"group": "work/steps",
+			"type": "text",
+			"label": "Step 2 text",
+			"default": "Two days. You get one page back, in words you would use.",
+			"max": 120
+		},
+		{
+			"id": "work.steps.step3_num",
+			"group": "work/steps",
+			"type": "text",
+			"label": "Number 3",
+			"default": "3",
+			"max": 6
+		},
+		{
+			"id": "work.steps.step3_title",
+			"group": "work/steps",
+			"type": "text",
+			"label": "Step 3",
+			"default": "We write or we talk",
+			"max": 50
+		},
+		{
+			"id": "work.steps.step3_text",
+			"group": "work/steps",
+			"type": "text",
+			"label": "Step 3 text",
+			"default": "Most of it ends with one good letter. You approve every word.",
+			"max": 120
+		},
+		{
+			"id": "work.price.text",
+			"group": "work/price",
+			"type": "text",
+			"label": "What it covers",
+			"default": "for reading a contract and telling you what we think",
+			"max": 100
+		},
+		{
+			"id": "work.price.link",
+			"group": "work/price",
+			"type": "text",
+			"label": "Link text",
+			"default": "All our fees",
+			"max": 40
+		},
+		{
+			"id": "work.more.heading",
+			"group": "work/more",
+			"type": "text",
+			"label": "Heading",
+			"default": "We also know about",
+			"max": 40
+		},
+		{
+			"id": "home-and-land.area.lead",
+			"group": "home-and-land/area",
+			"type": "text",
+			"label": "Intro text",
+			"default": "It is the biggest thing you will ever buy, and you get the papers four days before. We read them with you, and we find the driveway that belongs to somebody else.",
+			"max": 300
+		},
+		{
+			"id": "home-and-land.area.button",
+			"group": "home-and-land/area",
+			"type": "text",
+			"label": "Button text",
+			"default": "Write to us",
+			"max": 28
+		},
+		{
+			"id": "home-and-land.sentence.old",
+			"group": "home-and-land/sentence",
+			"type": "text",
+			"label": "The legal sentence",
+			"default": "Together with all easements, appurtenances and hereditaments thereunto belonging or in anywise appertaining.",
+			"max": 320,
+			"hint": "It is crossed out while people scroll."
+		},
+		{
+			"id": "home-and-land.sentence.new",
+			"group": "home-and-land/sentence",
+			"type": "text",
+			"label": "In plain words",
+			"default": "The neighbour may drive over your garden. Every day. Forever.",
+			"max": 120
+		},
+		{
+			"id": "home-and-land.when.heading",
+			"group": "home-and-land/when",
+			"type": "text",
+			"label": "Heading",
+			"default": "Call us when",
+			"max": 24
+		},
+		{
+			"id": "home-and-land.when.item1",
+			"group": "home-and-land/when",
+			"type": "text",
+			"label": "Reason 1",
+			"default": "You found a house and want to be sure",
+			"max": 100
+		},
+		{
+			"id": "home-and-land.when.item2",
+			"group": "home-and-land/when",
+			"type": "text",
+			"label": "Reason 2",
+			"default": "The fence is not where the map says",
+			"max": 100
+		},
+		{
+			"id": "home-and-land.when.item3",
+			"group": "home-and-land/when",
+			"type": "text",
+			"label": "Reason 3",
+			"default": "You are renting and the landlord is silent",
+			"max": 100
+		},
+		{
+			"id": "home-and-land.when.item4",
+			"group": "home-and-land/when",
+			"type": "text",
+			"label": "Reason 4",
+			"default": "You inherited a place together",
+			"max": 100
+		},
+		{
+			"id": "home-and-land.steps.heading",
+			"group": "home-and-land/steps",
+			"type": "text",
+			"label": "Heading",
+			"default": "How it goes",
+			"max": 24
+		},
+		{
+			"id": "home-and-land.steps.step1_num",
+			"group": "home-and-land/steps",
+			"type": "text",
+			"label": "Number 1",
+			"default": "1",
+			"max": 6
+		},
+		{
+			"id": "home-and-land.steps.step1_title",
+			"group": "home-and-land/steps",
+			"type": "text",
+			"label": "Step 1",
+			"default": "We check",
+			"max": 50
+		},
+		{
+			"id": "home-and-land.steps.step1_text",
+			"group": "home-and-land/steps",
+			"type": "text",
+			"label": "Step 1 text",
+			"default": "Who owns it, who may cross it, and what may be built next door.",
+			"max": 120
+		},
+		{
+			"id": "home-and-land.steps.step2_num",
+			"group": "home-and-land/steps",
+			"type": "text",
+			"label": "Number 2",
+			"default": "2",
+			"max": 6
+		},
+		{
+			"id": "home-and-land.steps.step2_title",
+			"group": "home-and-land/steps",
+			"type": "text",
+			"label": "Step 2",
+			"default": "We explain",
+			"max": 50
+		},
+		{
+			"id": "home-and-land.steps.step2_text",
+			"group": "home-and-land/steps",
+			"type": "text",
+			"label": "Step 2 text",
+			"default": "One page, with the three things that matter circled.",
+			"max": 120
+		},
+		{
+			"id": "home-and-land.steps.step3_num",
+			"group": "home-and-land/steps",
+			"type": "text",
+			"label": "Number 3",
+			"default": "3",
+			"max": 6
+		},
+		{
+			"id": "home-and-land.steps.step3_title",
+			"group": "home-and-land/steps",
+			"type": "text",
+			"label": "Step 3",
+			"default": "We go with you",
+			"max": 50
+		},
+		{
+			"id": "home-and-land.steps.step3_text",
+			"group": "home-and-land/steps",
+			"type": "text",
+			"label": "Step 3 text",
+			"default": "On the day you sign, one of us sits next to you.",
+			"max": 80
+		},
+		{
+			"id": "home-and-land.price.text",
+			"group": "home-and-land/price",
+			"type": "text",
+			"label": "What it covers",
+			"default": "for buying or selling a home, start to finish",
+			"max": 100
+		},
+		{
+			"id": "home-and-land.price.link",
+			"group": "home-and-land/price",
+			"type": "text",
+			"label": "Link text",
+			"default": "All our fees",
+			"max": 40
+		},
+		{
+			"id": "home-and-land.more.heading",
+			"group": "home-and-land/more",
+			"type": "text",
+			"label": "Heading",
+			"default": "We also know about",
+			"max": 40
+		},
+		{
+			"id": "family.area.lead",
+			"group": "family/area",
+			"type": "text",
+			"label": "Intro text",
+			"default": "Nobody comes to us on their best day. We start with what the children need this week, and the furniture can wait.",
+			"max": 300
+		},
+		{
+			"id": "family.area.button",
+			"group": "family/area",
+			"type": "text",
+			"label": "Button text",
+			"default": "Write to us",
+			"max": 28
+		},
+		{
+			"id": "family.sentence.old",
+			"group": "family/sentence",
+			"type": "text",
+			"label": "The legal sentence",
+			"default": "The parties shall confer in good faith regarding the residential schedule of the minor children.",
+			"max": 320,
+			"hint": "It is crossed out while people scroll."
+		},
+		{
+			"id": "family.sentence.new",
+			"group": "family/sentence",
+			"type": "text",
+			"label": "In plain words",
+			"default": "You two decide together where the children sleep.",
+			"max": 120
+		},
+		{
+			"id": "family.when.heading",
+			"group": "family/when",
+			"type": "text",
+			"label": "Heading",
+			"default": "Call us when",
+			"max": 24
+		},
+		{
+			"id": "family.when.item1",
+			"group": "family/when",
+			"type": "text",
+			"label": "Reason 1",
+			"default": "You are thinking about separating",
+			"max": 100
+		},
+		{
+			"id": "family.when.item2",
+			"group": "family/when",
+			"type": "text",
+			"label": "Reason 2",
+			"default": "You agree already and want it on paper",
+			"max": 100
+		},
+		{
+			"id": "family.when.item3",
+			"group": "family/when",
+			"type": "text",
+			"label": "Reason 3",
+			"default": "You are marrying and one of you owns a business",
+			"max": 100
+		},
+		{
+			"id": "family.when.item4",
+			"group": "family/when",
+			"type": "text",
+			"label": "Reason 4",
+			"default": "The plan for the children stopped working",
+			"max": 100
+		},
+		{
+			"id": "family.steps.heading",
+			"group": "family/steps",
+			"type": "text",
+			"label": "Heading",
+			"default": "How it goes",
+			"max": 24
+		},
+		{
+			"id": "family.steps.step1_num",
+			"group": "family/steps",
+			"type": "text",
+			"label": "Number 1",
+			"default": "1",
+			"max": 6
+		},
+		{
+			"id": "family.steps.step1_title",
+			"group": "family/steps",
+			"type": "text",
+			"label": "Step 1",
+			"default": "We listen",
+			"max": 50
+		},
+		{
+			"id": "family.steps.step1_text",
+			"group": "family/steps",
+			"type": "text",
+			"label": "Step 1 text",
+			"default": "One hour. Nothing gets started unless you say so.",
+			"max": 80
+		},
+		{
+			"id": "family.steps.step2_num",
+			"group": "family/steps",
+			"type": "text",
+			"label": "Number 2",
+			"default": "2",
+			"max": 6
+		},
+		{
+			"id": "family.steps.step2_title",
+			"group": "family/steps",
+			"type": "text",
+			"label": "Step 2",
+			"default": "We make a plan",
+			"max": 50
+		},
+		{
+			"id": "family.steps.step2_text",
+			"group": "family/steps",
+			"type": "text",
+			"label": "Step 2 text",
+			"default": "Where everyone sleeps, who pays what, and what happens in the holidays.",
+			"max": 120
+		},
+		{
+			"id": "family.steps.step3_num",
+			"group": "family/steps",
+			"type": "text",
+			"label": "Number 3",
+			"default": "3",
+			"max": 6
+		},
+		{
+			"id": "family.steps.step3_title",
+			"group": "family/steps",
+			"type": "text",
+			"label": "Step 3",
+			"default": "We keep it calm",
+			"max": 50
+		},
+		{
+			"id": "family.steps.step3_text",
+			"group": "family/steps",
+			"type": "text",
+			"label": "Step 3 text",
+			"default": "Around a table if we can. In court only if we must.",
+			"max": 120
+		},
+		{
+			"id": "family.price.text",
+			"group": "family/price",
+			"type": "text",
+			"label": "What it covers",
+			"default": "for a first hour, and it stays between us",
+			"max": 100
+		},
+		{
+			"id": "family.price.link",
+			"group": "family/price",
+			"type": "text",
+			"label": "Link text",
+			"default": "All our fees",
+			"max": 40
+		},
+		{
+			"id": "family.more.heading",
+			"group": "family/more",
+			"type": "text",
+			"label": "Heading",
+			"default": "We also know about",
+			"max": 40
+		},
+		{
+			"id": "business.area.lead",
+			"group": "business/area",
+			"type": "text",
+			"label": "Intro text",
+			"default": "You shook hands, and that was the nice part. We write down what you both meant, while you still like each other.",
+			"max": 300
+		},
+		{
+			"id": "business.area.button",
+			"group": "business/area",
+			"type": "text",
+			"label": "Button text",
+			"default": "Write to us",
+			"max": 28
+		},
+		{
+			"id": "business.sentence.old",
+			"group": "business/sentence",
+			"type": "text",
+			"label": "The legal sentence",
+			"default": "In the event of deadlock, the Members shall appoint an independent third party whose determination shall be final and binding.",
+			"max": 320,
+			"hint": "It is crossed out while people scroll."
+		},
+		{
+			"id": "business.sentence.new",
+			"group": "business/sentence",
+			"type": "text",
+			"label": "In plain words",
+			"default": "If you cannot agree, Aunt Rosa decides.",
+			"max": 120
+		},
+		{
+			"id": "business.when.heading",
+			"group": "business/when",
+			"type": "text",
+			"label": "Heading",
+			"default": "Call us when",
+			"max": 24
+		},
+		{
+			"id": "business.when.item1",
+			"group": "business/when",
+			"type": "text",
+			"label": "Reason 1",
+			"default": "You start something with a friend",
+			"max": 100
+		},
+		{
+			"id": "business.when.item2",
+			"group": "business/when",
+			"type": "text",
+			"label": "Reason 2",
+			"default": "A client does not pay",
+			"max": 100
+		},
+		{
+			"id": "business.when.item3",
+			"group": "business/when",
+			"type": "text",
+			"label": "Reason 3",
+			"default": "Someone wants to buy you",
+			"max": 100
+		},
+		{
+			"id": "business.when.item4",
+			"group": "business/when",
+			"type": "text",
+			"label": "Reason 4",
+			"default": "You use a contract you found online",
+			"max": 100
+		},
+		{
+			"id": "business.steps.heading",
+			"group": "business/steps",
+			"type": "text",
+			"label": "Heading",
+			"default": "How it goes",
+			"max": 24
+		},
+		{
+			"id": "business.steps.step1_num",
+			"group": "business/steps",
+			"type": "text",
+			"label": "Number 1",
+			"default": "1",
+			"max": 6
+		},
+		{
+			"id": "business.steps.step1_title",
+			"group": "business/steps",
+			"type": "text",
+			"label": "Step 1",
+			"default": "We ask awkward questions",
+			"max": 50
+		},
+		{
+			"id": "business.steps.step1_text",
+			"group": "business/steps",
+			"type": "text",
+			"label": "Step 1 text",
+			"default": "What if one of you gets ill, bored or rich?",
+			"max": 80
+		},
+		{
+			"id": "business.steps.step2_num",
+			"group": "business/steps",
+			"type": "text",
+			"label": "Number 2",
+			"default": "2",
+			"max": 6
+		},
+		{
+			"id": "business.steps.step2_title",
+			"group": "business/steps",
+			"type": "text",
+			"label": "Step 2",
+			"default": "We write it",
+			"max": 50
+		},
+		{
+			"id": "business.steps.step2_text",
+			"group": "business/steps",
+			"type": "text",
+			"label": "Step 2 text",
+			"default": "Six pages, not sixty. You will understand all six.",
+			"max": 80
+		},
+		{
+			"id": "business.steps.step3_num",
+			"group": "business/steps",
+			"type": "text",
+			"label": "Number 3",
+			"default": "3",
+			"max": 6
+		},
+		{
+			"id": "business.steps.step3_title",
+			"group": "business/steps",
+			"type": "text",
+			"label": "Step 3",
+			"default": "We stay near",
+			"max": 50
+		},
+		{
+			"id": "business.steps.step3_text",
+			"group": "business/steps",
+			"type": "text",
+			"label": "Step 3 text",
+			"default": "A quick question by email is free. We mean it.",
+			"max": 80
+		},
+		{
+			"id": "business.price.text",
+			"group": "business/price",
+			"type": "text",
+			"label": "What it covers",
+			"default": "for a partner agreement that fits on six pages",
+			"max": 100
+		},
+		{
+			"id": "business.price.link",
+			"group": "business/price",
+			"type": "text",
+			"label": "Link text",
+			"default": "All our fees",
+			"max": 40
+		},
+		{
+			"id": "business.more.heading",
+			"group": "business/more",
+			"type": "text",
+			"label": "Heading",
+			"default": "We also know about",
+			"max": 40
+		},
+		{
+			"id": "wills.area.lead",
+			"group": "wills/area",
+			"type": "text",
+			"label": "Intro text",
+			"default": "It takes an afternoon and nobody has ever regretted it. You say who gets the house, who gets the dog, and who gets to decide when you cannot.",
+			"max": 300
+		},
+		{
+			"id": "wills.area.button",
+			"group": "wills/area",
+			"type": "text",
+			"label": "Button text",
+			"default": "Write to us",
+			"max": 28
+		},
+		{
+			"id": "wills.sentence.old",
+			"group": "wills/sentence",
+			"type": "text",
+			"label": "The legal sentence",
+			"default": "I give, devise and bequeath the residue and remainder of my estate, of whatsoever kind and wheresoever situate.",
+			"max": 320,
+			"hint": "It is crossed out while people scroll."
+		},
+		{
+			"id": "wills.sentence.new",
+			"group": "wills/sentence",
+			"type": "text",
+			"label": "In plain words",
+			"default": "Everything else goes to Maria.",
+			"max": 120
+		},
+		{
+			"id": "wills.when.heading",
+			"group": "wills/when",
+			"type": "text",
+			"label": "Heading",
+			"default": "Call us when",
+			"max": 24
+		},
+		{
+			"id": "wills.when.item1",
+			"group": "wills/when",
+			"type": "text",
+			"label": "Reason 1",
+			"default": "You have children, a house or a dog",
+			"max": 100
+		},
+		{
+			"id": "wills.when.item2",
+			"group": "wills/when",
+			"type": "text",
+			"label": "Reason 2",
+			"default": "You are married again",
+			"max": 100
+		},
+		{
+			"id": "wills.when.item3",
+			"group": "wills/when",
+			"type": "text",
+			"label": "Reason 3",
+			"default": "Your parents have never talked about it",
+			"max": 100
+		},
+		{
+			"id": "wills.when.item4",
+			"group": "wills/when",
+			"type": "text",
+			"label": "Reason 4",
+			"default": "You want to leave something to a cause",
+			"max": 100
+		},
+		{
+			"id": "wills.steps.heading",
+			"group": "wills/steps",
+			"type": "text",
+			"label": "Heading",
+			"default": "How it goes",
+			"max": 24
+		},
+		{
+			"id": "wills.steps.step1_num",
+			"group": "wills/steps",
+			"type": "text",
+			"label": "Number 1",
+			"default": "1",
+			"max": 6
+		},
+		{
+			"id": "wills.steps.step1_title",
+			"group": "wills/steps",
+			"type": "text",
+			"label": "Step 1",
+			"default": "You tell us",
+			"max": 50
+		},
+		{
+			"id": "wills.steps.step1_text",
+			"group": "wills/steps",
+			"type": "text",
+			"label": "Step 1 text",
+			"default": "Forty minutes, tea, and a short list of names.",
+			"max": 80
+		},
+		{
+			"id": "wills.steps.step2_num",
+			"group": "wills/steps",
+			"type": "text",
+			"label": "Number 2",
+			"default": "2",
+			"max": 6
+		},
+		{
+			"id": "wills.steps.step2_title",
+			"group": "wills/steps",
+			"type": "text",
+			"label": "Step 2",
+			"default": "We write it",
+			"max": 50
+		},
+		{
+			"id": "wills.steps.step2_text",
+			"group": "wills/steps",
+			"type": "text",
+			"label": "Step 2 text",
+			"default": "Back within a week, one to three pages.",
+			"max": 80
+		},
+		{
+			"id": "wills.steps.step3_num",
+			"group": "wills/steps",
+			"type": "text",
+			"label": "Number 3",
+			"default": "3",
+			"max": 6
+		},
+		{
+			"id": "wills.steps.step3_title",
+			"group": "wills/steps",
+			"type": "text",
+			"label": "Step 3",
+			"default": "You sign it here",
+			"max": 50
+		},
+		{
+			"id": "wills.steps.step3_text",
+			"group": "wills/steps",
+			"type": "text",
+			"label": "Step 3 text",
+			"default": "Two people watch. We have two people.",
+			"max": 60
+		},
+		{
+			"id": "wills.price.text",
+			"group": "wills/price",
+			"type": "text",
+			"label": "What it covers",
+			"default": "for a will, or $560 for two of you",
+			"max": 100
+		},
+		{
+			"id": "wills.price.link",
+			"group": "wills/price",
+			"type": "text",
+			"label": "Link text",
+			"default": "All our fees",
+			"max": 40
+		},
+		{
+			"id": "wills.more.heading",
+			"group": "wills/more",
+			"type": "text",
+			"label": "Heading",
+			"default": "We also know about",
+			"max": 40
+		},
+		{
+			"id": "disputes.area.lead",
+			"group": "disputes/area",
+			"type": "text",
+			"label": "Intro text",
+			"default": "Sometimes the other side will not listen. Then we are very good at being listened to. But first we tell you what it costs, and whether it is worth it.",
+			"max": 300
+		},
+		{
+			"id": "disputes.area.button",
+			"group": "disputes/area",
+			"type": "text",
+			"label": "Button text",
+			"default": "Write to us",
+			"max": 28
+		},
+		{
+			"id": "disputes.sentence.old",
+			"group": "disputes/sentence",
+			"type": "text",
+			"label": "The legal sentence",
+			"default": "We hereby reserve all rights, remedies and defenses available at law and in equity, none of which are waived herein.",
+			"max": 320,
+			"hint": "It is crossed out while people scroll."
+		},
+		{
+			"id": "disputes.sentence.new",
+			"group": "disputes/sentence",
+			"type": "text",
+			"label": "In plain words",
+			"default": "Pay by Friday, please.",
+			"max": 120
+		},
+		{
+			"id": "disputes.when.heading",
+			"group": "disputes/when",
+			"type": "text",
+			"label": "Heading",
+			"default": "Call us when",
+			"max": 24
+		},
+		{
+			"id": "disputes.when.item1",
+			"group": "disputes/when",
+			"type": "text",
+			"label": "Reason 1",
+			"default": "You were sued",
+			"max": 100
+		},
+		{
+			"id": "disputes.when.item2",
+			"group": "disputes/when",
+			"type": "text",
+			"label": "Reason 2",
+			"default": "Somebody owes you money",
+			"max": 100
+		},
+		{
+			"id": "disputes.when.item3",
+			"group": "disputes/when",
+			"type": "text",
+			"label": "Reason 3",
+			"default": "A builder left with the job half done",
+			"max": 100
+		},
+		{
+			"id": "disputes.when.item4",
+			"group": "disputes/when",
+			"type": "text",
+			"label": "Reason 4",
+			"default": "You are angry and want a second opinion",
+			"max": 100
+		},
+		{
+			"id": "disputes.steps.heading",
+			"group": "disputes/steps",
+			"type": "text",
+			"label": "Heading",
+			"default": "How it goes",
+			"max": 24
+		},
+		{
+			"id": "disputes.steps.step1_num",
+			"group": "disputes/steps",
+			"type": "text",
+			"label": "Number 1",
+			"default": "1",
+			"max": 6
+		},
+		{
+			"id": "disputes.steps.step1_title",
+			"group": "disputes/steps",
+			"type": "text",
+			"label": "Step 1",
+			"default": "We count",
+			"max": 50
+		},
+		{
+			"id": "disputes.steps.step1_text",
+			"group": "disputes/steps",
+			"type": "text",
+			"label": "Step 1 text",
+			"default": "What you can win, what it costs, how long it takes. Sometimes the answer is: let it go.",
+			"max": 160
+		},
+		{
+			"id": "disputes.steps.step2_num",
+			"group": "disputes/steps",
+			"type": "text",
+			"label": "Number 2",
+			"default": "2",
+			"max": 6
+		},
+		{
+			"id": "disputes.steps.step2_title",
+			"group": "disputes/steps",
+			"type": "text",
+			"label": "Step 2",
+			"default": "We write one letter",
+			"max": 50
+		},
+		{
+			"id": "disputes.steps.step2_text",
+			"group": "disputes/steps",
+			"type": "text",
+			"label": "Step 2 text",
+			"default": "Seven out of ten end here.",
+			"max": 60
+		},
+		{
+			"id": "disputes.steps.step3_num",
+			"group": "disputes/steps",
+			"type": "text",
+			"label": "Number 3",
+			"default": "3",
+			"max": 6
+		},
+		{
+			"id": "disputes.steps.step3_title",
+			"group": "disputes/steps",
+			"type": "text",
+			"label": "Step 3",
+			"default": "We go to court",
+			"max": 50
+		},
+		{
+			"id": "disputes.steps.step3_text",
+			"group": "disputes/steps",
+			"type": "text",
+			"label": "Step 3 text",
+			"default": "Prepared, on time, and without shouting.",
+			"max": 80
+		},
+		{
+			"id": "disputes.price.text",
+			"group": "disputes/price",
+			"type": "text",
+			"label": "What it covers",
+			"default": "to tell you honestly if you should fight",
+			"max": 100
+		},
+		{
+			"id": "disputes.price.link",
+			"group": "disputes/price",
+			"type": "text",
+			"label": "Link text",
+			"default": "All our fees",
+			"max": 40
+		},
+		{
+			"id": "disputes.more.heading",
+			"group": "disputes/more",
+			"type": "text",
+			"label": "Heading",
+			"default": "We also know about",
+			"max": 40
+		},
+		{
+			"id": "dictionary.intro.heading",
+			"group": "dictionary/intro",
+			"type": "text",
+			"label": "Heading",
+			"default": "Words you should not have to know",
+			"max": 60
+		},
+		{
+			"id": "dictionary.intro.lead",
+			"group": "dictionary/intro",
+			"type": "text",
+			"label": "Intro text",
+			"default": "Lawyers love old words. Here are the ones you will meet, and what they mean when nobody is showing off.",
+			"max": 260
+		},
+		{
+			"id": "dictionary.words.word1",
+			"group": "dictionary/words",
+			"type": "text",
+			"label": "Word 1",
+			"default": "Affidavit",
+			"max": 40
+		},
+		{
+			"id": "dictionary.words.mean1",
+			"group": "dictionary/words",
+			"type": "text",
+			"label": "Meaning 1",
+			"default": "You say it happened, and you sign it.",
+			"max": 160
+		},
+		{
+			"id": "dictionary.words.word2",
+			"group": "dictionary/words",
+			"type": "text",
+			"label": "Word 2",
+			"default": "Bona fide",
+			"max": 40
+		},
+		{
+			"id": "dictionary.words.mean2",
+			"group": "dictionary/words",
+			"type": "text",
+			"label": "Meaning 2",
+			"default": "For real.",
+			"max": 160
+		},
+		{
+			"id": "dictionary.words.word3",
+			"group": "dictionary/words",
+			"type": "text",
+			"label": "Word 3",
+			"default": "Easement",
+			"max": 40
+		},
+		{
+			"id": "dictionary.words.mean3",
+			"group": "dictionary/words",
+			"type": "text",
+			"label": "Meaning 3",
+			"default": "Someone else may walk there.",
+			"max": 160
+		},
+		{
+			"id": "dictionary.words.word4",
+			"group": "dictionary/words",
+			"type": "text",
+			"label": "Word 4",
+			"default": "Force majeure",
+			"max": 40
+		},
+		{
+			"id": "dictionary.words.mean4",
+			"group": "dictionary/words",
+			"type": "text",
+			"label": "Meaning 4",
+			"default": "A flood, a war, a strike. Not a hangover.",
+			"max": 160
+		},
+		{
+			"id": "dictionary.words.word5",
+			"group": "dictionary/words",
+			"type": "text",
+			"label": "Word 5",
+			"default": "Hereinafter",
+			"max": 40
+		},
+		{
+			"id": "dictionary.words.mean5",
+			"group": "dictionary/words",
+			"type": "text",
+			"label": "Meaning 5",
+			"default": "From now on.",
+			"max": 160
+		},
+		{
+			"id": "dictionary.words.word6",
+			"group": "dictionary/words",
+			"type": "text",
+			"label": "Word 6",
+			"default": "Indemnify",
+			"max": 40
+		},
+		{
+			"id": "dictionary.words.mean6",
+			"group": "dictionary/words",
+			"type": "text",
+			"label": "Meaning 6",
+			"default": "If it goes wrong, I pay.",
+			"max": 160
+		},
+		{
+			"id": "dictionary.words.word7",
+			"group": "dictionary/words",
+			"type": "text",
+			"label": "Word 7",
+			"default": "Lien",
+			"max": 40
+		},
+		{
+			"id": "dictionary.words.mean7",
+			"group": "dictionary/words",
+			"type": "text",
+			"label": "Meaning 7",
+			"default": "They can keep your car until you pay the garage.",
+			"max": 160
+		},
+		{
+			"id": "dictionary.words.word8",
+			"group": "dictionary/words",
+			"type": "text",
+			"label": "Word 8",
+			"default": "Notwithstanding",
+			"max": 40
+		},
+		{
+			"id": "dictionary.words.mean8",
+			"group": "dictionary/words",
+			"type": "text",
+			"label": "Meaning 8",
+			"default": "Even if.",
+			"max": 160
+		},
+		{
+			"id": "dictionary.words.word9",
+			"group": "dictionary/words",
+			"type": "text",
+			"label": "Word 9",
+			"default": "Pro bono",
+			"max": 40
+		},
+		{
+			"id": "dictionary.words.mean9",
+			"group": "dictionary/words",
+			"type": "text",
+			"label": "Meaning 9",
+			"default": "Free. We do it every Tuesday.",
+			"max": 160
+		},
+		{
+			"id": "dictionary.words.word10",
+			"group": "dictionary/words",
+			"type": "text",
+			"label": "Word 10",
+			"default": "Retainer",
+			"max": 40
+		},
+		{
+			"id": "dictionary.words.mean10",
+			"group": "dictionary/words",
+			"type": "text",
+			"label": "Meaning 10",
+			"default": "Money up front, so we pick up the phone.",
+			"max": 160
+		},
+		{
+			"id": "dictionary.words.word11",
+			"group": "dictionary/words",
+			"type": "text",
+			"label": "Word 11",
+			"default": "Tort",
+			"max": 40
+		},
+		{
+			"id": "dictionary.words.mean11",
+			"group": "dictionary/words",
+			"type": "text",
+			"label": "Meaning 11",
+			"default": "You broke it. Not a cake.",
+			"max": 160
+		},
+		{
+			"id": "dictionary.words.word12",
+			"group": "dictionary/words",
+			"type": "text",
+			"label": "Word 12",
+			"default": "Without prejudice",
+			"max": 40
+		},
+		{
+			"id": "dictionary.words.mean12",
+			"group": "dictionary/words",
+			"type": "text",
+			"label": "Meaning 12",
+			"default": "This is an offer, and you may not quote me.",
+			"max": 160
+		},
+		{
+			"id": "image:dictionary.books-picture",
+			"group": "dictionary/books",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/books.webp"
+		},
+		{
+			"id": "dictionary.books.picture_alt",
+			"group": "dictionary/books",
+			"type": "text",
+			"label": "Picture description",
+			"default": "Three old books with a small white chess piece on top",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "dictionary.books.heading",
+			"group": "dictionary/books",
+			"type": "text",
+			"label": "Heading",
+			"default": "Met a word that is not here?",
+			"max": 60
+		},
+		{
+			"id": "dictionary.books.text",
+			"group": "dictionary/books",
+			"type": "text",
+			"label": "Text",
+			"default": "Send it to us. We write back with the meaning, and we add it to the list. The worst one of the year wins a lunch.",
+			"max": 240
+		},
+		{
+			"id": "dictionary.books.link",
+			"group": "dictionary/books",
+			"type": "text",
+			"label": "Link text",
+			"default": "Send a word",
+			"max": 40
+		},
+		{
+			"id": "dictionary.cta.heading",
+			"group": "dictionary/cta",
+			"type": "text",
+			"label": "Heading",
+			"default": "We read so you can sleep",
+			"max": 40
+		},
+		{
+			"id": "dictionary.cta.text",
+			"group": "dictionary/cta",
+			"type": "text",
+			"label": "Text",
+			"default": "Send us the page you do not understand. A first look is free.",
+			"max": 120
+		},
+		{
+			"id": "dictionary.cta.button",
+			"group": "dictionary/cta",
+			"type": "text",
+			"label": "Button text",
+			"default": "Write to us",
+			"max": 32
+		},
+		{
+			"id": "image:dictionary.cta-picture",
+			"group": "dictionary/cta",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/seal.webp"
+		},
+		{
+			"id": "dictionary.cta.picture_alt",
+			"group": "dictionary/cta",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A dark red wax seal with an ampersand on a cream envelope",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "people.intro.heading",
+			"group": "people/intro",
+			"type": "text",
+			"label": "Heading",
+			"default": "Four lawyers, one kettle",
+			"max": 40
+		},
+		{
+			"id": "people.intro.lead",
+			"group": "people/intro",
+			"type": "text",
+			"label": "Intro text",
+			"default": "We share one floor, one printer and one rule: if your neighbour would not understand it, write it again.",
+			"max": 260
+		},
+		{
+			"id": "image:people.cups-picture",
+			"group": "people/cups",
+			"type": "image",
+			"label": "Wide picture",
+			"default": "assets/cups.webp",
+			"size": "full"
+		},
+		{
+			"id": "people.cups.picture_alt",
+			"group": "people/cups",
+			"type": "text",
+			"label": "Wide picture description",
+			"default": "Four coffee mugs in a row: red, white, black and cream",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "people.list.name1",
+			"group": "people/list",
+			"type": "text",
+			"label": "Name 1",
+			"default": "Ada Pell",
+			"max": 40
+		},
+		{
+			"id": "people.list.role1",
+			"group": "people/list",
+			"type": "text",
+			"label": "Job 1",
+			"default": "Founder. Family and wills. Red mug.",
+			"max": 70
+		},
+		{
+			"id": "people.list.about1",
+			"group": "people/list",
+			"type": "text",
+			"label": "About 1",
+			"default": "Ada opened the firm in 1987 with a typewriter and a grudge against long sentences. She has written more than two thousand wills and remembers most of the dogs.",
+			"max": 320
+		},
+		{
+			"id": "people.list.name2",
+			"group": "people/list",
+			"type": "text",
+			"label": "Name 2",
+			"default": "Jonas Rowan",
+			"max": 40
+		},
+		{
+			"id": "people.list.role2",
+			"group": "people/list",
+			"type": "text",
+			"label": "Job 2",
+			"default": "Partner. Home and land. White mug.",
+			"max": 70
+		},
+		{
+			"id": "people.list.about2",
+			"group": "people/list",
+			"type": "text",
+			"label": "About 2",
+			"default": "Jonas can read a map from 1911 upside down. He once found out that a client's kitchen was in the next town.",
+			"max": 320
+		},
+		{
+			"id": "people.list.name3",
+			"group": "people/list",
+			"type": "text",
+			"label": "Name 3",
+			"default": "Priya Nair",
+			"max": 40
+		},
+		{
+			"id": "people.list.role3",
+			"group": "people/list",
+			"type": "text",
+			"label": "Job 3",
+			"default": "Partner. Work and business. Black mug.",
+			"max": 70
+		},
+		{
+			"id": "people.list.about3",
+			"group": "people/list",
+			"type": "text",
+			"label": "About 3",
+			"default": "Priya worked for the big companies first, so she knows what their letters really mean. She answers before lunch.",
+			"max": 320
+		},
+		{
+			"id": "people.list.name4",
+			"group": "people/list",
+			"type": "text",
+			"label": "Name 4",
+			"default": "Leon Abara",
+			"max": 40
+		},
+		{
+			"id": "people.list.role4",
+			"group": "people/list",
+			"type": "text",
+			"label": "Job 4",
+			"default": "Disputes. Cream mug.",
+			"max": 70
+		},
+		{
+			"id": "people.list.about4",
+			"group": "people/list",
+			"type": "text",
+			"label": "About 4",
+			"default": "Leon is the calmest person in any room, which is very annoying for the other side. He plays chess badly and in public.",
+			"max": 320
+		},
+		{
+			"id": "people.cta.heading",
+			"group": "people/cta",
+			"type": "text",
+			"label": "Heading",
+			"default": "There is a fifth mug",
+			"max": 40
+		},
+		{
+			"id": "people.cta.text",
+			"group": "people/cta",
+			"type": "text",
+			"label": "Text",
+			"default": "It is for whoever comes in next. How do you take it?",
+			"max": 120
+		},
+		{
+			"id": "people.cta.button",
+			"group": "people/cta",
+			"type": "text",
+			"label": "Button text",
+			"default": "Write to us",
+			"max": 32
+		},
+		{
+			"id": "image:people.cta-picture",
+			"group": "people/cta",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/seal.webp"
+		},
+		{
+			"id": "people.cta.picture_alt",
+			"group": "people/cta",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A dark red wax seal with an ampersand on a cream envelope",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "fees.intro.heading",
+			"group": "fees/intro",
+			"type": "text",
+			"label": "Heading",
+			"default": "What it costs",
+			"max": 24
+		},
+		{
+			"id": "fees.intro.lead",
+			"group": "fees/intro",
+			"type": "text",
+			"label": "Intro text",
+			"default": "You know the price before we start. If it turns out to be more work than we thought, that is our problem.",
+			"max": 260
+		},
+		{
+			"id": "fees.list.for_work",
+			"group": "fees/list",
+			"type": "text",
+			"label": "Work: what it covers",
+			"default": "for reading a contract and telling you what we think",
+			"max": 100
+		},
+		{
+			"id": "fees.list.for_home",
+			"group": "fees/list",
+			"type": "text",
+			"label": "Home and land: what it covers",
+			"default": "for buying or selling a home, start to finish",
+			"max": 100
+		},
+		{
+			"id": "fees.list.for_family",
+			"group": "fees/list",
+			"type": "text",
+			"label": "Family: what it covers",
+			"default": "for a first hour, and it stays between us",
+			"max": 100
+		},
+		{
+			"id": "fees.list.for_business",
+			"group": "fees/list",
+			"type": "text",
+			"label": "Business: what it covers",
+			"default": "for a partner agreement that fits on six pages",
+			"max": 100
+		},
+		{
+			"id": "fees.list.for_wills",
+			"group": "fees/list",
+			"type": "text",
+			"label": "Wills: what it covers",
+			"default": "for a will, or $560 for two of you",
+			"max": 100
+		},
+		{
+			"id": "fees.list.for_fight",
+			"group": "fees/list",
+			"type": "text",
+			"label": "Disputes: what it covers",
+			"default": "to tell you honestly if you should fight",
+			"max": 100
+		},
+		{
+			"id": "fees.cards.item1_title",
+			"group": "fees/cards",
+			"type": "text",
+			"label": "Card 1 title",
+			"default": "The first call is free",
+			"max": 40
+		},
+		{
+			"id": "fees.cards.item1_text",
+			"group": "fees/cards",
+			"type": "text",
+			"label": "Card 1 text",
+			"default": "Twenty minutes. Often that is all you need, and we are happy about it.",
+			"max": 120
+		},
+		{
+			"id": "fees.cards.item2_title",
+			"group": "fees/cards",
+			"type": "text",
+			"label": "Card 2 title",
+			"default": "When it takes longer",
+			"max": 40
+		},
+		{
+			"id": "fees.cards.item2_text",
+			"group": "fees/cards",
+			"type": "text",
+			"label": "Card 2 text",
+			"default": "Court cannot have a fixed price. Then it is $240 an hour, with a limit that you set.",
+			"max": 160
+		},
+		{
+			"id": "fees.cards.item3_title",
+			"group": "fees/cards",
+			"type": "text",
+			"label": "Card 3 title",
+			"default": "On Tuesdays",
+			"max": 24
+		},
+		{
+			"id": "fees.cards.item3_text",
+			"group": "fees/cards",
+			"type": "text",
+			"label": "Card 3 text",
+			"default": "Two hours, no charge, no questions about why. Come in and take a number.",
+			"max": 120
+		},
+		{
+			"id": "fees.questions.heading",
+			"group": "fees/questions",
+			"type": "text",
+			"label": "Heading",
+			"default": "About money",
+			"max": 24
+		},
+		{
+			"id": "fees.questions.q1",
+			"group": "fees/questions",
+			"type": "text",
+			"label": "Question 1",
+			"default": "When do I pay?",
+			"max": 140
+		},
+		{
+			"id": "fees.questions.a1",
+			"group": "fees/questions",
+			"type": "richtext",
+			"label": "Answer 1",
+			"default": "Half when we start and half when we finish. For small things, at the end.",
+			"max": 480
+		},
+		{
+			"id": "fees.questions.q2",
+			"group": "fees/questions",
+			"type": "text",
+			"label": "Question 2",
+			"default": "What if I lose?",
+			"max": 140
+		},
+		{
+			"id": "fees.questions.a2",
+			"group": "fees/questions",
+			"type": "richtext",
+			"label": "Answer 2",
+			"default": "We tell you the risk on paper before you decide. We do not take cases just because they are interesting.",
+			"max": 480
+		},
+		{
+			"id": "fees.questions.q3",
+			"group": "fees/questions",
+			"type": "text",
+			"label": "Question 3",
+			"default": "Can I pay in parts?",
+			"max": 140
+		},
+		{
+			"id": "fees.questions.a3",
+			"group": "fees/questions",
+			"type": "richtext",
+			"label": "Answer 3",
+			"default": "Yes, up to six months, at no extra cost.",
+			"max": 480
+		},
+		{
+			"id": "fees.cta.heading",
+			"group": "fees/cta",
+			"type": "text",
+			"label": "Heading",
+			"default": "Ask for a price",
+			"max": 24
+		},
+		{
+			"id": "fees.cta.text",
+			"group": "fees/cta",
+			"type": "text",
+			"label": "Text",
+			"default": "Tell us what it is about. You get a number back, not a brochure.",
+			"max": 120
+		},
+		{
+			"id": "fees.cta.button",
+			"group": "fees/cta",
+			"type": "text",
+			"label": "Button text",
+			"default": "Ask for a price",
+			"max": 32
+		},
+		{
+			"id": "image:fees.cta-picture",
+			"group": "fees/cta",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/seal.webp"
+		},
+		{
+			"id": "fees.cta.picture_alt",
+			"group": "fees/cta",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A dark red wax seal with an ampersand on a cream envelope",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "contact.form.heading",
+			"group": "contact/form",
+			"type": "text",
+			"label": "Heading",
+			"default": "What happened?",
+			"max": 24
+		},
+		{
+			"id": "contact.form.lead",
+			"group": "contact/form",
+			"type": "text",
+			"label": "Intro text",
+			"default": "A few sentences are enough. Please leave out secret details for now. We write back within one working day.",
+			"max": 280
+		},
+		{
+			"id": "contact.form.phone_label",
+			"group": "contact/form",
+			"type": "text",
+			"label": "Call label",
+			"default": "Call",
+			"max": 30
+		},
+		{
+			"id": "contact.form.email_label",
+			"group": "contact/form",
+			"type": "text",
+			"label": "Write label",
+			"default": "Write",
+			"max": 30
+		},
+		{
+			"id": "contact.form.address_label",
+			"group": "contact/form",
+			"type": "text",
+			"label": "Visit label",
+			"default": "Visit",
+			"max": 30
+		},
+		{
+			"id": "contact.form.hours_label",
+			"group": "contact/form",
+			"type": "text",
+			"label": "Open label",
+			"default": "Open",
+			"max": 30
+		},
+		{
+			"id": "contact.form.to",
+			"group": "contact/form",
+			"type": "text",
+			"label": "Send messages to",
+			"default": "",
+			"max": 100,
+			"hint": "An email address. Leave empty to use the one WordPress has for your site.",
+			"optional": true
+		},
+		{
+			"id": "contact.form.form_button",
+			"group": "contact/form",
+			"type": "text",
+			"label": "Form button",
+			"default": "Send it",
+			"max": 40
+		},
+		{
+			"id": "contact.form.thanks",
+			"group": "contact/form",
+			"type": "text",
+			"label": "Message after sending",
+			"default": "Thank you. It is on our table now. We write back within one working day.",
+			"max": 200
+		},
+		{
+			"id": "contact.bring.heading",
+			"group": "contact/bring",
+			"type": "text",
+			"label": "Heading",
+			"default": "Three things to bring",
+			"max": 40
+		},
+		{
+			"id": "contact.bring.item1",
+			"group": "contact/bring",
+			"type": "text",
+			"label": "Thing 1",
+			"default": "The letter, and the envelope it came in",
+			"max": 120
+		},
+		{
+			"id": "contact.bring.item2",
+			"group": "contact/bring",
+			"type": "text",
+			"label": "Thing 2",
+			"default": "A list of dates, as far as you remember",
+			"max": 120
+		},
+		{
+			"id": "contact.bring.item3",
+			"group": "contact/bring",
+			"type": "text",
+			"label": "Thing 3",
+			"default": "Someone who listens well, if you like",
+			"max": 120
+		}
+	]
+}

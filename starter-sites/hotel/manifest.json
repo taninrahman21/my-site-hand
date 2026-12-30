@@ -1,0 +1,288 @@
+{
+	"slug": "hotel",
+	"name": "Boutique hotel",
+	"category": "hospitality",
+	"description": "A bright, slow site for a small hotel, guest house or villa. A page for each room with its price, dining, the island, how to get there, and a form to ask for dates.",
+	"version": "1.0.0",
+	"pages": [
+		{
+			"slug": "home",
+			"title": "Home",
+			"sections": [
+				{
+					"id": "hero",
+					"label": "Opening",
+					"file": "pages/home/hero.html"
+				},
+				{
+					"id": "facts",
+					"label": "In short",
+					"file": "pages/home/facts.html"
+				},
+				{
+					"id": "rooms",
+					"label": "Rooms",
+					"file": "pages/home/rooms.html"
+				},
+				{
+					"id": "view",
+					"label": "Wide picture",
+					"file": "pages/home/view.html"
+				},
+				{
+					"id": "day",
+					"label": "A day here",
+					"file": "pages/home/day.html"
+				},
+				{
+					"id": "table",
+					"label": "Dining",
+					"file": "pages/home/table.html"
+				},
+				{
+					"id": "review",
+					"label": "Guest review",
+					"file": "pages/home/review.html"
+				},
+				{
+					"id": "ask",
+					"label": "Ask for dates",
+					"file": "pages/home/ask.html"
+				}
+			],
+			"template": "starter-full-width",
+			"is_front_page": true
+		},
+		{
+			"slug": "rooms",
+			"title": "Rooms",
+			"sections": [
+				{
+					"id": "intro",
+					"label": "Introduction",
+					"file": "pages/rooms/intro.html"
+				},
+				{
+					"id": "list",
+					"label": "All rooms",
+					"file": "pages/rooms/list.html"
+				},
+				{
+					"id": "every",
+					"label": "In every room",
+					"file": "pages/rooms/every.html"
+				},
+				{
+					"id": "questions",
+					"label": "Questions",
+					"file": "pages/rooms/questions.html"
+				},
+				{
+					"id": "ask",
+					"label": "Ask for dates",
+					"file": "pages/rooms/ask.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "morning-room",
+			"title": "The Morning Room",
+			"sections": [
+				{
+					"id": "room",
+					"label": "The room",
+					"file": "pages/morning-room/room.html"
+				},
+				{
+					"id": "more",
+					"label": "Other rooms",
+					"file": "pages/morning-room/more.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "cove-room",
+			"title": "The Cove Room",
+			"sections": [
+				{
+					"id": "room",
+					"label": "The room",
+					"file": "pages/cove-room/room.html"
+				},
+				{
+					"id": "more",
+					"label": "Other rooms",
+					"file": "pages/cove-room/more.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "long-room",
+			"title": "The Long Room",
+			"sections": [
+				{
+					"id": "room",
+					"label": "The room",
+					"file": "pages/long-room/room.html"
+				},
+				{
+					"id": "more",
+					"label": "Other rooms",
+					"file": "pages/long-room/more.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "dining",
+			"title": "Dining",
+			"sections": [
+				{
+					"id": "intro",
+					"label": "Introduction",
+					"file": "pages/dining/intro.html"
+				},
+				{
+					"id": "terrace",
+					"label": "Wide picture",
+					"file": "pages/dining/terrace.html"
+				},
+				{
+					"id": "meals",
+					"label": "Three meals",
+					"file": "pages/dining/meals.html"
+				},
+				{
+					"id": "menu",
+					"label": "Last Thursday",
+					"file": "pages/dining/menu.html"
+				},
+				{
+					"id": "ask",
+					"label": "Ask for dates",
+					"file": "pages/dining/ask.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "island",
+			"title": "The island",
+			"sections": [
+				{
+					"id": "intro",
+					"label": "Introduction",
+					"file": "pages/island/intro.html"
+				},
+				{
+					"id": "above",
+					"label": "Wide picture",
+					"file": "pages/island/above.html"
+				},
+				{
+					"id": "places",
+					"label": "Places we like",
+					"file": "pages/island/places.html"
+				},
+				{
+					"id": "when",
+					"label": "When to come",
+					"file": "pages/island/when.html"
+				},
+				{
+					"id": "ask",
+					"label": "Ask for dates",
+					"file": "pages/island/ask.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "find-us",
+			"title": "Find us",
+			"sections": [
+				{
+					"id": "intro",
+					"label": "Introduction",
+					"file": "pages/find-us/intro.html"
+				},
+				{
+					"id": "steps",
+					"label": "The way",
+					"file": "pages/find-us/steps.html"
+				},
+				{
+					"id": "facts",
+					"label": "Address and phone",
+					"file": "pages/find-us/facts.html"
+				},
+				{
+					"id": "ask",
+					"label": "Ask for dates",
+					"file": "pages/find-us/ask.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "book",
+			"title": "Book",
+			"sections": [
+				{
+					"id": "form",
+					"label": "Booking request",
+					"file": "pages/book/form.html"
+				},
+				{
+					"id": "prices",
+					"label": "Prices",
+					"file": "pages/book/prices.html"
+				},
+				{
+					"id": "evening",
+					"label": "Wide picture",
+					"file": "pages/book/evening.html"
+				}
+			],
+			"template": "starter-full-width"
+		}
+	],
+	"template_parts": {
+		"header": "parts/header.html",
+		"footer": "parts/footer.html"
+	},
+	"templates": {
+		"starter-full-width": {
+			"title": "Full width, no title",
+			"file": "templates/starter-full-width.html"
+		}
+	},
+	"global_styles": "styles.json",
+	"palettes": "palettes.json",
+	"font_pairs": "fonts.json",
+	"navigation": [
+		{
+			"label": "Rooms",
+			"page": "rooms"
+		},
+		{
+			"label": "Dining",
+			"page": "dining"
+		},
+		{
+			"label": "The island",
+			"page": "island"
+		},
+		{
+			"label": "Find us",
+			"page": "find-us"
+		}
+	],
+	"slots_schema": "slots.json",
+	"screenshots": [
+		"screenshots/home.webp"
+	]
+}

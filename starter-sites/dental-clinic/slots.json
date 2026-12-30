@@ -1,0 +1,3195 @@
+{
+	"groups": [
+		{
+			"id": "site/basics",
+			"page": "site",
+			"label": "Business basics"
+		},
+		{
+			"id": "site/care-check",
+			"page": "site",
+			"label": "Treatment 1: Check-up"
+		},
+		{
+			"id": "site/care-clean",
+			"page": "site",
+			"label": "Treatment 2: Cleaning"
+		},
+		{
+			"id": "site/care-fill",
+			"page": "site",
+			"label": "Treatment 3: Fillings"
+		},
+		{
+			"id": "site/care-kids",
+			"page": "site",
+			"label": "Treatment 4: Children"
+		},
+		{
+			"id": "site/care-white",
+			"page": "site",
+			"label": "Treatment 5: Whitening"
+		},
+		{
+			"id": "site/care-braces",
+			"page": "site",
+			"label": "Treatment 6: Straight teeth"
+		},
+		{
+			"id": "site/header",
+			"page": "site",
+			"label": "Header"
+		},
+		{
+			"id": "site/footer",
+			"page": "site",
+			"label": "Footer"
+		},
+		{
+			"id": "home/hero",
+			"page": "home",
+			"label": "Opening"
+		},
+		{
+			"id": "home/care",
+			"page": "home",
+			"label": "Treatments"
+		},
+		{
+			"id": "home/visit",
+			"page": "home",
+			"label": "Your first visit"
+		},
+		{
+			"id": "home/promises",
+			"page": "home",
+			"label": "Promises"
+		},
+		{
+			"id": "home/voice",
+			"page": "home",
+			"label": "What people say"
+		},
+		{
+			"id": "home/cta",
+			"page": "home",
+			"label": "Call to action"
+		},
+		{
+			"id": "treatments/intro",
+			"page": "treatments",
+			"label": "Introduction"
+		},
+		{
+			"id": "treatments/list",
+			"page": "treatments",
+			"label": "All treatments"
+		},
+		{
+			"id": "treatments/questions",
+			"page": "treatments",
+			"label": "Questions"
+		},
+		{
+			"id": "treatments/cta",
+			"page": "treatments",
+			"label": "Call to action"
+		},
+		{
+			"id": "check-up/care",
+			"page": "check-up",
+			"label": "The treatment"
+		},
+		{
+			"id": "check-up/hurt",
+			"page": "check-up",
+			"label": "Does it hurt?"
+		},
+		{
+			"id": "check-up/steps",
+			"page": "check-up",
+			"label": "What happens"
+		},
+		{
+			"id": "check-up/questions",
+			"page": "check-up",
+			"label": "Questions"
+		},
+		{
+			"id": "check-up/more",
+			"page": "check-up",
+			"label": "Other treatments"
+		},
+		{
+			"id": "cleaning/care",
+			"page": "cleaning",
+			"label": "The treatment"
+		},
+		{
+			"id": "cleaning/hurt",
+			"page": "cleaning",
+			"label": "Does it hurt?"
+		},
+		{
+			"id": "cleaning/steps",
+			"page": "cleaning",
+			"label": "What happens"
+		},
+		{
+			"id": "cleaning/questions",
+			"page": "cleaning",
+			"label": "Questions"
+		},
+		{
+			"id": "cleaning/more",
+			"page": "cleaning",
+			"label": "Other treatments"
+		},
+		{
+			"id": "fillings/care",
+			"page": "fillings",
+			"label": "The treatment"
+		},
+		{
+			"id": "fillings/hurt",
+			"page": "fillings",
+			"label": "Does it hurt?"
+		},
+		{
+			"id": "fillings/steps",
+			"page": "fillings",
+			"label": "What happens"
+		},
+		{
+			"id": "fillings/questions",
+			"page": "fillings",
+			"label": "Questions"
+		},
+		{
+			"id": "fillings/more",
+			"page": "fillings",
+			"label": "Other treatments"
+		},
+		{
+			"id": "children/care",
+			"page": "children",
+			"label": "The treatment"
+		},
+		{
+			"id": "children/hurt",
+			"page": "children",
+			"label": "Does it hurt?"
+		},
+		{
+			"id": "children/steps",
+			"page": "children",
+			"label": "What happens"
+		},
+		{
+			"id": "children/questions",
+			"page": "children",
+			"label": "Questions"
+		},
+		{
+			"id": "children/more",
+			"page": "children",
+			"label": "Other treatments"
+		},
+		{
+			"id": "whitening/care",
+			"page": "whitening",
+			"label": "The treatment"
+		},
+		{
+			"id": "whitening/hurt",
+			"page": "whitening",
+			"label": "Does it hurt?"
+		},
+		{
+			"id": "whitening/steps",
+			"page": "whitening",
+			"label": "What happens"
+		},
+		{
+			"id": "whitening/questions",
+			"page": "whitening",
+			"label": "Questions"
+		},
+		{
+			"id": "whitening/more",
+			"page": "whitening",
+			"label": "Other treatments"
+		},
+		{
+			"id": "straight-teeth/care",
+			"page": "straight-teeth",
+			"label": "The treatment"
+		},
+		{
+			"id": "straight-teeth/hurt",
+			"page": "straight-teeth",
+			"label": "Does it hurt?"
+		},
+		{
+			"id": "straight-teeth/steps",
+			"page": "straight-teeth",
+			"label": "What happens"
+		},
+		{
+			"id": "straight-teeth/questions",
+			"page": "straight-teeth",
+			"label": "Questions"
+		},
+		{
+			"id": "straight-teeth/more",
+			"page": "straight-teeth",
+			"label": "Other treatments"
+		},
+		{
+			"id": "first-visit/intro",
+			"page": "first-visit",
+			"label": "Introduction"
+		},
+		{
+			"id": "first-visit/room",
+			"page": "first-visit",
+			"label": "The room"
+		},
+		{
+			"id": "first-visit/times",
+			"page": "first-visit",
+			"label": "The visit in minutes"
+		},
+		{
+			"id": "first-visit/bring",
+			"page": "first-visit",
+			"label": "What to bring"
+		},
+		{
+			"id": "first-visit/questions",
+			"page": "first-visit",
+			"label": "Questions"
+		},
+		{
+			"id": "first-visit/cta",
+			"page": "first-visit",
+			"label": "Call to action"
+		},
+		{
+			"id": "team/intro",
+			"page": "team",
+			"label": "Introduction"
+		},
+		{
+			"id": "team/list",
+			"page": "team",
+			"label": "The team"
+		},
+		{
+			"id": "team/join",
+			"page": "team",
+			"label": "Working here"
+		},
+		{
+			"id": "team/cta",
+			"page": "team",
+			"label": "Call to action"
+		},
+		{
+			"id": "prices/intro",
+			"page": "prices",
+			"label": "Introduction"
+		},
+		{
+			"id": "prices/list",
+			"page": "prices",
+			"label": "Price list"
+		},
+		{
+			"id": "prices/pay",
+			"page": "prices",
+			"label": "Ways to pay"
+		},
+		{
+			"id": "prices/questions",
+			"page": "prices",
+			"label": "Questions"
+		},
+		{
+			"id": "prices/cta",
+			"page": "prices",
+			"label": "Call to action"
+		},
+		{
+			"id": "book/form",
+			"page": "book",
+			"label": "Ask for a time"
+		},
+		{
+			"id": "book/urgent",
+			"page": "book",
+			"label": "If it hurts now"
+		}
+	],
+	"slots": [
+		{
+			"id": "site.title",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Site title",
+			"default": "Linden Street",
+			"max": 60,
+			"hint": "Shown in the header, browser tab and search results."
+		},
+		{
+			"id": "site.tagline",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Tagline",
+			"default": "A dentist for people who do not like dentists",
+			"max": 100
+		},
+		{
+			"id": "biz.name",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Business name",
+			"default": "Linden Street",
+			"max": 80
+		},
+		{
+			"id": "biz.phone",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Phone",
+			"default": "(555) 014-3322",
+			"max": 32
+		},
+		{
+			"id": "biz.email",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Email",
+			"default": "hello@lindenstreet.example",
+			"max": 80
+		},
+		{
+			"id": "biz.address",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Address",
+			"default": "9 Linden Street, Oakford",
+			"max": 120
+		},
+		{
+			"id": "biz.hours",
+			"group": "site/basics",
+			"type": "richtext",
+			"label": "Opening hours",
+			"default": "Monday to Thursday, 8 to 6<br>Friday, 8 to 2",
+			"max": 240,
+			"hint": "One line per item."
+		},
+		{
+			"id": "care.check.name",
+			"group": "site/care-check",
+			"type": "text",
+			"label": "Name",
+			"default": "Check-up",
+			"max": 40,
+			"hint": "Changes everywhere this treatment appears."
+		},
+		{
+			"id": "care.check.price",
+			"group": "site/care-check",
+			"type": "text",
+			"label": "Price",
+			"default": "$60",
+			"max": 24
+		},
+		{
+			"id": "care.check.time",
+			"group": "site/care-check",
+			"type": "text",
+			"label": "How long",
+			"default": "30 minutes",
+			"max": 40
+		},
+		{
+			"id": "care.check.line",
+			"group": "site/care-check",
+			"type": "text",
+			"label": "Short line",
+			"default": "We look, we count, we tell you everything.",
+			"max": 90
+		},
+		{
+			"id": "image:care.check",
+			"group": "site/care-check",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/check.webp"
+		},
+		{
+			"id": "care.check.alt",
+			"group": "site/care-check",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A smiling white tooth looking into a dentist's mirror",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "care.clean.name",
+			"group": "site/care-clean",
+			"type": "text",
+			"label": "Name",
+			"default": "Cleaning",
+			"max": 40,
+			"hint": "Changes everywhere this treatment appears."
+		},
+		{
+			"id": "care.clean.price",
+			"group": "site/care-clean",
+			"type": "text",
+			"label": "Price",
+			"default": "$85",
+			"max": 24
+		},
+		{
+			"id": "care.clean.time",
+			"group": "site/care-clean",
+			"type": "text",
+			"label": "How long",
+			"default": "45 minutes",
+			"max": 40
+		},
+		{
+			"id": "care.clean.line",
+			"group": "site/care-clean",
+			"type": "text",
+			"label": "Short line",
+			"default": "Like a car wash, but for your face.",
+			"max": 90
+		},
+		{
+			"id": "image:care.clean",
+			"group": "site/care-clean",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/clean.webp"
+		},
+		{
+			"id": "care.clean.alt",
+			"group": "site/care-clean",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A smiling white tooth next to a green toothbrush",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "care.fill.name",
+			"group": "site/care-fill",
+			"type": "text",
+			"label": "Name",
+			"default": "Fillings",
+			"max": 40,
+			"hint": "Changes everywhere this treatment appears."
+		},
+		{
+			"id": "care.fill.price",
+			"group": "site/care-fill",
+			"type": "text",
+			"label": "Price",
+			"default": "from $140",
+			"max": 24
+		},
+		{
+			"id": "care.fill.time",
+			"group": "site/care-fill",
+			"type": "text",
+			"label": "How long",
+			"default": "40 to 60 minutes",
+			"max": 40
+		},
+		{
+			"id": "care.fill.line",
+			"group": "site/care-fill",
+			"type": "text",
+			"label": "Short line",
+			"default": "A small hole today beats a big one later.",
+			"max": 90
+		},
+		{
+			"id": "image:care.fill",
+			"group": "site/care-fill",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/fill.webp"
+		},
+		{
+			"id": "care.fill.alt",
+			"group": "site/care-fill",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A white tooth with a shining gold filling on a green background",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "care.kids.name",
+			"group": "site/care-kids",
+			"type": "text",
+			"label": "Name",
+			"default": "Children",
+			"max": 40,
+			"hint": "Changes everywhere this treatment appears."
+		},
+		{
+			"id": "care.kids.price",
+			"group": "site/care-kids",
+			"type": "text",
+			"label": "Price",
+			"default": "$45",
+			"max": 24
+		},
+		{
+			"id": "care.kids.time",
+			"group": "site/care-kids",
+			"type": "text",
+			"label": "How long",
+			"default": "20 to 30 minutes",
+			"max": 40
+		},
+		{
+			"id": "care.kids.line",
+			"group": "site/care-kids",
+			"type": "text",
+			"label": "Short line",
+			"default": "First visits are mostly about the chair.",
+			"max": 90
+		},
+		{
+			"id": "image:care.kids",
+			"group": "site/care-kids",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/kids.webp"
+		},
+		{
+			"id": "care.kids.alt",
+			"group": "site/care-kids",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A big smiling tooth next to a small one wearing an orange crown",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "care.white.name",
+			"group": "site/care-white",
+			"type": "text",
+			"label": "Name",
+			"default": "Whitening",
+			"max": 40,
+			"hint": "Changes everywhere this treatment appears."
+		},
+		{
+			"id": "care.white.price",
+			"group": "site/care-white",
+			"type": "text",
+			"label": "Price",
+			"default": "$290",
+			"max": 24
+		},
+		{
+			"id": "care.white.time",
+			"group": "site/care-white",
+			"type": "text",
+			"label": "How long",
+			"default": "One hour, then at home",
+			"max": 40
+		},
+		{
+			"id": "care.white.line",
+			"group": "site/care-white",
+			"type": "text",
+			"label": "Short line",
+			"default": "A few shades. Still your teeth.",
+			"max": 90
+		},
+		{
+			"id": "image:care.white",
+			"group": "site/care-white",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/white.webp"
+		},
+		{
+			"id": "care.white.alt",
+			"group": "site/care-white",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A cool white tooth in dark sunglasses on a coral background",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "care.braces.name",
+			"group": "site/care-braces",
+			"type": "text",
+			"label": "Name",
+			"default": "Straight teeth",
+			"max": 40,
+			"hint": "Changes everywhere this treatment appears."
+		},
+		{
+			"id": "care.braces.price",
+			"group": "site/care-braces",
+			"type": "text",
+			"label": "Price",
+			"default": "from $1,900",
+			"max": 24
+		},
+		{
+			"id": "care.braces.time",
+			"group": "site/care-braces",
+			"type": "text",
+			"label": "How long",
+			"default": "6 to 18 months",
+			"max": 40
+		},
+		{
+			"id": "care.braces.line",
+			"group": "site/care-braces",
+			"type": "text",
+			"label": "Short line",
+			"default": "Clear trays, slow and steady.",
+			"max": 90
+		},
+		{
+			"id": "image:care.braces",
+			"group": "site/care-braces",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/braces.webp"
+		},
+		{
+			"id": "care.braces.alt",
+			"group": "site/care-braces",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A row of white teeth with small green and orange braces on a wire",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "header.cta",
+			"group": "site/header",
+			"type": "text",
+			"label": "Header button",
+			"default": "Ask for a time",
+			"max": 24
+		},
+		{
+			"id": "footer.about",
+			"group": "site/footer",
+			"type": "text",
+			"label": "About text",
+			"default": "Gentle dentists, plain words, and a waiting room with real chairs.",
+			"max": 120
+		},
+		{
+			"id": "footer.care_heading",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Treatments heading",
+			"default": "Treatments",
+			"max": 40
+		},
+		{
+			"id": "footer.more_heading",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Links heading",
+			"default": "The clinic",
+			"max": 40
+		},
+		{
+			"id": "footer.link_first_visit",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Link: Your first visit",
+			"default": "Your first visit",
+			"max": 40
+		},
+		{
+			"id": "footer.link_team",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Link: The team",
+			"default": "The team",
+			"max": 40
+		},
+		{
+			"id": "footer.link_prices",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Link: Prices",
+			"default": "Prices",
+			"max": 40
+		},
+		{
+			"id": "footer.link_book",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Link: Ask for a time",
+			"default": "Ask for a time",
+			"max": 40
+		},
+		{
+			"id": "footer.contact_heading",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Contact heading",
+			"default": "Come by",
+			"max": 40
+		},
+		{
+			"id": "footer.legal",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Small print",
+			"default": "Floss the ones you want to keep.",
+			"max": 120
+		},
+		{
+			"id": "home.hero.heading",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Heading",
+			"default": "Nobody loves the dentist",
+			"max": 40,
+			"hint": "Three to five words look best."
+		},
+		{
+			"id": "home.hero.subheading",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Text under heading",
+			"default": "Let us work on that. Gentle hands, plain words, and nobody will ask you a question while your mouth is full.",
+			"max": 180
+		},
+		{
+			"id": "home.hero.cta_primary",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Main button",
+			"default": "Ask for a time",
+			"max": 28
+		},
+		{
+			"id": "home.hero.cta_secondary",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Second button",
+			"default": "Your first visit",
+			"max": 28
+		},
+		{
+			"id": "image:home.hero-picture",
+			"group": "home/hero",
+			"type": "image",
+			"label": "Opening picture",
+			"default": "assets/smile.webp",
+			"size": "full",
+			"hint": "A wide picture on one plain colour, at least 1900 pixels. The bottom edge is cut into a smile."
+		},
+		{
+			"id": "home.hero.picture_alt",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Opening picture description",
+			"default": "A big smiling tooth between a plant, a dentist's mirror, a toothbrush, a cup and two small teeth, one in sunglasses",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "home.care.heading",
+			"group": "home/care",
+			"type": "text",
+			"label": "Heading",
+			"default": "Six things we do well",
+			"max": 40
+		},
+		{
+			"id": "home.care.text",
+			"group": "home/care",
+			"type": "text",
+			"label": "Text",
+			"default": "And a few we send to someone better at them.",
+			"max": 160
+		},
+		{
+			"id": "home.visit.heading",
+			"group": "home/visit",
+			"type": "text",
+			"label": "Heading",
+			"default": "Your first visit, step by step",
+			"max": 60
+		},
+		{
+			"id": "home.visit.text",
+			"group": "home/visit",
+			"type": "text",
+			"label": "Text",
+			"default": "Not knowing is the scary part. So here is all of it.",
+			"max": 140
+		},
+		{
+			"id": "image:home.visit-stop1",
+			"group": "home/visit",
+			"type": "image",
+			"label": "Stop 1 picture",
+			"default": "assets/door.webp",
+			"hint": "Shown in a circle."
+		},
+		{
+			"id": "home.visit.stop1_alt",
+			"group": "home/visit",
+			"type": "text",
+			"label": "Stop 1 picture description",
+			"default": "A green door in a peach wall",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "home.visit.stop1_title",
+			"group": "home/visit",
+			"type": "text",
+			"label": "Stop 1",
+			"default": "The green door",
+			"max": 50
+		},
+		{
+			"id": "home.visit.stop1_text",
+			"group": "home/visit",
+			"type": "text",
+			"label": "Stop 1 text",
+			"default": "You ring, someone says your name. There is a coat hook and no smell of dentist.",
+			"max": 180
+		},
+		{
+			"id": "image:home.visit-stop2",
+			"group": "home/visit",
+			"type": "image",
+			"label": "Stop 2 picture",
+			"default": "assets/chat.webp",
+			"hint": "Shown in a circle."
+		},
+		{
+			"id": "home.visit.stop2_alt",
+			"group": "home/visit",
+			"type": "text",
+			"label": "Stop 2 picture description",
+			"default": "A green dentist's chair under a lamp",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "home.visit.stop2_title",
+			"group": "home/visit",
+			"type": "text",
+			"label": "Stop 2",
+			"default": "A chat, sitting up",
+			"max": 50
+		},
+		{
+			"id": "home.visit.stop2_text",
+			"group": "home/visit",
+			"type": "text",
+			"label": "Stop 2 text",
+			"default": "Ten minutes in a normal chair. Tell us what went wrong last time.",
+			"max": 180
+		},
+		{
+			"id": "image:home.visit-stop3",
+			"group": "home/visit",
+			"type": "image",
+			"label": "Stop 3 picture",
+			"default": "assets/check.webp",
+			"hint": "Shown in a circle."
+		},
+		{
+			"id": "home.visit.stop3_alt",
+			"group": "home/visit",
+			"type": "text",
+			"label": "Stop 3 picture description",
+			"default": "A smiling tooth and a dentist's mirror",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "home.visit.stop3_title",
+			"group": "home/visit",
+			"type": "text",
+			"label": "Stop 3",
+			"default": "The look",
+			"max": 50
+		},
+		{
+			"id": "home.visit.stop3_text",
+			"group": "home/visit",
+			"type": "text",
+			"label": "Stop 3 text",
+			"default": "A mirror, a lamp, and your hand on the stop button. We count out loud.",
+			"max": 180
+		},
+		{
+			"id": "image:home.visit-stop4",
+			"group": "home/visit",
+			"type": "image",
+			"label": "Stop 4 picture",
+			"default": "assets/plan.webp",
+			"hint": "Shown in a circle."
+		},
+		{
+			"id": "home.visit.stop4_alt",
+			"group": "home/visit",
+			"type": "text",
+			"label": "Stop 4 picture description",
+			"default": "A small tooth standing next to a potted plant",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "home.visit.stop4_title",
+			"group": "home/visit",
+			"type": "text",
+			"label": "Stop 4",
+			"default": "The plan",
+			"max": 50
+		},
+		{
+			"id": "home.visit.stop4_text",
+			"group": "home/visit",
+			"type": "text",
+			"label": "Stop 4 text",
+			"default": "What needs doing, what can wait, and what it costs. On paper, in words you know.",
+			"max": 180
+		},
+		{
+			"id": "image:home.visit-stop5",
+			"group": "home/visit",
+			"type": "image",
+			"label": "Stop 5 picture",
+			"default": "assets/crown.webp",
+			"hint": "Shown in a circle."
+		},
+		{
+			"id": "home.visit.stop5_alt",
+			"group": "home/visit",
+			"type": "text",
+			"label": "Stop 5 picture description",
+			"default": "A little tooth wearing an orange crown",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "home.visit.stop5_title",
+			"group": "home/visit",
+			"type": "text",
+			"label": "Stop 5",
+			"default": "Done. Crown optional",
+			"max": 50
+		},
+		{
+			"id": "home.visit.stop5_text",
+			"group": "home/visit",
+			"type": "text",
+			"label": "Stop 5 text",
+			"default": "Most people say the same thing on the way out: was that it?",
+			"max": 180
+		},
+		{
+			"id": "home.promises.heading",
+			"group": "home/promises",
+			"type": "text",
+			"label": "Heading",
+			"default": "Three promises, kept daily",
+			"max": 60
+		},
+		{
+			"id": "home.promises.item1_title",
+			"group": "home/promises",
+			"type": "text",
+			"label": "Promise 1",
+			"default": "Raise a hand and we stop",
+			"max": 40
+		},
+		{
+			"id": "home.promises.item1_text",
+			"group": "home/promises",
+			"type": "text",
+			"label": "Promise 1 text",
+			"default": "Every time, without a sigh. You are the one with the mouth open.",
+			"max": 120
+		},
+		{
+			"id": "home.promises.item2_title",
+			"group": "home/promises",
+			"type": "text",
+			"label": "Promise 2",
+			"default": "The price on paper is the price",
+			"max": 60
+		},
+		{
+			"id": "home.promises.item2_text",
+			"group": "home/promises",
+			"type": "text",
+			"label": "Promise 2 text",
+			"default": "If something changes, we ask before we carry on.",
+			"max": 80
+		},
+		{
+			"id": "home.promises.item3_title",
+			"group": "home/promises",
+			"type": "text",
+			"label": "Promise 3",
+			"default": "No speeches about sugar",
+			"max": 40
+		},
+		{
+			"id": "home.promises.item3_text",
+			"group": "home/promises",
+			"type": "text",
+			"label": "Promise 3 text",
+			"default": "You know. We know. Let us fix it and move on.",
+			"max": 80
+		},
+		{
+			"id": "image:home.voice-picture",
+			"group": "home/voice",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/white.webp"
+		},
+		{
+			"id": "home.voice.picture_alt",
+			"group": "home/voice",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A tooth in dark sunglasses on a coral background",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "home.voice.quote",
+			"group": "home/voice",
+			"type": "text",
+			"label": "Quote",
+			"default": "I had not been for eleven years. I practised my excuses in the car. Nobody asked.",
+			"max": 220
+		},
+		{
+			"id": "home.voice.name",
+			"group": "home/voice",
+			"type": "text",
+			"label": "Name",
+			"default": "Marguerite, a patient since March",
+			"max": 60
+		},
+		{
+			"id": "home.cta.heading",
+			"group": "home/cta",
+			"type": "text",
+			"label": "Heading",
+			"default": "The hard part is calling",
+			"max": 40
+		},
+		{
+			"id": "home.cta.text",
+			"group": "home/cta",
+			"type": "text",
+			"label": "Text",
+			"default": "So write instead. Tell us how you feel about dentists. We have heard worse.",
+			"max": 120
+		},
+		{
+			"id": "home.cta.button",
+			"group": "home/cta",
+			"type": "text",
+			"label": "Button text",
+			"default": "Ask for a time",
+			"max": 32
+		},
+		{
+			"id": "home.cta.call",
+			"group": "home/cta",
+			"type": "text",
+			"label": "Before the phone number",
+			"default": "Or call",
+			"max": 40
+		},
+		{
+			"id": "image:home.cta-picture",
+			"group": "home/cta",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/door.webp"
+		},
+		{
+			"id": "home.cta.picture_alt",
+			"group": "home/cta",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A round-topped green door with a brass handle in a peach wall",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "treatments.intro.heading",
+			"group": "treatments/intro",
+			"type": "text",
+			"label": "Heading",
+			"default": "What can we do for you?",
+			"max": 40
+		},
+		{
+			"id": "treatments.intro.lead",
+			"group": "treatments/intro",
+			"type": "text",
+			"label": "Intro text",
+			"default": "Six things, explained without a single Latin word.",
+			"max": 240
+		},
+		{
+			"id": "treatments.questions.heading",
+			"group": "treatments/questions",
+			"type": "text",
+			"label": "Heading",
+			"default": "Not sure which one?",
+			"max": 40
+		},
+		{
+			"id": "treatments.questions.q1",
+			"group": "treatments/questions",
+			"type": "text",
+			"label": "Question 1",
+			"default": "I have a toothache right now",
+			"max": 140
+		},
+		{
+			"id": "treatments.questions.a1",
+			"group": "treatments/questions",
+			"type": "richtext",
+			"label": "Answer 1",
+			"default": "Call us before ten and we see you the same day. Until then, cold on the outside helps and heat does not.",
+			"max": 480
+		},
+		{
+			"id": "treatments.questions.q2",
+			"group": "treatments/questions",
+			"type": "text",
+			"label": "Question 2",
+			"default": "I only want a second opinion",
+			"max": 140
+		},
+		{
+			"id": "treatments.questions.a2",
+			"group": "treatments/questions",
+			"type": "richtext",
+			"label": "Answer 2",
+			"default": "Bring your plan or your pictures. It costs the same as a check-up, and we are happy to agree with your dentist.",
+			"max": 480
+		},
+		{
+			"id": "treatments.questions.q3",
+			"group": "treatments/questions",
+			"type": "text",
+			"label": "Question 3",
+			"default": "Do you do implants?",
+			"max": 140
+		},
+		{
+			"id": "treatments.questions.a3",
+			"group": "treatments/questions",
+			"type": "richtext",
+			"label": "Answer 3",
+			"default": "No. We send you to someone who does them every day, and we look after you before and after.",
+			"max": 480
+		},
+		{
+			"id": "treatments.cta.heading",
+			"group": "treatments/cta",
+			"type": "text",
+			"label": "Heading",
+			"default": "Tell us where it hurts",
+			"max": 40
+		},
+		{
+			"id": "treatments.cta.text",
+			"group": "treatments/cta",
+			"type": "text",
+			"label": "Text",
+			"default": "Or that nothing does, and you would like to keep it that way.",
+			"max": 120
+		},
+		{
+			"id": "treatments.cta.button",
+			"group": "treatments/cta",
+			"type": "text",
+			"label": "Button text",
+			"default": "Ask for a time",
+			"max": 32
+		},
+		{
+			"id": "treatments.cta.call",
+			"group": "treatments/cta",
+			"type": "text",
+			"label": "Before the phone number",
+			"default": "Or call",
+			"max": 40
+		},
+		{
+			"id": "image:treatments.cta-picture",
+			"group": "treatments/cta",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/door.webp"
+		},
+		{
+			"id": "treatments.cta.picture_alt",
+			"group": "treatments/cta",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A round-topped green door with a brass handle in a peach wall",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "check-up.care.lead",
+			"group": "check-up/care",
+			"type": "text",
+			"label": "Intro text",
+			"default": "Twice a year we look around, take a picture if we need one, and tell you what we see in normal words.",
+			"max": 280
+		},
+		{
+			"id": "check-up.care.price_label",
+			"group": "check-up/care",
+			"type": "text",
+			"label": "Price label",
+			"default": "Price",
+			"max": 30
+		},
+		{
+			"id": "check-up.care.time_label",
+			"group": "check-up/care",
+			"type": "text",
+			"label": "How long label",
+			"default": "How long",
+			"max": 30
+		},
+		{
+			"id": "check-up.care.button",
+			"group": "check-up/care",
+			"type": "text",
+			"label": "Button text",
+			"default": "Ask for a time",
+			"max": 28
+		},
+		{
+			"id": "check-up.hurt.label",
+			"group": "check-up/hurt",
+			"type": "text",
+			"label": "Question",
+			"default": "Does it hurt?",
+			"max": 40
+		},
+		{
+			"id": "check-up.hurt.answer",
+			"group": "check-up/hurt",
+			"type": "text",
+			"label": "Honest answer",
+			"default": "No. The mirror is a little cold.",
+			"max": 120
+		},
+		{
+			"id": "check-up.steps.heading",
+			"group": "check-up/steps",
+			"type": "text",
+			"label": "Heading",
+			"default": "What happens",
+			"max": 24
+		},
+		{
+			"id": "check-up.steps.step1_num",
+			"group": "check-up/steps",
+			"type": "text",
+			"label": "Number 1",
+			"default": "1",
+			"max": 6
+		},
+		{
+			"id": "check-up.steps.step1_title",
+			"group": "check-up/steps",
+			"type": "text",
+			"label": "Step 1",
+			"default": "We talk first",
+			"max": 50
+		},
+		{
+			"id": "check-up.steps.step1_text",
+			"group": "check-up/steps",
+			"type": "text",
+			"label": "Step 1 text",
+			"default": "Sitting up, coats on. Anything that bothers you goes on the list.",
+			"max": 120
+		},
+		{
+			"id": "check-up.steps.step2_num",
+			"group": "check-up/steps",
+			"type": "text",
+			"label": "Number 2",
+			"default": "2",
+			"max": 6
+		},
+		{
+			"id": "check-up.steps.step2_title",
+			"group": "check-up/steps",
+			"type": "text",
+			"label": "Step 2",
+			"default": "We look",
+			"max": 50
+		},
+		{
+			"id": "check-up.steps.step2_text",
+			"group": "check-up/steps",
+			"type": "text",
+			"label": "Step 2 text",
+			"default": "Ten minutes, a mirror and a good lamp. We say out loud what we find.",
+			"max": 120
+		},
+		{
+			"id": "check-up.steps.step3_num",
+			"group": "check-up/steps",
+			"type": "text",
+			"label": "Number 3",
+			"default": "3",
+			"max": 6
+		},
+		{
+			"id": "check-up.steps.step3_title",
+			"group": "check-up/steps",
+			"type": "text",
+			"label": "Step 3",
+			"default": "We draw it",
+			"max": 50
+		},
+		{
+			"id": "check-up.steps.step3_text",
+			"group": "check-up/steps",
+			"type": "text",
+			"label": "Step 3 text",
+			"default": "You leave with a small map of your mouth and what can wait.",
+			"max": 120
+		},
+		{
+			"id": "check-up.questions.heading",
+			"group": "check-up/questions",
+			"type": "text",
+			"label": "Heading",
+			"default": "People also ask",
+			"max": 24
+		},
+		{
+			"id": "check-up.questions.q1",
+			"group": "check-up/questions",
+			"type": "text",
+			"label": "Question 1",
+			"default": "How often should I come?",
+			"max": 140
+		},
+		{
+			"id": "check-up.questions.a1",
+			"group": "check-up/questions",
+			"type": "richtext",
+			"label": "Answer 1",
+			"default": "For most people twice a year. If your teeth are behaving, we will tell you to come less.",
+			"max": 480
+		},
+		{
+			"id": "check-up.questions.q2",
+			"group": "check-up/questions",
+			"type": "text",
+			"label": "Question 2",
+			"default": "Do you always take X-rays?",
+			"max": 140
+		},
+		{
+			"id": "check-up.questions.a2",
+			"group": "check-up/questions",
+			"type": "richtext",
+			"label": "Answer 2",
+			"default": "Only when we cannot see enough without one, and we tell you why first.",
+			"max": 480
+		},
+		{
+			"id": "check-up.questions.q3",
+			"group": "check-up/questions",
+			"type": "text",
+			"label": "Question 3",
+			"default": "It has been years. Will you be cross?",
+			"max": 140
+		},
+		{
+			"id": "check-up.questions.a3",
+			"group": "check-up/questions",
+			"type": "richtext",
+			"label": "Answer 3",
+			"default": "Never. We are just glad you came.",
+			"max": 480
+		},
+		{
+			"id": "check-up.more.heading",
+			"group": "check-up/more",
+			"type": "text",
+			"label": "Heading",
+			"default": "While you are here",
+			"max": 40
+		},
+		{
+			"id": "cleaning.care.lead",
+			"group": "cleaning/care",
+			"type": "text",
+			"label": "Intro text",
+			"default": "We take off what your brush cannot reach. You will spend the rest of the day touching your teeth with your tongue.",
+			"max": 280
+		},
+		{
+			"id": "cleaning.care.price_label",
+			"group": "cleaning/care",
+			"type": "text",
+			"label": "Price label",
+			"default": "Price",
+			"max": 30
+		},
+		{
+			"id": "cleaning.care.time_label",
+			"group": "cleaning/care",
+			"type": "text",
+			"label": "How long label",
+			"default": "How long",
+			"max": 30
+		},
+		{
+			"id": "cleaning.care.button",
+			"group": "cleaning/care",
+			"type": "text",
+			"label": "Button text",
+			"default": "Ask for a time",
+			"max": 28
+		},
+		{
+			"id": "cleaning.hurt.label",
+			"group": "cleaning/hurt",
+			"type": "text",
+			"label": "Question",
+			"default": "Does it hurt?",
+			"max": 40
+		},
+		{
+			"id": "cleaning.hurt.answer",
+			"group": "cleaning/hurt",
+			"type": "text",
+			"label": "Honest answer",
+			"default": "It tickles near the gums. Tell us and we slow down.",
+			"max": 120
+		},
+		{
+			"id": "cleaning.steps.heading",
+			"group": "cleaning/steps",
+			"type": "text",
+			"label": "Heading",
+			"default": "What happens",
+			"max": 24
+		},
+		{
+			"id": "cleaning.steps.step1_num",
+			"group": "cleaning/steps",
+			"type": "text",
+			"label": "Number 1",
+			"default": "1",
+			"max": 6
+		},
+		{
+			"id": "cleaning.steps.step1_title",
+			"group": "cleaning/steps",
+			"type": "text",
+			"label": "Step 1",
+			"default": "The rough bits",
+			"max": 50
+		},
+		{
+			"id": "cleaning.steps.step1_text",
+			"group": "cleaning/steps",
+			"type": "text",
+			"label": "Step 1 text",
+			"default": "A small tool hums the hard stuff away. You can listen to your own music.",
+			"max": 120
+		},
+		{
+			"id": "cleaning.steps.step2_num",
+			"group": "cleaning/steps",
+			"type": "text",
+			"label": "Number 2",
+			"default": "2",
+			"max": 6
+		},
+		{
+			"id": "cleaning.steps.step2_title",
+			"group": "cleaning/steps",
+			"type": "text",
+			"label": "Step 2",
+			"default": "The polish",
+			"max": 50
+		},
+		{
+			"id": "cleaning.steps.step2_text",
+			"group": "cleaning/steps",
+			"type": "text",
+			"label": "Step 2 text",
+			"default": "Paste, a soft spinning cup, and a flavour you choose. Mint is not required.",
+			"max": 120
+		},
+		{
+			"id": "cleaning.steps.step3_num",
+			"group": "cleaning/steps",
+			"type": "text",
+			"label": "Number 3",
+			"default": "3",
+			"max": 6
+		},
+		{
+			"id": "cleaning.steps.step3_title",
+			"group": "cleaning/steps",
+			"type": "text",
+			"label": "Step 3",
+			"default": "The lesson",
+			"max": 50
+		},
+		{
+			"id": "cleaning.steps.step3_text",
+			"group": "cleaning/steps",
+			"type": "text",
+			"label": "Step 3 text",
+			"default": "Two minutes on the one spot you always miss. Everyone has one.",
+			"max": 120
+		},
+		{
+			"id": "cleaning.questions.heading",
+			"group": "cleaning/questions",
+			"type": "text",
+			"label": "Heading",
+			"default": "People also ask",
+			"max": 24
+		},
+		{
+			"id": "cleaning.questions.q1",
+			"group": "cleaning/questions",
+			"type": "text",
+			"label": "Question 1",
+			"default": "Will my teeth feel strange after?",
+			"max": 140
+		},
+		{
+			"id": "cleaning.questions.a1",
+			"group": "cleaning/questions",
+			"type": "richtext",
+			"label": "Answer 1",
+			"default": "Smooth, and sometimes a little sensitive to cold for a day.",
+			"max": 480
+		},
+		{
+			"id": "cleaning.questions.q2",
+			"group": "cleaning/questions",
+			"type": "text",
+			"label": "Question 2",
+			"default": "Can I eat afterwards?",
+			"max": 140
+		},
+		{
+			"id": "cleaning.questions.a2",
+			"group": "cleaning/questions",
+			"type": "richtext",
+			"label": "Answer 2",
+			"default": "Straight away, unless we used fluoride. Then give it half an hour.",
+			"max": 480
+		},
+		{
+			"id": "cleaning.questions.q3",
+			"group": "cleaning/questions",
+			"type": "text",
+			"label": "Question 3",
+			"default": "How often do I need it?",
+			"max": 140
+		},
+		{
+			"id": "cleaning.questions.a3",
+			"group": "cleaning/questions",
+			"type": "richtext",
+			"label": "Answer 3",
+			"default": "Once or twice a year. We will tell you which.",
+			"max": 480
+		},
+		{
+			"id": "cleaning.more.heading",
+			"group": "cleaning/more",
+			"type": "text",
+			"label": "Heading",
+			"default": "While you are here",
+			"max": 40
+		},
+		{
+			"id": "fillings.care.lead",
+			"group": "fillings/care",
+			"type": "text",
+			"label": "Intro text",
+			"default": "Holes do not heal, but small ones are quick to mend. We match the colour, so only you and your dentist will ever know.",
+			"max": 280
+		},
+		{
+			"id": "fillings.care.price_label",
+			"group": "fillings/care",
+			"type": "text",
+			"label": "Price label",
+			"default": "Price",
+			"max": 30
+		},
+		{
+			"id": "fillings.care.time_label",
+			"group": "fillings/care",
+			"type": "text",
+			"label": "How long label",
+			"default": "How long",
+			"max": 30
+		},
+		{
+			"id": "fillings.care.button",
+			"group": "fillings/care",
+			"type": "text",
+			"label": "Button text",
+			"default": "Ask for a time",
+			"max": 28
+		},
+		{
+			"id": "fillings.hurt.label",
+			"group": "fillings/hurt",
+			"type": "text",
+			"label": "Question",
+			"default": "Does it hurt?",
+			"max": 40
+		},
+		{
+			"id": "fillings.hurt.answer",
+			"group": "fillings/hurt",
+			"type": "text",
+			"label": "Honest answer",
+			"default": "The numbing pinches for a moment. After that you feel us working, not pain.",
+			"max": 120
+		},
+		{
+			"id": "fillings.steps.heading",
+			"group": "fillings/steps",
+			"type": "text",
+			"label": "Heading",
+			"default": "What happens",
+			"max": 24
+		},
+		{
+			"id": "fillings.steps.step1_num",
+			"group": "fillings/steps",
+			"type": "text",
+			"label": "Number 1",
+			"default": "1",
+			"max": 6
+		},
+		{
+			"id": "fillings.steps.step1_title",
+			"group": "fillings/steps",
+			"type": "text",
+			"label": "Step 1",
+			"default": "We make it numb",
+			"max": 50
+		},
+		{
+			"id": "fillings.steps.step1_text",
+			"group": "fillings/steps",
+			"type": "text",
+			"label": "Step 1 text",
+			"default": "First a gel, then the pinch, then we wait until it really works.",
+			"max": 120
+		},
+		{
+			"id": "fillings.steps.step2_num",
+			"group": "fillings/steps",
+			"type": "text",
+			"label": "Number 2",
+			"default": "2",
+			"max": 6
+		},
+		{
+			"id": "fillings.steps.step2_title",
+			"group": "fillings/steps",
+			"type": "text",
+			"label": "Step 2",
+			"default": "We mend it",
+			"max": 50
+		},
+		{
+			"id": "fillings.steps.step2_text",
+			"group": "fillings/steps",
+			"type": "text",
+			"label": "Step 2 text",
+			"default": "The bad part comes out, the new part goes in. Raise your hand and we stop.",
+			"max": 120
+		},
+		{
+			"id": "fillings.steps.step3_num",
+			"group": "fillings/steps",
+			"type": "text",
+			"label": "Number 3",
+			"default": "3",
+			"max": 6
+		},
+		{
+			"id": "fillings.steps.step3_title",
+			"group": "fillings/steps",
+			"type": "text",
+			"label": "Step 3",
+			"default": "You bite",
+			"max": 50
+		},
+		{
+			"id": "fillings.steps.step3_text",
+			"group": "fillings/steps",
+			"type": "text",
+			"label": "Step 3 text",
+			"default": "We polish until it feels like yours. You go home with a numb lip and a good story.",
+			"max": 160
+		},
+		{
+			"id": "fillings.questions.heading",
+			"group": "fillings/questions",
+			"type": "text",
+			"label": "Heading",
+			"default": "People also ask",
+			"max": 24
+		},
+		{
+			"id": "fillings.questions.q1",
+			"group": "fillings/questions",
+			"type": "text",
+			"label": "Question 1",
+			"default": "Are they metal?",
+			"max": 140
+		},
+		{
+			"id": "fillings.questions.a1",
+			"group": "fillings/questions",
+			"type": "richtext",
+			"label": "Answer 1",
+			"default": "No. We use tooth-coloured fillings unless you ask for gold. Some people do.",
+			"max": 480
+		},
+		{
+			"id": "fillings.questions.q2",
+			"group": "fillings/questions",
+			"type": "text",
+			"label": "Question 2",
+			"default": "How long do they last?",
+			"max": 140
+		},
+		{
+			"id": "fillings.questions.a2",
+			"group": "fillings/questions",
+			"type": "richtext",
+			"label": "Answer 2",
+			"default": "Often ten years or more. We check them each time you come.",
+			"max": 480
+		},
+		{
+			"id": "fillings.questions.q3",
+			"group": "fillings/questions",
+			"type": "text",
+			"label": "Question 3",
+			"default": "Can I drive home?",
+			"max": 140
+		},
+		{
+			"id": "fillings.questions.a3",
+			"group": "fillings/questions",
+			"type": "richtext",
+			"label": "Answer 3",
+			"default": "Yes. Just wait with hot coffee until your lip is back.",
+			"max": 480
+		},
+		{
+			"id": "fillings.more.heading",
+			"group": "fillings/more",
+			"type": "text",
+			"label": "Heading",
+			"default": "While you are here",
+			"max": 40
+		},
+		{
+			"id": "children.care.lead",
+			"group": "children/care",
+			"type": "text",
+			"label": "Intro text",
+			"default": "The first visit is a ride in the chair and a look at the mirror. If the mouth stays shut, that is fine too. We are patient people.",
+			"max": 280
+		},
+		{
+			"id": "children.care.price_label",
+			"group": "children/care",
+			"type": "text",
+			"label": "Price label",
+			"default": "Price",
+			"max": 30
+		},
+		{
+			"id": "children.care.time_label",
+			"group": "children/care",
+			"type": "text",
+			"label": "How long label",
+			"default": "How long",
+			"max": 30
+		},
+		{
+			"id": "children.care.button",
+			"group": "children/care",
+			"type": "text",
+			"label": "Button text",
+			"default": "Ask for a time",
+			"max": 28
+		},
+		{
+			"id": "children.hurt.label",
+			"group": "children/hurt",
+			"type": "text",
+			"label": "Question",
+			"default": "Does it hurt?",
+			"max": 40
+		},
+		{
+			"id": "children.hurt.answer",
+			"group": "children/hurt",
+			"type": "text",
+			"label": "Honest answer",
+			"default": "No. The worst part is leaving the toy box.",
+			"max": 120
+		},
+		{
+			"id": "children.steps.heading",
+			"group": "children/steps",
+			"type": "text",
+			"label": "Heading",
+			"default": "What happens",
+			"max": 24
+		},
+		{
+			"id": "children.steps.step1_num",
+			"group": "children/steps",
+			"type": "text",
+			"label": "Number 1",
+			"default": "1",
+			"max": 6
+		},
+		{
+			"id": "children.steps.step1_title",
+			"group": "children/steps",
+			"type": "text",
+			"label": "Step 1",
+			"default": "The chair",
+			"max": 50
+		},
+		{
+			"id": "children.steps.step1_text",
+			"group": "children/steps",
+			"type": "text",
+			"label": "Step 1 text",
+			"default": "It goes up. It goes down. This can take a while.",
+			"max": 80
+		},
+		{
+			"id": "children.steps.step2_num",
+			"group": "children/steps",
+			"type": "text",
+			"label": "Number 2",
+			"default": "2",
+			"max": 6
+		},
+		{
+			"id": "children.steps.step2_title",
+			"group": "children/steps",
+			"type": "text",
+			"label": "Step 2",
+			"default": "The counting",
+			"max": 50
+		},
+		{
+			"id": "children.steps.step2_text",
+			"group": "children/steps",
+			"type": "text",
+			"label": "Step 2 text",
+			"default": "We count teeth out loud. Bears may be counted too.",
+			"max": 80
+		},
+		{
+			"id": "children.steps.step3_num",
+			"group": "children/steps",
+			"type": "text",
+			"label": "Number 3",
+			"default": "3",
+			"max": 6
+		},
+		{
+			"id": "children.steps.step3_title",
+			"group": "children/steps",
+			"type": "text",
+			"label": "Step 3",
+			"default": "The crown",
+			"max": 50
+		},
+		{
+			"id": "children.steps.step3_text",
+			"group": "children/steps",
+			"type": "text",
+			"label": "Step 3 text",
+			"default": "Everyone leaves with a paper crown. Parents may ask for one.",
+			"max": 120
+		},
+		{
+			"id": "children.questions.heading",
+			"group": "children/questions",
+			"type": "text",
+			"label": "Heading",
+			"default": "People also ask",
+			"max": 24
+		},
+		{
+			"id": "children.questions.q1",
+			"group": "children/questions",
+			"type": "text",
+			"label": "Question 1",
+			"default": "When should we start?",
+			"max": 140
+		},
+		{
+			"id": "children.questions.a1",
+			"group": "children/questions",
+			"type": "richtext",
+			"label": "Answer 1",
+			"default": "Around the first birthday, or when the first tooth says hello.",
+			"max": 480
+		},
+		{
+			"id": "children.questions.q2",
+			"group": "children/questions",
+			"type": "text",
+			"label": "Question 2",
+			"default": "Can I stay in the room?",
+			"max": 140
+		},
+		{
+			"id": "children.questions.a2",
+			"group": "children/questions",
+			"type": "richtext",
+			"label": "Answer 2",
+			"default": "Of course. You can even have the chair, with them on your lap.",
+			"max": 480
+		},
+		{
+			"id": "children.questions.q3",
+			"group": "children/questions",
+			"type": "text",
+			"label": "Question 3",
+			"default": "What if my child cries?",
+			"max": 140
+		},
+		{
+			"id": "children.questions.a3",
+			"group": "children/questions",
+			"type": "richtext",
+			"label": "Answer 3",
+			"default": "Then we stop, and try a shorter visit another day. Nobody is in trouble.",
+			"max": 480
+		},
+		{
+			"id": "children.more.heading",
+			"group": "children/more",
+			"type": "text",
+			"label": "Heading",
+			"default": "While you are here",
+			"max": 40
+		},
+		{
+			"id": "whitening.care.lead",
+			"group": "whitening/care",
+			"type": "text",
+			"label": "Intro text",
+			"default": "We make trays that fit only you, and you do the rest at home while watching something. No glowing in the dark, promise.",
+			"max": 280
+		},
+		{
+			"id": "whitening.care.price_label",
+			"group": "whitening/care",
+			"type": "text",
+			"label": "Price label",
+			"default": "Price",
+			"max": 30
+		},
+		{
+			"id": "whitening.care.time_label",
+			"group": "whitening/care",
+			"type": "text",
+			"label": "How long label",
+			"default": "How long",
+			"max": 30
+		},
+		{
+			"id": "whitening.care.button",
+			"group": "whitening/care",
+			"type": "text",
+			"label": "Button text",
+			"default": "Ask for a time",
+			"max": 28
+		},
+		{
+			"id": "whitening.hurt.label",
+			"group": "whitening/hurt",
+			"type": "text",
+			"label": "Question",
+			"default": "Does it hurt?",
+			"max": 40
+		},
+		{
+			"id": "whitening.hurt.answer",
+			"group": "whitening/hurt",
+			"type": "text",
+			"label": "Honest answer",
+			"default": "Teeth can feel sensitive to cold for a few days. It passes.",
+			"max": 120
+		},
+		{
+			"id": "whitening.steps.heading",
+			"group": "whitening/steps",
+			"type": "text",
+			"label": "Heading",
+			"default": "What happens",
+			"max": 24
+		},
+		{
+			"id": "whitening.steps.step1_num",
+			"group": "whitening/steps",
+			"type": "text",
+			"label": "Number 1",
+			"default": "1",
+			"max": 6
+		},
+		{
+			"id": "whitening.steps.step1_title",
+			"group": "whitening/steps",
+			"type": "text",
+			"label": "Step 1",
+			"default": "The check",
+			"max": 50
+		},
+		{
+			"id": "whitening.steps.step1_text",
+			"group": "whitening/steps",
+			"type": "text",
+			"label": "Step 1 text",
+			"default": "We make sure your teeth are healthy enough. If not, we say no.",
+			"max": 120
+		},
+		{
+			"id": "whitening.steps.step2_num",
+			"group": "whitening/steps",
+			"type": "text",
+			"label": "Number 2",
+			"default": "2",
+			"max": 6
+		},
+		{
+			"id": "whitening.steps.step2_title",
+			"group": "whitening/steps",
+			"type": "text",
+			"label": "Step 2",
+			"default": "The trays",
+			"max": 50
+		},
+		{
+			"id": "whitening.steps.step2_text",
+			"group": "whitening/steps",
+			"type": "text",
+			"label": "Step 2 text",
+			"default": "A quick scan, no goo. They are ready in three days.",
+			"max": 120
+		},
+		{
+			"id": "whitening.steps.step3_num",
+			"group": "whitening/steps",
+			"type": "text",
+			"label": "Number 3",
+			"default": "3",
+			"max": 6
+		},
+		{
+			"id": "whitening.steps.step3_title",
+			"group": "whitening/steps",
+			"type": "text",
+			"label": "Step 3",
+			"default": "Two weeks",
+			"max": 50
+		},
+		{
+			"id": "whitening.steps.step3_text",
+			"group": "whitening/steps",
+			"type": "text",
+			"label": "Step 3 text",
+			"default": "One hour each evening at home. We look at the result together.",
+			"max": 120
+		},
+		{
+			"id": "whitening.questions.heading",
+			"group": "whitening/questions",
+			"type": "text",
+			"label": "Heading",
+			"default": "People also ask",
+			"max": 24
+		},
+		{
+			"id": "whitening.questions.q1",
+			"group": "whitening/questions",
+			"type": "text",
+			"label": "Question 1",
+			"default": "How long does it last?",
+			"max": 140
+		},
+		{
+			"id": "whitening.questions.a1",
+			"group": "whitening/questions",
+			"type": "richtext",
+			"label": "Answer 1",
+			"default": "A year or two. Coffee and red wine have opinions about this.",
+			"max": 480
+		},
+		{
+			"id": "whitening.questions.q2",
+			"group": "whitening/questions",
+			"type": "text",
+			"label": "Question 2",
+			"default": "Does it work on fillings?",
+			"max": 140
+		},
+		{
+			"id": "whitening.questions.a2",
+			"group": "whitening/questions",
+			"type": "richtext",
+			"label": "Answer 2",
+			"default": "No, only on teeth. We tell you before you start if it will show.",
+			"max": 480
+		},
+		{
+			"id": "whitening.questions.q3",
+			"group": "whitening/questions",
+			"type": "text",
+			"label": "Question 3",
+			"default": "Is it safe?",
+			"max": 140
+		},
+		{
+			"id": "whitening.questions.a3",
+			"group": "whitening/questions",
+			"type": "richtext",
+			"label": "Answer 3",
+			"default": "With a dentist checking first, for most people yes. We do not do it for anyone under 18 or while pregnant.",
+			"max": 480
+		},
+		{
+			"id": "whitening.more.heading",
+			"group": "whitening/more",
+			"type": "text",
+			"label": "Heading",
+			"default": "While you are here",
+			"max": 40
+		},
+		{
+			"id": "straight-teeth.care.lead",
+			"group": "straight-teeth/care",
+			"type": "text",
+			"label": "Intro text",
+			"default": "Slightly crooked can be lovely, and we will say so. If yours bother you, we can move them a little at a time.",
+			"max": 280
+		},
+		{
+			"id": "straight-teeth.care.price_label",
+			"group": "straight-teeth/care",
+			"type": "text",
+			"label": "Price label",
+			"default": "Price",
+			"max": 30
+		},
+		{
+			"id": "straight-teeth.care.time_label",
+			"group": "straight-teeth/care",
+			"type": "text",
+			"label": "How long label",
+			"default": "How long",
+			"max": 30
+		},
+		{
+			"id": "straight-teeth.care.button",
+			"group": "straight-teeth/care",
+			"type": "text",
+			"label": "Button text",
+			"default": "Ask for a time",
+			"max": 28
+		},
+		{
+			"id": "straight-teeth.hurt.label",
+			"group": "straight-teeth/hurt",
+			"type": "text",
+			"label": "Question",
+			"default": "Does it hurt?",
+			"max": 40
+		},
+		{
+			"id": "straight-teeth.hurt.answer",
+			"group": "straight-teeth/hurt",
+			"type": "text",
+			"label": "Honest answer",
+			"default": "Each new tray feels tight for a day or two. That is how you know it works.",
+			"max": 120
+		},
+		{
+			"id": "straight-teeth.steps.heading",
+			"group": "straight-teeth/steps",
+			"type": "text",
+			"label": "Heading",
+			"default": "What happens",
+			"max": 24
+		},
+		{
+			"id": "straight-teeth.steps.step1_num",
+			"group": "straight-teeth/steps",
+			"type": "text",
+			"label": "Number 1",
+			"default": "1",
+			"max": 6
+		},
+		{
+			"id": "straight-teeth.steps.step1_title",
+			"group": "straight-teeth/steps",
+			"type": "text",
+			"label": "Step 1",
+			"default": "The scan",
+			"max": 50
+		},
+		{
+			"id": "straight-teeth.steps.step1_text",
+			"group": "straight-teeth/steps",
+			"type": "text",
+			"label": "Step 1 text",
+			"default": "Five minutes with a tiny camera. You see your future teeth on a screen.",
+			"max": 120
+		},
+		{
+			"id": "straight-teeth.steps.step2_num",
+			"group": "straight-teeth/steps",
+			"type": "text",
+			"label": "Number 2",
+			"default": "2",
+			"max": 6
+		},
+		{
+			"id": "straight-teeth.steps.step2_title",
+			"group": "straight-teeth/steps",
+			"type": "text",
+			"label": "Step 2",
+			"default": "The plan",
+			"max": 50
+		},
+		{
+			"id": "straight-teeth.steps.step2_text",
+			"group": "straight-teeth/steps",
+			"type": "text",
+			"label": "Step 2 text",
+			"default": "How long, how much, and what happens if you do nothing. You take it home and think.",
+			"max": 160
+		},
+		{
+			"id": "straight-teeth.steps.step3_num",
+			"group": "straight-teeth/steps",
+			"type": "text",
+			"label": "Number 3",
+			"default": "3",
+			"max": 6
+		},
+		{
+			"id": "straight-teeth.steps.step3_title",
+			"group": "straight-teeth/steps",
+			"type": "text",
+			"label": "Step 3",
+			"default": "The trays",
+			"max": 50
+		},
+		{
+			"id": "straight-teeth.steps.step3_text",
+			"group": "straight-teeth/steps",
+			"type": "text",
+			"label": "Step 3 text",
+			"default": "A new one every two weeks. We see you every two months.",
+			"max": 120
+		},
+		{
+			"id": "straight-teeth.questions.heading",
+			"group": "straight-teeth/questions",
+			"type": "text",
+			"label": "Heading",
+			"default": "People also ask",
+			"max": 24
+		},
+		{
+			"id": "straight-teeth.questions.q1",
+			"group": "straight-teeth/questions",
+			"type": "text",
+			"label": "Question 1",
+			"default": "Am I too old?",
+			"max": 140
+		},
+		{
+			"id": "straight-teeth.questions.a1",
+			"group": "straight-teeth/questions",
+			"type": "richtext",
+			"label": "Answer 1",
+			"default": "Our oldest patient with trays is 71. She started because of a wedding. Hers.",
+			"max": 480
+		},
+		{
+			"id": "straight-teeth.questions.q2",
+			"group": "straight-teeth/questions",
+			"type": "text",
+			"label": "Question 2",
+			"default": "Will people notice?",
+			"max": 140
+		},
+		{
+			"id": "straight-teeth.questions.a2",
+			"group": "straight-teeth/questions",
+			"type": "richtext",
+			"label": "Answer 2",
+			"default": "Only if you tell them. You will tell them.",
+			"max": 480
+		},
+		{
+			"id": "straight-teeth.questions.q3",
+			"group": "straight-teeth/questions",
+			"type": "text",
+			"label": "Question 3",
+			"default": "Can I pay monthly?",
+			"max": 140
+		},
+		{
+			"id": "straight-teeth.questions.a3",
+			"group": "straight-teeth/questions",
+			"type": "richtext",
+			"label": "Answer 3",
+			"default": "Yes, spread over the whole treatment, at no extra cost.",
+			"max": 480
+		},
+		{
+			"id": "straight-teeth.more.heading",
+			"group": "straight-teeth/more",
+			"type": "text",
+			"label": "Heading",
+			"default": "While you are here",
+			"max": 40
+		},
+		{
+			"id": "first-visit.intro.heading",
+			"group": "first-visit/intro",
+			"type": "text",
+			"label": "Heading",
+			"default": "It is mostly talking",
+			"max": 40
+		},
+		{
+			"id": "first-visit.intro.lead",
+			"group": "first-visit/intro",
+			"type": "text",
+			"label": "Intro text",
+			"default": "Forty minutes, no surprises. If you only want to talk, that counts as a visit.",
+			"max": 240
+		},
+		{
+			"id": "image:first-visit.room-picture",
+			"group": "first-visit/room",
+			"type": "image",
+			"label": "Wide picture",
+			"default": "assets/room.webp",
+			"size": "full"
+		},
+		{
+			"id": "first-visit.room.picture_alt",
+			"group": "first-visit/room",
+			"type": "text",
+			"label": "Wide picture description",
+			"default": "A treatment room with a green dentist's chair, a lamp, a plant and small teeth with faces",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "first-visit.times.heading",
+			"group": "first-visit/times",
+			"type": "text",
+			"label": "Heading",
+			"default": "Forty minutes, minute by minute",
+			"max": 60
+		},
+		{
+			"id": "first-visit.times.item1_time",
+			"group": "first-visit/times",
+			"type": "text",
+			"label": "Minute 1",
+			"default": "0",
+			"max": 12
+		},
+		{
+			"id": "first-visit.times.item1_title",
+			"group": "first-visit/times",
+			"type": "text",
+			"label": "Moment 1",
+			"default": "Hello",
+			"max": 24
+		},
+		{
+			"id": "first-visit.times.item1_text",
+			"group": "first-visit/times",
+			"type": "text",
+			"label": "Moment 1 text",
+			"default": "One short form. You can fill it in at home if you prefer your own pen.",
+			"max": 120
+		},
+		{
+			"id": "first-visit.times.item2_time",
+			"group": "first-visit/times",
+			"type": "text",
+			"label": "Minute 2",
+			"default": "5",
+			"max": 12
+		},
+		{
+			"id": "first-visit.times.item2_title",
+			"group": "first-visit/times",
+			"type": "text",
+			"label": "Moment 2",
+			"default": "The chat",
+			"max": 24
+		},
+		{
+			"id": "first-visit.times.item2_text",
+			"group": "first-visit/times",
+			"type": "text",
+			"label": "Moment 2 text",
+			"default": "What brought you, what scares you, what you would like. No instruments in sight.",
+			"max": 160
+		},
+		{
+			"id": "first-visit.times.item3_time",
+			"group": "first-visit/times",
+			"type": "text",
+			"label": "Minute 3",
+			"default": "15",
+			"max": 12
+		},
+		{
+			"id": "first-visit.times.item3_title",
+			"group": "first-visit/times",
+			"type": "text",
+			"label": "Moment 3",
+			"default": "The look",
+			"max": 24
+		},
+		{
+			"id": "first-visit.times.item3_text",
+			"group": "first-visit/times",
+			"type": "text",
+			"label": "Moment 3 text",
+			"default": "We explain each thing before it goes near your mouth.",
+			"max": 120
+		},
+		{
+			"id": "first-visit.times.item4_time",
+			"group": "first-visit/times",
+			"type": "text",
+			"label": "Minute 4",
+			"default": "30",
+			"max": 12
+		},
+		{
+			"id": "first-visit.times.item4_title",
+			"group": "first-visit/times",
+			"type": "text",
+			"label": "Moment 4",
+			"default": "The plan",
+			"max": 24
+		},
+		{
+			"id": "first-visit.times.item4_text",
+			"group": "first-visit/times",
+			"type": "text",
+			"label": "Moment 4 text",
+			"default": "We sit up again and go through it together, with prices.",
+			"max": 120
+		},
+		{
+			"id": "first-visit.times.item5_time",
+			"group": "first-visit/times",
+			"type": "text",
+			"label": "Minute 5",
+			"default": "40",
+			"max": 12
+		},
+		{
+			"id": "first-visit.times.item5_title",
+			"group": "first-visit/times",
+			"type": "text",
+			"label": "Moment 5",
+			"default": "Goodbye",
+			"max": 24
+		},
+		{
+			"id": "first-visit.times.item5_text",
+			"group": "first-visit/times",
+			"type": "text",
+			"label": "Moment 5 text",
+			"default": "Nothing is booked unless you want it to be.",
+			"max": 80
+		},
+		{
+			"id": "first-visit.bring.item1_title",
+			"group": "first-visit/bring",
+			"type": "text",
+			"label": "Card 1 title",
+			"default": "Bring",
+			"max": 24
+		},
+		{
+			"id": "first-visit.bring.item1_text",
+			"group": "first-visit/bring",
+			"type": "text",
+			"label": "Card 1 text",
+			"default": "Your insurance card, a list of medicines, and old X-rays if they are easy to find.",
+			"max": 160
+		},
+		{
+			"id": "first-visit.bring.item2_title",
+			"group": "first-visit/bring",
+			"type": "text",
+			"label": "Card 2 title",
+			"default": "Do not bring",
+			"max": 24
+		},
+		{
+			"id": "first-visit.bring.item2_text",
+			"group": "first-visit/bring",
+			"type": "text",
+			"label": "Card 2 text",
+			"default": "Guilt about flossing. We have a drawer full of it already.",
+			"max": 120
+		},
+		{
+			"id": "first-visit.bring.item3_title",
+			"group": "first-visit/bring",
+			"type": "text",
+			"label": "Card 3 title",
+			"default": "If you are nervous",
+			"max": 40
+		},
+		{
+			"id": "first-visit.bring.item3_text",
+			"group": "first-visit/bring",
+			"type": "text",
+			"label": "Card 3 text",
+			"default": "Bring a friend, headphones or both. Ask for the first time of the day, so there is no waiting.",
+			"max": 160
+		},
+		{
+			"id": "first-visit.questions.heading",
+			"group": "first-visit/questions",
+			"type": "text",
+			"label": "Heading",
+			"default": "Before you come",
+			"max": 24
+		},
+		{
+			"id": "first-visit.questions.q1",
+			"group": "first-visit/questions",
+			"type": "text",
+			"label": "Question 1",
+			"default": "Can I just talk to someone first?",
+			"max": 140
+		},
+		{
+			"id": "first-visit.questions.a1",
+			"group": "first-visit/questions",
+			"type": "richtext",
+			"label": "Answer 1",
+			"default": "Yes. Write to us or call, and a dentist will ring you back the same week.",
+			"max": 480
+		},
+		{
+			"id": "first-visit.questions.q2",
+			"group": "first-visit/questions",
+			"type": "text",
+			"label": "Question 2",
+			"default": "What if I need to cancel?",
+			"max": 140
+		},
+		{
+			"id": "first-visit.questions.a2",
+			"group": "first-visit/questions",
+			"type": "richtext",
+			"label": "Answer 2",
+			"default": "Tell us the day before and it costs nothing. Life happens.",
+			"max": 480
+		},
+		{
+			"id": "first-visit.questions.q3",
+			"group": "first-visit/questions",
+			"type": "text",
+			"label": "Question 3",
+			"default": "Is there parking?",
+			"max": 140
+		},
+		{
+			"id": "first-visit.questions.a3",
+			"group": "first-visit/questions",
+			"type": "richtext",
+			"label": "Answer 3",
+			"default": "Behind the building, four spaces. The bus stops at the corner.",
+			"max": 480
+		},
+		{
+			"id": "first-visit.cta.heading",
+			"group": "first-visit/cta",
+			"type": "text",
+			"label": "Heading",
+			"default": "Shall we say hello?",
+			"max": 40
+		},
+		{
+			"id": "first-visit.cta.text",
+			"group": "first-visit/cta",
+			"type": "text",
+			"label": "Text",
+			"default": "Pick a day that suits you. Mornings are the quietest.",
+			"max": 120
+		},
+		{
+			"id": "first-visit.cta.button",
+			"group": "first-visit/cta",
+			"type": "text",
+			"label": "Button text",
+			"default": "Ask for a time",
+			"max": 32
+		},
+		{
+			"id": "first-visit.cta.call",
+			"group": "first-visit/cta",
+			"type": "text",
+			"label": "Before the phone number",
+			"default": "Or call",
+			"max": 40
+		},
+		{
+			"id": "image:first-visit.cta-picture",
+			"group": "first-visit/cta",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/door.webp"
+		},
+		{
+			"id": "first-visit.cta.picture_alt",
+			"group": "first-visit/cta",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A round-topped green door with a brass handle in a peach wall",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "team.intro.heading",
+			"group": "team/intro",
+			"type": "text",
+			"label": "Heading",
+			"default": "The people behind the masks",
+			"max": 60
+		},
+		{
+			"id": "team.intro.lead",
+			"group": "team/intro",
+			"type": "text",
+			"label": "Intro text",
+			"default": "Four of us, and a plant called Gerald. We have worked together for nine years and still have lunch.",
+			"max": 240
+		},
+		{
+			"id": "team.list.name1",
+			"group": "team/list",
+			"type": "text",
+			"label": "Name 1",
+			"default": "Dr. Ines Varga",
+			"max": 40
+		},
+		{
+			"id": "team.list.role1",
+			"group": "team/list",
+			"type": "text",
+			"label": "Job 1",
+			"default": "Dentist, opened the clinic",
+			"max": 60
+		},
+		{
+			"id": "team.list.about1",
+			"group": "team/list",
+			"type": "text",
+			"label": "About 1",
+			"default": "Ines was afraid of dentists until she was twenty-four, which was awkward, because she was studying to be one. She explains things twice without being asked.",
+			"max": 300
+		},
+		{
+			"id": "team.list.name2",
+			"group": "team/list",
+			"type": "text",
+			"label": "Name 2",
+			"default": "Dr. Sam Adeyemi",
+			"max": 40
+		},
+		{
+			"id": "team.list.role2",
+			"group": "team/list",
+			"type": "text",
+			"label": "Job 2",
+			"default": "Dentist, children and braces",
+			"max": 60
+		},
+		{
+			"id": "team.list.about2",
+			"group": "team/list",
+			"type": "text",
+			"label": "About 2",
+			"default": "Sam can make a coin disappear and is on first-name terms with most of the bears in Oakford. Adults may also ask for the coin.",
+			"max": 300
+		},
+		{
+			"id": "team.list.name3",
+			"group": "team/list",
+			"type": "text",
+			"label": "Name 3",
+			"default": "Petra Lind",
+			"max": 40
+		},
+		{
+			"id": "team.list.role3",
+			"group": "team/list",
+			"type": "text",
+			"label": "Job 3",
+			"default": "Hygienist",
+			"max": 60
+		},
+		{
+			"id": "team.list.about3",
+			"group": "team/list",
+			"type": "text",
+			"label": "About 3",
+			"default": "Petra has the lightest hands on the street. She hums while she works and takes requests.",
+			"max": 300
+		},
+		{
+			"id": "team.list.name4",
+			"group": "team/list",
+			"type": "text",
+			"label": "Name 4",
+			"default": "Jo Castell",
+			"max": 40
+		},
+		{
+			"id": "team.list.role4",
+			"group": "team/list",
+			"type": "text",
+			"label": "Job 4",
+			"default": "Front desk",
+			"max": 60
+		},
+		{
+			"id": "team.list.about4",
+			"group": "team/list",
+			"type": "text",
+			"label": "About 4",
+			"default": "Jo knows who is nervous before they sit down. If you call, you get Jo, not a menu of numbers.",
+			"max": 300
+		},
+		{
+			"id": "image:team.join-picture",
+			"group": "team/join",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/plan.webp"
+		},
+		{
+			"id": "team.join.picture_alt",
+			"group": "team/join",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A small tooth standing next to a potted plant",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "team.join.heading",
+			"group": "team/join",
+			"type": "text",
+			"label": "Heading",
+			"default": "We could use one more",
+			"max": 40
+		},
+		{
+			"id": "team.join.text",
+			"group": "team/join",
+			"type": "text",
+			"label": "Text",
+			"default": "We are looking for a second hygienist who likes people more than plaque. Four days a week, long lunches, and Gerald needs watering.",
+			"max": 300
+		},
+		{
+			"id": "team.join.link",
+			"group": "team/join",
+			"type": "text",
+			"label": "Link text",
+			"default": "Write to us",
+			"max": 40
+		},
+		{
+			"id": "team.cta.heading",
+			"group": "team/cta",
+			"type": "text",
+			"label": "Heading",
+			"default": "Come and meet us",
+			"max": 40
+		},
+		{
+			"id": "team.cta.text",
+			"group": "team/cta",
+			"type": "text",
+			"label": "Text",
+			"default": "You may look at the room first and decide later.",
+			"max": 80
+		},
+		{
+			"id": "team.cta.button",
+			"group": "team/cta",
+			"type": "text",
+			"label": "Button text",
+			"default": "Ask for a time",
+			"max": 32
+		},
+		{
+			"id": "team.cta.call",
+			"group": "team/cta",
+			"type": "text",
+			"label": "Before the phone number",
+			"default": "Or call",
+			"max": 40
+		},
+		{
+			"id": "image:team.cta-picture",
+			"group": "team/cta",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/door.webp"
+		},
+		{
+			"id": "team.cta.picture_alt",
+			"group": "team/cta",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A round-topped green door with a brass handle in a peach wall",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "prices.intro.heading",
+			"group": "prices/intro",
+			"type": "text",
+			"label": "Heading",
+			"default": "No surprises here either",
+			"max": 40
+		},
+		{
+			"id": "prices.intro.lead",
+			"group": "prices/intro",
+			"type": "text",
+			"label": "Intro text",
+			"default": "These are our prices. You get them on paper before we start, and they do not grow.",
+			"max": 240
+		},
+		{
+			"id": "prices.pay.item1_title",
+			"group": "prices/pay",
+			"type": "text",
+			"label": "Card 1 title",
+			"default": "With insurance",
+			"max": 24
+		},
+		{
+			"id": "prices.pay.item1_text",
+			"group": "prices/pay",
+			"type": "text",
+			"label": "Card 1 text",
+			"default": "We work with most plans and send the papers for you. You pay only your part.",
+			"max": 160
+		},
+		{
+			"id": "prices.pay.item2_title",
+			"group": "prices/pay",
+			"type": "text",
+			"label": "Card 2 title",
+			"default": "Without insurance",
+			"max": 40
+		},
+		{
+			"id": "prices.pay.item2_text",
+			"group": "prices/pay",
+			"type": "text",
+			"label": "Card 2 text",
+			"default": "Two check-ups and one cleaning for $165 a year. It pays for itself by spring.",
+			"max": 160
+		},
+		{
+			"id": "prices.pay.item3_title",
+			"group": "prices/pay",
+			"type": "text",
+			"label": "Card 3 title",
+			"default": "Bit by bit",
+			"max": 24
+		},
+		{
+			"id": "prices.pay.item3_text",
+			"group": "prices/pay",
+			"type": "text",
+			"label": "Card 3 text",
+			"default": "Anything over $300 can be split over six months, at no extra cost.",
+			"max": 120
+		},
+		{
+			"id": "prices.questions.heading",
+			"group": "prices/questions",
+			"type": "text",
+			"label": "Heading",
+			"default": "Money, plainly",
+			"max": 24
+		},
+		{
+			"id": "prices.questions.q1",
+			"group": "prices/questions",
+			"type": "text",
+			"label": "Question 1",
+			"default": "What if you find more to do?",
+			"max": 140
+		},
+		{
+			"id": "prices.questions.a1",
+			"group": "prices/questions",
+			"type": "richtext",
+			"label": "Answer 1",
+			"default": "We stop, sit you up and give you a new price. You decide, then or next week.",
+			"max": 480
+		},
+		{
+			"id": "prices.questions.q2",
+			"group": "prices/questions",
+			"type": "text",
+			"label": "Question 2",
+			"default": "Is the first chat free?",
+			"max": 140
+		},
+		{
+			"id": "prices.questions.a2",
+			"group": "prices/questions",
+			"type": "richtext",
+			"label": "Answer 2",
+			"default": "If we only talk, yes. If we look, it is a check-up.",
+			"max": 480
+		},
+		{
+			"id": "prices.questions.q3",
+			"group": "prices/questions",
+			"type": "text",
+			"label": "Question 3",
+			"default": "Do you give a guarantee?",
+			"max": 140
+		},
+		{
+			"id": "prices.questions.a3",
+			"group": "prices/questions",
+			"type": "richtext",
+			"label": "Answer 3",
+			"default": "If a filling fails within two years, we replace it and say sorry.",
+			"max": 480
+		},
+		{
+			"id": "prices.cta.heading",
+			"group": "prices/cta",
+			"type": "text",
+			"label": "Heading",
+			"default": "Questions about a bill?",
+			"max": 40
+		},
+		{
+			"id": "prices.cta.text",
+			"group": "prices/cta",
+			"type": "text",
+			"label": "Text",
+			"default": "Even one from another dentist. We are good at reading them.",
+			"max": 120
+		},
+		{
+			"id": "prices.cta.button",
+			"group": "prices/cta",
+			"type": "text",
+			"label": "Button text",
+			"default": "Write to us",
+			"max": 32
+		},
+		{
+			"id": "prices.cta.call",
+			"group": "prices/cta",
+			"type": "text",
+			"label": "Before the phone number",
+			"default": "Or call",
+			"max": 40
+		},
+		{
+			"id": "image:prices.cta-picture",
+			"group": "prices/cta",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/door.webp"
+		},
+		{
+			"id": "prices.cta.picture_alt",
+			"group": "prices/cta",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A round-topped green door with a brass handle in a peach wall",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "book.form.heading",
+			"group": "book/form",
+			"type": "text",
+			"label": "Heading",
+			"default": "Say when",
+			"max": 24
+		},
+		{
+			"id": "book.form.lead",
+			"group": "book/form",
+			"type": "text",
+			"label": "Intro text",
+			"default": "Tell us which days suit you and how you feel about dentists. We write back the same day with two times to choose from.",
+			"max": 280
+		},
+		{
+			"id": "book.form.phone_label",
+			"group": "book/form",
+			"type": "text",
+			"label": "Call label",
+			"default": "Call",
+			"max": 30
+		},
+		{
+			"id": "book.form.email_label",
+			"group": "book/form",
+			"type": "text",
+			"label": "Write label",
+			"default": "Write",
+			"max": 30
+		},
+		{
+			"id": "book.form.address_label",
+			"group": "book/form",
+			"type": "text",
+			"label": "Come by label",
+			"default": "Come by",
+			"max": 30
+		},
+		{
+			"id": "book.form.hours_label",
+			"group": "book/form",
+			"type": "text",
+			"label": "Open label",
+			"default": "Open",
+			"max": 30
+		},
+		{
+			"id": "book.form.to",
+			"group": "book/form",
+			"type": "text",
+			"label": "Send messages to",
+			"default": "",
+			"max": 100,
+			"hint": "An email address. Leave empty to use the one WordPress has for your site.",
+			"optional": true
+		},
+		{
+			"id": "book.form.form_button",
+			"group": "book/form",
+			"type": "text",
+			"label": "Form button",
+			"default": "Ask for a time",
+			"max": 40
+		},
+		{
+			"id": "book.form.thanks",
+			"group": "book/form",
+			"type": "text",
+			"label": "Message after sending",
+			"default": "Thank you. That was the hardest part. We write back today.",
+			"max": 200
+		},
+		{
+			"id": "book.urgent.heading",
+			"group": "book/urgent",
+			"type": "text",
+			"label": "Heading",
+			"default": "Does it hurt right now?",
+			"max": 40
+		},
+		{
+			"id": "book.urgent.text",
+			"group": "book/urgent",
+			"type": "text",
+			"label": "Text",
+			"default": "Do not write, call. We keep two places free every morning. If your face is swelling or you cannot breathe or swallow well, go to the emergency room straight away.",
+			"max": 300
+		}
+	]
+}

@@ -1,0 +1,15 @@
+<!-- wp:cover {"url":"{{image:home.hero-picture}}","alt":"{{home.hero.picture_alt}}","dimRatio":100,"customGradient":"linear-gradient(180deg,rgba(12,8,5,0.6) 0%,rgba(12,8,5,0) 30%,rgba(12,8,5,0.25) 55%,rgba(12,8,5,0.92) 100%)","minHeight":100,"minHeightUnit":"vh","align":"full","className":"cn-hero","layout":{"type":"constrained","contentSize":"1400px"}} -->
+<div class="wp-block-cover alignfull cn-hero" style="min-height:100vh"><img class="wp-block-cover__image-background" alt="{{home.hero.picture_alt}}" src="{{image:home.hero-picture}}" data-object-fit="cover"/><span aria-hidden="true" class="wp-block-cover__background has-background-dim-100 has-background-dim wp-block-cover__gradient-background has-background-gradient" style="background:linear-gradient(180deg,rgba(12,8,5,0.6) 0%,rgba(12,8,5,0) 30%,rgba(12,8,5,0.25) 55%,rgba(12,8,5,0.92) 100%)"></span><div class="wp-block-cover__inner-container"><!-- wp:heading {"level":1,"style":{"color":{"text":"#ffffff"}},"fontSize":"huge"} -->
+<h1 class="wp-block-heading has-text-color has-huge-font-size" style="color:#ffffff">{{home.hero.heading}}</h1>
+<!-- /wp:heading -->
+<!-- wp:group {"className":"cn-hero-row","layout":{"type":"default"}} -->
+<div class="wp-block-group cn-hero-row"><!-- wp:paragraph {"style":{"color":{"text":"#ffffff"}},"fontSize":"large"} -->
+<p class="has-text-color has-large-font-size" style="color:#ffffff">{{home.hero.subheading}}</p>
+<!-- /wp:paragraph -->
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="{{page:visit}}">{{home.hero.cta_primary}}</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:group --></div></div>
+<!-- /wp:cover -->

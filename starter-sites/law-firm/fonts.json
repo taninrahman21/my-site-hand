@@ -1,0 +1,126 @@
+{
+	"font_pairs": [
+		{
+			"id": "chambers",
+			"name": "Chambers",
+			"heading": {
+				"name": "Chambers headings",
+				"fontFamily": "'Libre Caslon Display', 'Iowan Old Style', 'Palatino Linotype', 'URW Palladio L', P052, serif",
+				"files": [
+					{
+						"file": "fonts/caslon-display-latin-ext.woff2",
+						"weight": "400",
+						"style": "normal",
+						"range": "U+100-130, U+132-151, U+154-17E, U+218-21B, U+1E80-1E85, U+1E9E, U+1EF2-1EF3"
+					},
+					{
+						"file": "fonts/caslon-display-latin.woff2",
+						"weight": "400",
+						"style": "normal",
+						"range": "U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2190-2193, U+2212, U+2215"
+					}
+				],
+				"fontWeight": "400"
+			},
+			"body": {
+				"name": "Chambers body",
+				"fontFamily": "'Libre Franklin', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+				"files": [
+					{
+						"file": "fonts/franklin-latin-ext.woff2",
+						"weight": "400 700",
+						"style": "normal",
+						"range": "U+100-130, U+132-151, U+154-17E, U+218-21B, U+1E80-1E85, U+1E9E, U+1EF2-1EF3"
+					},
+					{
+						"file": "fonts/franklin-latin.woff2",
+						"weight": "400 700",
+						"style": "normal",
+						"range": "U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2190-2193, U+2212, U+2215"
+					}
+				]
+			}
+		},
+		{
+			"id": "modern",
+			"name": "Modern",
+			"heading": {
+				"name": "Modern headings",
+				"fontFamily": "'Libre Franklin', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+				"files": [
+					{
+						"file": "fonts/franklin-latin-ext.woff2",
+						"weight": "400 700",
+						"style": "normal",
+						"range": "U+100-130, U+132-151, U+154-17E, U+218-21B, U+1E80-1E85, U+1E9E, U+1EF2-1EF3"
+					},
+					{
+						"file": "fonts/franklin-latin.woff2",
+						"weight": "400 700",
+						"style": "normal",
+						"range": "U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2190-2193, U+2212, U+2215"
+					}
+				],
+				"fontWeight": "600"
+			},
+			"body": {
+				"name": "Modern body",
+				"fontFamily": "'Libre Franklin', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+				"files": [
+					{
+						"file": "fonts/franklin-latin-ext.woff2",
+						"weight": "400 700",
+						"style": "normal",
+						"range": "U+100-130, U+132-151, U+154-17E, U+218-21B, U+1E80-1E85, U+1E9E, U+1EF2-1EF3"
+					},
+					{
+						"file": "fonts/franklin-latin.woff2",
+						"weight": "400 700",
+						"style": "normal",
+						"range": "U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2190-2193, U+2212, U+2215"
+					}
+				]
+			}
+		},
+		{
+			"id": "old-book",
+			"name": "Old book",
+			"heading": {
+				"name": "Old book headings",
+				"fontFamily": "'Iowan Old Style', 'Palatino Linotype', 'URW Palladio L', P052, serif",
+				"fontWeight": "500"
+			},
+			"body": {
+				"name": "Old book body",
+				"fontFamily": "'Iowan Old Style', 'Palatino Linotype', 'URW Palladio L', P052, serif"
+			}
+		},
+		{
+			"id": "classic",
+			"name": "Classic",
+			"heading": {
+				"name": "Classic headings",
+				"fontFamily": "Charter, 'Bitstream Charter', 'Sitka Text', Cambria, serif",
+				"fontWeight": "400"
+			},
+			"body": {
+				"name": "Classic body",
+				"fontFamily": "'Libre Franklin', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+				"files": [
+					{
+						"file": "fonts/franklin-latin-ext.woff2",
+						"weight": "400 700",
+						"style": "normal",
+						"range": "U+100-130, U+132-151, U+154-17E, U+218-21B, U+1E80-1E85, U+1E9E, U+1EF2-1EF3"
+					},
+					{
+						"file": "fonts/franklin-latin.woff2",
+						"weight": "400 700",
+						"style": "normal",
+						"range": "U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2190-2193, U+2212, U+2215"
+					}
+				]
+			}
+		}
+	]
+}

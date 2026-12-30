@@ -1,0 +1,82 @@
+{
+	"palettes": [
+		{
+			"id": "aegean",
+			"name": "White and sea",
+			"colors": {
+				"base": "#fdfcfa",
+				"surface": "#eef3f5",
+				"accent": "#d3e1e8",
+				"contrast": "#0f2a3d",
+				"muted": "#4c6271",
+				"primary": "#1b5a86",
+				"on-primary": "#ffffff"
+			}
+		},
+		{
+			"id": "terrace",
+			"name": "Terrace",
+			"colors": {
+				"base": "#fdf9f4",
+				"surface": "#f6ebdf",
+				"accent": "#ebd3bd",
+				"contrast": "#33211a",
+				"muted": "#6e574a",
+				"primary": "#a2431f",
+				"on-primary": "#ffffff"
+			}
+		},
+		{
+			"id": "olive",
+			"name": "Olive grove",
+			"colors": {
+				"base": "#fcfcf7",
+				"surface": "#eff1e5",
+				"accent": "#d8ddc2",
+				"contrast": "#232a1a",
+				"muted": "#565e48",
+				"primary": "#4d6127",
+				"on-primary": "#ffffff"
+			}
+		},
+		{
+			"id": "bougainvillea",
+			"name": "Bougainvillea",
+			"colors": {
+				"base": "#fefbfb",
+				"surface": "#f8edf1",
+				"accent": "#edcfda",
+				"contrast": "#2f1722",
+				"muted": "#6b525d",
+				"primary": "#9a2458",
+				"on-primary": "#ffffff"
+			}
+		},
+		{
+			"id": "nightswim",
+			"name": "Night swim",
+			"colors": {
+				"base": "#0a1a26",
+				"surface": "#112635",
+				"accent": "#1f3e52",
+				"contrast": "#f0f5f6",
+				"muted": "#a3b8c4",
+				"primary": "#9ed0e6",
+				"on-primary": "#0a1a26"
+			}
+		},
+		{
+			"id": "chalk",
+			"name": "Chalk",
+			"colors": {
+				"base": "#ffffff",
+				"surface": "#f5f4f1",
+				"accent": "#e3e0da",
+				"contrast": "#1c1b19",
+				"muted": "#5b5852",
+				"primary": "#33302b",
+				"on-primary": "#ffffff"
+			}
+		}
+	]
+}

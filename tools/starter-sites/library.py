@@ -10,7 +10,7 @@ Sections only use the shared preset slugs (base, surface, primary...), so they
 take on each starter site's palette, fonts and corners automatically.
 """
 
-from blocks import group, heading, paragraph, section
+from blocks import card, column, columns, group, heading, paragraph, section, void
 from kit import faq, features, image_text, pricing, stats, steps, team, testimonial
 from sections import cta_band
 
@@ -29,7 +29,75 @@ def text_block(s):
     )
 
 
+def late(kind, **attrs):
+    """A piece the plugin draws once its values are known (Section_Elements)."""
+    return void("msh/el", dict({"type": kind}, **attrs))
+
+
+def page_title(s):
+    s.group("s/x", "s", "Page title")
+    return section(
+        group(
+            heading(s.text("s.x.heading", "Page title"), 1, font_size="xx-large"),
+            paragraph(s.text("s.x.lead", "One or two sentences that say what this page is about."), text="muted", font_size="large"),
+            align="wide", layout={"type": "constrained", "contentSize": "760px", "justifyContent": "left"},
+        ),
+        bg="surface", pad="70",
+    )
+
+
+def headed(s, head, text, inner, width="960px"):
+    return section(
+        group(
+            heading(s.text("s.x.heading", head), align="center"),
+            paragraph(s.text("s.x.intro", text), align="center", text="muted", font_size="large"),
+            layout={"type": "constrained", "contentSize": "680px"},
+        ),
+        group(inner, align="wide", layout={"type": "constrained", "contentSize": width}),
+    )
+
+
+def video(s):
+    s.group("s/x", "s", "Video")
+    return headed(s, "See it for yourself", "A short film says more than a page of text.",
+                  late("video", url=s.slot("s.x.video", "", type="url", label="Video", hint="A YouTube or Vimeo address, or a video file.")))
+
+
+def gallery(s):
+    s.group("s/x", "s", "Gallery")
+    return headed(s, "A look around", "A few pictures of our work.",
+                  late("gallery", images=s.slot("s.x.pictures", "", type="images", label="Pictures")), "1200px")
+
+
+def map_section(s):
+    s.group("s/x", "s", "Map")
+    return headed(s, "Find us", "Come and say hello.",
+                  late("map", address=s.text("s.x.address", "", max=120, label="Map address", hint="Leave empty to use the address in your business details."),
+                       **{"or": "{{biz.address}}"}), "1200px")
+
+
+def contact_form(s):
+    s.group("s/x", "s", "Contact form")
+    return section(columns(
+        column(
+            heading(s.text("s.x.heading", "Send us a message")),
+            paragraph(s.text("s.x.body", "Tell us what you need and we will get back to you."), text="muted", font_size="large"),
+            paragraph("{{biz.phone}}<br>{{biz.email}}<br>{{biz.address}}"),
+            width="40%",
+        ),
+        column(card(
+            late("form",
+                 to=s.text("s.x.to", "", max=100, label="Send messages to", hint="An email address. Leave empty to use the one WordPress has for your site."),
+                 button=s.text("s.x.button", "Send message", max=40, label="Form button"),
+                 thanks=s.text("s.x.thanks", "Thank you. Your message is on its way and we will reply soon.", max=200, label="Message after sending")),
+            bg="surface",
+        ), width="60%"),
+        gap="var:preset|spacing|60",
+    ))
+
+
 LIBRARY = [
+    ("page_title", "Page title", "A large title with a short text, for the top of a page.", page_title),
     ("features", "Three features", "Three cards with a heading and a short text.",
      lambda s: features(s, PAGE, SID, "Three features", "Why choose us", "What makes us different",
                         "A short line that sums up why people pick you.",
@@ -73,4 +141,8 @@ LIBRARY = [
     ("cta", "Call to action", "A full-width coloured band with a button.",
      lambda s: cta_band(s, "s.x", "Ready to get started?", "Get in touch today. We would love to hear from you.", "Contact us", "-last")),
     ("text", "Text", "A heading and a paragraph.", text_block),
+    ("video", "Video", "A YouTube, Vimeo or uploaded video.", video),
+    ("gallery", "Gallery", "Several pictures in a grid.", gallery),
+    ("map", "Map", "A Google map of the business address.", map_section),
+    ("contact_form", "Contact form", "Name, email and message, next to the contact details.", contact_form),
 ]

@@ -1,0 +1,3309 @@
+{
+	"groups": [
+		{
+			"id": "site/basics",
+			"page": "site",
+			"label": "Business basics"
+		},
+		{
+			"id": "site/course-draw",
+			"page": "site",
+			"label": "Course 1: Drawing from zero"
+		},
+		{
+			"id": "site/course-photo",
+			"page": "site",
+			"label": "Course 2: Photos, not snaps"
+		},
+		{
+			"id": "site/course-clay",
+			"page": "site",
+			"label": "Course 3: First clay"
+		},
+		{
+			"id": "site/course-write",
+			"page": "site",
+			"label": "Course 4: Very short stories"
+		},
+		{
+			"id": "site/course-code",
+			"page": "site",
+			"label": "Course 5: First lines of code"
+		},
+		{
+			"id": "site/course-bread",
+			"page": "site",
+			"label": "Course 6: Slow bread"
+		},
+		{
+			"id": "site/header",
+			"page": "site",
+			"label": "Header"
+		},
+		{
+			"id": "site/footer",
+			"page": "site",
+			"label": "Footer"
+		},
+		{
+			"id": "home/hero",
+			"page": "home",
+			"label": "Opening"
+		},
+		{
+			"id": "home/lesson",
+			"page": "home",
+			"label": "The notebook lesson"
+		},
+		{
+			"id": "home/courses",
+			"page": "home",
+			"label": "Courses"
+		},
+		{
+			"id": "home/why",
+			"page": "home",
+			"label": "Why it works"
+		},
+		{
+			"id": "home/voices",
+			"page": "home",
+			"label": "What people say"
+		},
+		{
+			"id": "home/cta",
+			"page": "home",
+			"label": "Call to action"
+		},
+		{
+			"id": "courses/intro",
+			"page": "courses",
+			"label": "Introduction"
+		},
+		{
+			"id": "courses/list",
+			"page": "courses",
+			"label": "All courses"
+		},
+		{
+			"id": "courses/cta",
+			"page": "courses",
+			"label": "Call to action"
+		},
+		{
+			"id": "drawing/course",
+			"page": "drawing",
+			"label": "The course"
+		},
+		{
+			"id": "drawing/end",
+			"page": "drawing",
+			"label": "By the end"
+		},
+		{
+			"id": "drawing/weeks",
+			"page": "drawing",
+			"label": "Week by week"
+		},
+		{
+			"id": "drawing/teacher",
+			"page": "drawing",
+			"label": "Teacher"
+		},
+		{
+			"id": "drawing/more",
+			"page": "drawing",
+			"label": "Other courses"
+		},
+		{
+			"id": "photography/course",
+			"page": "photography",
+			"label": "The course"
+		},
+		{
+			"id": "photography/end",
+			"page": "photography",
+			"label": "By the end"
+		},
+		{
+			"id": "photography/weeks",
+			"page": "photography",
+			"label": "Week by week"
+		},
+		{
+			"id": "photography/teacher",
+			"page": "photography",
+			"label": "Teacher"
+		},
+		{
+			"id": "photography/more",
+			"page": "photography",
+			"label": "Other courses"
+		},
+		{
+			"id": "clay/course",
+			"page": "clay",
+			"label": "The course"
+		},
+		{
+			"id": "clay/end",
+			"page": "clay",
+			"label": "By the end"
+		},
+		{
+			"id": "clay/weeks",
+			"page": "clay",
+			"label": "Week by week"
+		},
+		{
+			"id": "clay/teacher",
+			"page": "clay",
+			"label": "Teacher"
+		},
+		{
+			"id": "clay/more",
+			"page": "clay",
+			"label": "Other courses"
+		},
+		{
+			"id": "short-stories/course",
+			"page": "short-stories",
+			"label": "The course"
+		},
+		{
+			"id": "short-stories/end",
+			"page": "short-stories",
+			"label": "By the end"
+		},
+		{
+			"id": "short-stories/weeks",
+			"page": "short-stories",
+			"label": "Week by week"
+		},
+		{
+			"id": "short-stories/teacher",
+			"page": "short-stories",
+			"label": "Teacher"
+		},
+		{
+			"id": "short-stories/more",
+			"page": "short-stories",
+			"label": "Other courses"
+		},
+		{
+			"id": "first-code/course",
+			"page": "first-code",
+			"label": "The course"
+		},
+		{
+			"id": "first-code/end",
+			"page": "first-code",
+			"label": "By the end"
+		},
+		{
+			"id": "first-code/weeks",
+			"page": "first-code",
+			"label": "Week by week"
+		},
+		{
+			"id": "first-code/teacher",
+			"page": "first-code",
+			"label": "Teacher"
+		},
+		{
+			"id": "first-code/more",
+			"page": "first-code",
+			"label": "Other courses"
+		},
+		{
+			"id": "bread/course",
+			"page": "bread",
+			"label": "The course"
+		},
+		{
+			"id": "bread/end",
+			"page": "bread",
+			"label": "By the end"
+		},
+		{
+			"id": "bread/weeks",
+			"page": "bread",
+			"label": "Week by week"
+		},
+		{
+			"id": "bread/teacher",
+			"page": "bread",
+			"label": "Teacher"
+		},
+		{
+			"id": "bread/more",
+			"page": "bread",
+			"label": "Other courses"
+		},
+		{
+			"id": "how-it-works/intro",
+			"page": "how-it-works",
+			"label": "Introduction"
+		},
+		{
+			"id": "how-it-works/evening",
+			"page": "how-it-works",
+			"label": "One evening"
+		},
+		{
+			"id": "how-it-works/questions",
+			"page": "how-it-works",
+			"label": "Questions"
+		},
+		{
+			"id": "how-it-works/cta",
+			"page": "how-it-works",
+			"label": "Call to action"
+		},
+		{
+			"id": "teachers/intro",
+			"page": "teachers",
+			"label": "Introduction"
+		},
+		{
+			"id": "teachers/list",
+			"page": "teachers",
+			"label": "Teachers"
+		},
+		{
+			"id": "teachers/cta",
+			"page": "teachers",
+			"label": "Call to action"
+		},
+		{
+			"id": "prices/intro",
+			"page": "prices",
+			"label": "Introduction"
+		},
+		{
+			"id": "prices/list",
+			"page": "prices",
+			"label": "Course prices"
+		},
+		{
+			"id": "prices/help",
+			"page": "prices",
+			"label": "Paying less"
+		},
+		{
+			"id": "prices/questions",
+			"page": "prices",
+			"label": "Questions"
+		},
+		{
+			"id": "prices/cta",
+			"page": "prices",
+			"label": "Call to action"
+		},
+		{
+			"id": "join/form",
+			"page": "join",
+			"label": "Join form"
+		},
+		{
+			"id": "join/next",
+			"page": "join",
+			"label": "What happens next"
+		}
+	],
+	"slots": [
+		{
+			"id": "site.title",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Site title",
+			"default": "Half Past",
+			"max": 60,
+			"hint": "Shown in the header, browser tab and search results."
+		},
+		{
+			"id": "site.tagline",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Tagline",
+			"default": "Evening courses for curious people",
+			"max": 100
+		},
+		{
+			"id": "biz.name",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Business name",
+			"default": "Half Past",
+			"max": 80
+		},
+		{
+			"id": "biz.phone",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Phone",
+			"default": "(555) 018-7730",
+			"max": 32
+		},
+		{
+			"id": "biz.email",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Email",
+			"default": "hello@halfpast.example",
+			"max": 80
+		},
+		{
+			"id": "biz.address",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Address",
+			"default": "Second floor, 30 Bell Street, Eastport",
+			"max": 120
+		},
+		{
+			"id": "biz.hours",
+			"group": "site/basics",
+			"type": "richtext",
+			"label": "Times",
+			"default": "Classes start at half past seven<br>The kettle is on from seven",
+			"max": 240,
+			"hint": "One line per item."
+		},
+		{
+			"id": "course.draw.name",
+			"group": "site/course-draw",
+			"type": "text",
+			"label": "Name",
+			"default": "Drawing from zero",
+			"max": 50,
+			"hint": "Changes everywhere this course appears."
+		},
+		{
+			"id": "course.draw.when",
+			"group": "site/course-draw",
+			"type": "text",
+			"label": "Day and start",
+			"default": "Mondays, starts 11 January",
+			"max": 60
+		},
+		{
+			"id": "course.draw.price",
+			"group": "site/course-draw",
+			"type": "text",
+			"label": "Price",
+			"default": "$190",
+			"max": 24
+		},
+		{
+			"id": "course.draw.line",
+			"group": "site/course-draw",
+			"type": "text",
+			"label": "Short line",
+			"default": "For people who say they cannot draw.",
+			"max": 90
+		},
+		{
+			"id": "image:course.draw",
+			"group": "site/course-draw",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/draw.webp"
+		},
+		{
+			"id": "course.draw.alt",
+			"group": "site/course-draw",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A blue cup full of coloured pencils on a yellow background",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "course.photo.name",
+			"group": "site/course-photo",
+			"type": "text",
+			"label": "Name",
+			"default": "Photos, not snaps",
+			"max": 50,
+			"hint": "Changes everywhere this course appears."
+		},
+		{
+			"id": "course.photo.when",
+			"group": "site/course-photo",
+			"type": "text",
+			"label": "Day and start",
+			"default": "Tuesdays, starts 12 January",
+			"max": 60
+		},
+		{
+			"id": "course.photo.price",
+			"group": "site/course-photo",
+			"type": "text",
+			"label": "Price",
+			"default": "$210",
+			"max": 24
+		},
+		{
+			"id": "course.photo.line",
+			"group": "site/course-photo",
+			"type": "text",
+			"label": "Short line",
+			"default": "Any camera. The one in your pocket is fine.",
+			"max": 90
+		},
+		{
+			"id": "image:course.photo",
+			"group": "site/course-photo",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/photo.webp"
+		},
+		{
+			"id": "course.photo.alt",
+			"group": "site/course-photo",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A blue and white camera on a pink background",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "course.clay.name",
+			"group": "site/course-clay",
+			"type": "text",
+			"label": "Name",
+			"default": "First clay",
+			"max": 50,
+			"hint": "Changes everywhere this course appears."
+		},
+		{
+			"id": "course.clay.when",
+			"group": "site/course-clay",
+			"type": "text",
+			"label": "Day and start",
+			"default": "Wednesdays, starts 13 January",
+			"max": 60
+		},
+		{
+			"id": "course.clay.price",
+			"group": "site/course-clay",
+			"type": "text",
+			"label": "Price",
+			"default": "$280",
+			"max": 24
+		},
+		{
+			"id": "course.clay.line",
+			"group": "site/course-clay",
+			"type": "text",
+			"label": "Short line",
+			"default": "Mud, patience, and a bowl you will never sell.",
+			"max": 90
+		},
+		{
+			"id": "image:course.clay",
+			"group": "site/course-clay",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/clay.webp"
+		},
+		{
+			"id": "course.clay.alt",
+			"group": "site/course-clay",
+			"type": "text",
+			"label": "Picture description",
+			"default": "An orange pot, a white vase and a small blue bowl on a green background",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "course.write.name",
+			"group": "site/course-write",
+			"type": "text",
+			"label": "Name",
+			"default": "Very short stories",
+			"max": 50,
+			"hint": "Changes everywhere this course appears."
+		},
+		{
+			"id": "course.write.when",
+			"group": "site/course-write",
+			"type": "text",
+			"label": "Day and start",
+			"default": "Thursdays, starts 14 January",
+			"max": 60
+		},
+		{
+			"id": "course.write.price",
+			"group": "site/course-write",
+			"type": "text",
+			"label": "Price",
+			"default": "$170",
+			"max": 24
+		},
+		{
+			"id": "course.write.line",
+			"group": "site/course-write",
+			"type": "text",
+			"label": "Short line",
+			"default": "One page a week. You can write one page.",
+			"max": 90
+		},
+		{
+			"id": "image:course.write",
+			"group": "site/course-write",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/write.webp"
+		},
+		{
+			"id": "course.write.alt",
+			"group": "site/course-write",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A stack of yellow, white and red books with a yellow pen on top, on a blue background",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "course.code.name",
+			"group": "site/course-code",
+			"type": "text",
+			"label": "Name",
+			"default": "First lines of code",
+			"max": 50,
+			"hint": "Changes everywhere this course appears."
+		},
+		{
+			"id": "course.code.when",
+			"group": "site/course-code",
+			"type": "text",
+			"label": "Day and start",
+			"default": "Mondays, starts 11 January",
+			"max": 60
+		},
+		{
+			"id": "course.code.price",
+			"group": "site/course-code",
+			"type": "text",
+			"label": "Price",
+			"default": "$240",
+			"max": 24
+		},
+		{
+			"id": "course.code.line",
+			"group": "site/course-code",
+			"type": "text",
+			"label": "Short line",
+			"default": "Make a small, useless, wonderful website.",
+			"max": 90
+		},
+		{
+			"id": "image:course.code",
+			"group": "site/course-code",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/code.webp"
+		},
+		{
+			"id": "course.code.alt",
+			"group": "site/course-code",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A dark blue keyboard with white, yellow, red and blue keys on an orange background",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "course.bread.name",
+			"group": "site/course-bread",
+			"type": "text",
+			"label": "Name",
+			"default": "Slow bread",
+			"max": 50,
+			"hint": "Changes everywhere this course appears."
+		},
+		{
+			"id": "course.bread.when",
+			"group": "site/course-bread",
+			"type": "text",
+			"label": "Day and start",
+			"default": "Saturdays, starts 16 January",
+			"max": 60
+		},
+		{
+			"id": "course.bread.price",
+			"group": "site/course-bread",
+			"type": "text",
+			"label": "Price",
+			"default": "$260",
+			"max": 24
+		},
+		{
+			"id": "course.bread.line",
+			"group": "site/course-bread",
+			"type": "text",
+			"label": "Short line",
+			"default": "Flour, water, salt and a free Saturday.",
+			"max": 90
+		},
+		{
+			"id": "image:course.bread",
+			"group": "site/course-bread",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/bread.webp"
+		},
+		{
+			"id": "course.bread.alt",
+			"group": "site/course-bread",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A round-ended loaf on a blue plate with a rolling pin on a white background",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "header.cta",
+			"group": "site/header",
+			"type": "text",
+			"label": "Header button",
+			"default": "Join a class",
+			"max": 24
+		},
+		{
+			"id": "footer.about",
+			"group": "site/footer",
+			"type": "text",
+			"label": "About text",
+			"default": "Small evening classes for grown-ups. No exams, no grades, some biscuits.",
+			"max": 120
+		},
+		{
+			"id": "footer.courses_heading",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Courses heading",
+			"default": "Courses",
+			"max": 40
+		},
+		{
+			"id": "footer.more_heading",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Links heading",
+			"default": "The school",
+			"max": 40
+		},
+		{
+			"id": "footer.link_how_it_works",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Link: How it works",
+			"default": "How it works",
+			"max": 40
+		},
+		{
+			"id": "footer.link_teachers",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Link: Teachers",
+			"default": "Teachers",
+			"max": 40
+		},
+		{
+			"id": "footer.link_prices",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Link: Prices",
+			"default": "Prices",
+			"max": 40
+		},
+		{
+			"id": "footer.link_join",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Link: Join a class",
+			"default": "Join a class",
+			"max": 40
+		},
+		{
+			"id": "footer.contact_heading",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Contact heading",
+			"default": "Find us",
+			"max": 40
+		},
+		{
+			"id": "footer.legal",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Small print",
+			"default": "You are never too late. Class starts at half past.",
+			"max": 120
+		},
+		{
+			"id": "home.hero.heading",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Heading",
+			"default": "Your evening just got interesting",
+			"max": 50,
+			"hint": "Four to six short words look best."
+		},
+		{
+			"id": "home.hero.subheading",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Text under heading",
+			"default": "Small classes for grown-ups who always wanted to learn that one thing. Twelve chairs, eight weeks, half past seven.",
+			"max": 180
+		},
+		{
+			"id": "home.hero.cta_primary",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Main button",
+			"default": "See the courses",
+			"max": 28
+		},
+		{
+			"id": "home.hero.cta_secondary",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Second button",
+			"default": "How it works",
+			"max": 28
+		},
+		{
+			"id": "image:home.hero-picture",
+			"group": "home/hero",
+			"type": "image",
+			"label": "Opening picture",
+			"default": "assets/desk.webp",
+			"size": "full",
+			"hint": "A wide picture on one plain colour, at least 1900 pixels. Yellow blends into the page."
+		},
+		{
+			"id": "home.hero.picture_alt",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Opening picture description",
+			"default": "A blue alarm clock at half past seven between books, a camera, pencils, pots and a loaf of bread",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "home.lesson.heading",
+			"group": "home/lesson",
+			"type": "text",
+			"label": "Heading",
+			"default": "First lesson, free: draw a pear",
+			"max": 60
+		},
+		{
+			"id": "home.lesson.text",
+			"group": "home/lesson",
+			"type": "text",
+			"label": "Text",
+			"default": "Keep scrolling. It takes four steps and no talent.",
+			"max": 120
+		},
+		{
+			"id": "image:home.lesson-step1",
+			"group": "home/lesson",
+			"type": "image",
+			"label": "Step 1 picture",
+			"default": "assets/pear1.webp",
+			"hint": "A drawing on a see-through background, the same size in every step."
+		},
+		{
+			"id": "home.lesson.step1_alt",
+			"group": "home/lesson",
+			"type": "text",
+			"label": "Step 1 picture description",
+			"default": "Two light circles on a pencil line",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "home.lesson.step1_title",
+			"group": "home/lesson",
+			"type": "text",
+			"label": "Step 1",
+			"default": "Draw two circles.",
+			"max": 40
+		},
+		{
+			"id": "home.lesson.step1_text",
+			"group": "home/lesson",
+			"type": "text",
+			"label": "Step 1 text",
+			"default": "One small, one large. Wobbly is good.",
+			"max": 90
+		},
+		{
+			"id": "image:home.lesson-step2",
+			"group": "home/lesson",
+			"type": "image",
+			"label": "Step 2 picture",
+			"default": "assets/pear2.webp",
+			"hint": "A drawing on a see-through background, the same size in every step."
+		},
+		{
+			"id": "home.lesson.step2_alt",
+			"group": "home/lesson",
+			"type": "text",
+			"label": "Step 2 picture description",
+			"default": "The outline of a pear around the circles",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "home.lesson.step2_title",
+			"group": "home/lesson",
+			"type": "text",
+			"label": "Step 2",
+			"default": "Walk around them.",
+			"max": 40
+		},
+		{
+			"id": "home.lesson.step2_text",
+			"group": "home/lesson",
+			"type": "text",
+			"label": "Step 2 text",
+			"default": "Slowly. Add a stem, and a leaf if you feel brave.",
+			"max": 90
+		},
+		{
+			"id": "image:home.lesson-step3",
+			"group": "home/lesson",
+			"type": "image",
+			"label": "Step 3 picture",
+			"default": "assets/pear3.webp",
+			"hint": "A drawing on a see-through background, the same size in every step."
+		},
+		{
+			"id": "home.lesson.step3_alt",
+			"group": "home/lesson",
+			"type": "text",
+			"label": "Step 3 picture description",
+			"default": "The pear with pencil shading on the right",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "home.lesson.step3_title",
+			"group": "home/lesson",
+			"type": "text",
+			"label": "Step 3",
+			"default": "Find the shadow.",
+			"max": 40
+		},
+		{
+			"id": "home.lesson.step3_text",
+			"group": "home/lesson",
+			"type": "text",
+			"label": "Step 3 text",
+			"default": "Where is the lamp? Shade the other side.",
+			"max": 90
+		},
+		{
+			"id": "image:home.lesson-step4",
+			"group": "home/lesson",
+			"type": "image",
+			"label": "Step 4 picture",
+			"default": "assets/pear4.webp",
+			"hint": "A drawing on a see-through background, the same size in every step."
+		},
+		{
+			"id": "home.lesson.step4_alt",
+			"group": "home/lesson",
+			"type": "text",
+			"label": "Step 4 picture description",
+			"default": "The finished pear in yellow and orange crayon with a blue leaf",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "home.lesson.step4_title",
+			"group": "home/lesson",
+			"type": "text",
+			"label": "Step 4",
+			"default": "Now some colour.",
+			"max": 40
+		},
+		{
+			"id": "home.lesson.step4_text",
+			"group": "home/lesson",
+			"type": "text",
+			"label": "Step 4 text",
+			"default": "The leaf is blue because you decided so.",
+			"max": 90
+		},
+		{
+			"id": "home.courses.heading",
+			"group": "home/courses",
+			"type": "text",
+			"label": "Heading",
+			"default": "Six ways to spend an evening",
+			"max": 60
+		},
+		{
+			"id": "home.courses.link",
+			"group": "home/courses",
+			"type": "text",
+			"label": "Link text",
+			"default": "All courses",
+			"max": 40
+		},
+		{
+			"id": "image:home.why-picture",
+			"group": "home/why",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/clock.webp"
+		},
+		{
+			"id": "home.why.picture_alt",
+			"group": "home/why",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A yellow alarm clock showing half past seven on a blue background",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "home.why.heading",
+			"group": "home/why",
+			"type": "text",
+			"label": "Heading",
+			"default": "School, but only the good parts",
+			"max": 60
+		},
+		{
+			"id": "home.why.item1_title",
+			"group": "home/why",
+			"type": "text",
+			"label": "Point 1 title",
+			"default": "Twelve chairs",
+			"max": 24
+		},
+		{
+			"id": "home.why.item1_text",
+			"group": "home/why",
+			"type": "text",
+			"label": "Point 1 text",
+			"default": "The teacher knows your name by the second evening.",
+			"max": 80
+		},
+		{
+			"id": "home.why.item2_title",
+			"group": "home/why",
+			"type": "text",
+			"label": "Point 2 title",
+			"default": "No grades",
+			"max": 24
+		},
+		{
+			"id": "home.why.item2_text",
+			"group": "home/why",
+			"type": "text",
+			"label": "Point 2 text",
+			"default": "Nobody has ever failed. One person fell asleep, and we let them.",
+			"max": 120
+		},
+		{
+			"id": "home.why.item3_title",
+			"group": "home/why",
+			"type": "text",
+			"label": "Point 3 title",
+			"default": "Everything is here",
+			"max": 40
+		},
+		{
+			"id": "home.why.item3_text",
+			"group": "home/why",
+			"type": "text",
+			"label": "Point 3 text",
+			"default": "Pencils, clay, flour, cameras to borrow. Bring yourself.",
+			"max": 120
+		},
+		{
+			"id": "home.why.item4_title",
+			"group": "home/why",
+			"type": "text",
+			"label": "Point 4 title",
+			"default": "Miss one, keep going",
+			"max": 40
+		},
+		{
+			"id": "home.why.item4_text",
+			"group": "home/why",
+			"type": "text",
+			"label": "Point 4 text",
+			"default": "Sick, late, in love? Come to the same class next term for free.",
+			"max": 120
+		},
+		{
+			"id": "home.voices.heading",
+			"group": "home/voices",
+			"type": "text",
+			"label": "Heading",
+			"default": "What they wrote on the wall",
+			"max": 60
+		},
+		{
+			"id": "home.voices.item1_text",
+			"group": "home/voices",
+			"type": "text",
+			"label": "Note 1",
+			"default": "I am 61 and I drew my husband. He looks surprised.",
+			"max": 180
+		},
+		{
+			"id": "home.voices.item1_name",
+			"group": "home/voices",
+			"type": "text",
+			"label": "Note 1 name",
+			"default": "Ruth, Drawing from zero",
+			"max": 60
+		},
+		{
+			"id": "home.voices.item2_text",
+			"group": "home/voices",
+			"type": "text",
+			"label": "Note 2",
+			"default": "My website shows a duck. If you click it, there are more ducks.",
+			"max": 180
+		},
+		{
+			"id": "home.voices.item2_name",
+			"group": "home/voices",
+			"type": "text",
+			"label": "Note 2 name",
+			"default": "Imran, First lines of code",
+			"max": 60
+		},
+		{
+			"id": "home.voices.item3_text",
+			"group": "home/voices",
+			"type": "text",
+			"label": "Note 3",
+			"default": "The bowl leaks. I have never loved anything more.",
+			"max": 180
+		},
+		{
+			"id": "home.voices.item3_name",
+			"group": "home/voices",
+			"type": "text",
+			"label": "Note 3 name",
+			"default": "Sofie, First clay",
+			"max": 60
+		},
+		{
+			"id": "home.cta.heading",
+			"group": "home/cta",
+			"type": "text",
+			"label": "Heading",
+			"default": "Twelve chairs. One is yours.",
+			"max": 60
+		},
+		{
+			"id": "home.cta.text",
+			"group": "home/cta",
+			"type": "text",
+			"label": "Text",
+			"default": "The next term starts in January. Classes fill up around the time people make resolutions.",
+			"max": 160
+		},
+		{
+			"id": "home.cta.button",
+			"group": "home/cta",
+			"type": "text",
+			"label": "Button text",
+			"default": "Save me a chair",
+			"max": 32
+		},
+		{
+			"id": "courses.intro.heading",
+			"group": "courses/intro",
+			"type": "text",
+			"label": "Heading",
+			"default": "Pick an evening",
+			"max": 24
+		},
+		{
+			"id": "courses.intro.lead",
+			"group": "courses/intro",
+			"type": "text",
+			"label": "Intro text",
+			"default": "Eight weeks each, starting in January. No experience needed. None, really.",
+			"max": 240
+		},
+		{
+			"id": "courses.list.note",
+			"group": "courses/list",
+			"type": "text",
+			"label": "Note",
+			"default": "Every course has twelve chairs. If it is full, we write you down and call when one is free.",
+			"max": 140
+		},
+		{
+			"id": "courses.cta.heading",
+			"group": "courses/cta",
+			"type": "text",
+			"label": "Heading",
+			"default": "Cannot choose?",
+			"max": 24
+		},
+		{
+			"id": "courses.cta.text",
+			"group": "courses/cta",
+			"type": "text",
+			"label": "Text",
+			"default": "Tell us what you wanted to be when you were nine. We will take it from there.",
+			"max": 160
+		},
+		{
+			"id": "courses.cta.button",
+			"group": "courses/cta",
+			"type": "text",
+			"label": "Button text",
+			"default": "Help me choose",
+			"max": 32
+		},
+		{
+			"id": "drawing.course.lead",
+			"group": "drawing/course",
+			"type": "text",
+			"label": "Intro text",
+			"default": "You can draw. Someone told you once that you could not, and you believed them. Eight Mondays will sort that out.",
+			"max": 280
+		},
+		{
+			"id": "drawing.course.button",
+			"group": "drawing/course",
+			"type": "text",
+			"label": "Button text",
+			"default": "Join this class",
+			"max": 28
+		},
+		{
+			"id": "drawing.end.heading",
+			"group": "drawing/end",
+			"type": "text",
+			"label": "Heading",
+			"default": "By week eight you can",
+			"max": 40
+		},
+		{
+			"id": "drawing.end.item1",
+			"group": "drawing/end",
+			"type": "text",
+			"label": "Point 1",
+			"default": "Draw what is in front of you, not what you think is there",
+			"max": 100
+		},
+		{
+			"id": "drawing.end.item2",
+			"group": "drawing/end",
+			"type": "text",
+			"label": "Point 2",
+			"default": "Make things look round",
+			"max": 100
+		},
+		{
+			"id": "drawing.end.item3",
+			"group": "drawing/end",
+			"type": "text",
+			"label": "Point 3",
+			"default": "Fill a sketchbook without tearing out a page",
+			"max": 100
+		},
+		{
+			"id": "drawing.end.item4",
+			"group": "drawing/end",
+			"type": "text",
+			"label": "Point 4",
+			"default": "Draw a friend who still recognises themselves",
+			"max": 100
+		},
+		{
+			"id": "drawing.weeks.heading",
+			"group": "drawing/weeks",
+			"type": "text",
+			"label": "Heading",
+			"default": "Eight evenings",
+			"max": 24
+		},
+		{
+			"id": "drawing.weeks.week1_title",
+			"group": "drawing/weeks",
+			"type": "text",
+			"label": "Week 1",
+			"default": "A pear",
+			"max": 40
+		},
+		{
+			"id": "drawing.weeks.week1_text",
+			"group": "drawing/weeks",
+			"type": "text",
+			"label": "Week 1 text",
+			"default": "Two circles and some courage.",
+			"max": 120
+		},
+		{
+			"id": "drawing.weeks.week2_title",
+			"group": "drawing/weeks",
+			"type": "text",
+			"label": "Week 2",
+			"default": "Your own hand",
+			"max": 40
+		},
+		{
+			"id": "drawing.weeks.week2_text",
+			"group": "drawing/weeks",
+			"type": "text",
+			"label": "Week 2 text",
+			"default": "It is always with you and it never complains.",
+			"max": 120
+		},
+		{
+			"id": "drawing.weeks.week3_title",
+			"group": "drawing/weeks",
+			"type": "text",
+			"label": "Week 3",
+			"default": "A chair",
+			"max": 40
+		},
+		{
+			"id": "drawing.weeks.week3_text",
+			"group": "drawing/weeks",
+			"type": "text",
+			"label": "Week 3 text",
+			"default": "Perspective, without the word.",
+			"max": 120
+		},
+		{
+			"id": "drawing.weeks.week4_title",
+			"group": "drawing/weeks",
+			"type": "text",
+			"label": "Week 4",
+			"default": "A dark corner",
+			"max": 40
+		},
+		{
+			"id": "drawing.weeks.week4_text",
+			"group": "drawing/weeks",
+			"type": "text",
+			"label": "Week 4 text",
+			"default": "Light, shade and a soft pencil.",
+			"max": 120
+		},
+		{
+			"id": "drawing.weeks.week5_title",
+			"group": "drawing/weeks",
+			"type": "text",
+			"label": "Week 5",
+			"default": "A street",
+			"max": 40
+		},
+		{
+			"id": "drawing.weeks.week5_text",
+			"group": "drawing/weeks",
+			"type": "text",
+			"label": "Week 5 text",
+			"default": "Outside, in coats.",
+			"max": 120
+		},
+		{
+			"id": "drawing.weeks.week6_title",
+			"group": "drawing/weeks",
+			"type": "text",
+			"label": "Week 6",
+			"default": "A face",
+			"max": 40
+		},
+		{
+			"id": "drawing.weeks.week6_text",
+			"group": "drawing/weeks",
+			"type": "text",
+			"label": "Week 6 text",
+			"default": "Sixty seconds each, no mercy.",
+			"max": 120
+		},
+		{
+			"id": "drawing.weeks.week7_title",
+			"group": "drawing/weeks",
+			"type": "text",
+			"label": "Week 7",
+			"default": "Colour",
+			"max": 40
+		},
+		{
+			"id": "drawing.weeks.week7_text",
+			"group": "drawing/weeks",
+			"type": "text",
+			"label": "Week 7 text",
+			"default": "Three crayons are enough.",
+			"max": 120
+		},
+		{
+			"id": "drawing.weeks.week8_title",
+			"group": "drawing/weeks",
+			"type": "text",
+			"label": "Week 8",
+			"default": "The wall",
+			"max": 40
+		},
+		{
+			"id": "drawing.weeks.week8_text",
+			"group": "drawing/weeks",
+			"type": "text",
+			"label": "Week 8 text",
+			"default": "We hang everything up and bring snacks.",
+			"max": 120
+		},
+		{
+			"id": "drawing.teacher.label",
+			"group": "drawing/teacher",
+			"type": "text",
+			"label": "Small label",
+			"default": "Your teacher",
+			"max": 40
+		},
+		{
+			"id": "drawing.teacher.name",
+			"group": "drawing/teacher",
+			"type": "text",
+			"label": "Teacher",
+			"default": "Mina Holt",
+			"max": 40
+		},
+		{
+			"id": "drawing.teacher.about",
+			"group": "drawing/teacher",
+			"type": "text",
+			"label": "About the teacher",
+			"default": "Illustrator. Draws on receipts.",
+			"max": 60
+		},
+		{
+			"id": "drawing.teacher.link",
+			"group": "drawing/teacher",
+			"type": "text",
+			"label": "Link text",
+			"default": "Meet all six",
+			"max": 40
+		},
+		{
+			"id": "drawing.more.heading",
+			"group": "drawing/more",
+			"type": "text",
+			"label": "Heading",
+			"default": "Free on another evening?",
+			"max": 40
+		},
+		{
+			"id": "photography.course.lead",
+			"group": "photography/course",
+			"type": "text",
+			"label": "Intro text",
+			"default": "You have eleven thousand photos and you like six. We will teach you to take fewer and like more.",
+			"max": 280
+		},
+		{
+			"id": "photography.course.button",
+			"group": "photography/course",
+			"type": "text",
+			"label": "Button text",
+			"default": "Join this class",
+			"max": 28
+		},
+		{
+			"id": "photography.end.heading",
+			"group": "photography/end",
+			"type": "text",
+			"label": "Heading",
+			"default": "By week eight you can",
+			"max": 40
+		},
+		{
+			"id": "photography.end.item1",
+			"group": "photography/end",
+			"type": "text",
+			"label": "Point 1",
+			"default": "See light before you see things",
+			"max": 100
+		},
+		{
+			"id": "photography.end.item2",
+			"group": "photography/end",
+			"type": "text",
+			"label": "Point 2",
+			"default": "Know what those three numbers do",
+			"max": 100
+		},
+		{
+			"id": "photography.end.item3",
+			"group": "photography/end",
+			"type": "text",
+			"label": "Point 3",
+			"default": "Take a portrait nobody deletes",
+			"max": 100
+		},
+		{
+			"id": "photography.end.item4",
+			"group": "photography/end",
+			"type": "text",
+			"label": "Point 4",
+			"default": "Choose the one good photo out of forty",
+			"max": 100
+		},
+		{
+			"id": "photography.weeks.heading",
+			"group": "photography/weeks",
+			"type": "text",
+			"label": "Heading",
+			"default": "Eight evenings",
+			"max": 24
+		},
+		{
+			"id": "photography.weeks.week1_title",
+			"group": "photography/weeks",
+			"type": "text",
+			"label": "Week 1",
+			"default": "Light",
+			"max": 40
+		},
+		{
+			"id": "photography.weeks.week1_text",
+			"group": "photography/weeks",
+			"type": "text",
+			"label": "Week 1 text",
+			"default": "One window, one apple.",
+			"max": 120
+		},
+		{
+			"id": "photography.weeks.week2_title",
+			"group": "photography/weeks",
+			"type": "text",
+			"label": "Week 2",
+			"default": "Closer",
+			"max": 40
+		},
+		{
+			"id": "photography.weeks.week2_text",
+			"group": "photography/weeks",
+			"type": "text",
+			"label": "Week 2 text",
+			"default": "Then closer again.",
+			"max": 120
+		},
+		{
+			"id": "photography.weeks.week3_title",
+			"group": "photography/weeks",
+			"type": "text",
+			"label": "Week 3",
+			"default": "The numbers",
+			"max": 40
+		},
+		{
+			"id": "photography.weeks.week3_text",
+			"group": "photography/weeks",
+			"type": "text",
+			"label": "Week 3 text",
+			"default": "Speed, opening, grain. One evening and done.",
+			"max": 120
+		},
+		{
+			"id": "photography.weeks.week4_title",
+			"group": "photography/weeks",
+			"type": "text",
+			"label": "Week 4",
+			"default": "People",
+			"max": 40
+		},
+		{
+			"id": "photography.weeks.week4_text",
+			"group": "photography/weeks",
+			"type": "text",
+			"label": "Week 4 text",
+			"default": "How to ask, and how to wait.",
+			"max": 120
+		},
+		{
+			"id": "photography.weeks.week5_title",
+			"group": "photography/weeks",
+			"type": "text",
+			"label": "Week 5",
+			"default": "Night",
+			"max": 40
+		},
+		{
+			"id": "photography.weeks.week5_text",
+			"group": "photography/weeks",
+			"type": "text",
+			"label": "Week 5 text",
+			"default": "Bring gloves.",
+			"max": 120
+		},
+		{
+			"id": "photography.weeks.week6_title",
+			"group": "photography/weeks",
+			"type": "text",
+			"label": "Week 6",
+			"default": "A story",
+			"max": 40
+		},
+		{
+			"id": "photography.weeks.week6_text",
+			"group": "photography/weeks",
+			"type": "text",
+			"label": "Week 6 text",
+			"default": "Five photos, no words.",
+			"max": 120
+		},
+		{
+			"id": "photography.weeks.week7_title",
+			"group": "photography/weeks",
+			"type": "text",
+			"label": "Week 7",
+			"default": "Editing",
+			"max": 40
+		},
+		{
+			"id": "photography.weeks.week7_text",
+			"group": "photography/weeks",
+			"type": "text",
+			"label": "Week 7 text",
+			"default": "Mostly deleting.",
+			"max": 120
+		},
+		{
+			"id": "photography.weeks.week8_title",
+			"group": "photography/weeks",
+			"type": "text",
+			"label": "Week 8",
+			"default": "The show",
+			"max": 40
+		},
+		{
+			"id": "photography.weeks.week8_text",
+			"group": "photography/weeks",
+			"type": "text",
+			"label": "Week 8 text",
+			"default": "One photo each, printed large.",
+			"max": 120
+		},
+		{
+			"id": "photography.teacher.label",
+			"group": "photography/teacher",
+			"type": "text",
+			"label": "Small label",
+			"default": "Your teacher",
+			"max": 40
+		},
+		{
+			"id": "photography.teacher.name",
+			"group": "photography/teacher",
+			"type": "text",
+			"label": "Teacher",
+			"default": "Tomas Reyes",
+			"max": 40
+		},
+		{
+			"id": "photography.teacher.about",
+			"group": "photography/teacher",
+			"type": "text",
+			"label": "About the teacher",
+			"default": "Photographer. Owns one lens.",
+			"max": 60
+		},
+		{
+			"id": "photography.teacher.link",
+			"group": "photography/teacher",
+			"type": "text",
+			"label": "Link text",
+			"default": "Meet all six",
+			"max": 40
+		},
+		{
+			"id": "photography.more.heading",
+			"group": "photography/more",
+			"type": "text",
+			"label": "Heading",
+			"default": "Free on another evening?",
+			"max": 40
+		},
+		{
+			"id": "clay.course.lead",
+			"group": "clay/course",
+			"type": "text",
+			"label": "Intro text",
+			"default": "The first one will collapse. So will the second. The third one holds soup, and you will show it to strangers.",
+			"max": 280
+		},
+		{
+			"id": "clay.course.button",
+			"group": "clay/course",
+			"type": "text",
+			"label": "Button text",
+			"default": "Join this class",
+			"max": 28
+		},
+		{
+			"id": "clay.end.heading",
+			"group": "clay/end",
+			"type": "text",
+			"label": "Heading",
+			"default": "By week eight you can",
+			"max": 40
+		},
+		{
+			"id": "clay.end.item1",
+			"group": "clay/end",
+			"type": "text",
+			"label": "Point 1",
+			"default": "Make a bowl, a cup and something odd",
+			"max": 100
+		},
+		{
+			"id": "clay.end.item2",
+			"group": "clay/end",
+			"type": "text",
+			"label": "Point 2",
+			"default": "Work on the wheel without swearing much",
+			"max": 100
+		},
+		{
+			"id": "clay.end.item3",
+			"group": "clay/end",
+			"type": "text",
+			"label": "Point 3",
+			"default": "Mix a glaze and guess what it will do",
+			"max": 100
+		},
+		{
+			"id": "clay.end.item4",
+			"group": "clay/end",
+			"type": "text",
+			"label": "Point 4",
+			"default": "Let go of a pot you loved",
+			"max": 100
+		},
+		{
+			"id": "clay.weeks.heading",
+			"group": "clay/weeks",
+			"type": "text",
+			"label": "Heading",
+			"default": "Eight evenings",
+			"max": 24
+		},
+		{
+			"id": "clay.weeks.week1_title",
+			"group": "clay/weeks",
+			"type": "text",
+			"label": "Week 1",
+			"default": "Pinch",
+			"max": 40
+		},
+		{
+			"id": "clay.weeks.week1_text",
+			"group": "clay/weeks",
+			"type": "text",
+			"label": "Week 1 text",
+			"default": "One lump, two thumbs.",
+			"max": 120
+		},
+		{
+			"id": "clay.weeks.week2_title",
+			"group": "clay/weeks",
+			"type": "text",
+			"label": "Week 2",
+			"default": "Coil",
+			"max": 40
+		},
+		{
+			"id": "clay.weeks.week2_text",
+			"group": "clay/weeks",
+			"type": "text",
+			"label": "Week 2 text",
+			"default": "Snakes, but useful.",
+			"max": 120
+		},
+		{
+			"id": "clay.weeks.week3_title",
+			"group": "clay/weeks",
+			"type": "text",
+			"label": "Week 3",
+			"default": "Slab",
+			"max": 40
+		},
+		{
+			"id": "clay.weeks.week3_text",
+			"group": "clay/weeks",
+			"type": "text",
+			"label": "Week 3 text",
+			"default": "Flat things that stand up.",
+			"max": 120
+		},
+		{
+			"id": "clay.weeks.week4_title",
+			"group": "clay/weeks",
+			"type": "text",
+			"label": "Week 4",
+			"default": "The wheel",
+			"max": 40
+		},
+		{
+			"id": "clay.weeks.week4_text",
+			"group": "clay/weeks",
+			"type": "text",
+			"label": "Week 4 text",
+			"default": "It wins today.",
+			"max": 120
+		},
+		{
+			"id": "clay.weeks.week5_title",
+			"group": "clay/weeks",
+			"type": "text",
+			"label": "Week 5",
+			"default": "The wheel again",
+			"max": 40
+		},
+		{
+			"id": "clay.weeks.week5_text",
+			"group": "clay/weeks",
+			"type": "text",
+			"label": "Week 5 text",
+			"default": "You win a little.",
+			"max": 120
+		},
+		{
+			"id": "clay.weeks.week6_title",
+			"group": "clay/weeks",
+			"type": "text",
+			"label": "Week 6",
+			"default": "Trimming",
+			"max": 40
+		},
+		{
+			"id": "clay.weeks.week6_text",
+			"group": "clay/weeks",
+			"type": "text",
+			"label": "Week 6 text",
+			"default": "Feet for your pots.",
+			"max": 120
+		},
+		{
+			"id": "clay.weeks.week7_title",
+			"group": "clay/weeks",
+			"type": "text",
+			"label": "Week 7",
+			"default": "Glaze",
+			"max": 40
+		},
+		{
+			"id": "clay.weeks.week7_text",
+			"group": "clay/weeks",
+			"type": "text",
+			"label": "Week 7 text",
+			"default": "Chemistry in a bucket.",
+			"max": 120
+		},
+		{
+			"id": "clay.weeks.week8_title",
+			"group": "clay/weeks",
+			"type": "text",
+			"label": "Week 8",
+			"default": "Opening the kiln",
+			"max": 40
+		},
+		{
+			"id": "clay.weeks.week8_text",
+			"group": "clay/weeks",
+			"type": "text",
+			"label": "Week 8 text",
+			"default": "Like a birthday, but hot.",
+			"max": 120
+		},
+		{
+			"id": "clay.teacher.label",
+			"group": "clay/teacher",
+			"type": "text",
+			"label": "Small label",
+			"default": "Your teacher",
+			"max": 40
+		},
+		{
+			"id": "clay.teacher.name",
+			"group": "clay/teacher",
+			"type": "text",
+			"label": "Teacher",
+			"default": "Ada Okoro",
+			"max": 40
+		},
+		{
+			"id": "clay.teacher.about",
+			"group": "clay/teacher",
+			"type": "text",
+			"label": "About the teacher",
+			"default": "Potter. Has very strong thumbs.",
+			"max": 60
+		},
+		{
+			"id": "clay.teacher.link",
+			"group": "clay/teacher",
+			"type": "text",
+			"label": "Link text",
+			"default": "Meet all six",
+			"max": 40
+		},
+		{
+			"id": "clay.more.heading",
+			"group": "clay/more",
+			"type": "text",
+			"label": "Heading",
+			"default": "Free on another evening?",
+			"max": 40
+		},
+		{
+			"id": "short-stories.course.lead",
+			"group": "short-stories/course",
+			"type": "text",
+			"label": "Intro text",
+			"default": "Nobody finishes a novel on Thursday evenings. A page, though, is two cups of tea.",
+			"max": 280
+		},
+		{
+			"id": "short-stories.course.button",
+			"group": "short-stories/course",
+			"type": "text",
+			"label": "Button text",
+			"default": "Join this class",
+			"max": 28
+		},
+		{
+			"id": "short-stories.end.heading",
+			"group": "short-stories/end",
+			"type": "text",
+			"label": "Heading",
+			"default": "By week eight you can",
+			"max": 40
+		},
+		{
+			"id": "short-stories.end.item1",
+			"group": "short-stories/end",
+			"type": "text",
+			"label": "Point 1",
+			"default": "Start in the middle",
+			"max": 100
+		},
+		{
+			"id": "short-stories.end.item2",
+			"group": "short-stories/end",
+			"type": "text",
+			"label": "Point 2",
+			"default": "Cut the first paragraph, every time",
+			"max": 100
+		},
+		{
+			"id": "short-stories.end.item3",
+			"group": "short-stories/end",
+			"type": "text",
+			"label": "Point 3",
+			"default": "Write people who sound like people",
+			"max": 100
+		},
+		{
+			"id": "short-stories.end.item4",
+			"group": "short-stories/end",
+			"type": "text",
+			"label": "Point 4",
+			"default": "Finish eight stories, two of them good",
+			"max": 100
+		},
+		{
+			"id": "short-stories.weeks.heading",
+			"group": "short-stories/weeks",
+			"type": "text",
+			"label": "Heading",
+			"default": "Eight evenings",
+			"max": 24
+		},
+		{
+			"id": "short-stories.weeks.week1_title",
+			"group": "short-stories/weeks",
+			"type": "text",
+			"label": "Week 1",
+			"default": "An object",
+			"max": 40
+		},
+		{
+			"id": "short-stories.weeks.week1_text",
+			"group": "short-stories/weeks",
+			"type": "text",
+			"label": "Week 1 text",
+			"default": "Something in your pocket, and who lost it.",
+			"max": 120
+		},
+		{
+			"id": "short-stories.weeks.week2_title",
+			"group": "short-stories/weeks",
+			"type": "text",
+			"label": "Week 2",
+			"default": "Two people",
+			"max": 40
+		},
+		{
+			"id": "short-stories.weeks.week2_text",
+			"group": "short-stories/weeks",
+			"type": "text",
+			"label": "Week 2 text",
+			"default": "One of them is lying.",
+			"max": 120
+		},
+		{
+			"id": "short-stories.weeks.week3_title",
+			"group": "short-stories/weeks",
+			"type": "text",
+			"label": "Week 3",
+			"default": "A place",
+			"max": 40
+		},
+		{
+			"id": "short-stories.weeks.week3_text",
+			"group": "short-stories/weeks",
+			"type": "text",
+			"label": "Week 3 text",
+			"default": "With weather.",
+			"max": 120
+		},
+		{
+			"id": "short-stories.weeks.week4_title",
+			"group": "short-stories/weeks",
+			"type": "text",
+			"label": "Week 4",
+			"default": "No adjectives",
+			"max": 40
+		},
+		{
+			"id": "short-stories.weeks.week4_text",
+			"group": "short-stories/weeks",
+			"type": "text",
+			"label": "Week 4 text",
+			"default": "It hurts, then it helps.",
+			"max": 120
+		},
+		{
+			"id": "short-stories.weeks.week5_title",
+			"group": "short-stories/weeks",
+			"type": "text",
+			"label": "Week 5",
+			"default": "Funny",
+			"max": 40
+		},
+		{
+			"id": "short-stories.weeks.week5_text",
+			"group": "short-stories/weeks",
+			"type": "text",
+			"label": "Week 5 text",
+			"default": "The hardest week.",
+			"max": 120
+		},
+		{
+			"id": "short-stories.weeks.week6_title",
+			"group": "short-stories/weeks",
+			"type": "text",
+			"label": "Week 6",
+			"default": "Someone wants something",
+			"max": 40
+		},
+		{
+			"id": "short-stories.weeks.week6_text",
+			"group": "short-stories/weeks",
+			"type": "text",
+			"label": "Week 6 text",
+			"default": "That is all a story is.",
+			"max": 120
+		},
+		{
+			"id": "short-stories.weeks.week7_title",
+			"group": "short-stories/weeks",
+			"type": "text",
+			"label": "Week 7",
+			"default": "Endings",
+			"max": 40
+		},
+		{
+			"id": "short-stories.weeks.week7_text",
+			"group": "short-stories/weeks",
+			"type": "text",
+			"label": "Week 7 text",
+			"default": "Stop earlier.",
+			"max": 120
+		},
+		{
+			"id": "short-stories.weeks.week8_title",
+			"group": "short-stories/weeks",
+			"type": "text",
+			"label": "Week 8",
+			"default": "Reading night",
+			"max": 40
+		},
+		{
+			"id": "short-stories.weeks.week8_text",
+			"group": "short-stories/weeks",
+			"type": "text",
+			"label": "Week 8 text",
+			"default": "Out loud, with lamps.",
+			"max": 120
+		},
+		{
+			"id": "short-stories.teacher.label",
+			"group": "short-stories/teacher",
+			"type": "text",
+			"label": "Small label",
+			"default": "Your teacher",
+			"max": 40
+		},
+		{
+			"id": "short-stories.teacher.name",
+			"group": "short-stories/teacher",
+			"type": "text",
+			"label": "Teacher",
+			"default": "Jun Park",
+			"max": 40
+		},
+		{
+			"id": "short-stories.teacher.about",
+			"group": "short-stories/teacher",
+			"type": "text",
+			"label": "About the teacher",
+			"default": "Writer. Deletes for a living.",
+			"max": 60
+		},
+		{
+			"id": "short-stories.teacher.link",
+			"group": "short-stories/teacher",
+			"type": "text",
+			"label": "Link text",
+			"default": "Meet all six",
+			"max": 40
+		},
+		{
+			"id": "short-stories.more.heading",
+			"group": "short-stories/more",
+			"type": "text",
+			"label": "Heading",
+			"default": "Free on another evening?",
+			"max": 40
+		},
+		{
+			"id": "first-code.course.lead",
+			"group": "first-code/course",
+			"type": "text",
+			"label": "Intro text",
+			"default": "No maths, no hoodie. By week eight you have a page on the internet that does something silly, and you know why it works.",
+			"max": 280
+		},
+		{
+			"id": "first-code.course.button",
+			"group": "first-code/course",
+			"type": "text",
+			"label": "Button text",
+			"default": "Join this class",
+			"max": 28
+		},
+		{
+			"id": "first-code.end.heading",
+			"group": "first-code/end",
+			"type": "text",
+			"label": "Heading",
+			"default": "By week eight you can",
+			"max": 40
+		},
+		{
+			"id": "first-code.end.item1",
+			"group": "first-code/end",
+			"type": "text",
+			"label": "Point 1",
+			"default": "Read code without fear",
+			"max": 100
+		},
+		{
+			"id": "first-code.end.item2",
+			"group": "first-code/end",
+			"type": "text",
+			"label": "Point 2",
+			"default": "Build a page from an empty file",
+			"max": 100
+		},
+		{
+			"id": "first-code.end.item3",
+			"group": "first-code/end",
+			"type": "text",
+			"label": "Point 3",
+			"default": "Make buttons that do things",
+			"max": 100
+		},
+		{
+			"id": "first-code.end.item4",
+			"group": "first-code/end",
+			"type": "text",
+			"label": "Point 4",
+			"default": "Search for an answer like a professional",
+			"max": 100
+		},
+		{
+			"id": "first-code.weeks.heading",
+			"group": "first-code/weeks",
+			"type": "text",
+			"label": "Heading",
+			"default": "Eight evenings",
+			"max": 24
+		},
+		{
+			"id": "first-code.weeks.week1_title",
+			"group": "first-code/weeks",
+			"type": "text",
+			"label": "Week 1",
+			"default": "Hello",
+			"max": 40
+		},
+		{
+			"id": "first-code.weeks.week1_text",
+			"group": "first-code/weeks",
+			"type": "text",
+			"label": "Week 1 text",
+			"default": "Your name, on a page, on the internet.",
+			"max": 120
+		},
+		{
+			"id": "first-code.weeks.week2_title",
+			"group": "first-code/weeks",
+			"type": "text",
+			"label": "Week 2",
+			"default": "Boxes",
+			"max": 40
+		},
+		{
+			"id": "first-code.weeks.week2_text",
+			"group": "first-code/weeks",
+			"type": "text",
+			"label": "Week 2 text",
+			"default": "Everything is boxes.",
+			"max": 120
+		},
+		{
+			"id": "first-code.weeks.week3_title",
+			"group": "first-code/weeks",
+			"type": "text",
+			"label": "Week 3",
+			"default": "Colour and type",
+			"max": 40
+		},
+		{
+			"id": "first-code.weeks.week3_text",
+			"group": "first-code/weeks",
+			"type": "text",
+			"label": "Week 3 text",
+			"default": "The fun evening.",
+			"max": 120
+		},
+		{
+			"id": "first-code.weeks.week4_title",
+			"group": "first-code/weeks",
+			"type": "text",
+			"label": "Week 4",
+			"default": "Phones",
+			"max": 40
+		},
+		{
+			"id": "first-code.weeks.week4_text",
+			"group": "first-code/weeks",
+			"type": "text",
+			"label": "Week 4 text",
+			"default": "Make it fit.",
+			"max": 120
+		},
+		{
+			"id": "first-code.weeks.week5_title",
+			"group": "first-code/weeks",
+			"type": "text",
+			"label": "Week 5",
+			"default": "A button",
+			"max": 40
+		},
+		{
+			"id": "first-code.weeks.week5_text",
+			"group": "first-code/weeks",
+			"type": "text",
+			"label": "Week 5 text",
+			"default": "It does something!",
+			"max": 120
+		},
+		{
+			"id": "first-code.weeks.week6_title",
+			"group": "first-code/weeks",
+			"type": "text",
+			"label": "Week 6",
+			"default": "Remembering",
+			"max": 40
+		},
+		{
+			"id": "first-code.weeks.week6_text",
+			"group": "first-code/weeks",
+			"type": "text",
+			"label": "Week 6 text",
+			"default": "The page knows you came back.",
+			"max": 120
+		},
+		{
+			"id": "first-code.weeks.week7_title",
+			"group": "first-code/weeks",
+			"type": "text",
+			"label": "Week 7",
+			"default": "Broken",
+			"max": 40
+		},
+		{
+			"id": "first-code.weeks.week7_text",
+			"group": "first-code/weeks",
+			"type": "text",
+			"label": "Week 7 text",
+			"default": "We break it on purpose and fix it.",
+			"max": 120
+		},
+		{
+			"id": "first-code.weeks.week8_title",
+			"group": "first-code/weeks",
+			"type": "text",
+			"label": "Week 8",
+			"default": "Show and tell",
+			"max": 40
+		},
+		{
+			"id": "first-code.weeks.week8_text",
+			"group": "first-code/weeks",
+			"type": "text",
+			"label": "Week 8 text",
+			"default": "Useless websites only.",
+			"max": 120
+		},
+		{
+			"id": "first-code.teacher.label",
+			"group": "first-code/teacher",
+			"type": "text",
+			"label": "Small label",
+			"default": "Your teacher",
+			"max": 40
+		},
+		{
+			"id": "first-code.teacher.name",
+			"group": "first-code/teacher",
+			"type": "text",
+			"label": "Teacher",
+			"default": "Lio Marsh",
+			"max": 40
+		},
+		{
+			"id": "first-code.teacher.about",
+			"group": "first-code/teacher",
+			"type": "text",
+			"label": "About the teacher",
+			"default": "Developer. Types with four fingers.",
+			"max": 60
+		},
+		{
+			"id": "first-code.teacher.link",
+			"group": "first-code/teacher",
+			"type": "text",
+			"label": "Link text",
+			"default": "Meet all six",
+			"max": 40
+		},
+		{
+			"id": "first-code.more.heading",
+			"group": "first-code/more",
+			"type": "text",
+			"label": "Heading",
+			"default": "Free on another evening?",
+			"max": 40
+		},
+		{
+			"id": "bread.course.lead",
+			"group": "bread/course",
+			"type": "text",
+			"label": "Intro text",
+			"default": "Bread is mostly waiting. We fill the waiting with butter, coffee and talking about bread.",
+			"max": 280
+		},
+		{
+			"id": "bread.course.button",
+			"group": "bread/course",
+			"type": "text",
+			"label": "Button text",
+			"default": "Join this class",
+			"max": 28
+		},
+		{
+			"id": "bread.end.heading",
+			"group": "bread/end",
+			"type": "text",
+			"label": "Heading",
+			"default": "By week eight you can",
+			"max": 40
+		},
+		{
+			"id": "bread.end.item1",
+			"group": "bread/end",
+			"type": "text",
+			"label": "Point 1",
+			"default": "Keep a starter alive for longer than a houseplant",
+			"max": 100
+		},
+		{
+			"id": "bread.end.item2",
+			"group": "bread/end",
+			"type": "text",
+			"label": "Point 2",
+			"default": "Know when dough is ready by touching it",
+			"max": 100
+		},
+		{
+			"id": "bread.end.item3",
+			"group": "bread/end",
+			"type": "text",
+			"label": "Point 3",
+			"default": "Bake a loaf that sings when it cools",
+			"max": 100
+		},
+		{
+			"id": "bread.end.item4",
+			"group": "bread/end",
+			"type": "text",
+			"label": "Point 4",
+			"default": "Eat the mistakes",
+			"max": 100
+		},
+		{
+			"id": "bread.weeks.heading",
+			"group": "bread/weeks",
+			"type": "text",
+			"label": "Heading",
+			"default": "Eight evenings",
+			"max": 24
+		},
+		{
+			"id": "bread.weeks.week1_title",
+			"group": "bread/weeks",
+			"type": "text",
+			"label": "Week 1",
+			"default": "Four things",
+			"max": 40
+		},
+		{
+			"id": "bread.weeks.week1_text",
+			"group": "bread/weeks",
+			"type": "text",
+			"label": "Week 1 text",
+			"default": "Flour, water, salt, time.",
+			"max": 120
+		},
+		{
+			"id": "bread.weeks.week2_title",
+			"group": "bread/weeks",
+			"type": "text",
+			"label": "Week 2",
+			"default": "The starter",
+			"max": 40
+		},
+		{
+			"id": "bread.weeks.week2_text",
+			"group": "bread/weeks",
+			"type": "text",
+			"label": "Week 2 text",
+			"default": "Give it a name.",
+			"max": 120
+		},
+		{
+			"id": "bread.weeks.week3_title",
+			"group": "bread/weeks",
+			"type": "text",
+			"label": "Week 3",
+			"default": "Folding",
+			"max": 40
+		},
+		{
+			"id": "bread.weeks.week3_text",
+			"group": "bread/weeks",
+			"type": "text",
+			"label": "Week 3 text",
+			"default": "Not kneading. Folding.",
+			"max": 120
+		},
+		{
+			"id": "bread.weeks.week4_title",
+			"group": "bread/weeks",
+			"type": "text",
+			"label": "Week 4",
+			"default": "Shape",
+			"max": 40
+		},
+		{
+			"id": "bread.weeks.week4_text",
+			"group": "bread/weeks",
+			"type": "text",
+			"label": "Week 4 text",
+			"default": "Tight on the outside, calm on the inside.",
+			"max": 120
+		},
+		{
+			"id": "bread.weeks.week5_title",
+			"group": "bread/weeks",
+			"type": "text",
+			"label": "Week 5",
+			"default": "Heat",
+			"max": 40
+		},
+		{
+			"id": "bread.weeks.week5_text",
+			"group": "bread/weeks",
+			"type": "text",
+			"label": "Week 5 text",
+			"default": "A pot, a lid, a very hot oven.",
+			"max": 120
+		},
+		{
+			"id": "bread.weeks.week6_title",
+			"group": "bread/weeks",
+			"type": "text",
+			"label": "Week 6",
+			"default": "Rye",
+			"max": 40
+		},
+		{
+			"id": "bread.weeks.week6_text",
+			"group": "bread/weeks",
+			"type": "text",
+			"label": "Week 6 text",
+			"default": "Dark, sour, excellent.",
+			"max": 120
+		},
+		{
+			"id": "bread.weeks.week7_title",
+			"group": "bread/weeks",
+			"type": "text",
+			"label": "Week 7",
+			"default": "Buns",
+			"max": 40
+		},
+		{
+			"id": "bread.weeks.week7_text",
+			"group": "bread/weeks",
+			"type": "text",
+			"label": "Week 7 text",
+			"default": "Because it is nearly over.",
+			"max": 120
+		},
+		{
+			"id": "bread.weeks.week8_title",
+			"group": "bread/weeks",
+			"type": "text",
+			"label": "Week 8",
+			"default": "The long breakfast",
+			"max": 40
+		},
+		{
+			"id": "bread.weeks.week8_text",
+			"group": "bread/weeks",
+			"type": "text",
+			"label": "Week 8 text",
+			"default": "Bring everyone.",
+			"max": 120
+		},
+		{
+			"id": "bread.teacher.label",
+			"group": "bread/teacher",
+			"type": "text",
+			"label": "Small label",
+			"default": "Your teacher",
+			"max": 40
+		},
+		{
+			"id": "bread.teacher.name",
+			"group": "bread/teacher",
+			"type": "text",
+			"label": "Teacher",
+			"default": "Greta Lind",
+			"max": 40
+		},
+		{
+			"id": "bread.teacher.about",
+			"group": "bread/teacher",
+			"type": "text",
+			"label": "About the teacher",
+			"default": "Baker. Asleep by nine.",
+			"max": 40
+		},
+		{
+			"id": "bread.teacher.link",
+			"group": "bread/teacher",
+			"type": "text",
+			"label": "Link text",
+			"default": "Meet all six",
+			"max": 40
+		},
+		{
+			"id": "bread.more.heading",
+			"group": "bread/more",
+			"type": "text",
+			"label": "Heading",
+			"default": "Free on another evening?",
+			"max": 40
+		},
+		{
+			"id": "how-it-works.intro.heading",
+			"group": "how-it-works/intro",
+			"type": "text",
+			"label": "Heading",
+			"default": "What happens at half past",
+			"max": 40
+		},
+		{
+			"id": "how-it-works.intro.lead",
+			"group": "how-it-works/intro",
+			"type": "text",
+			"label": "Intro text",
+			"default": "You are nervous. Everyone is. Here is the whole evening, so nothing surprises you.",
+			"max": 240
+		},
+		{
+			"id": "how-it-works.evening.step1_time",
+			"group": "how-it-works/evening",
+			"type": "text",
+			"label": "Time 1",
+			"default": "7:00",
+			"max": 12
+		},
+		{
+			"id": "how-it-works.evening.step1_title",
+			"group": "how-it-works/evening",
+			"type": "text",
+			"label": "Step 1",
+			"default": "The kettle",
+			"max": 24
+		},
+		{
+			"id": "how-it-works.evening.step1_text",
+			"group": "how-it-works/evening",
+			"type": "text",
+			"label": "Step 1 text",
+			"default": "Come early if you like. There is tea, and someone who also came early.",
+			"max": 120
+		},
+		{
+			"id": "how-it-works.evening.step2_time",
+			"group": "how-it-works/evening",
+			"type": "text",
+			"label": "Time 2",
+			"default": "7:30",
+			"max": 12
+		},
+		{
+			"id": "how-it-works.evening.step2_title",
+			"group": "how-it-works/evening",
+			"type": "text",
+			"label": "Step 2",
+			"default": "Ten minutes of showing",
+			"max": 40
+		},
+		{
+			"id": "how-it-works.evening.step2_text",
+			"group": "how-it-works/evening",
+			"type": "text",
+			"label": "Step 2 text",
+			"default": "The teacher does it first, slowly, and usually gets something wrong.",
+			"max": 120
+		},
+		{
+			"id": "how-it-works.evening.step3_time",
+			"group": "how-it-works/evening",
+			"type": "text",
+			"label": "Time 3",
+			"default": "7:40",
+			"max": 12
+		},
+		{
+			"id": "how-it-works.evening.step3_title",
+			"group": "how-it-works/evening",
+			"type": "text",
+			"label": "Step 3",
+			"default": "Your turn",
+			"max": 24
+		},
+		{
+			"id": "how-it-works.evening.step3_text",
+			"group": "how-it-works/evening",
+			"type": "text",
+			"label": "Step 3 text",
+			"default": "An hour of making. Music, quiet talk, help when you raise an eyebrow.",
+			"max": 120
+		},
+		{
+			"id": "how-it-works.evening.step4_time",
+			"group": "how-it-works/evening",
+			"type": "text",
+			"label": "Time 4",
+			"default": "8:45",
+			"max": 12
+		},
+		{
+			"id": "how-it-works.evening.step4_title",
+			"group": "how-it-works/evening",
+			"type": "text",
+			"label": "Step 4",
+			"default": "The table",
+			"max": 24
+		},
+		{
+			"id": "how-it-works.evening.step4_text",
+			"group": "how-it-works/evening",
+			"type": "text",
+			"label": "Step 4 text",
+			"default": "We put everything on one table and look at it. Kindly. This is where you learn the most.",
+			"max": 160
+		},
+		{
+			"id": "how-it-works.evening.step5_time",
+			"group": "how-it-works/evening",
+			"type": "text",
+			"label": "Time 5",
+			"default": "9:15",
+			"max": 12
+		},
+		{
+			"id": "how-it-works.evening.step5_title",
+			"group": "how-it-works/evening",
+			"type": "text",
+			"label": "Step 5",
+			"default": "Home",
+			"max": 24
+		},
+		{
+			"id": "how-it-works.evening.step5_text",
+			"group": "how-it-works/evening",
+			"type": "text",
+			"label": "Step 5 text",
+			"default": "With something in your bag that did not exist this morning.",
+			"max": 120
+		},
+		{
+			"id": "how-it-works.questions.heading",
+			"group": "how-it-works/questions",
+			"type": "text",
+			"label": "Heading",
+			"default": "Before you ask",
+			"max": 24
+		},
+		{
+			"id": "how-it-works.questions.q1",
+			"group": "how-it-works/questions",
+			"type": "text",
+			"label": "Question 1",
+			"default": "What if I am really bad at it?",
+			"max": 140
+		},
+		{
+			"id": "how-it-works.questions.a1",
+			"group": "how-it-works/questions",
+			"type": "richtext",
+			"label": "Answer 1",
+			"default": "Wonderful. You have the most to gain, and the best stories.",
+			"max": 480
+		},
+		{
+			"id": "how-it-works.questions.q2",
+			"group": "how-it-works/questions",
+			"type": "text",
+			"label": "Question 2",
+			"default": "Do I need to buy anything?",
+			"max": 140
+		},
+		{
+			"id": "how-it-works.questions.a2",
+			"group": "how-it-works/questions",
+			"type": "richtext",
+			"label": "Answer 2",
+			"default": "No. Everything you need for class is in the price.",
+			"max": 480
+		},
+		{
+			"id": "how-it-works.questions.q3",
+			"group": "how-it-works/questions",
+			"type": "text",
+			"label": "Question 3",
+			"default": "How old are people?",
+			"max": 140
+		},
+		{
+			"id": "how-it-works.questions.a3",
+			"group": "how-it-works/questions",
+			"type": "richtext",
+			"label": "Answer 3",
+			"default": "Our youngest is 19 and our oldest is 84. They sit next to each other.",
+			"max": 480
+		},
+		{
+			"id": "how-it-works.questions.q4",
+			"group": "how-it-works/questions",
+			"type": "text",
+			"label": "Question 4",
+			"default": "Can I bring a friend?",
+			"max": 140
+		},
+		{
+			"id": "how-it-works.questions.a4",
+			"group": "how-it-works/questions",
+			"type": "richtext",
+			"label": "Answer 4",
+			"default": "Yes, and you both get <strong>$20 off</strong>.",
+			"max": 480
+		},
+		{
+			"id": "how-it-works.questions.q5",
+			"group": "how-it-works/questions",
+			"type": "text",
+			"label": "Question 5",
+			"default": "What if I miss a week?",
+			"max": 140
+		},
+		{
+			"id": "how-it-works.questions.a5",
+			"group": "how-it-works/questions",
+			"type": "richtext",
+			"label": "Answer 5",
+			"default": "We send you the notes, and you can take that evening again next term for free.",
+			"max": 480
+		},
+		{
+			"id": "how-it-works.questions.q6",
+			"group": "how-it-works/questions",
+			"type": "text",
+			"label": "Question 6",
+			"default": "Do I get a certificate?",
+			"max": 140
+		},
+		{
+			"id": "how-it-works.questions.a6",
+			"group": "how-it-works/questions",
+			"type": "richtext",
+			"label": "Answer 6",
+			"default": "You get a drawing, a loaf or a website. We think that is better.",
+			"max": 480
+		},
+		{
+			"id": "how-it-works.cta.heading",
+			"group": "how-it-works/cta",
+			"type": "text",
+			"label": "Heading",
+			"default": "See you at half past",
+			"max": 40
+		},
+		{
+			"id": "how-it-works.cta.text",
+			"group": "how-it-works/cta",
+			"type": "text",
+			"label": "Text",
+			"default": "Come and sit in on a class for free. If you hate it, there is still tea.",
+			"max": 120
+		},
+		{
+			"id": "how-it-works.cta.button",
+			"group": "how-it-works/cta",
+			"type": "text",
+			"label": "Button text",
+			"default": "Try one evening",
+			"max": 32
+		},
+		{
+			"id": "teachers.intro.heading",
+			"group": "teachers/intro",
+			"type": "text",
+			"label": "Heading",
+			"default": "Six people who love one thing",
+			"max": 60
+		},
+		{
+			"id": "teachers.intro.lead",
+			"group": "teachers/intro",
+			"type": "text",
+			"label": "Intro text",
+			"default": "None of them planned to teach. That is why they are good at it.",
+			"max": 240
+		},
+		{
+			"id": "teachers.list.name1",
+			"group": "teachers/list",
+			"type": "text",
+			"label": "Teacher 1",
+			"default": "Mina Holt",
+			"max": 40
+		},
+		{
+			"id": "teachers.list.role1",
+			"group": "teachers/list",
+			"type": "text",
+			"label": "Teacher 1 subject",
+			"default": "Drawing from zero",
+			"max": 60
+		},
+		{
+			"id": "teachers.list.about1",
+			"group": "teachers/list",
+			"type": "text",
+			"label": "Teacher 1 text",
+			"default": "Mina drew for newspapers for fourteen years, mostly politicians. She prefers pears. She believes a rubber is a kind of cheating, but she will lend you hers.",
+			"max": 300
+		},
+		{
+			"id": "teachers.list.name2",
+			"group": "teachers/list",
+			"type": "text",
+			"label": "Teacher 2",
+			"default": "Tomas Reyes",
+			"max": 40
+		},
+		{
+			"id": "teachers.list.role2",
+			"group": "teachers/list",
+			"type": "text",
+			"label": "Teacher 2 subject",
+			"default": "Photos, not snaps",
+			"max": 60
+		},
+		{
+			"id": "teachers.list.about2",
+			"group": "teachers/list",
+			"type": "text",
+			"label": "Teacher 2 text",
+			"default": "Tomas once waited nine hours for a fox. He got the photo, and a cold. He will teach you to wait about nine minutes.",
+			"max": 300
+		},
+		{
+			"id": "teachers.list.name3",
+			"group": "teachers/list",
+			"type": "text",
+			"label": "Teacher 3",
+			"default": "Ada Okoro",
+			"max": 40
+		},
+		{
+			"id": "teachers.list.role3",
+			"group": "teachers/list",
+			"type": "text",
+			"label": "Teacher 3 subject",
+			"default": "First clay",
+			"max": 60
+		},
+		{
+			"id": "teachers.list.about3",
+			"group": "teachers/list",
+			"type": "text",
+			"label": "Teacher 3 text",
+			"default": "Ada started at fifty, in a class just like this one. She still has her first bowl. It is an ashtray now, and she does not smoke.",
+			"max": 300
+		},
+		{
+			"id": "teachers.list.name4",
+			"group": "teachers/list",
+			"type": "text",
+			"label": "Teacher 4",
+			"default": "Jun Park",
+			"max": 40
+		},
+		{
+			"id": "teachers.list.role4",
+			"group": "teachers/list",
+			"type": "text",
+			"label": "Teacher 4 subject",
+			"default": "Very short stories",
+			"max": 60
+		},
+		{
+			"id": "teachers.list.about4",
+			"group": "teachers/list",
+			"type": "text",
+			"label": "Teacher 4 text",
+			"default": "Jun has published two books and thrown away eleven. In class Jun reads your page out loud, and it always sounds better than you feared.",
+			"max": 300
+		},
+		{
+			"id": "teachers.list.name5",
+			"group": "teachers/list",
+			"type": "text",
+			"label": "Teacher 5",
+			"default": "Lio Marsh",
+			"max": 40
+		},
+		{
+			"id": "teachers.list.role5",
+			"group": "teachers/list",
+			"type": "text",
+			"label": "Teacher 5 subject",
+			"default": "First lines of code",
+			"max": 60
+		},
+		{
+			"id": "teachers.list.about5",
+			"group": "teachers/list",
+			"type": "text",
+			"label": "Teacher 5 text",
+			"default": "Lio learned to code to make a website for a cat. The cat is famous now. Lio is not, and prefers it that way.",
+			"max": 300
+		},
+		{
+			"id": "teachers.list.name6",
+			"group": "teachers/list",
+			"type": "text",
+			"label": "Teacher 6",
+			"default": "Greta Lind",
+			"max": 40
+		},
+		{
+			"id": "teachers.list.role6",
+			"group": "teachers/list",
+			"type": "text",
+			"label": "Teacher 6 subject",
+			"default": "Slow bread",
+			"max": 60
+		},
+		{
+			"id": "teachers.list.about6",
+			"group": "teachers/list",
+			"type": "text",
+			"label": "Teacher 6 text",
+			"default": "Greta gets up at three on work days, so Saturday at nine feels like the afternoon. She can tell from the crust what mood you were in.",
+			"max": 300
+		},
+		{
+			"id": "teachers.cta.heading",
+			"group": "teachers/cta",
+			"type": "text",
+			"label": "Heading",
+			"default": "Come and meet them",
+			"max": 40
+		},
+		{
+			"id": "teachers.cta.text",
+			"group": "teachers/cta",
+			"type": "text",
+			"label": "Text",
+			"default": "The first evening is free, and the teachers are more nervous than you.",
+			"max": 120
+		},
+		{
+			"id": "teachers.cta.button",
+			"group": "teachers/cta",
+			"type": "text",
+			"label": "Button text",
+			"default": "Try one evening",
+			"max": 32
+		},
+		{
+			"id": "prices.intro.heading",
+			"group": "prices/intro",
+			"type": "text",
+			"label": "Heading",
+			"default": "One price, everything in it",
+			"max": 60
+		},
+		{
+			"id": "prices.intro.lead",
+			"group": "prices/intro",
+			"type": "text",
+			"label": "Intro text",
+			"default": "Eight evenings, all materials, and more tea than is sensible.",
+			"max": 240
+		},
+		{
+			"id": "prices.help.item1_title",
+			"group": "prices/help",
+			"type": "text",
+			"label": "Card 1 title",
+			"default": "With a friend",
+			"max": 24
+		},
+		{
+			"id": "prices.help.item1_text",
+			"group": "prices/help",
+			"type": "text",
+			"label": "Card 1 text",
+			"default": "Sign up together and you both pay $20 less. You also have someone to blame.",
+			"max": 120
+		},
+		{
+			"id": "prices.help.item2_title",
+			"group": "prices/help",
+			"type": "text",
+			"label": "Card 2 title",
+			"default": "In three parts",
+			"max": 24
+		},
+		{
+			"id": "prices.help.item2_text",
+			"group": "prices/help",
+			"type": "text",
+			"label": "Card 2 text",
+			"default": "Pay in January, February and March. It costs nothing extra.",
+			"max": 120
+		},
+		{
+			"id": "prices.help.item3_title",
+			"group": "prices/help",
+			"type": "text",
+			"label": "Card 3 title",
+			"default": "The empty chair",
+			"max": 24
+		},
+		{
+			"id": "prices.help.item3_text",
+			"group": "prices/help",
+			"type": "text",
+			"label": "Card 3 text",
+			"default": "In every class one chair costs whatever you can pay. Write to us. We do not ask why.",
+			"max": 160
+		},
+		{
+			"id": "prices.questions.heading",
+			"group": "prices/questions",
+			"type": "text",
+			"label": "Heading",
+			"default": "Money questions",
+			"max": 24
+		},
+		{
+			"id": "prices.questions.q1",
+			"group": "prices/questions",
+			"type": "text",
+			"label": "Question 1",
+			"default": "What if I stop halfway?",
+			"max": 140
+		},
+		{
+			"id": "prices.questions.a1",
+			"group": "prices/questions",
+			"type": "richtext",
+			"label": "Answer 1",
+			"default": "Tell us before week three and you get the rest back.",
+			"max": 480
+		},
+		{
+			"id": "prices.questions.q2",
+			"group": "prices/questions",
+			"type": "text",
+			"label": "Question 2",
+			"default": "Can my work pay for it?",
+			"max": 140
+		},
+		{
+			"id": "prices.questions.a2",
+			"group": "prices/questions",
+			"type": "richtext",
+			"label": "Answer 2",
+			"default": "Often, yes. We write you a proper bill that looks very serious.",
+			"max": 480
+		},
+		{
+			"id": "prices.questions.q3",
+			"group": "prices/questions",
+			"type": "text",
+			"label": "Question 3",
+			"default": "Is there a gift card?",
+			"max": 140
+		},
+		{
+			"id": "prices.questions.a3",
+			"group": "prices/questions",
+			"type": "richtext",
+			"label": "Answer 3",
+			"default": "Yes, drawn by the Monday class. No two are the same.",
+			"max": 480
+		},
+		{
+			"id": "prices.cta.heading",
+			"group": "prices/cta",
+			"type": "text",
+			"label": "Heading",
+			"default": "Cheaper than a sofa you do not need",
+			"max": 60
+		},
+		{
+			"id": "prices.cta.text",
+			"group": "prices/cta",
+			"type": "text",
+			"label": "Text",
+			"default": "And you will sit on it more often.",
+			"max": 60
+		},
+		{
+			"id": "prices.cta.button",
+			"group": "prices/cta",
+			"type": "text",
+			"label": "Button text",
+			"default": "Save me a chair",
+			"max": 32
+		},
+		{
+			"id": "join.form.heading",
+			"group": "join/form",
+			"type": "text",
+			"label": "Heading",
+			"default": "Save me a chair",
+			"max": 24
+		},
+		{
+			"id": "join.form.lead",
+			"group": "join/form",
+			"type": "text",
+			"label": "Intro text",
+			"default": "Tell us your name and the course. Ask anything you like. We write back the next day with a yes, a map, and what to wear.",
+			"max": 280
+		},
+		{
+			"id": "join.form.phone_label",
+			"group": "join/form",
+			"type": "text",
+			"label": "Call label",
+			"default": "Call",
+			"max": 30
+		},
+		{
+			"id": "join.form.email_label",
+			"group": "join/form",
+			"type": "text",
+			"label": "Write label",
+			"default": "Write",
+			"max": 30
+		},
+		{
+			"id": "join.form.address_label",
+			"group": "join/form",
+			"type": "text",
+			"label": "Come label",
+			"default": "Come",
+			"max": 30
+		},
+		{
+			"id": "join.form.hours_label",
+			"group": "join/form",
+			"type": "text",
+			"label": "When label",
+			"default": "When",
+			"max": 30
+		},
+		{
+			"id": "join.form.to",
+			"group": "join/form",
+			"type": "text",
+			"label": "Send messages to",
+			"default": "",
+			"max": 100,
+			"hint": "An email address. Leave empty to use the one WordPress has for your site.",
+			"optional": true
+		},
+		{
+			"id": "join.form.form_button",
+			"group": "join/form",
+			"type": "text",
+			"label": "Form button",
+			"default": "Save my chair",
+			"max": 40
+		},
+		{
+			"id": "join.form.thanks",
+			"group": "join/form",
+			"type": "text",
+			"label": "Message after sending",
+			"default": "Hooray. Look for our letter tomorrow, and sharpen something.",
+			"max": 200
+		},
+		{
+			"id": "join.next.item1_num",
+			"group": "join/next",
+			"type": "text",
+			"label": "Number 1",
+			"default": "1",
+			"max": 6
+		},
+		{
+			"id": "join.next.item1_title",
+			"group": "join/next",
+			"type": "text",
+			"label": "Step 1",
+			"default": "We write back",
+			"max": 24
+		},
+		{
+			"id": "join.next.item1_text",
+			"group": "join/next",
+			"type": "text",
+			"label": "Step 1 text",
+			"default": "By the next day, from a person, with a map.",
+			"max": 80
+		},
+		{
+			"id": "join.next.item2_num",
+			"group": "join/next",
+			"type": "text",
+			"label": "Number 2",
+			"default": "2",
+			"max": 6
+		},
+		{
+			"id": "join.next.item2_title",
+			"group": "join/next",
+			"type": "text",
+			"label": "Step 2",
+			"default": "You pay when you are sure",
+			"max": 40
+		},
+		{
+			"id": "join.next.item2_text",
+			"group": "join/next",
+			"type": "text",
+			"label": "Step 2 text",
+			"default": "After the first evening, not before.",
+			"max": 60
+		},
+		{
+			"id": "join.next.item3_num",
+			"group": "join/next",
+			"type": "text",
+			"label": "Number 3",
+			"default": "3",
+			"max": 6
+		},
+		{
+			"id": "join.next.item3_title",
+			"group": "join/next",
+			"type": "text",
+			"label": "Step 3",
+			"default": "You sit down",
+			"max": 24
+		},
+		{
+			"id": "join.next.item3_text",
+			"group": "join/next",
+			"type": "text",
+			"label": "Step 3 text",
+			"default": "At half past seven. Any chair. They are all good.",
+			"max": 80
+		}
+	]
+}

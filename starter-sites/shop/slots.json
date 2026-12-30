@@ -1,0 +1,2395 @@
+{
+	"groups": [
+		{
+			"id": "site/basics",
+			"page": "site",
+			"label": "Business basics"
+		},
+		{
+			"id": "site/product-dusk",
+			"page": "site",
+			"label": "Product 1: Dusk lamp"
+		},
+		{
+			"id": "site/product-ember",
+			"page": "site",
+			"label": "Product 2: Ember lamp"
+		},
+		{
+			"id": "site/product-twin",
+			"page": "site",
+			"label": "Product 3: Twin vases"
+		},
+		{
+			"id": "site/product-moon",
+			"page": "site",
+			"label": "Product 4: Moon vase"
+		},
+		{
+			"id": "site/product-supper",
+			"page": "site",
+			"label": "Product 5: Supper bowls, set of four"
+		},
+		{
+			"id": "site/product-jug",
+			"page": "site",
+			"label": "Product 6: Morning jug"
+		},
+		{
+			"id": "site/header",
+			"page": "site",
+			"label": "Header"
+		},
+		{
+			"id": "site/footer",
+			"page": "site",
+			"label": "Footer"
+		},
+		{
+			"id": "home/hero",
+			"page": "home",
+			"label": "Opening picture"
+		},
+		{
+			"id": "home/statement",
+			"page": "home",
+			"label": "Statement"
+		},
+		{
+			"id": "home/new",
+			"page": "home",
+			"label": "New this season"
+		},
+		{
+			"id": "home/evening",
+			"page": "home",
+			"label": "Day to evening"
+		},
+		{
+			"id": "home/rooms",
+			"page": "home",
+			"label": "Two ways in"
+		},
+		{
+			"id": "home/story",
+			"page": "home",
+			"label": "Studio story"
+		},
+		{
+			"id": "home/review",
+			"page": "home",
+			"label": "Review"
+		},
+		{
+			"id": "home/promises",
+			"page": "home",
+			"label": "Good to know"
+		},
+		{
+			"id": "shop/intro",
+			"page": "shop",
+			"label": "Introduction"
+		},
+		{
+			"id": "shop/lighting",
+			"page": "shop",
+			"label": "Lighting"
+		},
+		{
+			"id": "shop/ceramics",
+			"page": "shop",
+			"label": "Ceramics"
+		},
+		{
+			"id": "shop/cta",
+			"page": "shop",
+			"label": "Call to action"
+		},
+		{
+			"id": "dusk-lamp/product",
+			"page": "dusk-lamp",
+			"label": "Product"
+		},
+		{
+			"id": "dusk-lamp/more",
+			"page": "dusk-lamp",
+			"label": "More pieces"
+		},
+		{
+			"id": "ember-lamp/product",
+			"page": "ember-lamp",
+			"label": "Product"
+		},
+		{
+			"id": "ember-lamp/more",
+			"page": "ember-lamp",
+			"label": "More pieces"
+		},
+		{
+			"id": "twin-vases/product",
+			"page": "twin-vases",
+			"label": "Product"
+		},
+		{
+			"id": "twin-vases/more",
+			"page": "twin-vases",
+			"label": "More pieces"
+		},
+		{
+			"id": "moon-vase/product",
+			"page": "moon-vase",
+			"label": "Product"
+		},
+		{
+			"id": "moon-vase/more",
+			"page": "moon-vase",
+			"label": "More pieces"
+		},
+		{
+			"id": "supper-bowls/product",
+			"page": "supper-bowls",
+			"label": "Product"
+		},
+		{
+			"id": "supper-bowls/more",
+			"page": "supper-bowls",
+			"label": "More pieces"
+		},
+		{
+			"id": "morning-jug/product",
+			"page": "morning-jug",
+			"label": "Product"
+		},
+		{
+			"id": "morning-jug/more",
+			"page": "morning-jug",
+			"label": "More pieces"
+		},
+		{
+			"id": "studio/intro",
+			"page": "studio",
+			"label": "Introduction"
+		},
+		{
+			"id": "studio/picture",
+			"page": "studio",
+			"label": "Wide picture"
+		},
+		{
+			"id": "studio/process",
+			"page": "studio",
+			"label": "How we work"
+		},
+		{
+			"id": "studio/people",
+			"page": "studio",
+			"label": "People"
+		},
+		{
+			"id": "studio/cta",
+			"page": "studio",
+			"label": "Call to action"
+		},
+		{
+			"id": "journal/intro",
+			"page": "journal",
+			"label": "Introduction"
+		},
+		{
+			"id": "journal/kiln",
+			"page": "journal",
+			"label": "First note"
+		},
+		{
+			"id": "journal/glaze",
+			"page": "journal",
+			"label": "Second note"
+		},
+		{
+			"id": "journal/branches",
+			"page": "journal",
+			"label": "Third note"
+		},
+		{
+			"id": "journal/cta",
+			"page": "journal",
+			"label": "Call to action"
+		},
+		{
+			"id": "care/intro",
+			"page": "care",
+			"label": "Introduction"
+		},
+		{
+			"id": "care/delivery",
+			"page": "care",
+			"label": "Delivery"
+		},
+		{
+			"id": "care/looking-after",
+			"page": "care",
+			"label": "Looking after it"
+		},
+		{
+			"id": "care/cta",
+			"page": "care",
+			"label": "Call to action"
+		},
+		{
+			"id": "order/intro",
+			"page": "order",
+			"label": "Introduction"
+		},
+		{
+			"id": "order/steps",
+			"page": "order",
+			"label": "How it works"
+		},
+		{
+			"id": "order/contact",
+			"page": "order",
+			"label": "Contact"
+		}
+	],
+	"slots": [
+		{
+			"id": "site.title",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Site title",
+			"default": "Solenne",
+			"max": 60,
+			"hint": "Shown in the header, browser tab and search results."
+		},
+		{
+			"id": "site.tagline",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Tagline",
+			"default": "Lamps and ceramics, made slowly by hand",
+			"max": 100
+		},
+		{
+			"id": "biz.name",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Business name",
+			"default": "Solenne",
+			"max": 80
+		},
+		{
+			"id": "biz.phone",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Phone",
+			"default": "(555) 014-2290",
+			"max": 32
+		},
+		{
+			"id": "biz.email",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Email",
+			"default": "hello@solenne.example",
+			"max": 80,
+			"hint": "Order buttons open an email to this address."
+		},
+		{
+			"id": "biz.address",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Address",
+			"default": "14 Kiln Yard, Marlow Bay",
+			"max": 120
+		},
+		{
+			"id": "biz.hours",
+			"group": "site/basics",
+			"type": "richtext",
+			"label": "Opening hours",
+			"default": "Wednesday to Friday: 10am to 5pm<br>Saturday: 11am to 4pm",
+			"max": 200,
+			"hint": "One line per day range."
+		},
+		{
+			"id": "biz.order_button",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Order button on products",
+			"default": "Order by email",
+			"max": 28
+		},
+		{
+			"id": "product.dusk.name",
+			"group": "site/product-dusk",
+			"type": "text",
+			"label": "Name",
+			"default": "Dusk lamp",
+			"max": 60,
+			"hint": "Changes everywhere this product appears."
+		},
+		{
+			"id": "product.dusk.price",
+			"group": "site/product-dusk",
+			"type": "text",
+			"label": "Price",
+			"default": "$240",
+			"max": 24
+		},
+		{
+			"id": "image:product.dusk",
+			"group": "site/product-dusk",
+			"type": "image",
+			"label": "Main photo",
+			"default": "assets/p1.webp"
+		},
+		{
+			"id": "product.dusk.alt",
+			"group": "site/product-dusk",
+			"type": "text",
+			"label": "Main photo description",
+			"default": "Terracotta table lamp with a wide domed shade, glowing softly underneath",
+			"max": 140,
+			"hint": "Describe the photo for people who cannot see it."
+		},
+		{
+			"id": "image:product.dusk-detail",
+			"group": "site/product-dusk",
+			"type": "image",
+			"label": "Second photo",
+			"default": "assets/d1.webp"
+		},
+		{
+			"id": "product.dusk.alt2",
+			"group": "site/product-dusk",
+			"type": "text",
+			"label": "Second photo description",
+			"default": "The Dusk lamp in a dark room, its light falling down the stem",
+			"max": 140
+		},
+		{
+			"id": "product.ember.name",
+			"group": "site/product-ember",
+			"type": "text",
+			"label": "Name",
+			"default": "Ember lamp",
+			"max": 60,
+			"hint": "Changes everywhere this product appears."
+		},
+		{
+			"id": "product.ember.price",
+			"group": "site/product-ember",
+			"type": "text",
+			"label": "Price",
+			"default": "$190",
+			"max": 24
+		},
+		{
+			"id": "image:product.ember",
+			"group": "site/product-ember",
+			"type": "image",
+			"label": "Main photo",
+			"default": "assets/p5.webp"
+		},
+		{
+			"id": "product.ember.alt",
+			"group": "site/product-ember",
+			"type": "text",
+			"label": "Main photo description",
+			"default": "Round white glass lamp on a dark ceramic base",
+			"max": 140,
+			"hint": "Describe the photo for people who cannot see it."
+		},
+		{
+			"id": "image:product.ember-detail",
+			"group": "site/product-ember",
+			"type": "image",
+			"label": "Second photo",
+			"default": "assets/d5.webp"
+		},
+		{
+			"id": "product.ember.alt2",
+			"group": "site/product-ember",
+			"type": "text",
+			"label": "Second photo description",
+			"default": "The Ember lamp lit in the evening, standing on two books",
+			"max": 140
+		},
+		{
+			"id": "product.twin.name",
+			"group": "site/product-twin",
+			"type": "text",
+			"label": "Name",
+			"default": "Twin vases",
+			"max": 60,
+			"hint": "Changes everywhere this product appears."
+		},
+		{
+			"id": "product.twin.price",
+			"group": "site/product-twin",
+			"type": "text",
+			"label": "Price",
+			"default": "$118",
+			"max": 24
+		},
+		{
+			"id": "image:product.twin",
+			"group": "site/product-twin",
+			"type": "image",
+			"label": "Main photo",
+			"default": "assets/p2.webp"
+		},
+		{
+			"id": "product.twin.alt",
+			"group": "site/product-twin",
+			"type": "text",
+			"label": "Main photo description",
+			"default": "A tall cream vase with olive branches beside a rounder sage green vase",
+			"max": 140,
+			"hint": "Describe the photo for people who cannot see it."
+		},
+		{
+			"id": "image:product.twin-detail",
+			"group": "site/product-twin",
+			"type": "image",
+			"label": "Second photo",
+			"default": "assets/d2.webp"
+		},
+		{
+			"id": "product.twin.alt2",
+			"group": "site/product-twin",
+			"type": "text",
+			"label": "Second photo description",
+			"default": "Close view of the sage vase holding fresh branches",
+			"max": 140
+		},
+		{
+			"id": "product.moon.name",
+			"group": "site/product-moon",
+			"type": "text",
+			"label": "Name",
+			"default": "Moon vase",
+			"max": 60,
+			"hint": "Changes everywhere this product appears."
+		},
+		{
+			"id": "product.moon.price",
+			"group": "site/product-moon",
+			"type": "text",
+			"label": "Price",
+			"default": "$88",
+			"max": 24
+		},
+		{
+			"id": "image:product.moon",
+			"group": "site/product-moon",
+			"type": "image",
+			"label": "Main photo",
+			"default": "assets/p6.webp"
+		},
+		{
+			"id": "product.moon.alt",
+			"group": "site/product-moon",
+			"type": "text",
+			"label": "Main photo description",
+			"default": "A large round cream vase with a small neck",
+			"max": 140,
+			"hint": "Describe the photo for people who cannot see it."
+		},
+		{
+			"id": "image:product.moon-detail",
+			"group": "site/product-moon",
+			"type": "image",
+			"label": "Second photo",
+			"default": "assets/d6.webp"
+		},
+		{
+			"id": "product.moon.alt2",
+			"group": "site/product-moon",
+			"type": "text",
+			"label": "Second photo description",
+			"default": "The Moon vase in a clay glaze with tall leafy branches",
+			"max": 140
+		},
+		{
+			"id": "product.supper.name",
+			"group": "site/product-supper",
+			"type": "text",
+			"label": "Name",
+			"default": "Supper bowls, set of four",
+			"max": 60,
+			"hint": "Changes everywhere this product appears."
+		},
+		{
+			"id": "product.supper.price",
+			"group": "site/product-supper",
+			"type": "text",
+			"label": "Price",
+			"default": "$96",
+			"max": 24
+		},
+		{
+			"id": "image:product.supper",
+			"group": "site/product-supper",
+			"type": "image",
+			"label": "Main photo",
+			"default": "assets/p3.webp"
+		},
+		{
+			"id": "product.supper.alt",
+			"group": "site/product-supper",
+			"type": "text",
+			"label": "Main photo description",
+			"default": "Four stacked bowls in clay, black and cream",
+			"max": 140,
+			"hint": "Describe the photo for people who cannot see it."
+		},
+		{
+			"id": "image:product.supper-detail",
+			"group": "site/product-supper",
+			"type": "image",
+			"label": "Second photo",
+			"default": "assets/d3.webp"
+		},
+		{
+			"id": "product.supper.alt2",
+			"group": "site/product-supper",
+			"type": "text",
+			"label": "Second photo description",
+			"default": "Four bowls seen from above, each in a different glaze",
+			"max": 140
+		},
+		{
+			"id": "product.jug.name",
+			"group": "site/product-jug",
+			"type": "text",
+			"label": "Name",
+			"default": "Morning jug",
+			"max": 60,
+			"hint": "Changes everywhere this product appears."
+		},
+		{
+			"id": "product.jug.price",
+			"group": "site/product-jug",
+			"type": "text",
+			"label": "Price",
+			"default": "$74",
+			"max": 24
+		},
+		{
+			"id": "image:product.jug",
+			"group": "site/product-jug",
+			"type": "image",
+			"label": "Main photo",
+			"default": "assets/p4.webp"
+		},
+		{
+			"id": "product.jug.alt",
+			"group": "site/product-jug",
+			"type": "text",
+			"label": "Main photo description",
+			"default": "A cream jug with a round handle on a dark background",
+			"max": 140,
+			"hint": "Describe the photo for people who cannot see it."
+		},
+		{
+			"id": "image:product.jug-detail",
+			"group": "site/product-jug",
+			"type": "image",
+			"label": "Second photo",
+			"default": "assets/d4.webp"
+		},
+		{
+			"id": "product.jug.alt2",
+			"group": "site/product-jug",
+			"type": "text",
+			"label": "Second photo description",
+			"default": "The Morning jug on a wooden board with two small cups",
+			"max": 140
+		},
+		{
+			"id": "header.cta",
+			"group": "site/header",
+			"type": "text",
+			"label": "Header button",
+			"default": "Order",
+			"max": 24
+		},
+		{
+			"id": "footer.about",
+			"group": "site/footer",
+			"type": "text",
+			"label": "About text",
+			"default": "Lamps and ceramics, made by hand in small batches.",
+			"max": 80
+		},
+		{
+			"id": "footer.shop_heading",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Products heading",
+			"default": "Shop",
+			"max": 40
+		},
+		{
+			"id": "footer.help_heading",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Help heading",
+			"default": "Help",
+			"max": 40
+		},
+		{
+			"id": "footer.link_order",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Link: How to order",
+			"default": "How to order",
+			"max": 40
+		},
+		{
+			"id": "footer.link_care",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Link: Delivery and care",
+			"default": "Delivery and care",
+			"max": 40
+		},
+		{
+			"id": "footer.link_studio",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Link: Our studio",
+			"default": "Our studio",
+			"max": 40
+		},
+		{
+			"id": "footer.link_journal",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Link: Journal",
+			"default": "Journal",
+			"max": 40
+		},
+		{
+			"id": "footer.visit_heading",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Address heading",
+			"default": "Visit",
+			"max": 40
+		},
+		{
+			"id": "footer.legal",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Legal line",
+			"default": "Every piece is made to be used.",
+			"max": 120
+		},
+		{
+			"id": "home.hero.heading",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Heading",
+			"default": "Light that stays soft.",
+			"max": 50,
+			"hint": "Four to six words look best."
+		},
+		{
+			"id": "home.hero.subheading",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Text under heading",
+			"default": "Lamps and ceramics, made slowly by hand for rooms you live in.",
+			"max": 160
+		},
+		{
+			"id": "home.hero.cta_primary",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Main button",
+			"default": "See the collection",
+			"max": 28
+		},
+		{
+			"id": "image:home.hero",
+			"group": "home/hero",
+			"type": "image",
+			"label": "Full-screen picture",
+			"default": "assets/hero.webp",
+			"size": "full",
+			"hint": "A wide photo, at least 1920 pixels. Keep the left side plain, because the words sit there."
+		},
+		{
+			"id": "home.hero.image_alt",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A glowing table lamp, a dark vase with olive branches and a clay bowl in front of an arched wall",
+			"max": 140
+		},
+		{
+			"id": "home.statement.heading",
+			"group": "home/statement",
+			"type": "text",
+			"label": "Heading",
+			"default": "Four people, one room, and only as many pieces as we can make well.",
+			"max": 140
+		},
+		{
+			"id": "home.statement.body",
+			"group": "home/statement",
+			"type": "text",
+			"label": "Text",
+			"default": "We throw, dry and glaze everything in the same workshop. We make a small batch, sell it, and start again.",
+			"max": 220
+		},
+		{
+			"id": "home.statement.link",
+			"group": "home/statement",
+			"type": "text",
+			"label": "Link text",
+			"default": "Visit the studio",
+			"max": 40
+		},
+		{
+			"id": "home.new.heading",
+			"group": "home/new",
+			"type": "text",
+			"label": "Heading",
+			"default": "New this season",
+			"max": 24
+		},
+		{
+			"id": "home.new.link",
+			"group": "home/new",
+			"type": "text",
+			"label": "Link text",
+			"default": "See everything",
+			"max": 40
+		},
+		{
+			"id": "image:home.day",
+			"group": "home/evening",
+			"type": "image",
+			"label": "Daytime picture",
+			"default": "assets/day.webp",
+			"size": "full",
+			"hint": "Take both pictures from the same spot. Keep the left side plain, because the words sit there."
+		},
+		{
+			"id": "home.evening.day_alt",
+			"group": "home/evening",
+			"type": "text",
+			"label": "Daytime picture description",
+			"default": "A white lamp, switched off, on a wooden sideboard in daylight",
+			"max": 140
+		},
+		{
+			"id": "image:home.night",
+			"group": "home/evening",
+			"type": "image",
+			"label": "Evening picture",
+			"default": "assets/dusk.webp",
+			"size": "full"
+		},
+		{
+			"id": "home.evening.night_alt",
+			"group": "home/evening",
+			"type": "text",
+			"label": "Evening picture description",
+			"default": "The same lamp switched on in the evening, warming the wall behind it",
+			"max": 140
+		},
+		{
+			"id": "home.evening.heading",
+			"group": "home/evening",
+			"type": "text",
+			"label": "Heading",
+			"default": "Made for the end of the day.",
+			"max": 60
+		},
+		{
+			"id": "home.evening.text",
+			"group": "home/evening",
+			"type": "text",
+			"label": "Text",
+			"default": "Our lamps point down, not out. The table is bright, the room is calm, and nobody has to squint.",
+			"max": 200
+		},
+		{
+			"id": "home.evening.link",
+			"group": "home/evening",
+			"type": "text",
+			"label": "Link text",
+			"default": "See the lamps",
+			"max": 40
+		},
+		{
+			"id": "home.rooms.lighting_title",
+			"group": "home/rooms",
+			"type": "text",
+			"label": "Lighting title",
+			"default": "Lighting",
+			"max": 30
+		},
+		{
+			"id": "image:home.lighting",
+			"group": "home/rooms",
+			"type": "image",
+			"label": "Lighting picture",
+			"default": "assets/d5.webp"
+		},
+		{
+			"id": "home.rooms.lighting_alt",
+			"group": "home/rooms",
+			"type": "text",
+			"label": "Lighting picture description",
+			"default": "A round lamp glowing in a dark room",
+			"max": 140
+		},
+		{
+			"id": "home.rooms.ceramics_title",
+			"group": "home/rooms",
+			"type": "text",
+			"label": "Ceramics title",
+			"default": "Ceramics",
+			"max": 30
+		},
+		{
+			"id": "image:home.ceramics",
+			"group": "home/rooms",
+			"type": "image",
+			"label": "Ceramics picture",
+			"default": "assets/d3.webp"
+		},
+		{
+			"id": "home.rooms.ceramics_alt",
+			"group": "home/rooms",
+			"type": "text",
+			"label": "Ceramics picture description",
+			"default": "Four handmade bowls seen from above",
+			"max": 140
+		},
+		{
+			"id": "home.story.heading",
+			"group": "home/story",
+			"type": "text",
+			"label": "Heading",
+			"default": "One small studio, a few good things.",
+			"max": 60
+		},
+		{
+			"id": "home.story.text",
+			"group": "home/story",
+			"type": "text",
+			"label": "Text",
+			"default": "Each piece is thrown, dried and glazed in the same room. It takes about five weeks. We think you can feel it in the hand.",
+			"max": 220
+		},
+		{
+			"id": "home.story.button",
+			"group": "home/story",
+			"type": "text",
+			"label": "Button text",
+			"default": "How we work",
+			"max": 28
+		},
+		{
+			"id": "image:home.story",
+			"group": "home/story",
+			"type": "image",
+			"label": "Studio picture",
+			"default": "assets/wheel.webp"
+		},
+		{
+			"id": "home.story.alt",
+			"group": "home/story",
+			"type": "text",
+			"label": "Studio picture description",
+			"default": "A freshly thrown pot on a potter's wheel",
+			"max": 140
+		},
+		{
+			"id": "home.review.quote",
+			"group": "home/review",
+			"type": "text",
+			"label": "Quote",
+			"default": "“I bought one lamp for the hall. Now it is the light we leave on all evening.”",
+			"max": 200
+		},
+		{
+			"id": "home.review.name",
+			"group": "home/review",
+			"type": "text",
+			"label": "Name",
+			"default": "Ines M., Dusk lamp",
+			"max": 60
+		},
+		{
+			"id": "home.promises.item1_title",
+			"group": "home/promises",
+			"type": "text",
+			"label": "Point 1 title",
+			"default": "Packed by us",
+			"max": 24
+		},
+		{
+			"id": "home.promises.item1_text",
+			"group": "home/promises",
+			"type": "text",
+			"label": "Point 1 text",
+			"default": "Wrapped in paper and card, and sent within three days.",
+			"max": 120
+		},
+		{
+			"id": "home.promises.item2_title",
+			"group": "home/promises",
+			"type": "text",
+			"label": "Point 2 title",
+			"default": "Thirty days to decide",
+			"max": 40
+		},
+		{
+			"id": "home.promises.item2_text",
+			"group": "home/promises",
+			"type": "text",
+			"label": "Point 2 text",
+			"default": "If it does not suit the room, send it back.",
+			"max": 80
+		},
+		{
+			"id": "home.promises.item3_title",
+			"group": "home/promises",
+			"type": "text",
+			"label": "Point 3 title",
+			"default": "Mended for life",
+			"max": 24
+		},
+		{
+			"id": "home.promises.item3_text",
+			"group": "home/promises",
+			"type": "text",
+			"label": "Point 3 text",
+			"default": "Chipped a rim? We will repair it if we can.",
+			"max": 80
+		},
+		{
+			"id": "shop.intro.heading",
+			"group": "shop/intro",
+			"type": "text",
+			"label": "Heading",
+			"default": "The collection",
+			"max": 24
+		},
+		{
+			"id": "shop.intro.lead",
+			"group": "shop/intro",
+			"type": "text",
+			"label": "Intro text",
+			"default": "Six pieces, all in the studio now. When a batch is gone, the next one takes about five weeks.",
+			"max": 280
+		},
+		{
+			"id": "shop.lighting.heading",
+			"group": "shop/lighting",
+			"type": "text",
+			"label": "Heading",
+			"default": "Lighting",
+			"max": 24
+		},
+		{
+			"id": "shop.ceramics.heading",
+			"group": "shop/ceramics",
+			"type": "text",
+			"label": "Heading",
+			"default": "Ceramics",
+			"max": 24
+		},
+		{
+			"id": "shop.cta.heading",
+			"group": "shop/cta",
+			"type": "text",
+			"label": "Heading",
+			"default": "Something made for your room?",
+			"max": 60
+		},
+		{
+			"id": "shop.cta.text",
+			"group": "shop/cta",
+			"type": "text",
+			"label": "Text",
+			"default": "We take a few commissions each season: other sizes, other glazes, or a full table set.",
+			"max": 160
+		},
+		{
+			"id": "shop.cta.button",
+			"group": "shop/cta",
+			"type": "text",
+			"label": "Button text",
+			"default": "Ask about a commission",
+			"max": 28
+		},
+		{
+			"id": "dusk-lamp.product.back",
+			"group": "dusk-lamp/product",
+			"type": "text",
+			"label": "Back link",
+			"default": "All pieces",
+			"max": 30
+		},
+		{
+			"id": "dusk-lamp.product.lead",
+			"group": "dusk-lamp/product",
+			"type": "text",
+			"label": "Short description",
+			"default": "A wide, low shade that sends the light down and keeps it out of your eyes.",
+			"max": 120
+		},
+		{
+			"id": "dusk-lamp.product.story",
+			"group": "dusk-lamp/product",
+			"type": "text",
+			"label": "Story",
+			"default": "We throw the shade and the stem as two pieces and join them by hand. The glaze pools a little at the rim, so no two are quite the same.",
+			"max": 320
+		},
+		{
+			"id": "dusk-lamp.product.cta",
+			"group": "dusk-lamp/product",
+			"type": "text",
+			"label": "Second button",
+			"default": "How ordering works",
+			"max": 28
+		},
+		{
+			"id": "dusk-lamp.product.size_title",
+			"group": "dusk-lamp/product",
+			"type": "text",
+			"label": "Size title",
+			"default": "Size and materials",
+			"max": 40
+		},
+		{
+			"id": "dusk-lamp.product.size",
+			"group": "dusk-lamp/product",
+			"type": "text",
+			"label": "Size and materials text",
+			"default": "Shade 34 cm wide, 38 cm tall. Stoneware, 2.8 kg. Takes one E14 bulb, which we include. Fabric cable, 1.8 m, with a switch.",
+			"max": 320
+		},
+		{
+			"id": "dusk-lamp.product.care_title",
+			"group": "dusk-lamp/product",
+			"type": "text",
+			"label": "Care title",
+			"default": "Care",
+			"max": 40
+		},
+		{
+			"id": "dusk-lamp.product.care",
+			"group": "dusk-lamp/product",
+			"type": "text",
+			"label": "Care text",
+			"default": "Dust with a dry cloth. If you need to, wipe the glaze with a damp one after the lamp has cooled.",
+			"max": 320
+		},
+		{
+			"id": "dusk-lamp.product.delivery_title",
+			"group": "dusk-lamp/product",
+			"type": "text",
+			"label": "Delivery title",
+			"default": "Delivery and returns",
+			"max": 40
+		},
+		{
+			"id": "dusk-lamp.product.delivery",
+			"group": "dusk-lamp/product",
+			"type": "text",
+			"label": "Delivery text",
+			"default": "Sent within three days, well wrapped. You have thirty days to change your mind.",
+			"max": 320
+		},
+		{
+			"id": "dusk-lamp.more.heading",
+			"group": "dusk-lamp/more",
+			"type": "text",
+			"label": "Heading",
+			"default": "More from the studio",
+			"max": 40
+		},
+		{
+			"id": "dusk-lamp.more.link",
+			"group": "dusk-lamp/more",
+			"type": "text",
+			"label": "Link text",
+			"default": "See everything",
+			"max": 40
+		},
+		{
+			"id": "ember-lamp.product.back",
+			"group": "ember-lamp/product",
+			"type": "text",
+			"label": "Back link",
+			"default": "All pieces",
+			"max": 30
+		},
+		{
+			"id": "ember-lamp.product.lead",
+			"group": "ember-lamp/product",
+			"type": "text",
+			"label": "Short description",
+			"default": "A round glass globe on a heavy ceramic foot. Small enough for a bedside table.",
+			"max": 160
+		},
+		{
+			"id": "ember-lamp.product.story",
+			"group": "ember-lamp/product",
+			"type": "text",
+			"label": "Story",
+			"default": "The glass is blown for us by a workshop two streets away. We make the foot to fit each globe, never the other way round.",
+			"max": 320
+		},
+		{
+			"id": "ember-lamp.product.cta",
+			"group": "ember-lamp/product",
+			"type": "text",
+			"label": "Second button",
+			"default": "How ordering works",
+			"max": 28
+		},
+		{
+			"id": "ember-lamp.product.size_title",
+			"group": "ember-lamp/product",
+			"type": "text",
+			"label": "Size title",
+			"default": "Size and materials",
+			"max": 40
+		},
+		{
+			"id": "ember-lamp.product.size",
+			"group": "ember-lamp/product",
+			"type": "text",
+			"label": "Size and materials text",
+			"default": "Globe 20 cm wide, 29 cm tall. Stoneware and opal glass, 1.9 kg. Warm LED bulb included, with a dimmer on the cable.",
+			"max": 320
+		},
+		{
+			"id": "ember-lamp.product.care_title",
+			"group": "ember-lamp/product",
+			"type": "text",
+			"label": "Care title",
+			"default": "Care",
+			"max": 40
+		},
+		{
+			"id": "ember-lamp.product.care",
+			"group": "ember-lamp/product",
+			"type": "text",
+			"label": "Care text",
+			"default": "Lift the globe off to clean it. Warm water is enough. Let it dry before you put it back.",
+			"max": 320
+		},
+		{
+			"id": "ember-lamp.product.delivery_title",
+			"group": "ember-lamp/product",
+			"type": "text",
+			"label": "Delivery title",
+			"default": "Delivery and returns",
+			"max": 40
+		},
+		{
+			"id": "ember-lamp.product.delivery",
+			"group": "ember-lamp/product",
+			"type": "text",
+			"label": "Delivery text",
+			"default": "Sent within three days, well wrapped. You have thirty days to change your mind.",
+			"max": 320
+		},
+		{
+			"id": "ember-lamp.more.heading",
+			"group": "ember-lamp/more",
+			"type": "text",
+			"label": "Heading",
+			"default": "More from the studio",
+			"max": 40
+		},
+		{
+			"id": "ember-lamp.more.link",
+			"group": "ember-lamp/more",
+			"type": "text",
+			"label": "Link text",
+			"default": "See everything",
+			"max": 40
+		},
+		{
+			"id": "twin-vases.product.back",
+			"group": "twin-vases/product",
+			"type": "text",
+			"label": "Back link",
+			"default": "All pieces",
+			"max": 30
+		},
+		{
+			"id": "twin-vases.product.lead",
+			"group": "twin-vases/product",
+			"type": "text",
+			"label": "Short description",
+			"default": "One tall, one round. They were made to stand next to each other.",
+			"max": 120
+		},
+		{
+			"id": "twin-vases.product.story",
+			"group": "twin-vases/product",
+			"type": "text",
+			"label": "Story",
+			"default": "The pair started as a mistake: two test pieces left on the same shelf. We liked them together and have sold them that way since.",
+			"max": 320
+		},
+		{
+			"id": "twin-vases.product.cta",
+			"group": "twin-vases/product",
+			"type": "text",
+			"label": "Second button",
+			"default": "How ordering works",
+			"max": 28
+		},
+		{
+			"id": "twin-vases.product.size_title",
+			"group": "twin-vases/product",
+			"type": "text",
+			"label": "Size title",
+			"default": "Size and materials",
+			"max": 40
+		},
+		{
+			"id": "twin-vases.product.size",
+			"group": "twin-vases/product",
+			"type": "text",
+			"label": "Size and materials text",
+			"default": "Tall vase 31 cm, round vase 26 cm. Stoneware, glazed inside and out. Both hold water.",
+			"max": 320
+		},
+		{
+			"id": "twin-vases.product.care_title",
+			"group": "twin-vases/product",
+			"type": "text",
+			"label": "Care title",
+			"default": "Care",
+			"max": 40
+		},
+		{
+			"id": "twin-vases.product.care",
+			"group": "twin-vases/product",
+			"type": "text",
+			"label": "Care text",
+			"default": "Rinse by hand with a bottle brush. Change the water every two days and the glaze will stay clear.",
+			"max": 320
+		},
+		{
+			"id": "twin-vases.product.delivery_title",
+			"group": "twin-vases/product",
+			"type": "text",
+			"label": "Delivery title",
+			"default": "Delivery and returns",
+			"max": 40
+		},
+		{
+			"id": "twin-vases.product.delivery",
+			"group": "twin-vases/product",
+			"type": "text",
+			"label": "Delivery text",
+			"default": "Sent within three days, well wrapped. You have thirty days to change your mind.",
+			"max": 320
+		},
+		{
+			"id": "twin-vases.more.heading",
+			"group": "twin-vases/more",
+			"type": "text",
+			"label": "Heading",
+			"default": "More from the studio",
+			"max": 40
+		},
+		{
+			"id": "twin-vases.more.link",
+			"group": "twin-vases/more",
+			"type": "text",
+			"label": "Link text",
+			"default": "See everything",
+			"max": 40
+		},
+		{
+			"id": "moon-vase.product.back",
+			"group": "moon-vase/product",
+			"type": "text",
+			"label": "Back link",
+			"default": "All pieces",
+			"max": 30
+		},
+		{
+			"id": "moon-vase.product.lead",
+			"group": "moon-vase/product",
+			"type": "text",
+			"label": "Short description",
+			"default": "A full, round vase that needs only one branch.",
+			"max": 80
+		},
+		{
+			"id": "moon-vase.product.story",
+			"group": "moon-vase/product",
+			"type": "text",
+			"label": "Story",
+			"default": "Round shapes are the hardest to throw, because the wall wants to fall in. We make six at a time and usually keep four.",
+			"max": 320
+		},
+		{
+			"id": "moon-vase.product.cta",
+			"group": "moon-vase/product",
+			"type": "text",
+			"label": "Second button",
+			"default": "How ordering works",
+			"max": 28
+		},
+		{
+			"id": "moon-vase.product.size_title",
+			"group": "moon-vase/product",
+			"type": "text",
+			"label": "Size title",
+			"default": "Size and materials",
+			"max": 40
+		},
+		{
+			"id": "moon-vase.product.size",
+			"group": "moon-vase/product",
+			"type": "text",
+			"label": "Size and materials text",
+			"default": "24 cm wide, 23 cm tall. Stoneware with a dry, chalky glaze. Holds water.",
+			"max": 320
+		},
+		{
+			"id": "moon-vase.product.care_title",
+			"group": "moon-vase/product",
+			"type": "text",
+			"label": "Care title",
+			"default": "Care",
+			"max": 40
+		},
+		{
+			"id": "moon-vase.product.care",
+			"group": "moon-vase/product",
+			"type": "text",
+			"label": "Care text",
+			"default": "Wash by hand. The matt surface can mark, so keep it away from oil and wine.",
+			"max": 320
+		},
+		{
+			"id": "moon-vase.product.delivery_title",
+			"group": "moon-vase/product",
+			"type": "text",
+			"label": "Delivery title",
+			"default": "Delivery and returns",
+			"max": 40
+		},
+		{
+			"id": "moon-vase.product.delivery",
+			"group": "moon-vase/product",
+			"type": "text",
+			"label": "Delivery text",
+			"default": "Sent within three days, well wrapped. You have thirty days to change your mind.",
+			"max": 320
+		},
+		{
+			"id": "moon-vase.more.heading",
+			"group": "moon-vase/more",
+			"type": "text",
+			"label": "Heading",
+			"default": "More from the studio",
+			"max": 40
+		},
+		{
+			"id": "moon-vase.more.link",
+			"group": "moon-vase/more",
+			"type": "text",
+			"label": "Link text",
+			"default": "See everything",
+			"max": 40
+		},
+		{
+			"id": "supper-bowls.product.back",
+			"group": "supper-bowls/product",
+			"type": "text",
+			"label": "Back link",
+			"default": "All pieces",
+			"max": 30
+		},
+		{
+			"id": "supper-bowls.product.lead",
+			"group": "supper-bowls/product",
+			"type": "text",
+			"label": "Short description",
+			"default": "Deep enough for soup, wide enough for pasta. Four glazes that go together.",
+			"max": 120
+		},
+		{
+			"id": "supper-bowls.product.story",
+			"group": "supper-bowls/product",
+			"type": "text",
+			"label": "Story",
+			"default": "This is the bowl we eat lunch from every day at the studio. We changed the foot three times until it stacked without a sound.",
+			"max": 320
+		},
+		{
+			"id": "supper-bowls.product.cta",
+			"group": "supper-bowls/product",
+			"type": "text",
+			"label": "Second button",
+			"default": "How ordering works",
+			"max": 28
+		},
+		{
+			"id": "supper-bowls.product.size_title",
+			"group": "supper-bowls/product",
+			"type": "text",
+			"label": "Size title",
+			"default": "Size and materials",
+			"max": 40
+		},
+		{
+			"id": "supper-bowls.product.size",
+			"group": "supper-bowls/product",
+			"type": "text",
+			"label": "Size and materials text",
+			"default": "19 cm wide, 7 cm deep. Stoneware. Safe in the oven up to 180 °C, the microwave and the dishwasher.",
+			"max": 320
+		},
+		{
+			"id": "supper-bowls.product.care_title",
+			"group": "supper-bowls/product",
+			"type": "text",
+			"label": "Care title",
+			"default": "Care",
+			"max": 40
+		},
+		{
+			"id": "supper-bowls.product.care",
+			"group": "supper-bowls/product",
+			"type": "text",
+			"label": "Care text",
+			"default": "Everyday use is fine. Let hot bowls cool before you put them in cold water.",
+			"max": 320
+		},
+		{
+			"id": "supper-bowls.product.delivery_title",
+			"group": "supper-bowls/product",
+			"type": "text",
+			"label": "Delivery title",
+			"default": "Delivery and returns",
+			"max": 40
+		},
+		{
+			"id": "supper-bowls.product.delivery",
+			"group": "supper-bowls/product",
+			"type": "text",
+			"label": "Delivery text",
+			"default": "Sent within three days, well wrapped. You have thirty days to change your mind.",
+			"max": 320
+		},
+		{
+			"id": "supper-bowls.more.heading",
+			"group": "supper-bowls/more",
+			"type": "text",
+			"label": "Heading",
+			"default": "More from the studio",
+			"max": 40
+		},
+		{
+			"id": "supper-bowls.more.link",
+			"group": "supper-bowls/more",
+			"type": "text",
+			"label": "Link text",
+			"default": "See everything",
+			"max": 40
+		},
+		{
+			"id": "morning-jug.product.back",
+			"group": "morning-jug/product",
+			"type": "text",
+			"label": "Back link",
+			"default": "All pieces",
+			"max": 30
+		},
+		{
+			"id": "morning-jug.product.lead",
+			"group": "morning-jug/product",
+			"type": "text",
+			"label": "Short description",
+			"default": "For milk, water, or the flowers you picked on the way home.",
+			"max": 120
+		},
+		{
+			"id": "morning-jug.product.story",
+			"group": "morning-jug/product",
+			"type": "text",
+			"label": "Story",
+			"default": "The handle is pulled by hand and sized for four fingers. The lip is cut last, and it does not drip.",
+			"max": 320
+		},
+		{
+			"id": "morning-jug.product.cta",
+			"group": "morning-jug/product",
+			"type": "text",
+			"label": "Second button",
+			"default": "How ordering works",
+			"max": 28
+		},
+		{
+			"id": "morning-jug.product.size_title",
+			"group": "morning-jug/product",
+			"type": "text",
+			"label": "Size title",
+			"default": "Size and materials",
+			"max": 40
+		},
+		{
+			"id": "morning-jug.product.size",
+			"group": "morning-jug/product",
+			"type": "text",
+			"label": "Size and materials text",
+			"default": "21 cm tall, holds 1.1 litres. Stoneware, glazed inside. Safe in the dishwasher.",
+			"max": 320
+		},
+		{
+			"id": "morning-jug.product.care_title",
+			"group": "morning-jug/product",
+			"type": "text",
+			"label": "Care title",
+			"default": "Care",
+			"max": 40
+		},
+		{
+			"id": "morning-jug.product.care",
+			"group": "morning-jug/product",
+			"type": "text",
+			"label": "Care text",
+			"default": "Dishwasher or by hand. To remove tea marks, soak overnight with a spoon of baking soda.",
+			"max": 320
+		},
+		{
+			"id": "morning-jug.product.delivery_title",
+			"group": "morning-jug/product",
+			"type": "text",
+			"label": "Delivery title",
+			"default": "Delivery and returns",
+			"max": 40
+		},
+		{
+			"id": "morning-jug.product.delivery",
+			"group": "morning-jug/product",
+			"type": "text",
+			"label": "Delivery text",
+			"default": "Sent within three days, well wrapped. You have thirty days to change your mind.",
+			"max": 320
+		},
+		{
+			"id": "morning-jug.more.heading",
+			"group": "morning-jug/more",
+			"type": "text",
+			"label": "Heading",
+			"default": "More from the studio",
+			"max": 40
+		},
+		{
+			"id": "morning-jug.more.link",
+			"group": "morning-jug/more",
+			"type": "text",
+			"label": "Link text",
+			"default": "See everything",
+			"max": 40
+		},
+		{
+			"id": "studio.intro.heading",
+			"group": "studio/intro",
+			"type": "text",
+			"label": "Heading",
+			"default": "Made in one room",
+			"max": 40
+		},
+		{
+			"id": "studio.intro.lead",
+			"group": "studio/intro",
+			"type": "text",
+			"label": "Intro text",
+			"default": "Solenne began in 2016 with one wheel and a borrowed kiln. We still work in the same yard, a few steps from the sea.",
+			"max": 280
+		},
+		{
+			"id": "image:studio.shelves",
+			"group": "studio/picture",
+			"type": "image",
+			"label": "Wide picture",
+			"default": "assets/studio.webp",
+			"size": "full"
+		},
+		{
+			"id": "studio.picture.alt",
+			"group": "studio/picture",
+			"type": "text",
+			"label": "Picture description",
+			"default": "Wooden shelves filled with finished vases, bowls, cups and jugs",
+			"max": 140
+		},
+		{
+			"id": "image:studio.step1",
+			"group": "studio/process",
+			"type": "image",
+			"label": "Step 1 picture",
+			"default": "assets/wheel.webp"
+		},
+		{
+			"id": "studio.process.item1_alt",
+			"group": "studio/process",
+			"type": "text",
+			"label": "Step 1 picture description",
+			"default": "A clay pot on the wheel with a lump of clay beside it",
+			"max": 140
+		},
+		{
+			"id": "studio.process.item1_title",
+			"group": "studio/process",
+			"type": "text",
+			"label": "Step 1 title",
+			"default": "Thrown",
+			"max": 24
+		},
+		{
+			"id": "studio.process.item1_text",
+			"group": "studio/process",
+			"type": "text",
+			"label": "Step 1 text",
+			"default": "Every piece begins as a ball of stoneware clay. A bowl takes four minutes on the wheel. A moon vase takes forty.",
+			"max": 220
+		},
+		{
+			"id": "image:studio.step2",
+			"group": "studio/process",
+			"type": "image",
+			"label": "Step 2 picture",
+			"default": "assets/glaze.webp"
+		},
+		{
+			"id": "studio.process.item2_alt",
+			"group": "studio/process",
+			"type": "text",
+			"label": "Step 2 picture description",
+			"default": "Twelve square test tiles in different glaze colours",
+			"max": 140
+		},
+		{
+			"id": "studio.process.item2_title",
+			"group": "studio/process",
+			"type": "text",
+			"label": "Step 2 title",
+			"default": "Glazed",
+			"max": 24
+		},
+		{
+			"id": "studio.process.item2_text",
+			"group": "studio/process",
+			"type": "text",
+			"label": "Step 2 text",
+			"default": "We mix our own glazes and test each one on small tiles. Most never leave the test board. The good ones stay for years.",
+			"max": 220
+		},
+		{
+			"id": "image:studio.step3",
+			"group": "studio/process",
+			"type": "image",
+			"label": "Step 3 picture",
+			"default": "assets/kiln.webp"
+		},
+		{
+			"id": "studio.process.item3_alt",
+			"group": "studio/process",
+			"type": "text",
+			"label": "Step 3 picture description",
+			"default": "A brick kiln glowing orange, with a vase and bowls inside",
+			"max": 140
+		},
+		{
+			"id": "studio.process.item3_title",
+			"group": "studio/process",
+			"type": "text",
+			"label": "Step 3 title",
+			"default": "Fired",
+			"max": 24
+		},
+		{
+			"id": "studio.process.item3_text",
+			"group": "studio/process",
+			"type": "text",
+			"label": "Step 3 text",
+			"default": "Two firings, three days each with the cooling. We open the door on a Monday, and it still feels like a present.",
+			"max": 220
+		},
+		{
+			"id": "studio.process.heading",
+			"group": "studio/process",
+			"type": "text",
+			"label": "Heading",
+			"default": "Five weeks, three pairs of hands",
+			"max": 60
+		},
+		{
+			"id": "studio.process.text",
+			"group": "studio/process",
+			"type": "text",
+			"label": "Text",
+			"default": "Nothing here is fast. Clay dries when it wants to, and the kiln decides the rest.",
+			"max": 160
+		},
+		{
+			"id": "studio.people.heading",
+			"group": "studio/people",
+			"type": "text",
+			"label": "Heading",
+			"default": "The four of us",
+			"max": 24
+		},
+		{
+			"id": "studio.people.person1_name",
+			"group": "studio/people",
+			"type": "text",
+			"label": "Person 1 name",
+			"default": "Clara Voss",
+			"max": 60
+		},
+		{
+			"id": "studio.people.person1_text",
+			"group": "studio/people",
+			"type": "text",
+			"label": "Person 1 text",
+			"default": "Started the studio. Throws the large pieces and worries about the kiln.",
+			"max": 120
+		},
+		{
+			"id": "studio.people.person2_name",
+			"group": "studio/people",
+			"type": "text",
+			"label": "Person 2 name",
+			"default": "Mateo Lind",
+			"max": 60
+		},
+		{
+			"id": "studio.people.person2_text",
+			"group": "studio/people",
+			"type": "text",
+			"label": "Person 2 text",
+			"default": "Makes the lamps, from the first sketch to the last screw.",
+			"max": 120
+		},
+		{
+			"id": "studio.people.person3_name",
+			"group": "studio/people",
+			"type": "text",
+			"label": "Person 3 name",
+			"default": "Hana Okafor",
+			"max": 60
+		},
+		{
+			"id": "studio.people.person3_text",
+			"group": "studio/people",
+			"type": "text",
+			"label": "Person 3 text",
+			"default": "Mixes the glazes and keeps the notebook nobody else can read.",
+			"max": 120
+		},
+		{
+			"id": "studio.people.person4_name",
+			"group": "studio/people",
+			"type": "text",
+			"label": "Person 4 name",
+			"default": "Jonas Reed",
+			"max": 60
+		},
+		{
+			"id": "studio.people.person4_text",
+			"group": "studio/people",
+			"type": "text",
+			"label": "Person 4 text",
+			"default": "Packs your order, answers your email and makes the coffee.",
+			"max": 120
+		},
+		{
+			"id": "studio.cta.heading",
+			"group": "studio/cta",
+			"type": "text",
+			"label": "Heading",
+			"default": "Come and see it",
+			"max": 24
+		},
+		{
+			"id": "studio.cta.text",
+			"group": "studio/cta",
+			"type": "text",
+			"label": "Text",
+			"default": "The door is open from Wednesday to Saturday. You can watch, ask questions and buy from the shelf.",
+			"max": 160
+		},
+		{
+			"id": "studio.cta.button",
+			"group": "studio/cta",
+			"type": "text",
+			"label": "Button text",
+			"default": "Plan a visit",
+			"max": 28
+		},
+		{
+			"id": "journal.intro.heading",
+			"group": "journal/intro",
+			"type": "text",
+			"label": "Heading",
+			"default": "Notes from the studio",
+			"max": 40
+		},
+		{
+			"id": "journal.intro.lead",
+			"group": "journal/intro",
+			"type": "text",
+			"label": "Intro text",
+			"default": "Short pieces about clay, light and the things we get wrong before we get them right.",
+			"max": 280
+		},
+		{
+			"id": "image:journal.kiln",
+			"group": "journal/kiln",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/kiln.webp"
+		},
+		{
+			"id": "journal.kiln.alt",
+			"group": "journal/kiln",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A kiln glowing orange with finished pieces inside",
+			"max": 140
+		},
+		{
+			"id": "journal.kiln.date",
+			"group": "journal/kiln",
+			"type": "text",
+			"label": "Date",
+			"default": "12 March",
+			"max": 40
+		},
+		{
+			"id": "journal.kiln.heading",
+			"group": "journal/kiln",
+			"type": "text",
+			"label": "Heading",
+			"default": "Why we fire everything twice",
+			"max": 60
+		},
+		{
+			"id": "journal.kiln.p1",
+			"group": "journal/kiln",
+			"type": "richtext",
+			"label": "Paragraph 1",
+			"default": "A pot that has been fired once looks finished. It is hard, it is pink, and it rings when you tap it. It would also leak all over your table.",
+			"max": 600
+		},
+		{
+			"id": "journal.kiln.p2",
+			"group": "journal/kiln",
+			"type": "richtext",
+			"label": "Paragraph 2",
+			"default": "The first firing drives the water out of the clay and leaves it strong enough to handle. It stays thirsty, which is what we want: when we dip it in glaze, it drinks an even coat in about three seconds.",
+			"max": 600
+		},
+		{
+			"id": "journal.kiln.p3",
+			"group": "journal/kiln",
+			"type": "richtext",
+			"label": "Paragraph 3",
+			"default": "The second firing is hotter and slower. The glaze melts, the clay tightens, and the two become one thing. That is the moment a bowl stops being a sponge and starts being a bowl.",
+			"max": 600
+		},
+		{
+			"id": "journal.kiln.p4",
+			"group": "journal/kiln",
+			"type": "richtext",
+			"label": "Paragraph 4",
+			"default": "<strong>It costs us an extra week.</strong> It is also the reason we can say yes when you ask about the dishwasher.",
+			"max": 600
+		},
+		{
+			"id": "image:journal.glaze",
+			"group": "journal/glaze",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/glaze.webp"
+		},
+		{
+			"id": "journal.glaze.alt",
+			"group": "journal/glaze",
+			"type": "text",
+			"label": "Picture description",
+			"default": "Test tiles in twelve glaze colours",
+			"max": 140
+		},
+		{
+			"id": "journal.glaze.date",
+			"group": "journal/glaze",
+			"type": "text",
+			"label": "Date",
+			"default": "20 January",
+			"max": 40
+		},
+		{
+			"id": "journal.glaze.heading",
+			"group": "journal/glaze",
+			"type": "text",
+			"label": "Heading",
+			"default": "Twelve tiles, one green",
+			"max": 40
+		},
+		{
+			"id": "journal.glaze.p1",
+			"group": "journal/glaze",
+			"type": "richtext",
+			"label": "Paragraph 1",
+			"default": "Hana wanted the green of an olive leaf. The underside, not the top. It took twelve tiles and most of the winter.",
+			"max": 600
+		},
+		{
+			"id": "journal.glaze.p2",
+			"group": "journal/glaze",
+			"type": "richtext",
+			"label": "Paragraph 2",
+			"default": "The first four were too blue. The next five looked right wet and grey when dry. Number ten was perfect, until we fired it again and could not repeat it.",
+			"max": 600
+		},
+		{
+			"id": "journal.glaze.p3",
+			"group": "journal/glaze",
+			"type": "richtext",
+			"label": "Paragraph 3",
+			"default": "The one we use now is number twelve. It has a little iron and a little ash from the stove in the corner. On the Twin vases it turns darker where the glaze is thick, just under the neck. Look for it when yours arrives.",
+			"max": 600
+		},
+		{
+			"id": "image:journal.branches",
+			"group": "journal/branches",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/d6.webp"
+		},
+		{
+			"id": "journal.branches.alt",
+			"group": "journal/branches",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A round clay vase with tall olive branches",
+			"max": 140
+		},
+		{
+			"id": "journal.branches.date",
+			"group": "journal/branches",
+			"type": "text",
+			"label": "Date",
+			"default": "4 November",
+			"max": 40
+		},
+		{
+			"id": "journal.branches.heading",
+			"group": "journal/branches",
+			"type": "text",
+			"label": "Heading",
+			"default": "How to arrange three branches",
+			"max": 60
+		},
+		{
+			"id": "journal.branches.p1",
+			"group": "journal/branches",
+			"type": "richtext",
+			"label": "Paragraph 1",
+			"default": "You do not need a bouquet. Three branches and a vase with a narrow neck will do more for a room, and they last two weeks.",
+			"max": 600
+		},
+		{
+			"id": "journal.branches.p2",
+			"group": "journal/branches",
+			"type": "richtext",
+			"label": "Paragraph 2",
+			"default": "Cut the first one twice as tall as the vase. Cut the second a hand shorter, and let it lean the other way. The third should be short and full, to hide the place where they cross.",
+			"max": 600
+		},
+		{
+			"id": "journal.branches.p3",
+			"group": "journal/branches",
+			"type": "richtext",
+			"label": "Paragraph 3",
+			"default": "Then take one leaf off, step back, and stop. Stopping is the difficult part.",
+			"max": 600
+		},
+		{
+			"id": "journal.cta.heading",
+			"group": "journal/cta",
+			"type": "text",
+			"label": "Heading",
+			"default": "Seen something you like?",
+			"max": 40
+		},
+		{
+			"id": "journal.cta.text",
+			"group": "journal/cta",
+			"type": "text",
+			"label": "Text",
+			"default": "Everything in these notes is made here, and most of it is on the shelf now.",
+			"max": 120
+		},
+		{
+			"id": "journal.cta.button",
+			"group": "journal/cta",
+			"type": "text",
+			"label": "Button text",
+			"default": "See the collection",
+			"max": 28
+		},
+		{
+			"id": "care.intro.heading",
+			"group": "care/intro",
+			"type": "text",
+			"label": "Heading",
+			"default": "Delivery and care",
+			"max": 40
+		},
+		{
+			"id": "care.intro.lead",
+			"group": "care/intro",
+			"type": "text",
+			"label": "Intro text",
+			"default": "How your order travels, what happens if it breaks, and how to keep it looking good.",
+			"max": 280
+		},
+		{
+			"id": "care.delivery.item1_title",
+			"group": "care/delivery",
+			"type": "text",
+			"label": "Item 1 title",
+			"default": "Sent in three days",
+			"max": 40
+		},
+		{
+			"id": "care.delivery.item1_text",
+			"group": "care/delivery",
+			"type": "text",
+			"label": "Item 1 text",
+			"default": "We pack every order ourselves. Local parcels take two to four days, and others take five to ten.",
+			"max": 160
+		},
+		{
+			"id": "care.delivery.item2_title",
+			"group": "care/delivery",
+			"type": "text",
+			"label": "Item 2 title",
+			"default": "$12 flat, or free",
+			"max": 40
+		},
+		{
+			"id": "care.delivery.item2_text",
+			"group": "care/delivery",
+			"type": "text",
+			"label": "Item 2 text",
+			"default": "One price for delivery, however many pieces you choose. Orders over $200 travel free.",
+			"max": 160
+		},
+		{
+			"id": "care.delivery.item3_title",
+			"group": "care/delivery",
+			"type": "text",
+			"label": "Item 3 title",
+			"default": "Broken? We replace it",
+			"max": 40
+		},
+		{
+			"id": "care.delivery.item3_text",
+			"group": "care/delivery",
+			"type": "text",
+			"label": "Item 3 text",
+			"default": "Send us a photo within a week. We will send another, and you can keep the pieces for the garden.",
+			"max": 160
+		},
+		{
+			"id": "image:care.parcel",
+			"group": "care/looking-after",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/parcel.webp"
+		},
+		{
+			"id": "care.looking-after.alt",
+			"group": "care/looking-after",
+			"type": "text",
+			"label": "Picture description",
+			"default": "Two cardboard parcels tied with cream ribbon and a clay cup on top",
+			"max": 140
+		},
+		{
+			"id": "care.looking-after.heading",
+			"group": "care/looking-after",
+			"type": "text",
+			"label": "Heading",
+			"default": "Use it every day",
+			"max": 40
+		},
+		{
+			"id": "care.looking-after.text",
+			"group": "care/looking-after",
+			"type": "text",
+			"label": "Text",
+			"default": "Our pieces are made for kitchens, not cabinets. A few habits will keep them well.",
+			"max": 160
+		},
+		{
+			"id": "care.looking-after.q1",
+			"group": "care/looking-after",
+			"type": "text",
+			"label": "Question 1",
+			"default": "Can it go in the dishwasher?",
+			"max": 120
+		},
+		{
+			"id": "care.looking-after.a1",
+			"group": "care/looking-after",
+			"type": "richtext",
+			"label": "Answer 1",
+			"default": "Bowls, cups and jugs: yes. Vases and lamps: please wash by hand.",
+			"max": 120
+		},
+		{
+			"id": "care.looking-after.q2",
+			"group": "care/looking-after",
+			"type": "text",
+			"label": "Question 2",
+			"default": "What about the oven?",
+			"max": 120
+		},
+		{
+			"id": "care.looking-after.a2",
+			"group": "care/looking-after",
+			"type": "richtext",
+			"label": "Answer 2",
+			"default": "Supper bowls are safe up to 180 °C. Put them in while the oven is still cold, so they warm up slowly.",
+			"max": 220
+		},
+		{
+			"id": "care.looking-after.q3",
+			"group": "care/looking-after",
+			"type": "text",
+			"label": "Question 3",
+			"default": "The bottom scratches my table",
+			"max": 120
+		},
+		{
+			"id": "care.looking-after.a3",
+			"group": "care/looking-after",
+			"type": "richtext",
+			"label": "Answer 3",
+			"default": "We sand every foot, but wood is soft. Ask us for felt dots. They are free.",
+			"max": 120
+		},
+		{
+			"id": "care.looking-after.q4",
+			"group": "care/looking-after",
+			"type": "text",
+			"label": "Question 4",
+			"default": "Which bulb does my lamp take?",
+			"max": 120
+		},
+		{
+			"id": "care.looking-after.a4",
+			"group": "care/looking-after",
+			"type": "richtext",
+			"label": "Answer 4",
+			"default": "It is written under the base. We send a warm one with every lamp, and spares cost <strong>$6</strong>.",
+			"max": 220
+		},
+		{
+			"id": "care.looking-after.q5",
+			"group": "care/looking-after",
+			"type": "text",
+			"label": "Question 5",
+			"default": "How do I return something?",
+			"max": 120
+		},
+		{
+			"id": "care.looking-after.a5",
+			"group": "care/looking-after",
+			"type": "richtext",
+			"label": "Answer 5",
+			"default": "Email us within thirty days. Pack it as it came, and we will refund you when it arrives.",
+			"max": 160
+		},
+		{
+			"id": "care.looking-after.q6",
+			"group": "care/looking-after",
+			"type": "text",
+			"label": "Question 6",
+			"default": "It chipped after a year. Now what?",
+			"max": 120
+		},
+		{
+			"id": "care.looking-after.a6",
+			"group": "care/looking-after",
+			"type": "richtext",
+			"label": "Answer 6",
+			"default": "Send a photo. We can often smooth or fill a rim, and we only charge for the postage.",
+			"max": 160
+		},
+		{
+			"id": "care.cta.heading",
+			"group": "care/cta",
+			"type": "text",
+			"label": "Heading",
+			"default": "Still wondering?",
+			"max": 40
+		},
+		{
+			"id": "care.cta.text",
+			"group": "care/cta",
+			"type": "text",
+			"label": "Text",
+			"default": "Write to us. Jonas answers every email, usually on the same day.",
+			"max": 120
+		},
+		{
+			"id": "care.cta.button",
+			"group": "care/cta",
+			"type": "text",
+			"label": "Button text",
+			"default": "Contact us",
+			"max": 28
+		},
+		{
+			"id": "order.intro.heading",
+			"group": "order/intro",
+			"type": "text",
+			"label": "Heading",
+			"default": "Order from us",
+			"max": 24
+		},
+		{
+			"id": "order.intro.lead",
+			"group": "order/intro",
+			"type": "text",
+			"label": "Intro text",
+			"default": "There is no checkout here. You write to us, we answer in person, and your parcel leaves within three days.",
+			"max": 280
+		},
+		{
+			"id": "order.steps.item1_title",
+			"group": "order/steps",
+			"type": "text",
+			"label": "Step 1 title",
+			"default": "1. Tell us what you like",
+			"max": 40
+		},
+		{
+			"id": "order.steps.item1_text",
+			"group": "order/steps",
+			"type": "text",
+			"label": "Step 1 text",
+			"default": "Send the name of the piece, how many, and where it is going.",
+			"max": 120
+		},
+		{
+			"id": "order.steps.item2_title",
+			"group": "order/steps",
+			"type": "text",
+			"label": "Step 2 title",
+			"default": "2. We reply with the total",
+			"max": 60
+		},
+		{
+			"id": "order.steps.item2_text",
+			"group": "order/steps",
+			"type": "text",
+			"label": "Step 2 text",
+			"default": "You get the full price with delivery, a date, and a safe payment link.",
+			"max": 120
+		},
+		{
+			"id": "order.steps.item3_title",
+			"group": "order/steps",
+			"type": "text",
+			"label": "Step 3 title",
+			"default": "3. It leaves the studio",
+			"max": 40
+		},
+		{
+			"id": "order.steps.item3_text",
+			"group": "order/steps",
+			"type": "text",
+			"label": "Step 3 text",
+			"default": "We wrap it, send it and email you the tracking number.",
+			"max": 120
+		},
+		{
+			"id": "image:order.picture",
+			"group": "order/contact",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/d4.webp"
+		},
+		{
+			"id": "order.contact.alt",
+			"group": "order/contact",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A cream jug and two small cups on a wooden board",
+			"max": 140
+		},
+		{
+			"id": "order.contact.heading",
+			"group": "order/contact",
+			"type": "text",
+			"label": "Heading",
+			"default": "Write, call or knock",
+			"max": 40
+		},
+		{
+			"id": "order.contact.email_label",
+			"group": "order/contact",
+			"type": "text",
+			"label": "Email label",
+			"default": "Email",
+			"max": 30
+		},
+		{
+			"id": "order.contact.phone_label",
+			"group": "order/contact",
+			"type": "text",
+			"label": "Phone label",
+			"default": "Phone",
+			"max": 30
+		},
+		{
+			"id": "order.contact.address_label",
+			"group": "order/contact",
+			"type": "text",
+			"label": "Studio label",
+			"default": "Studio",
+			"max": 30
+		},
+		{
+			"id": "order.contact.hours_label",
+			"group": "order/contact",
+			"type": "text",
+			"label": "Open label",
+			"default": "Open",
+			"max": 30
+		}
+	]
+}

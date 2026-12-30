@@ -1,0 +1,40 @@
+<!-- wp:group {"align":"full","className":"lw-foot","style":{"spacing":{"padding":{"top":"var:preset|spacing|80","bottom":"var:preset|spacing|50"}}},"backgroundColor":"contrast","textColor":"base","layout":{"type":"constrained","contentSize":"1480px"}} -->
+<div class="wp-block-group lw-foot alignfull has-base-color has-text-color has-contrast-background-color has-background" style="padding-top:var(--wp--preset--spacing--80);padding-bottom:var(--wp--preset--spacing--50)"><!-- wp:columns {"className":"pm-foot","align":"wide","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|50","left":"var:preset|spacing|50"}}}} -->
+<div class="wp-block-columns alignwide pm-foot"><!-- wp:column {"width":"38%"} -->
+<div class="wp-block-column" style="flex-basis:38%"><!-- wp:site-title {"level":0,"style":{"typography":{"fontWeight":"900"}},"fontSize":"xx-large"} /-->
+<!-- wp:paragraph -->
+<p>{{footer.about}}</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3,"textColor":"base","fontSize":"large"} -->
+<h3 class="wp-block-heading has-base-color has-text-color has-large-font-size">{{footer.trips_heading}}</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"className":"pm-menu"} -->
+<p class="pm-menu"><a href="{{page:tea-train}}">{{trip.tea.name}}</a><br><a href="{{page:desert-road}}">{{trip.desert.name}}</a><br><a href="{{page:red-cabins}}">{{trip.cabins.name}}</a><br><a href="{{page:high-path}}">{{trip.high.name}}</a><br><a href="{{page:two-boats}}">{{trip.boats.name}}</a><br><a href="{{page:old-engine}}">{{trip.engine.name}}</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3,"textColor":"base","fontSize":"large"} -->
+<h3 class="wp-block-heading has-base-color has-text-color has-large-font-size">{{footer.more_heading}}</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"className":"pm-menu"} -->
+<p class="pm-menu"><a href="{{page:how-we-travel}}">{{footer.link_how_we_travel}}</a><br><a href="{{page:guides}}">{{footer.link_guides}}</a><br><a href="{{page:good-to-know}}">{{footer.link_good_to_know}}</a><br><a href="{{page:plan-a-trip}}">{{footer.link_plan_a_trip}}</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+<!-- wp:column {"width":"26%"} -->
+<div class="wp-block-column" style="flex-basis:26%"><!-- wp:heading {"level":3,"textColor":"base","fontSize":"large"} -->
+<h3 class="wp-block-heading has-base-color has-text-color has-large-font-size">{{footer.contact_heading}}</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>{{biz.address}}<br>{{biz.phone}}<br>{{biz.email}}</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>{{biz.hours}}</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
+<!-- wp:paragraph {"className":"lw-legal","fontSize":"small"} -->
+<p class="lw-legal has-small-font-size">© {{biz.name}}. {{footer.legal}}</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->

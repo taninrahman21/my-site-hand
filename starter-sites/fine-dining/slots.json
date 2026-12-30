@@ -1,0 +1,2334 @@
+{
+	"groups": [
+		{
+			"id": "site/basics",
+			"page": "site",
+			"label": "Business basics"
+		},
+		{
+			"id": "site/dish-lamb",
+			"page": "site",
+			"label": "Signature dish: Rack of lamb"
+		},
+		{
+			"id": "site/dish-shellfish",
+			"page": "site",
+			"label": "Signature dish: Shellfish in broth"
+		},
+		{
+			"id": "site/dish-beef",
+			"page": "site",
+			"label": "Signature dish: Beef fillet"
+		},
+		{
+			"id": "site/dish-pasta",
+			"page": "site",
+			"label": "Signature dish: Hand-cut pasta"
+		},
+		{
+			"id": "site/dish-carrots",
+			"page": "site",
+			"label": "Signature dish: Ember carrots"
+		},
+		{
+			"id": "site/header",
+			"page": "site",
+			"label": "Header"
+		},
+		{
+			"id": "site/footer",
+			"page": "site",
+			"label": "Footer"
+		},
+		{
+			"id": "home/hero",
+			"page": "home",
+			"label": "Opening picture"
+		},
+		{
+			"id": "home/statement",
+			"page": "home",
+			"label": "Statement"
+		},
+		{
+			"id": "home/dishes",
+			"page": "home",
+			"label": "Signature dishes"
+		},
+		{
+			"id": "home/room",
+			"page": "home",
+			"label": "The room"
+		},
+		{
+			"id": "home/tonight",
+			"page": "home",
+			"label": "Tonight's menu"
+		},
+		{
+			"id": "home/ways",
+			"page": "home",
+			"label": "Wine and private dining"
+		},
+		{
+			"id": "home/review",
+			"page": "home",
+			"label": "Review"
+		},
+		{
+			"id": "home/book",
+			"page": "home",
+			"label": "Book a table"
+		},
+		{
+			"id": "menu/intro",
+			"page": "menu",
+			"label": "Introduction"
+		},
+		{
+			"id": "menu/start",
+			"page": "menu",
+			"label": "To start"
+		},
+		{
+			"id": "menu/fire",
+			"page": "menu",
+			"label": "From the fire"
+		},
+		{
+			"id": "menu/sides",
+			"page": "menu",
+			"label": "Sides and sweet"
+		},
+		{
+			"id": "menu/set",
+			"page": "menu",
+			"label": "Set menu"
+		},
+		{
+			"id": "menu/book",
+			"page": "menu",
+			"label": "Book a table"
+		},
+		{
+			"id": "wine/intro",
+			"page": "wine",
+			"label": "Opening picture"
+		},
+		{
+			"id": "wine/glass",
+			"page": "wine",
+			"label": "By the glass"
+		},
+		{
+			"id": "wine/pairing",
+			"page": "wine",
+			"label": "Wine with the menu"
+		},
+		{
+			"id": "wine/dry",
+			"page": "wine",
+			"label": "Without alcohol"
+		},
+		{
+			"id": "wine/book",
+			"page": "wine",
+			"label": "Book a table"
+		},
+		{
+			"id": "kitchen/intro",
+			"page": "kitchen",
+			"label": "Opening picture"
+		},
+		{
+			"id": "kitchen/story",
+			"page": "kitchen",
+			"label": "Our story"
+		},
+		{
+			"id": "kitchen/woods",
+			"page": "kitchen",
+			"label": "Three woods"
+		},
+		{
+			"id": "kitchen/hands",
+			"page": "kitchen",
+			"label": "Two pictures"
+		},
+		{
+			"id": "kitchen/growers",
+			"page": "kitchen",
+			"label": "Who we buy from"
+		},
+		{
+			"id": "kitchen/book",
+			"page": "kitchen",
+			"label": "Book a table"
+		},
+		{
+			"id": "private-dining/intro",
+			"page": "private-dining",
+			"label": "Opening picture"
+		},
+		{
+			"id": "private-dining/rooms",
+			"page": "private-dining",
+			"label": "Three ways"
+		},
+		{
+			"id": "private-dining/ask",
+			"page": "private-dining",
+			"label": "Ask about a date"
+		},
+		{
+			"id": "visit/intro",
+			"page": "visit",
+			"label": "Introduction"
+		},
+		{
+			"id": "visit/request",
+			"page": "visit",
+			"label": "Table request"
+		},
+		{
+			"id": "visit/photo",
+			"page": "visit",
+			"label": "Wide picture"
+		},
+		{
+			"id": "visit/questions",
+			"page": "visit",
+			"label": "Questions"
+		}
+	],
+	"slots": [
+		{
+			"id": "site.title",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Site title",
+			"default": "Cinder",
+			"max": 60,
+			"hint": "Shown in the header, browser tab and search results."
+		},
+		{
+			"id": "site.tagline",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Tagline",
+			"default": "A small dining room around one fire",
+			"max": 100
+		},
+		{
+			"id": "biz.name",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Business name",
+			"default": "Cinder",
+			"max": 80
+		},
+		{
+			"id": "biz.phone",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Phone",
+			"default": "(555) 018-4420",
+			"max": 32
+		},
+		{
+			"id": "biz.email",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Email",
+			"default": "table@cinder.example",
+			"max": 80
+		},
+		{
+			"id": "biz.address",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Address",
+			"default": "9 Tannery Row, Eastport",
+			"max": 120
+		},
+		{
+			"id": "biz.hours",
+			"group": "site/basics",
+			"type": "richtext",
+			"label": "Opening hours",
+			"default": "Tuesday to Thursday: 5pm to 10pm<br>Friday and Saturday: 5pm to 11pm<br>Sunday: 12pm to 4pm",
+			"max": 240,
+			"hint": "One line per item."
+		},
+		{
+			"id": "dish.lamb.name",
+			"group": "site/dish-lamb",
+			"type": "text",
+			"label": "Name",
+			"default": "Rack of lamb",
+			"max": 60,
+			"hint": "Changes on the home page and on the menu."
+		},
+		{
+			"id": "dish.lamb.price",
+			"group": "site/dish-lamb",
+			"type": "text",
+			"label": "Price",
+			"default": "$46",
+			"max": 16
+		},
+		{
+			"id": "dish.lamb.text",
+			"group": "site/dish-lamb",
+			"type": "text",
+			"label": "Description",
+			"default": "Oak smoke, thyme, its own juices",
+			"max": 120
+		},
+		{
+			"id": "image:dish.lamb",
+			"group": "site/dish-lamb",
+			"type": "image",
+			"label": "Photo",
+			"default": "assets/ribs.webp"
+		},
+		{
+			"id": "dish.lamb.alt",
+			"group": "site/dish-lamb",
+			"type": "text",
+			"label": "Photo description",
+			"default": "A roasted rack of lamb with thyme on a dark slate board",
+			"max": 160,
+			"hint": "Describe the photo for people who cannot see it."
+		},
+		{
+			"id": "dish.shellfish.name",
+			"group": "site/dish-shellfish",
+			"type": "text",
+			"label": "Name",
+			"default": "Shellfish in broth",
+			"max": 60,
+			"hint": "Changes on the home page and on the menu."
+		},
+		{
+			"id": "dish.shellfish.price",
+			"group": "site/dish-shellfish",
+			"type": "text",
+			"label": "Price",
+			"default": "$24",
+			"max": 16
+		},
+		{
+			"id": "dish.shellfish.text",
+			"group": "site/dish-shellfish",
+			"type": "text",
+			"label": "Description",
+			"default": "Prawns, mussels, fennel, burnt toast",
+			"max": 120
+		},
+		{
+			"id": "image:dish.shellfish",
+			"group": "site/dish-shellfish",
+			"type": "image",
+			"label": "Photo",
+			"default": "assets/prawn.webp"
+		},
+		{
+			"id": "dish.shellfish.alt",
+			"group": "site/dish-shellfish",
+			"type": "text",
+			"label": "Photo description",
+			"default": "Prawns, mussels and white fish in a bowl with fennel and toast",
+			"max": 160,
+			"hint": "Describe the photo for people who cannot see it."
+		},
+		{
+			"id": "dish.beef.name",
+			"group": "site/dish-beef",
+			"type": "text",
+			"label": "Name",
+			"default": "Beef fillet",
+			"max": 60,
+			"hint": "Changes on the home page and on the menu."
+		},
+		{
+			"id": "dish.beef.price",
+			"group": "site/dish-beef",
+			"type": "text",
+			"label": "Price",
+			"default": "$48",
+			"max": 16
+		},
+		{
+			"id": "dish.beef.text",
+			"group": "site/dish-beef",
+			"type": "text",
+			"label": "Description",
+			"default": "Charred tomato, asparagus, bone sauce",
+			"max": 120
+		},
+		{
+			"id": "image:dish.beef",
+			"group": "site/dish-beef",
+			"type": "image",
+			"label": "Photo",
+			"default": "assets/steak.webp"
+		},
+		{
+			"id": "dish.beef.alt",
+			"group": "site/dish-beef",
+			"type": "text",
+			"label": "Photo description",
+			"default": "A thick seared beef fillet with asparagus and a stuffed tomato",
+			"max": 160,
+			"hint": "Describe the photo for people who cannot see it."
+		},
+		{
+			"id": "dish.pasta.name",
+			"group": "site/dish-pasta",
+			"type": "text",
+			"label": "Name",
+			"default": "Hand-cut pasta",
+			"max": 60,
+			"hint": "Changes on the home page and on the menu."
+		},
+		{
+			"id": "dish.pasta.price",
+			"group": "site/dish-pasta",
+			"type": "text",
+			"label": "Price",
+			"default": "$21",
+			"max": 16
+		},
+		{
+			"id": "dish.pasta.text",
+			"group": "site/dish-pasta",
+			"type": "text",
+			"label": "Description",
+			"default": "Brown butter, lemon, smoked cheese",
+			"max": 120
+		},
+		{
+			"id": "image:dish.pasta",
+			"group": "site/dish-pasta",
+			"type": "image",
+			"label": "Photo",
+			"default": "assets/pasta.webp"
+		},
+		{
+			"id": "dish.pasta.alt",
+			"group": "site/dish-pasta",
+			"type": "text",
+			"label": "Photo description",
+			"default": "Fresh pasta ribbons held in a floured hand above the pasta machine",
+			"max": 160,
+			"hint": "Describe the photo for people who cannot see it."
+		},
+		{
+			"id": "dish.carrots.name",
+			"group": "site/dish-carrots",
+			"type": "text",
+			"label": "Name",
+			"default": "Ember carrots",
+			"max": 60,
+			"hint": "Changes on the home page and on the menu."
+		},
+		{
+			"id": "dish.carrots.price",
+			"group": "site/dish-carrots",
+			"type": "text",
+			"label": "Price",
+			"default": "$17",
+			"max": 16
+		},
+		{
+			"id": "dish.carrots.text",
+			"group": "site/dish-carrots",
+			"type": "text",
+			"label": "Description",
+			"default": "Burnt honey, bitter leaves, seeds",
+			"max": 120
+		},
+		{
+			"id": "image:dish.carrots",
+			"group": "site/dish-carrots",
+			"type": "image",
+			"label": "Photo",
+			"default": "assets/plate.webp"
+		},
+		{
+			"id": "dish.carrots.alt",
+			"group": "site/dish-carrots",
+			"type": "text",
+			"label": "Photo description",
+			"default": "Glazed carrots under bitter leaves on a white plate, on a busy table",
+			"max": 160,
+			"hint": "Describe the photo for people who cannot see it."
+		},
+		{
+			"id": "header.cta",
+			"group": "site/header",
+			"type": "text",
+			"label": "Header button",
+			"default": "Book a table",
+			"max": 24
+		},
+		{
+			"id": "footer.hours_heading",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Opening hours heading",
+			"default": "The fire is lit",
+			"max": 40
+		},
+		{
+			"id": "footer.find_heading",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Address heading",
+			"default": "Find us",
+			"max": 40
+		},
+		{
+			"id": "footer.more_heading",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Links heading",
+			"default": "More",
+			"max": 40
+		},
+		{
+			"id": "footer.link_menu",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Link: Menu",
+			"default": "Menu",
+			"max": 40
+		},
+		{
+			"id": "footer.link_wine",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Link: Wine",
+			"default": "Wine",
+			"max": 40
+		},
+		{
+			"id": "footer.link_kitchen",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Link: The kitchen",
+			"default": "The kitchen",
+			"max": 40
+		},
+		{
+			"id": "footer.link_private_dining",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Link: Private dining",
+			"default": "Private dining",
+			"max": 40
+		},
+		{
+			"id": "footer.link_visit",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Link: Book a table",
+			"default": "Book a table",
+			"max": 40
+		},
+		{
+			"id": "footer.legal",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Small print",
+			"default": "Please tell us about allergies when you book.",
+			"max": 120
+		},
+		{
+			"id": "home.hero.heading",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Heading",
+			"default": "Dinner, cooked over one fire.",
+			"max": 50,
+			"hint": "Four to six words look best."
+		},
+		{
+			"id": "home.hero.subheading",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Text under heading",
+			"default": "Twenty-eight seats, a short menu, and a hearth in the middle of the room.",
+			"max": 160
+		},
+		{
+			"id": "home.hero.cta_primary",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Main button",
+			"default": "Ask for a table",
+			"max": 28
+		},
+		{
+			"id": "image:home.hero-picture",
+			"group": "home/hero",
+			"type": "image",
+			"label": "Full-screen picture",
+			"default": "assets/ribs-wide.webp",
+			"size": "full",
+			"hint": "A wide, dark photo, at least 1920 pixels. The words sit at the bottom."
+		},
+		{
+			"id": "home.hero.picture_alt",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Full-screen picture description",
+			"default": "A roasted rack of lamb with fresh thyme on dark slate",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "home.statement.text",
+			"group": "home/statement",
+			"type": "text",
+			"label": "Text",
+			"default": "We buy what is good that morning. We cook it over oak, ash and apple wood. Then we bring it to you before it has time to cool down.",
+			"max": 260,
+			"hint": "Two or three short sentences."
+		},
+		{
+			"id": "home.statement.link",
+			"group": "home/statement",
+			"type": "text",
+			"label": "Link text",
+			"default": "Meet the kitchen",
+			"max": 40
+		},
+		{
+			"id": "home.dishes.heading",
+			"group": "home/dishes",
+			"type": "text",
+			"label": "Heading",
+			"default": "Plates people come back for",
+			"max": 60
+		},
+		{
+			"id": "home.dishes.text",
+			"group": "home/dishes",
+			"type": "text",
+			"label": "Text",
+			"default": "The menu moves with the season. These five have earned their place.",
+			"max": 120
+		},
+		{
+			"id": "home.dishes.link",
+			"group": "home/dishes",
+			"type": "text",
+			"label": "Link text",
+			"default": "See the whole menu",
+			"max": 40
+		},
+		{
+			"id": "home.room.heading",
+			"group": "home/room",
+			"type": "text",
+			"label": "Heading",
+			"default": "No music you have to shout over. No rush to turn the table.",
+			"max": 90
+		},
+		{
+			"id": "image:home.room-picture",
+			"group": "home/room",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/room.webp",
+			"size": "full",
+			"hint": "A dark, wide photo of your room."
+		},
+		{
+			"id": "home.room.picture_alt",
+			"group": "home/room",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A quiet, dark dining room with whitewashed walls and light from one tall window",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "image:home.tonight-picture",
+			"group": "home/tonight",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/pass.webp"
+		},
+		{
+			"id": "home.tonight.picture_alt",
+			"group": "home/tonight",
+			"type": "text",
+			"label": "Picture description",
+			"default": "Three finished plates waiting at the kitchen pass",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "home.tonight.heading",
+			"group": "home/tonight",
+			"type": "text",
+			"label": "Heading",
+			"default": "On tonight",
+			"max": 40
+		},
+		{
+			"id": "home.tonight.text",
+			"group": "home/tonight",
+			"type": "text",
+			"label": "Text",
+			"default": "Five courses for $85, or choose as you like. Small tables are welcome to share.",
+			"max": 160
+		},
+		{
+			"id": "home.tonight.item1_name",
+			"group": "home/tonight",
+			"type": "text",
+			"label": "Item 1 name",
+			"default": "Ember bread",
+			"max": 24
+		},
+		{
+			"id": "home.tonight.item1_price",
+			"group": "home/tonight",
+			"type": "text",
+			"label": "Item 1 price",
+			"default": "$8",
+			"max": 16
+		},
+		{
+			"id": "home.tonight.item1_desc",
+			"group": "home/tonight",
+			"type": "text",
+			"label": "Item 1 description",
+			"default": "Cultured butter, burnt onion salt",
+			"max": 60
+		},
+		{
+			"id": "home.tonight.item5_name",
+			"group": "home/tonight",
+			"type": "text",
+			"label": "Item 5 name",
+			"default": "Smoked cream",
+			"max": 24
+		},
+		{
+			"id": "home.tonight.item5_price",
+			"group": "home/tonight",
+			"type": "text",
+			"label": "Item 5 price",
+			"default": "$13",
+			"max": 16
+		},
+		{
+			"id": "home.tonight.item5_desc",
+			"group": "home/tonight",
+			"type": "text",
+			"label": "Item 5 description",
+			"default": "Roasted plum, oat crumble",
+			"max": 40
+		},
+		{
+			"id": "home.tonight.button",
+			"group": "home/tonight",
+			"type": "text",
+			"label": "Button text",
+			"default": "Read the full menu",
+			"max": 32
+		},
+		{
+			"id": "home.ways.wine_title",
+			"group": "home/ways",
+			"type": "text",
+			"label": "Forty bottles title",
+			"default": "Forty bottles",
+			"max": 40
+		},
+		{
+			"id": "home.ways.wine_text",
+			"group": "home/ways",
+			"type": "text",
+			"label": "Forty bottles text",
+			"default": "A short list from growers we have met. Twelve of them by the glass.",
+			"max": 140
+		},
+		{
+			"id": "image:home.ways-wine",
+			"group": "home/ways",
+			"type": "image",
+			"label": "Forty bottles picture",
+			"default": "assets/pour.webp"
+		},
+		{
+			"id": "home.ways.wine_alt",
+			"group": "home/ways",
+			"type": "text",
+			"label": "Forty bottles picture description",
+			"default": "Wine being poured beside a row of clean glasses",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "home.ways.private_title",
+			"group": "home/ways",
+			"type": "text",
+			"label": "The long table title",
+			"default": "The long table",
+			"max": 40
+		},
+		{
+			"id": "home.ways.private_text",
+			"group": "home/ways",
+			"type": "text",
+			"label": "The long table text",
+			"default": "One evening, one table, up to fourteen of you.",
+			"max": 140
+		},
+		{
+			"id": "image:home.ways-private",
+			"group": "home/ways",
+			"type": "image",
+			"label": "The long table picture",
+			"default": "assets/table.webp"
+		},
+		{
+			"id": "home.ways.private_alt",
+			"group": "home/ways",
+			"type": "text",
+			"label": "The long table picture description",
+			"default": "A long wooden table laid for dinner",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "home.review.quote",
+			"group": "home/review",
+			"type": "text",
+			"label": "Quote",
+			"default": "“You smell the oak from the street. Then you sit down, and nobody looks at their phone for three hours.”",
+			"max": 220
+		},
+		{
+			"id": "home.review.name",
+			"group": "home/review",
+			"type": "text",
+			"label": "Name",
+			"default": "Adaeze O., a regular since the first winter",
+			"max": 80
+		},
+		{
+			"id": "home.book.heading",
+			"group": "home/book",
+			"type": "text",
+			"label": "Heading",
+			"default": "The fire is lit at five.",
+			"max": 40
+		},
+		{
+			"id": "home.book.text",
+			"group": "home/book",
+			"type": "text",
+			"label": "Text",
+			"default": "We keep six seats at the counter for people who just walk in.",
+			"max": 120
+		},
+		{
+			"id": "home.book.button",
+			"group": "home/book",
+			"type": "text",
+			"label": "Button text",
+			"default": "Ask for a table",
+			"max": 32
+		},
+		{
+			"id": "menu.intro.heading",
+			"group": "menu/intro",
+			"type": "text",
+			"label": "Heading",
+			"default": "The menu",
+			"max": 24
+		},
+		{
+			"id": "menu.intro.lead",
+			"group": "menu/intro",
+			"type": "text",
+			"label": "Intro text",
+			"default": "It changes when the market does. This is what we are cooking this week.",
+			"max": 220
+		},
+		{
+			"id": "menu.intro.note",
+			"group": "menu/intro",
+			"type": "text",
+			"label": "Note",
+			"default": "V: no meat or fish. Ask us about allergies.",
+			"max": 120
+		},
+		{
+			"id": "menu.start.heading",
+			"group": "menu/start",
+			"type": "text",
+			"label": "Heading",
+			"default": "To start",
+			"max": 24
+		},
+		{
+			"id": "menu.start.item1_name",
+			"group": "menu/start",
+			"type": "text",
+			"label": "Item 1 name",
+			"default": "Ember bread",
+			"max": 24
+		},
+		{
+			"id": "menu.start.item1_price",
+			"group": "menu/start",
+			"type": "text",
+			"label": "Item 1 price",
+			"default": "$8",
+			"max": 16
+		},
+		{
+			"id": "menu.start.item1_desc",
+			"group": "menu/start",
+			"type": "text",
+			"label": "Item 1 description",
+			"default": "Cultured butter, burnt onion salt (V)",
+			"max": 60
+		},
+		{
+			"id": "menu.start.item2_name",
+			"group": "menu/start",
+			"type": "text",
+			"label": "Item 2 name",
+			"default": "Oysters, two ways",
+			"max": 40
+		},
+		{
+			"id": "menu.start.item2_price",
+			"group": "menu/start",
+			"type": "text",
+			"label": "Item 2 price",
+			"default": "$5 each",
+			"max": 16
+		},
+		{
+			"id": "menu.start.item2_desc",
+			"group": "menu/start",
+			"type": "text",
+			"label": "Item 2 description",
+			"default": "Raw with apple, or grilled with chilli butter",
+			"max": 80
+		},
+		{
+			"id": "menu.start.item3_name",
+			"group": "menu/start",
+			"type": "text",
+			"label": "Item 3 name",
+			"default": "Charred olives",
+			"max": 24
+		},
+		{
+			"id": "menu.start.item3_price",
+			"group": "menu/start",
+			"type": "text",
+			"label": "Item 3 price",
+			"default": "$7",
+			"max": 16
+		},
+		{
+			"id": "menu.start.item3_desc",
+			"group": "menu/start",
+			"type": "text",
+			"label": "Item 3 description",
+			"default": "Orange peel, wild oregano (V)",
+			"max": 60
+		},
+		{
+			"id": "image:menu.start-picture",
+			"group": "menu/start",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/dough.webp"
+		},
+		{
+			"id": "menu.start.picture_alt",
+			"group": "menu/start",
+			"type": "text",
+			"label": "Picture description",
+			"default": "Rounds of bread dough on a floured board beside a rolling pin",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "menu.fire.heading",
+			"group": "menu/fire",
+			"type": "text",
+			"label": "Heading",
+			"default": "From the fire",
+			"max": 24
+		},
+		{
+			"id": "menu.fire.note",
+			"group": "menu/fire",
+			"type": "text",
+			"label": "Note",
+			"default": "Everything here is cooked to order. Good things take twenty minutes.",
+			"max": 160
+		},
+		{
+			"id": "menu.fire.item3_name",
+			"group": "menu/fire",
+			"type": "text",
+			"label": "Item 3 name",
+			"default": "Whole sea bream",
+			"max": 24
+		},
+		{
+			"id": "menu.fire.item3_price",
+			"group": "menu/fire",
+			"type": "text",
+			"label": "Item 3 price",
+			"default": "$38",
+			"max": 16
+		},
+		{
+			"id": "menu.fire.item3_desc",
+			"group": "menu/fire",
+			"type": "text",
+			"label": "Item 3 description",
+			"default": "Lemon leaves, green olive, sea salt",
+			"max": 60
+		},
+		{
+			"id": "menu.fire.item4_name",
+			"group": "menu/fire",
+			"type": "text",
+			"label": "Item 4 name",
+			"default": "Cabbage, slowly",
+			"max": 24
+		},
+		{
+			"id": "menu.fire.item4_price",
+			"group": "menu/fire",
+			"type": "text",
+			"label": "Item 4 price",
+			"default": "$26",
+			"max": 16
+		},
+		{
+			"id": "menu.fire.item4_desc",
+			"group": "menu/fire",
+			"type": "text",
+			"label": "Item 4 description",
+			"default": "Eight hours in the ashes, hazelnut, brown butter (V)",
+			"max": 120
+		},
+		{
+			"id": "menu.fire.item5_name",
+			"group": "menu/fire",
+			"type": "text",
+			"label": "Item 5 name",
+			"default": "Half a chicken",
+			"max": 24
+		},
+		{
+			"id": "menu.fire.item5_price",
+			"group": "menu/fire",
+			"type": "text",
+			"label": "Item 5 price",
+			"default": "$34",
+			"max": 16
+		},
+		{
+			"id": "menu.fire.item5_desc",
+			"group": "menu/fire",
+			"type": "text",
+			"label": "Item 5 description",
+			"default": "Hay smoke, garlic, roasting juices",
+			"max": 60
+		},
+		{
+			"id": "image:menu.fire-picture",
+			"group": "menu/fire",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/plating.webp"
+		},
+		{
+			"id": "menu.fire.picture_alt",
+			"group": "menu/fire",
+			"type": "text",
+			"label": "Picture description",
+			"default": "Two cooks finishing plates by hand under a bright kitchen light",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "menu.sides.sides_heading",
+			"group": "menu/sides",
+			"type": "text",
+			"label": "Left heading",
+			"default": "On the side",
+			"max": 24
+		},
+		{
+			"id": "menu.sides.item1_name",
+			"group": "menu/sides",
+			"type": "text",
+			"label": "Item 1 name",
+			"default": "Ash potatoes",
+			"max": 24
+		},
+		{
+			"id": "menu.sides.item1_price",
+			"group": "menu/sides",
+			"type": "text",
+			"label": "Item 1 price",
+			"default": "$9",
+			"max": 16
+		},
+		{
+			"id": "menu.sides.item1_desc",
+			"group": "menu/sides",
+			"type": "text",
+			"label": "Item 1 description",
+			"default": "Sour cream, chives (V)",
+			"max": 40
+		},
+		{
+			"id": "menu.sides.item2_name",
+			"group": "menu/sides",
+			"type": "text",
+			"label": "Item 2 name",
+			"default": "Green leaves",
+			"max": 24
+		},
+		{
+			"id": "menu.sides.item2_price",
+			"group": "menu/sides",
+			"type": "text",
+			"label": "Item 2 price",
+			"default": "$8",
+			"max": 16
+		},
+		{
+			"id": "menu.sides.item2_desc",
+			"group": "menu/sides",
+			"type": "text",
+			"label": "Item 2 description",
+			"default": "Mustard, shallot (V)",
+			"max": 40
+		},
+		{
+			"id": "menu.sides.item3_name",
+			"group": "menu/sides",
+			"type": "text",
+			"label": "Item 3 name",
+			"default": "Beans and smoked tomato",
+			"max": 40
+		},
+		{
+			"id": "menu.sides.item3_price",
+			"group": "menu/sides",
+			"type": "text",
+			"label": "Item 3 price",
+			"default": "$10",
+			"max": 16
+		},
+		{
+			"id": "menu.sides.item3_desc",
+			"group": "menu/sides",
+			"type": "text",
+			"label": "Item 3 description",
+			"default": "Soft herbs (V)",
+			"max": 24
+		},
+		{
+			"id": "menu.sides.sweet_heading",
+			"group": "menu/sides",
+			"type": "text",
+			"label": "Right heading",
+			"default": "To finish",
+			"max": 24
+		},
+		{
+			"id": "menu.sides.sweet1_name",
+			"group": "menu/sides",
+			"type": "text",
+			"label": "Sweet 1 name",
+			"default": "Smoked cream",
+			"max": 24
+		},
+		{
+			"id": "menu.sides.sweet1_price",
+			"group": "menu/sides",
+			"type": "text",
+			"label": "Sweet 1 price",
+			"default": "$13",
+			"max": 16
+		},
+		{
+			"id": "menu.sides.sweet1_desc",
+			"group": "menu/sides",
+			"type": "text",
+			"label": "Sweet 1 description",
+			"default": "Roasted plum, oat crumble",
+			"max": 40
+		},
+		{
+			"id": "menu.sides.sweet2_name",
+			"group": "menu/sides",
+			"type": "text",
+			"label": "Sweet 2 name",
+			"default": "Chocolate, just set",
+			"max": 40
+		},
+		{
+			"id": "menu.sides.sweet2_price",
+			"group": "menu/sides",
+			"type": "text",
+			"label": "Sweet 2 price",
+			"default": "$14",
+			"max": 16
+		},
+		{
+			"id": "menu.sides.sweet2_desc",
+			"group": "menu/sides",
+			"type": "text",
+			"label": "Sweet 2 description",
+			"default": "Olive oil, sea salt",
+			"max": 40
+		},
+		{
+			"id": "menu.sides.sweet3_name",
+			"group": "menu/sides",
+			"type": "text",
+			"label": "Sweet 3 name",
+			"default": "Three cheeses",
+			"max": 24
+		},
+		{
+			"id": "menu.sides.sweet3_price",
+			"group": "menu/sides",
+			"type": "text",
+			"label": "Sweet 3 price",
+			"default": "$18",
+			"max": 16
+		},
+		{
+			"id": "menu.sides.sweet3_desc",
+			"group": "menu/sides",
+			"type": "text",
+			"label": "Sweet 3 description",
+			"default": "Honeycomb, seed crackers",
+			"max": 40
+		},
+		{
+			"id": "menu.set.heading",
+			"group": "menu/set",
+			"type": "text",
+			"label": "Heading",
+			"default": "Leave it to us",
+			"max": 24
+		},
+		{
+			"id": "menu.set.text",
+			"group": "menu/set",
+			"type": "text",
+			"label": "Text",
+			"default": "Five courses, chosen that afternoon, for the whole table. We only ask what you do not eat.",
+			"max": 160
+		},
+		{
+			"id": "menu.set.price",
+			"group": "menu/set",
+			"type": "text",
+			"label": "Price",
+			"default": "$85",
+			"max": 16
+		},
+		{
+			"id": "menu.set.price_note",
+			"group": "menu/set",
+			"type": "text",
+			"label": "Text under price",
+			"default": "per person, or $130 with wine",
+			"max": 80
+		},
+		{
+			"id": "menu.book.heading",
+			"group": "menu/book",
+			"type": "text",
+			"label": "Heading",
+			"default": "Hungry yet?",
+			"max": 24
+		},
+		{
+			"id": "menu.book.text",
+			"group": "menu/book",
+			"type": "text",
+			"label": "Text",
+			"default": "Tell us the day and how many you are. We answer before the evening service.",
+			"max": 120
+		},
+		{
+			"id": "menu.book.button",
+			"group": "menu/book",
+			"type": "text",
+			"label": "Button text",
+			"default": "Ask for a table",
+			"max": 32
+		},
+		{
+			"id": "wine.intro.heading",
+			"group": "wine/intro",
+			"type": "text",
+			"label": "Heading",
+			"default": "Forty bottles",
+			"max": 24
+		},
+		{
+			"id": "wine.intro.lead",
+			"group": "wine/intro",
+			"type": "text",
+			"label": "Intro text",
+			"default": "We know the people who made every one of them. Ask, and we will talk for too long.",
+			"max": 260
+		},
+		{
+			"id": "image:wine.intro-picture",
+			"group": "wine/intro",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/pour-wide.webp",
+			"size": "full",
+			"hint": "A wide, dark photo works best. The words sit at the bottom left."
+		},
+		{
+			"id": "wine.intro.picture_alt",
+			"group": "wine/intro",
+			"type": "text",
+			"label": "Picture description",
+			"default": "Wine being poured from a decanter beside a row of clean glasses",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "wine.glass.heading",
+			"group": "wine/glass",
+			"type": "text",
+			"label": "Heading",
+			"default": "Open tonight",
+			"max": 24
+		},
+		{
+			"id": "wine.glass.text",
+			"group": "wine/glass",
+			"type": "text",
+			"label": "Text",
+			"default": "By the glass, 125 ml. Any bottle on the list can be opened if you will have two.",
+			"max": 160
+		},
+		{
+			"id": "wine.glass.white_heading",
+			"group": "wine/glass",
+			"type": "text",
+			"label": "White and orange heading",
+			"default": "White and orange",
+			"max": 40
+		},
+		{
+			"id": "wine.glass.white1_name",
+			"group": "wine/glass",
+			"type": "text",
+			"label": "White and orange 1 name",
+			"default": "Coastal white, year three",
+			"max": 40
+		},
+		{
+			"id": "wine.glass.white1_price",
+			"group": "wine/glass",
+			"type": "text",
+			"label": "White and orange 1 price",
+			"default": "$13",
+			"max": 16
+		},
+		{
+			"id": "wine.glass.white1_desc",
+			"group": "wine/glass",
+			"type": "text",
+			"label": "White and orange 1 description",
+			"default": "Salt, lemon peel, a little wax",
+			"max": 60
+		},
+		{
+			"id": "wine.glass.white2_name",
+			"group": "wine/glass",
+			"type": "text",
+			"label": "White and orange 2 name",
+			"default": "Old vines on chalk",
+			"max": 40
+		},
+		{
+			"id": "wine.glass.white2_price",
+			"group": "wine/glass",
+			"type": "text",
+			"label": "White and orange 2 price",
+			"default": "$15",
+			"max": 16
+		},
+		{
+			"id": "wine.glass.white2_desc",
+			"group": "wine/glass",
+			"type": "text",
+			"label": "White and orange 2 description",
+			"default": "Pear skin, flint",
+			"max": 40
+		},
+		{
+			"id": "wine.glass.white3_name",
+			"group": "wine/glass",
+			"type": "text",
+			"label": "White and orange 3 name",
+			"default": "Ten days on skins",
+			"max": 40
+		},
+		{
+			"id": "wine.glass.white3_price",
+			"group": "wine/glass",
+			"type": "text",
+			"label": "White and orange 3 price",
+			"default": "$14",
+			"max": 16
+		},
+		{
+			"id": "wine.glass.white3_desc",
+			"group": "wine/glass",
+			"type": "text",
+			"label": "White and orange 3 description",
+			"default": "Tea, apricot, dry finish",
+			"max": 40
+		},
+		{
+			"id": "wine.glass.red_heading",
+			"group": "wine/glass",
+			"type": "text",
+			"label": "Red heading",
+			"default": "Red",
+			"max": 24
+		},
+		{
+			"id": "wine.glass.red1_name",
+			"group": "wine/glass",
+			"type": "text",
+			"label": "Red 1 name",
+			"default": "Mountain red",
+			"max": 24
+		},
+		{
+			"id": "wine.glass.red1_price",
+			"group": "wine/glass",
+			"type": "text",
+			"label": "Red 1 price",
+			"default": "$14",
+			"max": 16
+		},
+		{
+			"id": "wine.glass.red1_desc",
+			"group": "wine/glass",
+			"type": "text",
+			"label": "Red 1 description",
+			"default": "Light, cold, sour cherry",
+			"max": 40
+		},
+		{
+			"id": "wine.glass.red2_name",
+			"group": "wine/glass",
+			"type": "text",
+			"label": "Red 2 name",
+			"default": "The neighbour's field",
+			"max": 40
+		},
+		{
+			"id": "wine.glass.red2_price",
+			"group": "wine/glass",
+			"type": "text",
+			"label": "Red 2 price",
+			"default": "$16",
+			"max": 16
+		},
+		{
+			"id": "wine.glass.red2_desc",
+			"group": "wine/glass",
+			"type": "text",
+			"label": "Red 2 description",
+			"default": "Black olive, pepper",
+			"max": 40
+		},
+		{
+			"id": "wine.glass.red3_name",
+			"group": "wine/glass",
+			"type": "text",
+			"label": "Red 3 name",
+			"default": "Late picked",
+			"max": 24
+		},
+		{
+			"id": "wine.glass.red3_price",
+			"group": "wine/glass",
+			"type": "text",
+			"label": "Red 3 price",
+			"default": "$19",
+			"max": 16
+		},
+		{
+			"id": "wine.glass.red3_desc",
+			"group": "wine/glass",
+			"type": "text",
+			"label": "Red 3 description",
+			"default": "Dark fruit, smoke, patience",
+			"max": 60
+		},
+		{
+			"id": "image:wine.pairing-picture",
+			"group": "wine/pairing",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/glass.webp"
+		},
+		{
+			"id": "wine.pairing.picture_alt",
+			"group": "wine/pairing",
+			"type": "text",
+			"label": "Picture description",
+			"default": "Red wine falling into a tall glass against a black background",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "wine.pairing.heading",
+			"group": "wine/pairing",
+			"type": "text",
+			"label": "Heading",
+			"default": "Five glasses, one evening",
+			"max": 40
+		},
+		{
+			"id": "wine.pairing.text",
+			"group": "wine/pairing",
+			"type": "text",
+			"label": "Text",
+			"default": "With the set menu we pour a glass for each course. It starts bright and ends dark, a bit like the room.",
+			"max": 260
+		},
+		{
+			"id": "wine.pairing.price",
+			"group": "wine/pairing",
+			"type": "text",
+			"label": "Price",
+			"default": "$45 per person",
+			"max": 40
+		},
+		{
+			"id": "wine.pairing.button",
+			"group": "wine/pairing",
+			"type": "text",
+			"label": "Button text",
+			"default": "See the set menu",
+			"max": 32
+		},
+		{
+			"id": "wine.dry.heading",
+			"group": "wine/dry",
+			"type": "text",
+			"label": "Heading",
+			"default": "Nothing in it, plenty to it",
+			"max": 60
+		},
+		{
+			"id": "wine.dry.text",
+			"group": "wine/dry",
+			"type": "text",
+			"label": "Text",
+			"default": "We make these here every morning. They get the same glass and the same attention.",
+			"max": 160
+		},
+		{
+			"id": "wine.dry.item1_name",
+			"group": "wine/dry",
+			"type": "text",
+			"label": "Item 1 name",
+			"default": "Smoked apple",
+			"max": 24
+		},
+		{
+			"id": "wine.dry.item1_price",
+			"group": "wine/dry",
+			"type": "text",
+			"label": "Item 1 price",
+			"default": "$9",
+			"max": 16
+		},
+		{
+			"id": "wine.dry.item1_desc",
+			"group": "wine/dry",
+			"type": "text",
+			"label": "Item 1 description",
+			"default": "Pressed cold, finished over the coals",
+			"max": 60
+		},
+		{
+			"id": "wine.dry.item2_name",
+			"group": "wine/dry",
+			"type": "text",
+			"label": "Item 2 name",
+			"default": "Beetroot and black pepper",
+			"max": 40
+		},
+		{
+			"id": "wine.dry.item2_price",
+			"group": "wine/dry",
+			"type": "text",
+			"label": "Item 2 price",
+			"default": "$9",
+			"max": 16
+		},
+		{
+			"id": "wine.dry.item2_desc",
+			"group": "wine/dry",
+			"type": "text",
+			"label": "Item 2 description",
+			"default": "Earthy, sharp, very red",
+			"max": 40
+		},
+		{
+			"id": "wine.dry.item3_name",
+			"group": "wine/dry",
+			"type": "text",
+			"label": "Item 3 name",
+			"default": "Burnt lemon soda",
+			"max": 40
+		},
+		{
+			"id": "wine.dry.item3_price",
+			"group": "wine/dry",
+			"type": "text",
+			"label": "Item 3 price",
+			"default": "$8",
+			"max": 16
+		},
+		{
+			"id": "wine.dry.item3_desc",
+			"group": "wine/dry",
+			"type": "text",
+			"label": "Item 3 description",
+			"default": "Exactly what it sounds like",
+			"max": 60
+		},
+		{
+			"id": "wine.dry.item4_name",
+			"group": "wine/dry",
+			"type": "text",
+			"label": "Item 4 name",
+			"default": "Cold oolong",
+			"max": 24
+		},
+		{
+			"id": "wine.dry.item4_price",
+			"group": "wine/dry",
+			"type": "text",
+			"label": "Item 4 price",
+			"default": "$8",
+			"max": 16
+		},
+		{
+			"id": "wine.dry.item4_desc",
+			"group": "wine/dry",
+			"type": "text",
+			"label": "Item 4 description",
+			"default": "Brewed overnight, poured like wine",
+			"max": 60
+		},
+		{
+			"id": "wine.book.heading",
+			"group": "wine/book",
+			"type": "text",
+			"label": "Heading",
+			"default": "Come for a glass.",
+			"max": 40
+		},
+		{
+			"id": "wine.book.text",
+			"group": "wine/book",
+			"type": "text",
+			"label": "Text",
+			"default": "The counter is open to anyone, with or without dinner.",
+			"max": 120
+		},
+		{
+			"id": "wine.book.button",
+			"group": "wine/book",
+			"type": "text",
+			"label": "Button text",
+			"default": "Ask for a table",
+			"max": 32
+		},
+		{
+			"id": "kitchen.intro.heading",
+			"group": "kitchen/intro",
+			"type": "text",
+			"label": "Heading",
+			"default": "One hearth, four cooks",
+			"max": 40
+		},
+		{
+			"id": "kitchen.intro.lead",
+			"group": "kitchen/intro",
+			"type": "text",
+			"label": "Intro text",
+			"default": "We took out the gas on the day we got the keys. We have not missed it.",
+			"max": 260
+		},
+		{
+			"id": "image:kitchen.intro-picture",
+			"group": "kitchen/intro",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/chef.webp",
+			"size": "full",
+			"hint": "A wide, dark photo works best. The words sit at the bottom left."
+		},
+		{
+			"id": "kitchen.intro.picture_alt",
+			"group": "kitchen/intro",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A cook seen from behind, working at the pass under warm lamps",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "kitchen.story.heading",
+			"group": "kitchen/story",
+			"type": "text",
+			"label": "Heading",
+			"default": "It began with a bad oven",
+			"max": 40
+		},
+		{
+			"id": "kitchen.story.p1",
+			"group": "kitchen/story",
+			"type": "text",
+			"label": "Paragraph 1",
+			"default": "The first winter, the oven broke on a Friday with a full room. Ruth lit the old fireplace and cooked everything there. People asked for the same again the next week.",
+			"max": 480
+		},
+		{
+			"id": "kitchen.story.p2",
+			"group": "kitchen/story",
+			"type": "text",
+			"label": "Paragraph 2",
+			"default": "So the oven went, and the hearth stayed. It is three metres wide and never fully goes out. In the morning we bake bread in what is left of the night before.",
+			"max": 480
+		},
+		{
+			"id": "kitchen.story.p3",
+			"group": "kitchen/story",
+			"type": "text",
+			"label": "Paragraph 3",
+			"default": "A fire cannot be set to a number. You watch it, move things, and wait. That is the whole secret.",
+			"max": 480
+		},
+		{
+			"id": "kitchen.woods.heading",
+			"group": "kitchen/woods",
+			"type": "text",
+			"label": "Heading",
+			"default": "Three woods, three jobs",
+			"max": 40
+		},
+		{
+			"id": "kitchen.woods.item1_title",
+			"group": "kitchen/woods",
+			"type": "text",
+			"label": "Wood 1 name",
+			"default": "Oak",
+			"max": 24
+		},
+		{
+			"id": "kitchen.woods.item1_text",
+			"group": "kitchen/woods",
+			"type": "text",
+			"label": "Wood 1 text",
+			"default": "Burns long and even. It does the heavy work: lamb, beef, bread.",
+			"max": 120
+		},
+		{
+			"id": "kitchen.woods.item2_title",
+			"group": "kitchen/woods",
+			"type": "text",
+			"label": "Wood 2 name",
+			"default": "Ash",
+			"max": 24
+		},
+		{
+			"id": "kitchen.woods.item2_text",
+			"group": "kitchen/woods",
+			"type": "text",
+			"label": "Wood 2 text",
+			"default": "Quick and clean, with little smoke. Best for fish and greens.",
+			"max": 120
+		},
+		{
+			"id": "kitchen.woods.item3_title",
+			"group": "kitchen/woods",
+			"type": "text",
+			"label": "Wood 3 name",
+			"default": "Apple",
+			"max": 24
+		},
+		{
+			"id": "kitchen.woods.item3_text",
+			"group": "kitchen/woods",
+			"type": "text",
+			"label": "Wood 3 text",
+			"default": "Sweet smoke, used last. A handful for the final minute, never more.",
+			"max": 120
+		},
+		{
+			"id": "image:kitchen.hands-left",
+			"group": "kitchen/hands",
+			"type": "image",
+			"label": "Left picture",
+			"default": "assets/pasta.webp"
+		},
+		{
+			"id": "kitchen.hands.left_alt",
+			"group": "kitchen/hands",
+			"type": "text",
+			"label": "Left picture description",
+			"default": "Fresh pasta ribbons held in a floured hand",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "image:kitchen.hands-right",
+			"group": "kitchen/hands",
+			"type": "image",
+			"label": "Right picture",
+			"default": "assets/plating.webp"
+		},
+		{
+			"id": "kitchen.hands.right_alt",
+			"group": "kitchen/hands",
+			"type": "text",
+			"label": "Right picture description",
+			"default": "Two cooks finishing plates by hand",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "kitchen.hands.text",
+			"group": "kitchen/hands",
+			"type": "text",
+			"label": "Text",
+			"default": "We make the pasta at three, the sauces at four, and eat together at half past. Then we open the door.",
+			"max": 220
+		},
+		{
+			"id": "kitchen.growers.heading",
+			"group": "kitchen/growers",
+			"type": "text",
+			"label": "Heading",
+			"default": "Who we buy from",
+			"max": 24
+		},
+		{
+			"id": "kitchen.growers.text",
+			"group": "kitchen/growers",
+			"type": "text",
+			"label": "Text",
+			"default": "Most of them deliver in person and stay for coffee.",
+			"max": 120
+		},
+		{
+			"id": "kitchen.growers.item1_name",
+			"group": "kitchen/growers",
+			"type": "text",
+			"label": "Item 1 name",
+			"default": "Low Field Farm",
+			"max": 24
+		},
+		{
+			"id": "kitchen.growers.item1_text",
+			"group": "kitchen/growers",
+			"type": "text",
+			"label": "Item 1 text",
+			"default": "Lamb and beef, one animal at a time",
+			"max": 60
+		},
+		{
+			"id": "kitchen.growers.item2_name",
+			"group": "kitchen/growers",
+			"type": "text",
+			"label": "Item 2 name",
+			"default": "Sister Boats",
+			"max": 24
+		},
+		{
+			"id": "kitchen.growers.item2_text",
+			"group": "kitchen/growers",
+			"type": "text",
+			"label": "Item 2 text",
+			"default": "Whatever came up in the nets before six",
+			"max": 80
+		},
+		{
+			"id": "kitchen.growers.item3_name",
+			"group": "kitchen/growers",
+			"type": "text",
+			"label": "Item 3 name",
+			"default": "The Glasshouse",
+			"max": 24
+		},
+		{
+			"id": "kitchen.growers.item3_text",
+			"group": "kitchen/growers",
+			"type": "text",
+			"label": "Item 3 text",
+			"default": "Tomatoes, herbs and every bitter leaf we use",
+			"max": 80
+		},
+		{
+			"id": "kitchen.growers.item4_name",
+			"group": "kitchen/growers",
+			"type": "text",
+			"label": "Item 4 name",
+			"default": "Old Orchard",
+			"max": 24
+		},
+		{
+			"id": "kitchen.growers.item4_text",
+			"group": "kitchen/growers",
+			"type": "text",
+			"label": "Item 4 text",
+			"default": "Apples for the table, branches for the fire",
+			"max": 80
+		},
+		{
+			"id": "kitchen.book.heading",
+			"group": "kitchen/book",
+			"type": "text",
+			"label": "Heading",
+			"default": "Sit where you can see it.",
+			"max": 40
+		},
+		{
+			"id": "kitchen.book.text",
+			"group": "kitchen/book",
+			"type": "text",
+			"label": "Text",
+			"default": "Ask for the counter. It is warm, loud and the best seat we have.",
+			"max": 120
+		},
+		{
+			"id": "kitchen.book.button",
+			"group": "kitchen/book",
+			"type": "text",
+			"label": "Button text",
+			"default": "Ask for a table",
+			"max": 32
+		},
+		{
+			"id": "private-dining.intro.heading",
+			"group": "private-dining/intro",
+			"type": "text",
+			"label": "Heading",
+			"default": "Your own evening",
+			"max": 40
+		},
+		{
+			"id": "private-dining.intro.lead",
+			"group": "private-dining/intro",
+			"type": "text",
+			"label": "Intro text",
+			"default": "Birthdays, small weddings, or a quiet table for people who have not met in years.",
+			"max": 260
+		},
+		{
+			"id": "image:private-dining.intro-picture",
+			"group": "private-dining/intro",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/dinner.webp",
+			"size": "full",
+			"hint": "A wide, dark photo works best. The words sit at the bottom left."
+		},
+		{
+			"id": "private-dining.intro.picture_alt",
+			"group": "private-dining/intro",
+			"type": "text",
+			"label": "Picture description",
+			"default": "Friends pouring drinks at a candlelit wooden table in the evening",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "private-dining.rooms.heading",
+			"group": "private-dining/rooms",
+			"type": "text",
+			"label": "Heading",
+			"default": "Three ways to do it",
+			"max": 40
+		},
+		{
+			"id": "private-dining.rooms.item1_title",
+			"group": "private-dining/rooms",
+			"type": "text",
+			"label": "Option 1 title",
+			"default": "The long table",
+			"max": 24
+		},
+		{
+			"id": "private-dining.rooms.item1_seats",
+			"group": "private-dining/rooms",
+			"type": "text",
+			"label": "Option 1 size",
+			"default": "8 to 14 people",
+			"max": 40
+		},
+		{
+			"id": "private-dining.rooms.item1_text",
+			"group": "private-dining/rooms",
+			"type": "text",
+			"label": "Option 1 text",
+			"default": "At the back of the room, close to the fire. You share the menu and pass the plates.",
+			"max": 160
+		},
+		{
+			"id": "private-dining.rooms.item1_price",
+			"group": "private-dining/rooms",
+			"type": "text",
+			"label": "Option 1 price",
+			"default": "From $85 a person",
+			"max": 60
+		},
+		{
+			"id": "private-dining.rooms.item2_title",
+			"group": "private-dining/rooms",
+			"type": "text",
+			"label": "Option 2 title",
+			"default": "The whole room",
+			"max": 24
+		},
+		{
+			"id": "private-dining.rooms.item2_seats",
+			"group": "private-dining/rooms",
+			"type": "text",
+			"label": "Option 2 size",
+			"default": "Up to 28 people",
+			"max": 40
+		},
+		{
+			"id": "private-dining.rooms.item2_text",
+			"group": "private-dining/rooms",
+			"type": "text",
+			"label": "Option 2 text",
+			"default": "The door is closed, the music is yours, and the kitchen cooks only for you.",
+			"max": 120
+		},
+		{
+			"id": "private-dining.rooms.item2_price",
+			"group": "private-dining/rooms",
+			"type": "text",
+			"label": "Option 2 price",
+			"default": "From $3,400 an evening",
+			"max": 60
+		},
+		{
+			"id": "private-dining.rooms.item3_title",
+			"group": "private-dining/rooms",
+			"type": "text",
+			"label": "Option 3 title",
+			"default": "The courtyard",
+			"max": 24
+		},
+		{
+			"id": "private-dining.rooms.item3_seats",
+			"group": "private-dining/rooms",
+			"type": "text",
+			"label": "Option 3 size",
+			"default": "Up to 40, May to September",
+			"max": 40
+		},
+		{
+			"id": "private-dining.rooms.item3_text",
+			"group": "private-dining/rooms",
+			"type": "text",
+			"label": "Option 3 text",
+			"default": "Standing, with a glass in hand and food straight from the outdoor grill.",
+			"max": 120
+		},
+		{
+			"id": "private-dining.rooms.item3_price",
+			"group": "private-dining/rooms",
+			"type": "text",
+			"label": "Option 3 price",
+			"default": "From $60 a person",
+			"max": 60
+		},
+		{
+			"id": "private-dining.ask.heading",
+			"group": "private-dining/ask",
+			"type": "text",
+			"label": "Heading",
+			"default": "Ask about a date",
+			"max": 40
+		},
+		{
+			"id": "private-dining.ask.text",
+			"group": "private-dining/ask",
+			"type": "text",
+			"label": "Text",
+			"default": "Tell us the day, how many you are, and what you are celebrating. Marcus replies within a day with a menu and a price.",
+			"max": 260
+		},
+		{
+			"id": "image:private-dining.ask-picture",
+			"group": "private-dining/ask",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/tablewine.webp"
+		},
+		{
+			"id": "private-dining.ask.picture_alt",
+			"group": "private-dining/ask",
+			"type": "text",
+			"label": "Picture description",
+			"default": "Glasses and a dark bottle on a laid table in the afternoon light",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "private-dining.ask.to",
+			"group": "private-dining/ask",
+			"type": "text",
+			"label": "Send messages to",
+			"default": "",
+			"max": 100,
+			"hint": "An email address. Leave empty to use the one WordPress has for your site.",
+			"optional": true
+		},
+		{
+			"id": "private-dining.ask.form_button",
+			"group": "private-dining/ask",
+			"type": "text",
+			"label": "Form button",
+			"default": "Send request",
+			"max": 40
+		},
+		{
+			"id": "private-dining.ask.thanks",
+			"group": "private-dining/ask",
+			"type": "text",
+			"label": "Message after sending",
+			"default": "Thank you. Marcus will write to you within a day.",
+			"max": 200
+		},
+		{
+			"id": "visit.intro.heading",
+			"group": "visit/intro",
+			"type": "text",
+			"label": "Heading",
+			"default": "Ask for a table",
+			"max": 24
+		},
+		{
+			"id": "visit.intro.lead",
+			"group": "visit/intro",
+			"type": "text",
+			"label": "Intro text",
+			"default": "Write or call. A person answers, usually Marcus, usually before five.",
+			"max": 220
+		},
+		{
+			"id": "visit.request.to",
+			"group": "visit/request",
+			"type": "text",
+			"label": "Send messages to",
+			"default": "",
+			"max": 100,
+			"hint": "An email address. Leave empty to use the one WordPress has for your site.",
+			"optional": true
+		},
+		{
+			"id": "visit.request.form_button",
+			"group": "visit/request",
+			"type": "text",
+			"label": "Form button",
+			"default": "Ask for this table",
+			"max": 40
+		},
+		{
+			"id": "visit.request.thanks",
+			"group": "visit/request",
+			"type": "text",
+			"label": "Message after sending",
+			"default": "Thank you. We will confirm your table by email before five.",
+			"max": 200
+		},
+		{
+			"id": "visit.request.hint",
+			"group": "visit/request",
+			"type": "text",
+			"label": "Text under the form",
+			"default": "Please add the day, the time and how many you are. We hold a table for fifteen minutes.",
+			"max": 160
+		},
+		{
+			"id": "visit.request.phone_label",
+			"group": "visit/request",
+			"type": "text",
+			"label": "Call label",
+			"default": "Call",
+			"max": 30
+		},
+		{
+			"id": "visit.request.email_label",
+			"group": "visit/request",
+			"type": "text",
+			"label": "Write label",
+			"default": "Write",
+			"max": 30
+		},
+		{
+			"id": "visit.request.hours_label",
+			"group": "visit/request",
+			"type": "text",
+			"label": "Open label",
+			"default": "Open",
+			"max": 30
+		},
+		{
+			"id": "visit.request.address_label",
+			"group": "visit/request",
+			"type": "text",
+			"label": "Find us label",
+			"default": "Find us",
+			"max": 30
+		},
+		{
+			"id": "image:visit.photo-picture",
+			"group": "visit/photo",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/bar.webp",
+			"size": "full"
+		},
+		{
+			"id": "visit.photo.picture_alt",
+			"group": "visit/photo",
+			"type": "text",
+			"label": "Picture description",
+			"default": "The bar in the evening, with bottles lit from behind",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "visit.questions.heading",
+			"group": "visit/questions",
+			"type": "text",
+			"label": "Heading",
+			"default": "Before you come",
+			"max": 24
+		},
+		{
+			"id": "visit.questions.q1",
+			"group": "visit/questions",
+			"type": "text",
+			"label": "Question 1",
+			"default": "Do you keep seats for walk-ins?",
+			"max": 140
+		},
+		{
+			"id": "visit.questions.a1",
+			"group": "visit/questions",
+			"type": "richtext",
+			"label": "Answer 1",
+			"default": "Yes. Six seats at the counter are never booked. Come at five or after nine for the best chance.",
+			"max": 480
+		},
+		{
+			"id": "visit.questions.q2",
+			"group": "visit/questions",
+			"type": "text",
+			"label": "Question 2",
+			"default": "Can you cook for allergies?",
+			"max": 140
+		},
+		{
+			"id": "visit.questions.a2",
+			"group": "visit/questions",
+			"type": "richtext",
+			"label": "Answer 2",
+			"default": "Almost always. Tell us when you book, and tell us again when you sit down.",
+			"max": 480
+		},
+		{
+			"id": "visit.questions.q3",
+			"group": "visit/questions",
+			"type": "text",
+			"label": "Question 3",
+			"default": "Are children welcome?",
+			"max": 140
+		},
+		{
+			"id": "visit.questions.a3",
+			"group": "visit/questions",
+			"type": "richtext",
+			"label": "Answer 3",
+			"default": "Very. Sunday lunch is the easiest, and we make a smaller plate of anything.",
+			"max": 480
+		},
+		{
+			"id": "visit.questions.q4",
+			"group": "visit/questions",
+			"type": "text",
+			"label": "Question 4",
+			"default": "What if we need to cancel?",
+			"max": 140
+		},
+		{
+			"id": "visit.questions.a4",
+			"group": "visit/questions",
+			"type": "richtext",
+			"label": "Answer 4",
+			"default": "Call us as early as you can. Tables of six or more pay a deposit, which we give back up to <strong>48 hours</strong> before.",
+			"max": 480
+		},
+		{
+			"id": "visit.questions.q5",
+			"group": "visit/questions",
+			"type": "text",
+			"label": "Question 5",
+			"default": "Is there parking?",
+			"max": 140
+		},
+		{
+			"id": "visit.questions.a5",
+			"group": "visit/questions",
+			"type": "richtext",
+			"label": "Answer 5",
+			"default": "The street is free after six. The tram stops at the end of the row.",
+			"max": 480
+		}
+	]
+}

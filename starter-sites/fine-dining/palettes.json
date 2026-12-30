@@ -1,0 +1,82 @@
+{
+	"palettes": [
+		{
+			"id": "ember",
+			"name": "Ember",
+			"colors": {
+				"base": "#120e0b",
+				"surface": "#1d1712",
+				"accent": "#35281e",
+				"contrast": "#f7ecdd",
+				"muted": "#b8a48f",
+				"primary": "#f28b46",
+				"on-primary": "#1a0d05"
+			}
+		},
+		{
+			"id": "cellar",
+			"name": "Wine cellar",
+			"colors": {
+				"base": "#150b0e",
+				"surface": "#211216",
+				"accent": "#3c2027",
+				"contrast": "#f8e9e6",
+				"muted": "#c0a3a2",
+				"primary": "#e8848a",
+				"on-primary": "#1f080c"
+			}
+		},
+		{
+			"id": "olive",
+			"name": "Olive grove",
+			"colors": {
+				"base": "#0f110b",
+				"surface": "#191c12",
+				"accent": "#2d331f",
+				"contrast": "#f1f0de",
+				"muted": "#a9ab90",
+				"primary": "#c6cf6a",
+				"on-primary": "#15180a"
+			}
+		},
+		{
+			"id": "tide",
+			"name": "Night tide",
+			"colors": {
+				"base": "#0a1114",
+				"surface": "#111c20",
+				"accent": "#1f3239",
+				"contrast": "#e9f1f0",
+				"muted": "#98adb0",
+				"primary": "#74c3c0",
+				"on-primary": "#07191b"
+			}
+		},
+		{
+			"id": "linen",
+			"name": "Linen and brick",
+			"colors": {
+				"base": "#faf5ec",
+				"surface": "#f1e8da",
+				"accent": "#e2d3be",
+				"contrast": "#241a13",
+				"muted": "#66543f",
+				"primary": "#9c3a1c",
+				"on-primary": "#ffffff"
+			}
+		},
+		{
+			"id": "salt",
+			"name": "Salt and ink",
+			"colors": {
+				"base": "#ffffff",
+				"surface": "#f4f3f0",
+				"accent": "#e3e0d9",
+				"contrast": "#151412",
+				"muted": "#57534b",
+				"primary": "#23201c",
+				"on-primary": "#ffffff"
+			}
+		}
+	]
+}

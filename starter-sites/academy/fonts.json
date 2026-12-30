@@ -1,0 +1,224 @@
+{
+	"font_pairs": [
+		{
+			"id": "recess",
+			"name": "Recess",
+			"heading": {
+				"name": "Recess headings",
+				"fontFamily": "Gabarito, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+				"files": [
+					{
+						"file": "fonts/gabarito-latin-ext.woff2",
+						"weight": "400 800",
+						"style": "normal",
+						"range": "U+100-130, U+132-151, U+154-17E, U+218-21B, U+1E80-1E85, U+1E9E, U+1EF2-1EF3"
+					},
+					{
+						"file": "fonts/gabarito-latin.woff2",
+						"weight": "400 800",
+						"style": "normal",
+						"range": "U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2190-2193, U+2212, U+2215"
+					}
+				],
+				"fontWeight": "750"
+			},
+			"body": {
+				"name": "Recess body",
+				"fontFamily": "Figtree, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+				"files": [
+					{
+						"file": "fonts/figtree-latin-ext.woff2",
+						"weight": "400 700",
+						"style": "normal",
+						"range": "U+100-130, U+132-151, U+154-17E, U+218-21B, U+1E80-1E85, U+1E9E, U+1EF2-1EF3"
+					},
+					{
+						"file": "fonts/figtree-latin.woff2",
+						"weight": "400 700",
+						"style": "normal",
+						"range": "U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2190-2193, U+2212, U+2215"
+					},
+					{
+						"file": "fonts/shantell-latin-ext.woff2",
+						"weight": "500",
+						"style": "normal",
+						"range": "U+100-130, U+132-151, U+154-17E, U+218-21B, U+1E80-1E85, U+1E9E, U+1EF2-1EF3",
+						"family": "Shantell Sans"
+					},
+					{
+						"file": "fonts/shantell-latin.woff2",
+						"weight": "500",
+						"style": "normal",
+						"range": "U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2190-2193, U+2212, U+2215",
+						"family": "Shantell Sans"
+					}
+				]
+			}
+		},
+		{
+			"id": "handmade",
+			"name": "Handmade",
+			"heading": {
+				"name": "Handmade headings",
+				"fontFamily": "'Shantell Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+				"files": [
+					{
+						"file": "fonts/shantell-latin-ext.woff2",
+						"weight": "500",
+						"style": "normal",
+						"range": "U+100-130, U+132-151, U+154-17E, U+218-21B, U+1E80-1E85, U+1E9E, U+1EF2-1EF3"
+					},
+					{
+						"file": "fonts/shantell-latin.woff2",
+						"weight": "500",
+						"style": "normal",
+						"range": "U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2190-2193, U+2212, U+2215"
+					}
+				],
+				"fontWeight": "500"
+			},
+			"body": {
+				"name": "Handmade body",
+				"fontFamily": "Figtree, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+				"files": [
+					{
+						"file": "fonts/figtree-latin-ext.woff2",
+						"weight": "400 700",
+						"style": "normal",
+						"range": "U+100-130, U+132-151, U+154-17E, U+218-21B, U+1E80-1E85, U+1E9E, U+1EF2-1EF3"
+					},
+					{
+						"file": "fonts/figtree-latin.woff2",
+						"weight": "400 700",
+						"style": "normal",
+						"range": "U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2190-2193, U+2212, U+2215"
+					},
+					{
+						"file": "fonts/shantell-latin-ext.woff2",
+						"weight": "500",
+						"style": "normal",
+						"range": "U+100-130, U+132-151, U+154-17E, U+218-21B, U+1E80-1E85, U+1E9E, U+1EF2-1EF3",
+						"family": "Shantell Sans"
+					},
+					{
+						"file": "fonts/shantell-latin.woff2",
+						"weight": "500",
+						"style": "normal",
+						"range": "U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2190-2193, U+2212, U+2215",
+						"family": "Shantell Sans"
+					}
+				]
+			}
+		},
+		{
+			"id": "calm",
+			"name": "Calm",
+			"heading": {
+				"name": "Calm headings",
+				"fontFamily": "Figtree, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+				"files": [
+					{
+						"file": "fonts/figtree-latin-ext.woff2",
+						"weight": "400 700",
+						"style": "normal",
+						"range": "U+100-130, U+132-151, U+154-17E, U+218-21B, U+1E80-1E85, U+1E9E, U+1EF2-1EF3"
+					},
+					{
+						"file": "fonts/figtree-latin.woff2",
+						"weight": "400 700",
+						"style": "normal",
+						"range": "U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2190-2193, U+2212, U+2215"
+					},
+					{
+						"file": "fonts/shantell-latin-ext.woff2",
+						"weight": "500",
+						"style": "normal",
+						"range": "U+100-130, U+132-151, U+154-17E, U+218-21B, U+1E80-1E85, U+1E9E, U+1EF2-1EF3",
+						"family": "Shantell Sans"
+					},
+					{
+						"file": "fonts/shantell-latin.woff2",
+						"weight": "500",
+						"style": "normal",
+						"range": "U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2190-2193, U+2212, U+2215",
+						"family": "Shantell Sans"
+					}
+				],
+				"fontWeight": "700"
+			},
+			"body": {
+				"name": "Calm body",
+				"fontFamily": "Figtree, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+				"files": [
+					{
+						"file": "fonts/figtree-latin-ext.woff2",
+						"weight": "400 700",
+						"style": "normal",
+						"range": "U+100-130, U+132-151, U+154-17E, U+218-21B, U+1E80-1E85, U+1E9E, U+1EF2-1EF3"
+					},
+					{
+						"file": "fonts/figtree-latin.woff2",
+						"weight": "400 700",
+						"style": "normal",
+						"range": "U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2190-2193, U+2212, U+2215"
+					},
+					{
+						"file": "fonts/shantell-latin-ext.woff2",
+						"weight": "500",
+						"style": "normal",
+						"range": "U+100-130, U+132-151, U+154-17E, U+218-21B, U+1E80-1E85, U+1E9E, U+1EF2-1EF3",
+						"family": "Shantell Sans"
+					},
+					{
+						"file": "fonts/shantell-latin.woff2",
+						"weight": "500",
+						"style": "normal",
+						"range": "U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2190-2193, U+2212, U+2215",
+						"family": "Shantell Sans"
+					}
+				]
+			}
+		},
+		{
+			"id": "storybook",
+			"name": "Storybook",
+			"heading": {
+				"name": "Storybook headings",
+				"fontFamily": "'Iowan Old Style', 'Palatino Linotype', 'URW Palladio L', P052, serif",
+				"fontWeight": "600"
+			},
+			"body": {
+				"name": "Storybook body",
+				"fontFamily": "Figtree, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+				"files": [
+					{
+						"file": "fonts/figtree-latin-ext.woff2",
+						"weight": "400 700",
+						"style": "normal",
+						"range": "U+100-130, U+132-151, U+154-17E, U+218-21B, U+1E80-1E85, U+1E9E, U+1EF2-1EF3"
+					},
+					{
+						"file": "fonts/figtree-latin.woff2",
+						"weight": "400 700",
+						"style": "normal",
+						"range": "U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2190-2193, U+2212, U+2215"
+					},
+					{
+						"file": "fonts/shantell-latin-ext.woff2",
+						"weight": "500",
+						"style": "normal",
+						"range": "U+100-130, U+132-151, U+154-17E, U+218-21B, U+1E80-1E85, U+1E9E, U+1EF2-1EF3",
+						"family": "Shantell Sans"
+					},
+					{
+						"file": "fonts/shantell-latin.woff2",
+						"weight": "500",
+						"style": "normal",
+						"range": "U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2190-2193, U+2212, U+2215",
+						"family": "Shantell Sans"
+					}
+				]
+			}
+		}
+	]
+}

@@ -1,0 +1,82 @@
+{
+	"palettes": [
+		{
+			"id": "forest",
+			"name": "Forest and sunset",
+			"colors": {
+				"base": "#fdf8ee",
+				"surface": "#f5ead6",
+				"accent": "#f6b56a",
+				"contrast": "#16301f",
+				"muted": "#56665a",
+				"primary": "#b8410f",
+				"on-primary": "#ffffff"
+			}
+		},
+		{
+			"id": "coast",
+			"name": "Coast",
+			"colors": {
+				"base": "#fafcfb",
+				"surface": "#e4f0ef",
+				"accent": "#f3cf8b",
+				"contrast": "#0f2f3a",
+				"muted": "#4c646b",
+				"primary": "#0b6570",
+				"on-primary": "#ffffff"
+			}
+		},
+		{
+			"id": "desert",
+			"name": "Desert",
+			"colors": {
+				"base": "#fff9f1",
+				"surface": "#f9e6d2",
+				"accent": "#f0b184",
+				"contrast": "#3a1a10",
+				"muted": "#74564a",
+				"primary": "#9c3318",
+				"on-primary": "#ffffff"
+			}
+		},
+		{
+			"id": "alpine",
+			"name": "Alpine",
+			"colors": {
+				"base": "#fbfcfe",
+				"surface": "#e8eef6",
+				"accent": "#f5b9a0",
+				"contrast": "#14233d",
+				"muted": "#51607a",
+				"primary": "#24508f",
+				"on-primary": "#ffffff"
+			}
+		},
+		{
+			"id": "moss",
+			"name": "Moss",
+			"colors": {
+				"base": "#fbfbf1",
+				"surface": "#ecefd6",
+				"accent": "#e9d06f",
+				"contrast": "#232c12",
+				"muted": "#5c654a",
+				"primary": "#47661a",
+				"on-primary": "#ffffff"
+			}
+		},
+		{
+			"id": "campfire",
+			"name": "Campfire",
+			"colors": {
+				"base": "#14211a",
+				"surface": "#1d2e24",
+				"accent": "#7a4a22",
+				"contrast": "#fbf1df",
+				"muted": "#b7c3b4",
+				"primary": "#f6b56a",
+				"on-primary": "#14211a"
+			}
+		}
+	]
+}

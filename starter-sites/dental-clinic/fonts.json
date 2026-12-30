@@ -1,0 +1,126 @@
+{
+	"font_pairs": [
+		{
+			"id": "linden",
+			"name": "Linden",
+			"heading": {
+				"name": "Linden headings",
+				"fontFamily": "'Young Serif', 'Iowan Old Style', 'Palatino Linotype', 'URW Palladio L', P052, serif",
+				"files": [
+					{
+						"file": "fonts/young-serif-latin-ext.woff2",
+						"weight": "400",
+						"style": "normal",
+						"range": "U+100-130, U+132-151, U+154-17E, U+218-21B, U+1E80-1E85, U+1E9E, U+1EF2-1EF3"
+					},
+					{
+						"file": "fonts/young-serif-latin.woff2",
+						"weight": "400",
+						"style": "normal",
+						"range": "U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2190-2193, U+2212, U+2215"
+					}
+				],
+				"fontWeight": "400"
+			},
+			"body": {
+				"name": "Linden body",
+				"fontFamily": "Onest, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+				"files": [
+					{
+						"file": "fonts/onest-latin-ext.woff2",
+						"weight": "400 700",
+						"style": "normal",
+						"range": "U+100-130, U+132-151, U+154-17E, U+218-21B, U+1E80-1E85, U+1E9E, U+1EF2-1EF3"
+					},
+					{
+						"file": "fonts/onest-latin.woff2",
+						"weight": "400 700",
+						"style": "normal",
+						"range": "U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2190-2193, U+2212, U+2215"
+					}
+				]
+			}
+		},
+		{
+			"id": "clean",
+			"name": "Clean",
+			"heading": {
+				"name": "Clean headings",
+				"fontFamily": "Onest, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+				"files": [
+					{
+						"file": "fonts/onest-latin-ext.woff2",
+						"weight": "400 700",
+						"style": "normal",
+						"range": "U+100-130, U+132-151, U+154-17E, U+218-21B, U+1E80-1E85, U+1E9E, U+1EF2-1EF3"
+					},
+					{
+						"file": "fonts/onest-latin.woff2",
+						"weight": "400 700",
+						"style": "normal",
+						"range": "U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2190-2193, U+2212, U+2215"
+					}
+				],
+				"fontWeight": "600"
+			},
+			"body": {
+				"name": "Clean body",
+				"fontFamily": "Onest, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+				"files": [
+					{
+						"file": "fonts/onest-latin-ext.woff2",
+						"weight": "400 700",
+						"style": "normal",
+						"range": "U+100-130, U+132-151, U+154-17E, U+218-21B, U+1E80-1E85, U+1E9E, U+1EF2-1EF3"
+					},
+					{
+						"file": "fonts/onest-latin.woff2",
+						"weight": "400 700",
+						"style": "normal",
+						"range": "U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2190-2193, U+2212, U+2215"
+					}
+				]
+			}
+		},
+		{
+			"id": "bookish",
+			"name": "Bookish",
+			"heading": {
+				"name": "Bookish headings",
+				"fontFamily": "'Iowan Old Style', 'Palatino Linotype', 'URW Palladio L', P052, serif",
+				"fontWeight": "500"
+			},
+			"body": {
+				"name": "Bookish body",
+				"fontFamily": "Onest, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+				"files": [
+					{
+						"file": "fonts/onest-latin-ext.woff2",
+						"weight": "400 700",
+						"style": "normal",
+						"range": "U+100-130, U+132-151, U+154-17E, U+218-21B, U+1E80-1E85, U+1E9E, U+1EF2-1EF3"
+					},
+					{
+						"file": "fonts/onest-latin.woff2",
+						"weight": "400 700",
+						"style": "normal",
+						"range": "U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2190-2193, U+2212, U+2215"
+					}
+				]
+			}
+		},
+		{
+			"id": "plain",
+			"name": "Plain",
+			"heading": {
+				"name": "Plain headings",
+				"fontFamily": "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+				"fontWeight": "700"
+			},
+			"body": {
+				"name": "Plain body",
+				"fontFamily": "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+			}
+		}
+	]
+}

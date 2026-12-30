@@ -1,0 +1,82 @@
+{
+	"palettes": [
+		{
+			"id": "concrete",
+			"name": "Concrete",
+			"colors": {
+				"base": "#e6e4de",
+				"surface": "#f3f1ec",
+				"accent": "#cfccc3",
+				"contrast": "#1b1a18",
+				"muted": "#56534c",
+				"primary": "#b0360d",
+				"on-primary": "#ffffff"
+			}
+		},
+		{
+			"id": "plaster",
+			"name": "Plaster",
+			"colors": {
+				"base": "#ffffff",
+				"surface": "#f4f3f0",
+				"accent": "#e2dfd8",
+				"contrast": "#1a1917",
+				"muted": "#5b5852",
+				"primary": "#b8380f",
+				"on-primary": "#ffffff"
+			}
+		},
+		{
+			"id": "spruce",
+			"name": "Spruce",
+			"colors": {
+				"base": "#e9ebe4",
+				"surface": "#f5f6f1",
+				"accent": "#cbd1c2",
+				"contrast": "#17201a",
+				"muted": "#4f5950",
+				"primary": "#25603f",
+				"on-primary": "#ffffff"
+			}
+		},
+		{
+			"id": "blueprint",
+			"name": "Blueprint",
+			"colors": {
+				"base": "#eceff4",
+				"surface": "#f8f9fc",
+				"accent": "#cdd6e6",
+				"contrast": "#101a33",
+				"muted": "#4d5870",
+				"primary": "#1f46b4",
+				"on-primary": "#ffffff"
+			}
+		},
+		{
+			"id": "clay",
+			"name": "Clay",
+			"colors": {
+				"base": "#f3e9e0",
+				"surface": "#fbf5ef",
+				"accent": "#e2cfbf",
+				"contrast": "#2a1b14",
+				"muted": "#67544a",
+				"primary": "#94401f",
+				"on-primary": "#ffffff"
+			}
+		},
+		{
+			"id": "graphite",
+			"name": "Graphite",
+			"colors": {
+				"base": "#1a1a19",
+				"surface": "#252523",
+				"accent": "#3b3a37",
+				"contrast": "#f2f0ea",
+				"muted": "#b0ada4",
+				"primary": "#ff8a5c",
+				"on-primary": "#1a1a19"
+			}
+		}
+	]
+}

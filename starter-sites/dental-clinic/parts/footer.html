@@ -1,0 +1,40 @@
+<!-- wp:group {"align":"full","className":"ls-foot","style":{"spacing":{"padding":{"top":"var:preset|spacing|80","bottom":"var:preset|spacing|50"}}},"backgroundColor":"surface","layout":{"type":"constrained","contentSize":"1440px"}} -->
+<div class="wp-block-group ls-foot alignfull has-surface-background-color has-background" style="padding-top:var(--wp--preset--spacing--80);padding-bottom:var(--wp--preset--spacing--50)"><!-- wp:columns {"className":"pm-foot","align":"wide","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|50","left":"var:preset|spacing|50"}}}} -->
+<div class="wp-block-columns alignwide pm-foot"><!-- wp:column {"width":"38%"} -->
+<div class="wp-block-column" style="flex-basis:38%"><!-- wp:site-title {"level":0,"style":{"typography":{"fontWeight":"400"}},"fontSize":"xx-large"} /-->
+<!-- wp:paragraph -->
+<p>{{footer.about}}</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"large"} -->
+<h3 class="wp-block-heading has-large-font-size">{{footer.care_heading}}</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"className":"pm-menu"} -->
+<p class="pm-menu"><a href="{{page:check-up}}">{{care.check.name}}</a><br><a href="{{page:cleaning}}">{{care.clean.name}}</a><br><a href="{{page:fillings}}">{{care.fill.name}}</a><br><a href="{{page:children}}">{{care.kids.name}}</a><br><a href="{{page:whitening}}">{{care.white.name}}</a><br><a href="{{page:straight-teeth}}">{{care.braces.name}}</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+<!-- wp:column -->
+<div class="wp-block-column"><!-- wp:heading {"level":3,"fontSize":"large"} -->
+<h3 class="wp-block-heading has-large-font-size">{{footer.more_heading}}</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"className":"pm-menu"} -->
+<p class="pm-menu"><a href="{{page:first-visit}}">{{footer.link_first_visit}}</a><br><a href="{{page:team}}">{{footer.link_team}}</a><br><a href="{{page:prices}}">{{footer.link_prices}}</a><br><a href="{{page:book}}">{{footer.link_book}}</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column -->
+<!-- wp:column {"width":"26%"} -->
+<div class="wp-block-column" style="flex-basis:26%"><!-- wp:heading {"level":3,"fontSize":"large"} -->
+<h3 class="wp-block-heading has-large-font-size">{{footer.contact_heading}}</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>{{biz.address}}<br>{{biz.phone}}<br>{{biz.email}}</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>{{biz.hours}}</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns -->
+<!-- wp:paragraph {"className":"ls-legal","fontSize":"small"} -->
+<p class="ls-legal has-small-font-size">© {{biz.name}}. {{footer.legal}}</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->

@@ -1,0 +1,334 @@
+{
+	"slug": "shop",
+	"name": "Product shop",
+	"category": "shop",
+	"description": "A calm, premium shop window for handmade or designed products. Product pages, a journal, delivery and care, and an order page. Customers order by email or phone.",
+	"version": "1.0.0",
+	"pages": [
+		{
+			"slug": "home",
+			"title": "Home",
+			"sections": [
+				{
+					"id": "hero",
+					"label": "Opening picture",
+					"file": "pages/home/hero.html"
+				},
+				{
+					"id": "statement",
+					"label": "Statement",
+					"file": "pages/home/statement.html"
+				},
+				{
+					"id": "new",
+					"label": "New this season",
+					"file": "pages/home/new.html"
+				},
+				{
+					"id": "evening",
+					"label": "Day to evening",
+					"file": "pages/home/evening.html"
+				},
+				{
+					"id": "rooms",
+					"label": "Two ways in",
+					"file": "pages/home/rooms.html"
+				},
+				{
+					"id": "story",
+					"label": "Studio story",
+					"file": "pages/home/story.html"
+				},
+				{
+					"id": "review",
+					"label": "Review",
+					"file": "pages/home/review.html"
+				},
+				{
+					"id": "promises",
+					"label": "Good to know",
+					"file": "pages/home/promises.html"
+				}
+			],
+			"template": "starter-full-width",
+			"is_front_page": true
+		},
+		{
+			"slug": "shop",
+			"title": "Shop",
+			"sections": [
+				{
+					"id": "intro",
+					"label": "Introduction",
+					"file": "pages/shop/intro.html"
+				},
+				{
+					"id": "lighting",
+					"label": "Lighting",
+					"file": "pages/shop/lighting.html"
+				},
+				{
+					"id": "ceramics",
+					"label": "Ceramics",
+					"file": "pages/shop/ceramics.html"
+				},
+				{
+					"id": "cta",
+					"label": "Call to action",
+					"file": "pages/shop/cta.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "dusk-lamp",
+			"title": "Dusk lamp",
+			"sections": [
+				{
+					"id": "product",
+					"label": "Product",
+					"file": "pages/dusk-lamp/product.html"
+				},
+				{
+					"id": "more",
+					"label": "More pieces",
+					"file": "pages/dusk-lamp/more.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "ember-lamp",
+			"title": "Ember lamp",
+			"sections": [
+				{
+					"id": "product",
+					"label": "Product",
+					"file": "pages/ember-lamp/product.html"
+				},
+				{
+					"id": "more",
+					"label": "More pieces",
+					"file": "pages/ember-lamp/more.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "twin-vases",
+			"title": "Twin vases",
+			"sections": [
+				{
+					"id": "product",
+					"label": "Product",
+					"file": "pages/twin-vases/product.html"
+				},
+				{
+					"id": "more",
+					"label": "More pieces",
+					"file": "pages/twin-vases/more.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "moon-vase",
+			"title": "Moon vase",
+			"sections": [
+				{
+					"id": "product",
+					"label": "Product",
+					"file": "pages/moon-vase/product.html"
+				},
+				{
+					"id": "more",
+					"label": "More pieces",
+					"file": "pages/moon-vase/more.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "supper-bowls",
+			"title": "Supper bowls, set of four",
+			"sections": [
+				{
+					"id": "product",
+					"label": "Product",
+					"file": "pages/supper-bowls/product.html"
+				},
+				{
+					"id": "more",
+					"label": "More pieces",
+					"file": "pages/supper-bowls/more.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "morning-jug",
+			"title": "Morning jug",
+			"sections": [
+				{
+					"id": "product",
+					"label": "Product",
+					"file": "pages/morning-jug/product.html"
+				},
+				{
+					"id": "more",
+					"label": "More pieces",
+					"file": "pages/morning-jug/more.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "studio",
+			"title": "Studio",
+			"sections": [
+				{
+					"id": "intro",
+					"label": "Introduction",
+					"file": "pages/studio/intro.html"
+				},
+				{
+					"id": "picture",
+					"label": "Wide picture",
+					"file": "pages/studio/picture.html"
+				},
+				{
+					"id": "process",
+					"label": "How we work",
+					"file": "pages/studio/process.html"
+				},
+				{
+					"id": "people",
+					"label": "People",
+					"file": "pages/studio/people.html"
+				},
+				{
+					"id": "cta",
+					"label": "Call to action",
+					"file": "pages/studio/cta.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "journal",
+			"title": "Journal",
+			"sections": [
+				{
+					"id": "intro",
+					"label": "Introduction",
+					"file": "pages/journal/intro.html"
+				},
+				{
+					"id": "kiln",
+					"label": "First note",
+					"file": "pages/journal/kiln.html"
+				},
+				{
+					"id": "glaze",
+					"label": "Second note",
+					"file": "pages/journal/glaze.html"
+				},
+				{
+					"id": "branches",
+					"label": "Third note",
+					"file": "pages/journal/branches.html"
+				},
+				{
+					"id": "cta",
+					"label": "Call to action",
+					"file": "pages/journal/cta.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "care",
+			"title": "Delivery and care",
+			"sections": [
+				{
+					"id": "intro",
+					"label": "Introduction",
+					"file": "pages/care/intro.html"
+				},
+				{
+					"id": "delivery",
+					"label": "Delivery",
+					"file": "pages/care/delivery.html"
+				},
+				{
+					"id": "looking-after",
+					"label": "Looking after it",
+					"file": "pages/care/looking-after.html"
+				},
+				{
+					"id": "cta",
+					"label": "Call to action",
+					"file": "pages/care/cta.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "order",
+			"title": "Order",
+			"sections": [
+				{
+					"id": "intro",
+					"label": "Introduction",
+					"file": "pages/order/intro.html"
+				},
+				{
+					"id": "steps",
+					"label": "How it works",
+					"file": "pages/order/steps.html"
+				},
+				{
+					"id": "contact",
+					"label": "Contact",
+					"file": "pages/order/contact.html"
+				}
+			],
+			"template": "starter-full-width"
+		}
+	],
+	"template_parts": {
+		"header": "parts/header.html",
+		"footer": "parts/footer.html"
+	},
+	"templates": {
+		"starter-full-width": {
+			"title": "Full width, no title",
+			"file": "templates/starter-full-width.html"
+		}
+	},
+	"global_styles": "styles.json",
+	"palettes": "palettes.json",
+	"font_pairs": "fonts.json",
+	"navigation": [
+		{
+			"label": "Shop",
+			"page": "shop"
+		},
+		{
+			"label": "Studio",
+			"page": "studio"
+		},
+		{
+			"label": "Journal",
+			"page": "journal"
+		},
+		{
+			"label": "Delivery and care",
+			"page": "care"
+		}
+	],
+	"slots_schema": "slots.json",
+	"screenshots": [
+		"screenshots/home.webp"
+	]
+}

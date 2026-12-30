@@ -1,0 +1,71 @@
+.wp-site-blocks .wp-block-site-title{letter-spacing:-.01em}
+.hh-hero{display:grid;padding-top:.5rem}
+.hh-hero > *{grid-column:1;margin:0}
+.hh-hero h1{grid-row:1;z-index:2;color:#fff;line-height:.95;padding:clamp(2rem,7vh,5rem) calc(var(--pm-edge) + 1rem) 0}
+.hh-hero-pic{grid-row:1;position:relative;margin-inline:var(--pm-edge)!important}
+.hh-hero-pic img{height:calc(100vh - 8.5rem);height:calc(100svh - 8.5rem);min-height:30rem;aspect-ratio:auto!important;object-position:50% 40%}
+.hh-hero-pic::after{content:"";position:absolute;inset:0 0 40%;background:linear-gradient(rgba(6,28,48,.6),rgba(6,28,48,0));pointer-events:none}
+.hh-hero-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.5rem 3rem;padding:2rem var(--pm-edge) 0}
+.hh-hero-row > *{margin:0}
+.hh-hero-row p{max-width:38rem}
+.hh-rule{border-top:1px solid var(--wp--preset--color--contrast);padding-top:1.25rem}
+.hh-rule > p + p{margin-top:.35rem}
+.hh-row > *{margin:0}
+.hh-row{margin-top:1.25rem;align-items:baseline}
+.hh-row p{white-space:nowrap}
+.hh-room > p{margin-top:.35rem}
+.hh-top p{max-width:34rem;margin-top:1.5rem}
+.hh-scene{--e:clamp(1.25rem,4vw,3.5rem);padding-inline:max(var(--e),(100% + 2*var(--e) - 1400px)/2)}
+.hh-pad{padding-inline:clamp(0rem,3vw,3rem)}
+.hh-day{margin-top:var(--wp--preset--spacing--70)!important}
+.hh-day h3{margin-top:.5rem}
+.hh-pics > * + *{margin-top:1.25rem}
+.hh-facts{margin-top:var(--wp--preset--spacing--50)}
+.hh-fact{display:flex;justify-content:space-between;gap:2rem;padding:.95rem 0;border-top:1px solid var(--wp--preset--color--accent);margin:0}
+.hh-fact > *{margin:0}
+.hh-fact > :last-child{text-align:right}
+.hh-facts > :last-child{border-bottom:1px solid var(--wp--preset--color--accent)}
+.hh-item{padding:1.35rem 0;border-top:1px solid var(--wp--preset--color--accent);margin:0}
+.hh-item > p{margin:.35rem 0 0}
+.hh-places{columns:2;column-gap:clamp(1.5rem,5vw,5rem);margin-top:var(--wp--preset--spacing--60)!important}
+.hh-place{break-inside:avoid;margin:0 0 var(--wp--preset--spacing--60)}
+.hh-place h3{margin-top:1.25rem}
+.hh-place p{margin-top:.4rem;max-width:30rem}
+.hh-step{padding-bottom:var(--wp--preset--spacing--60)}
+.hh-step + .hh-step{border-top:1px solid var(--wp--preset--color--accent);padding-top:var(--wp--preset--spacing--50);margin-top:0}
+.hh-step h2{margin-top:.4rem}
+.hh-lines{margin-top:var(--wp--preset--spacing--60)!important;border-bottom:1px solid var(--wp--preset--color--contrast)}
+.hh-line{display:grid;grid-template-columns:1fr 1.2fr auto;gap:.25rem 3rem;align-items:baseline;padding:1.6rem 0;border-top:1px solid var(--wp--preset--color--contrast);margin:0;transition:padding .4s var(--pm-ease)}
+.hh-line > *{margin:0}
+.hh-line:hover{padding-inline:1.25rem}
+.hh-foot .wp-block-site-title a{color:inherit}
+.hh-legal{margin-top:var(--wp--preset--spacing--70)}
+.wp-block-my-site-hand-contact-form :is(input,textarea){background:var(--wp--preset--color--base);color:inherit}
+@media (min-width:782px){
+.hh-flip > :first-child{order:2}
+}
+@media (max-width:781px){
+.hh-hero-pic{margin-inline:0!important}
+.hh-hero-pic img{height:min(76svh,40rem);border-radius:0!important;object-position:62% 50%}
+.hh-scene .wp-block-image img{aspect-ratio:4/3!important}
+.hh-places{columns:1}
+.hh-line{grid-template-columns:1fr auto}
+.hh-line > :nth-child(2){grid-column:1/-1;grid-row:2}
+}
+@media (prefers-reduced-motion:no-preference){
+@keyframes hh-open{from{clip-path:inset(14% 20%);scale:1.1}to{clip-path:inset(0);scale:1}}
+@keyframes hh-wide{from{clip-path:inset(0 var(--pm-edge))}to{clip-path:inset(0)}}
+@keyframes hh-grow{from{clip-path:inset(9% 14% round 4px)}to{clip-path:inset(0 round 4px)}}
+@keyframes hh-pan{from{object-position:50% 25%}to{object-position:50% 75%}}
+.hh-hero h1{animation:pm-rise 1.2s var(--pm-ease) backwards .2s}
+.hh-hero-pic{overflow:hidden}
+.hh-hero-pic img{animation:hh-open 1.7s var(--pm-ease) backwards}
+@supports (animation-timeline:view()) and (animation-range:entry){
+.hh-hero-pic{margin-inline:0!important;animation:hh-wide linear both;animation-timeline:scroll();animation-range:0 60vh}
+.hh-grow{animation:hh-grow linear both;animation-timeline:view();animation-range:entry 10% cover 50%}
+.hh-day{animation:pm-rise linear backwards;animation-timeline:view();animation-range:entry 0% entry 45%}
+}
+}
+@media (max-width:781px) and (prefers-reduced-motion:no-preference){
+.hh-hero-pic{animation:none!important}
+}
