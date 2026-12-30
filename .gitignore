@@ -1,3 +1,6 @@
 .DS_Store
 /node_modules
 /my-site-hand.zip
+/wp-cli.phar
+__pycache__/
+*.pyc
