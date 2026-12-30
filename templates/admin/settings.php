@@ -76,230 +76,173 @@ foreach ($my_site_hand_all_modules as $my_site_hand_slug => $my_site_hand_mod) {
 	}
 }
 $my_site_hand_module_total = count($my_site_hand_all_modules);
+
+$my_site_hand_ai           = $my_site_hand_plugin->get_ai_manager();
+$my_site_hand_ai_providers = $my_site_hand_ai->get_providers();
+$my_site_hand_ai_active    = $my_site_hand_ai->get_active_provider();
+$my_site_hand_ai_model     = $my_site_hand_ai->get_model();
+// The masked form is the only form of the key that ever reaches this page.
+$my_site_hand_ai_masked = $my_site_hand_ai->get_masked_key();
+$my_site_hand_ai_today  = $my_site_hand_ai->get_usage('today');
+$my_site_hand_ai_month  = $my_site_hand_ai->get_usage('month');
+$my_site_hand_ai_models = [];
+foreach ($my_site_hand_ai_providers as $my_site_hand_ai_id => $my_site_hand_ai_provider) {
+	$my_site_hand_ai_models[$my_site_hand_ai_id] = $my_site_hand_ai_provider->get_models();
+}
+
+/**
+ * A choice inside a sentence.
+ *
+ * @param string                $name    Option name.
+ * @param string                $label   Name for screen readers.
+ * @param array<string, string> $choices Choices.
+ * @param string                $now     Current choice.
+ * @param string                $id      ID, when a script needs it.
+ * @return string Escaped HTML.
+ */
+$my_site_hand_choice = static function (string $name, string $label, array $choices, string $now, string $id = ''): string {
+	$html = '<select name="' . esc_attr($name) . '" aria-label="' . esc_attr($label) . '"' . ('' !== $id ? ' id="' . esc_attr($id) . '"' : ' data-msh-save') . '>';
+	foreach ($choices as $key => $text) {
+		$html .= '<option value="' . esc_attr((string) $key) . '"' . selected($now, (string) $key, false) . '>' . esc_html($text) . '</option>';
+	}
+	return $html . '</select>';
+};
+
+$my_site_hand_freq    = (string) get_option('mysitehand_report_frequency', 'never');
+$my_site_hand_writes  = (bool) get_option('mysitehand_weekly_report_enabled', true);
+$my_site_hand_ai_list = ['' => __('nobody', 'my-site-hand')];
+foreach ($my_site_hand_ai_providers as $my_site_hand_ai_id => $my_site_hand_ai_provider) {
+	$my_site_hand_ai_list[$my_site_hand_ai_id] = $my_site_hand_ai_provider->get_label();
+}
+// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- The choices are escaped where they are built, right above.
 ?>
 <div class="msh-wrap">
 	<?php require MYSITEHAND_PATH . 'templates/partials/header.php'; ?>
 
-	<div class="msh-main-content">
-		<div class="msh-container">
-			<div class="msh-narrow">
-				<div class="msh-head">
-					<div>
-						<h1 class="msh-h1"><?php esc_html_e('Settings', 'my-site-hand'); ?></h1>
-						<p class="msh-lead"><?php esc_html_e('Most people never need to change these. Everything saves by itself.', 'my-site-hand'); ?></p>
+	<div class="msh-set">
+		<h1><?php esc_html_e('Settings, in four sentences', 'my-site-hand'); ?></h1>
+
+		<section id="msh-set-reports" class="<?php echo 'never' === $my_site_hand_freq ? 'is-never' : ''; ?><?php echo $my_site_hand_writes ? '' : ' is-quiet'; ?>">
+			<p class="msh-say"><?php
+			printf(
+				/* translators: 1: how often, 2: "and write to" or "and tell nobody", 3: email address with "when something changes" */
+				esc_html__('Look over my website %1$s %2$s %3$s', 'my-site-hand'),
+				$my_site_hand_choice(
+					'mysitehand_report_frequency',
+					__('How often', 'my-site-hand'),
+					[
+						'weekly'  => __('once a week', 'my-site-hand'),
+						'monthly' => __('once a month', 'my-site-hand'),
+						'never'   => __('only when I ask', 'my-site-hand'),
+					],
+					$my_site_hand_freq
+				),
+				'<span class="msh-say-mail">' . $my_site_hand_choice(
+					'mysitehand_weekly_report_enabled',
+					__('Send an email', 'my-site-hand'),
+					[
+						'1' => __('and write to', 'my-site-hand'),
+						'0' => __('and send no email', 'my-site-hand'),
+					],
+					$my_site_hand_writes ? '1' : '0'
+				) . '</span>',
+				'<span class="msh-say-mail msh-say-to"><input type="email" data-msh-save name="mysitehand_weekly_report_email" aria-label="' . esc_attr__('Email address', 'my-site-hand') . '" value="' . esc_attr((string) get_option('mysitehand_weekly_report_email', get_option('admin_email'))) . '" /> ' . esc_html__('when something changes.', 'my-site-hand') . '</span>'
+			);
+			?></p>
+			<p><?php esc_html_e('No news, no email.', 'my-site-hand'); ?></p>
+		</section>
+
+		<section>
+			<p class="msh-say"><?php
+			printf(
+				/* translators: %s: number of days */
+				esc_html__('Remember every change for %s days.', 'my-site-hand'),
+				'<input type="number" min="1" max="3650" data-msh-save name="mysitehand_log_retention_days" aria-label="' . esc_attr__('Days', 'my-site-hand') . '" value="' . esc_attr((string) get_option('mysitehand_log_retention_days', 30)) . '" />'
+			);
+			?></p>
+			<p><?php esc_html_e('After that you cannot put it back. Your pages stay.', 'my-site-hand'); ?></p>
+		</section>
+
+		<section id="msh-set-ai" class="<?php echo null !== $my_site_hand_ai_active ? 'is-on' : ''; ?>"
+			data-models="<?php echo esc_attr((string) wp_json_encode($my_site_hand_ai_models)); ?>">
+			<p class="msh-say"><?php
+			printf(
+				/* translators: 1: "nobody" or the name of an AI company, 2: the daily limit in dollars */
+				esc_html__('Let %1$s suggest words for me%2$s', 'my-site-hand'),
+				$my_site_hand_choice('mysitehand_ai_provider', __('Who suggests words', 'my-site-hand'), $my_site_hand_ai_list, null !== $my_site_hand_ai_active ? $my_site_hand_ai_active->get_id() : '', 'msh-ai-provider'),
+				'<span class="msh-ai-on">' . sprintf(
+					/* translators: %s: amount of dollars */
+					esc_html__(', and stop at $%s a day', 'my-site-hand'),
+					'<input type="number" id="msh-ai-cap" data-msh-save name="mysitehand_ai_daily_cap" min="0" max="1000" step="0.01" aria-label="' . esc_attr__('Dollars a day', 'my-site-hand') . '" value="' . esc_attr(number_format($my_site_hand_ai->get_daily_cap(), 2, '.', '')) . '" />'
+				) . '</span>.'
+			);
+			?></p>
+			<p class="msh-ai-off"><?php esc_html_e('Not needed if you connected an AI app. With an API key, this plugin itself can describe pictures and write Google summaries and website text.', 'my-site-hand'); ?></p>
+
+			<div class="msh-ai-on msh-ai-more">
+				<p><?php
+				printf(
+					/* translators: 1: amount today, 2: amount this month, 3: number of requests this month */
+					esc_html__('You pay the company directly. Today about %1$s, this month about %2$s for %3$s requests. Their own bill is the final word. At $0 a day it is paused.', 'my-site-hand'),
+					esc_html(\MySiteHand\AI_Manager::format_usd($my_site_hand_ai_today['cost'])),
+					esc_html(\MySiteHand\AI_Manager::format_usd($my_site_hand_ai_month['cost'])),
+					esc_html(number_format_i18n($my_site_hand_ai_month['requests']))
+				);
+				?></p>
+
+				<div class="msh-ai-key">
+					<label for="msh-ai-key"><?php esc_html_e('Your API key', 'my-site-hand'); ?></label>
+					<div class="msh-ai-key-stored" id="msh-ai-key-stored" <?php echo '' === $my_site_hand_ai_masked ? 'hidden' : ''; ?>>
+						<code class="msh-ai-key-mask" id="msh-ai-key-mask"><?php echo esc_html($my_site_hand_ai_masked); ?></code>
+						<button type="button" class="msh-textlink" id="msh-ai-key-replace"><?php esc_html_e('Replace', 'my-site-hand'); ?></button>
+						<button type="button" class="msh-textlink" id="msh-ai-key-remove"><?php esc_html_e('Remove', 'my-site-hand'); ?></button>
+						<button type="button" class="msh-textlink" id="msh-ai-test"><?php esc_html_e('Test it', 'my-site-hand'); ?></button>
 					</div>
+					<div class="msh-ai-key-entry" id="msh-ai-key-entry" <?php echo '' === $my_site_hand_ai_masked ? '' : 'hidden'; ?>>
+						<input type="password" id="msh-ai-key" class="msh-input"
+							autocomplete="off" spellcheck="false" value=""
+							placeholder="<?php esc_attr_e('Paste it here', 'my-site-hand'); ?>" />
+					</div>
+					<span class="msh-ai-test-result" id="msh-ai-test-result" role="status" aria-live="polite"></span>
+					<p><?php esc_html_e('It stays on your website, goes only to the company you chose and is never shown again.', 'my-site-hand'); ?></p>
 				</div>
 
-				<div class="msh-stack">
-						<!-- Everyday -->
-						<div class="msh-card" id="msh-set-reports">
-							<div class="msh-setting-item">
-								<div class="msh-setting-info">
-									<span class="msh-setting-title"><?php esc_html_e('Email me when something changes', 'my-site-hand'); ?></span>
-									<span class="msh-setting-desc"><?php esc_html_e('We check your website now and then, and write only when there is news.', 'my-site-hand'); ?></span>
-								</div>
-								<div class="msh-setting-control">
-									<label class="msh-switch">
-										<input type="checkbox" name="mysitehand_weekly_report_enabled"
-											<?php checked((bool) get_option('mysitehand_weekly_report_enabled', true)); ?>
-											onchange="msh.saveOption('mysitehand_weekly_report_enabled', this.checked)" />
-										<span class="msh-slider"></span>
-									</label>
-								</div>
-							</div>
+				<div class="msh-ai-key">
+					<label for="msh-ai-model"><?php esc_html_e('Model', 'my-site-hand'); ?></label>
+					<select id="msh-ai-model" name="mysitehand_ai_model" class="msh-select" <?php disabled(null === $my_site_hand_ai_active); ?>>
+						<?php if (null !== $my_site_hand_ai_active): ?>
+							<?php foreach ($my_site_hand_ai_active->get_models() as $my_site_hand_ai_model_id => $my_site_hand_ai_model_label): ?>
+								<option value="<?php echo esc_attr($my_site_hand_ai_model_id); ?>" <?php selected($my_site_hand_ai_model, $my_site_hand_ai_model_id); ?>><?php echo esc_html($my_site_hand_ai_model_label); ?></option>
+							<?php endforeach; ?>
+						<?php endif; ?>
+					</select>
+					<p><?php esc_html_e('The recommended one is the cheapest and good enough for this.', 'my-site-hand'); ?></p>
+				</div>
+			</div>
+		</section>
 
-							<div class="msh-setting-item">
-								<div class="msh-setting-info">
-									<span class="msh-setting-title"><?php esc_html_e('Send to', 'my-site-hand'); ?></span>
-									<span class="msh-setting-desc"><?php esc_html_e('The site admin address, unless you change it.', 'my-site-hand'); ?></span>
-								</div>
-								<div class="msh-setting-control">
-									<input type="email" name="mysitehand_weekly_report_email"
-										value="<?php echo esc_attr((string) get_option('mysitehand_weekly_report_email', get_option('admin_email'))); ?>"
-										class="msh-input" style="max-width: 280px;"
-										onblur="msh.saveOption('mysitehand_weekly_report_email', this.value)" />
-								</div>
-							</div>
+		<section id="msh-set-danger">
+			<p class="msh-say"><?php
+			printf(
+				/* translators: %s: "keep" or "delete" */
+				esc_html__('If I delete this plugin, %s what it saved.', 'my-site-hand'),
+				$my_site_hand_choice(
+					'mysitehand_delete_data_on_uninstall',
+					__('What happens to its data', 'my-site-hand'),
+					[
+						'0' => __('keep', 'my-site-hand'),
+						'1' => __('delete', 'my-site-hand'),
+					],
+					get_option('mysitehand_delete_data_on_uninstall', false) ? '1' : '0'
+				)
+			);
+			?></p>
+			<p><?php esc_html_e('Your pages and posts are never deleted.', 'my-site-hand'); ?></p>
+			<button type="button" class="msh-textlink" onclick="mysitehand.dangerAction('reset_all', '<?php echo esc_js(wp_create_nonce('my_site_hand_admin')); ?>')"><?php esc_html_e('Disconnect every app and start fresh', 'my-site-hand'); ?></button>
+		</section>
 
-							<div class="msh-setting-item">
-								<div class="msh-setting-info">
-									<span class="msh-setting-title"><?php esc_html_e('How often', 'my-site-hand'); ?></span>
-									<span class="msh-setting-desc"><?php esc_html_e('Never also stops the checkups we run on our own.', 'my-site-hand'); ?></span>
-								</div>
-								<div class="msh-setting-control">
-									<select name="mysitehand_report_frequency" class="msh-select"
-										onchange="msh.saveOption('mysitehand_report_frequency', this.value)">
-										<?php
-										$my_site_hand_freq = (string) get_option('mysitehand_report_frequency', 'weekly');
-										$my_site_hand_freq_options = [
-											'weekly'  => __('Weekly', 'my-site-hand'),
-											'monthly' => __('Monthly', 'my-site-hand'),
-											'never'   => __('Never', 'my-site-hand'),
-										];
-										foreach ($my_site_hand_freq_options as $my_site_hand_freq_key => $my_site_hand_freq_label):
-											?>
-											<option value="<?php echo esc_attr($my_site_hand_freq_key); ?>"
-												<?php selected($my_site_hand_freq, $my_site_hand_freq_key); ?>>
-												<?php echo esc_html($my_site_hand_freq_label); ?>
-											</option>
-										<?php endforeach; ?>
-									</select>
-								</div>
-							</div>
-
-							<div class="msh-setting-item">
-								<div class="msh-setting-info">
-									<span class="msh-setting-title"><?php esc_html_e('Keep history for', 'my-site-hand'); ?></span>
-									<span class="msh-setting-desc"><?php esc_html_e('Older entries are removed. This is the list of changes and requests, not your pages.', 'my-site-hand'); ?></span>
-								</div>
-								<div class="msh-setting-control">
-									<div class="msh-unit">
-										<input type="number" name="mysitehand_log_retention_days"
-											value="<?php echo esc_attr(get_option('mysitehand_log_retention_days', 30)); ?>"
-											class="msh-input msh-num" style="max-width: 100px; text-align: right;"
-											onblur="msh.saveOption('mysitehand_log_retention_days', this.value)" />
-										<span><?php esc_html_e('days', 'my-site-hand'); ?></span>
-									</div>
-								</div>
-							</div>
-						</div>
-
-						<!-- AI assistance — optional, bring your own key -->
-						<?php
-						$my_site_hand_ai = $my_site_hand_plugin->get_ai_manager();
-						$my_site_hand_ai_providers = $my_site_hand_ai->get_providers();
-						$my_site_hand_ai_active = $my_site_hand_ai->get_active_provider();
-						$my_site_hand_ai_model = $my_site_hand_ai->get_model();
-						// The masked form is the only form of the key that ever
-						// reaches this page.
-						$my_site_hand_ai_masked = $my_site_hand_ai->get_masked_key();
-						$my_site_hand_ai_today = $my_site_hand_ai->get_usage('today');
-						$my_site_hand_ai_month = $my_site_hand_ai->get_usage('month');
-						$my_site_hand_ai_models = [];
-						foreach ($my_site_hand_ai_providers as $my_site_hand_ai_id => $my_site_hand_ai_provider) {
-							$my_site_hand_ai_models[$my_site_hand_ai_id] = $my_site_hand_ai_provider->get_models();
-						}
-						?>
-						<div class="msh-card" id="msh-set-ai"
-							data-models="<?php echo esc_attr((string) wp_json_encode($my_site_hand_ai_models)); ?>">
-							<div class="msh-card-header">
-								<div class="msh-card-title-group">
-									<div>
-										<h3><?php esc_html_e('AI writing inside this plugin', 'my-site-hand'); ?></h3>
-										<p><?php esc_html_e('Optional, and not needed if you connected an AI app. It writes image descriptions, Google summaries and website text here, with your own API key. The provider bills you directly.', 'my-site-hand'); ?></p>
-									</div>
-								</div>
-							</div>
-
-							<div class="msh-setting-item">
-								<div class="msh-setting-info">
-									<span class="msh-setting-title"><?php esc_html_e('Provider', 'my-site-hand'); ?></span>
-									<span class="msh-setting-desc"><?php esc_html_e('Whichever company you already have an API key with. The key below must belong to this provider.', 'my-site-hand'); ?></span>
-								</div>
-								<div class="msh-setting-control">
-									<select id="msh-ai-provider" name="mysitehand_ai_provider" class="msh-select">
-										<option value="" <?php selected(null === $my_site_hand_ai_active); ?>><?php esc_html_e('Not set', 'my-site-hand'); ?></option>
-										<?php foreach ($my_site_hand_ai_providers as $my_site_hand_ai_id => $my_site_hand_ai_provider): ?>
-											<option value="<?php echo esc_attr($my_site_hand_ai_id); ?>"
-												<?php selected(null !== $my_site_hand_ai_active && $my_site_hand_ai_active->get_id() === $my_site_hand_ai_id); ?>>
-												<?php echo esc_html($my_site_hand_ai_provider->get_label()); ?>
-											</option>
-										<?php endforeach; ?>
-									</select>
-								</div>
-							</div>
-
-							<div class="msh-setting-item">
-								<div class="msh-setting-info">
-									<span class="msh-setting-title"><?php esc_html_e('API key', 'my-site-hand'); ?></span>
-									<span class="msh-setting-desc"><?php esc_html_e('Stored in your WordPress database and sent only to the provider you chose. It is never shown again after saving, never logged, and is deleted if you delete the plugin.', 'my-site-hand'); ?></span>
-								</div>
-								<div class="msh-setting-control msh-setting-control--stack">
-									<div class="msh-ai-key-stored" id="msh-ai-key-stored" <?php echo '' === $my_site_hand_ai_masked ? 'hidden' : ''; ?>>
-										<code class="msh-ai-key-mask" id="msh-ai-key-mask"><?php echo esc_html($my_site_hand_ai_masked); ?></code>
-										<button type="button" class="msh-btn msh-btn--sm" id="msh-ai-key-replace"><?php esc_html_e('Replace', 'my-site-hand'); ?></button>
-										<button type="button" class="msh-btn msh-btn--sm msh-btn--ghost" id="msh-ai-key-remove"><?php esc_html_e('Remove', 'my-site-hand'); ?></button>
-									</div>
-									<div class="msh-ai-key-entry" id="msh-ai-key-entry" <?php echo '' === $my_site_hand_ai_masked ? '' : 'hidden'; ?>>
-										<input type="password" id="msh-ai-key" class="msh-input" style="max-width: 280px;"
-											autocomplete="off" spellcheck="false" value=""
-											aria-label="<?php esc_attr_e('API key', 'my-site-hand'); ?>"
-											placeholder="<?php esc_attr_e('Paste your API key', 'my-site-hand'); ?>" />
-									</div>
-								</div>
-							</div>
-
-							<div class="msh-setting-item">
-								<div class="msh-setting-info">
-									<span class="msh-setting-title"><?php esc_html_e('Model', 'my-site-hand'); ?></span>
-									<span class="msh-setting-desc"><?php esc_html_e('The recommended model is the cheapest and is plenty for alt text and meta descriptions.', 'my-site-hand'); ?></span>
-								</div>
-								<div class="msh-setting-control">
-									<select id="msh-ai-model" name="mysitehand_ai_model" class="msh-select"
-										<?php disabled(null === $my_site_hand_ai_active); ?>>
-										<?php if (null !== $my_site_hand_ai_active): ?>
-											<?php foreach ($my_site_hand_ai_active->get_models() as $my_site_hand_ai_model_id => $my_site_hand_ai_model_label): ?>
-												<option value="<?php echo esc_attr($my_site_hand_ai_model_id); ?>" <?php selected($my_site_hand_ai_model, $my_site_hand_ai_model_id); ?>>
-													<?php echo esc_html($my_site_hand_ai_model_label); ?>
-												</option>
-											<?php endforeach; ?>
-										<?php endif; ?>
-									</select>
-								</div>
-							</div>
-
-							<div class="msh-setting-item">
-								<div class="msh-setting-info">
-									<span class="msh-setting-title"><?php esc_html_e('Daily spend cap', 'my-site-hand'); ?></span>
-									<span class="msh-setting-desc"><?php esc_html_e('Once today\'s estimated spend reaches this, AI requests stop until tomorrow. Set 0 to pause AI entirely.', 'my-site-hand'); ?></span>
-								</div>
-								<div class="msh-setting-control">
-									<div class="msh-unit">
-										<span>$</span>
-										<input type="number" id="msh-ai-cap" name="mysitehand_ai_daily_cap" min="0" max="1000" step="0.01"
-											value="<?php echo esc_attr(number_format($my_site_hand_ai->get_daily_cap(), 2, '.', '')); ?>"
-											class="msh-input msh-num" style="max-width: 110px; text-align: right;"
-											onblur="msh.saveOption('mysitehand_ai_daily_cap', this.value)" />
-										<span><?php esc_html_e('per day', 'my-site-hand'); ?></span>
-									</div>
-								</div>
-							</div>
-
-							<div class="msh-setting-item">
-								<div class="msh-setting-info">
-									<span class="msh-setting-title"><?php esc_html_e('Test connection', 'my-site-hand'); ?></span>
-									<span class="msh-setting-desc"><?php esc_html_e('Checks the saved key with the provider. This does not cost anything.', 'my-site-hand'); ?></span>
-								</div>
-								<div class="msh-setting-control msh-setting-control--stack">
-									<button type="button" class="msh-btn msh-btn--sm" id="msh-ai-test"><?php esc_html_e('Test connection', 'my-site-hand'); ?></button>
-									<span class="msh-ai-test-result" id="msh-ai-test-result" role="status" aria-live="polite"></span>
-								</div>
-							</div>
-
-							<div class="msh-setting-item">
-								<div class="msh-setting-info">
-									<span class="msh-setting-title"><?php esc_html_e('Usage', 'my-site-hand'); ?></span>
-									<span class="msh-setting-desc"><?php esc_html_e('Estimated from token counts and published prices. Your provider\'s own billing page is the final word.', 'my-site-hand'); ?></span>
-								</div>
-								<div class="msh-setting-control">
-									<dl class="msh-ai-usage">
-										<div>
-											<dt><?php esc_html_e('Today', 'my-site-hand'); ?></dt>
-											<dd><?php echo esc_html(\MySiteHand\AI_Manager::format_usd($my_site_hand_ai_today['cost'])); ?></dd>
-										</div>
-										<div>
-											<dt><?php esc_html_e('This month', 'my-site-hand'); ?></dt>
-											<dd><?php echo esc_html(\MySiteHand\AI_Manager::format_usd($my_site_hand_ai_month['cost'])); ?></dd>
-										</div>
-										<div>
-											<dt><?php esc_html_e('Requests this month', 'my-site-hand'); ?></dt>
-											<dd><?php echo esc_html(number_format_i18n($my_site_hand_ai_month['requests'])); ?></dd>
-										</div>
-									</dl>
-								</div>
-							</div>
-						</div>
-
+		<div class="msh-inner">
+<?php // phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 						<!-- For developers -->
 						<details class="msh-panel msh-fold" id="msh-set-dev">
 							<summary><?php \MySiteHand\Admin\UI::icon('settings', 20); ?><span><?php esc_html_e('For developers', 'my-site-hand'); ?></span><?php \MySiteHand\Admin\UI::icon('chevron', 20); ?></summary>
@@ -310,7 +253,7 @@ $my_site_hand_module_total = count($my_site_hand_all_modules);
 									<span class="msh-setting-desc"><?php esc_html_e('For apps that ask for an MCP address.', 'my-site-hand'); ?> <code id="msh-shell-endpoint"><?php echo esc_html(rest_url('my-site-hand/v1/mcp/streamable')); ?></code><?php ?></span>
 								</div>
 								<div class="msh-setting-control">
-									<button type="button" class="msh-btn" onclick="msh.copyText('msh-shell-endpoint')"><?php esc_html_e('Copy address', 'my-site-hand'); ?></button>
+									<button type="button" class="msh-btn" onclick="mysitehand.copyText('msh-shell-endpoint')"><?php esc_html_e('Copy address', 'my-site-hand'); ?></button>
 								</div>
 							</div>
 
@@ -371,7 +314,7 @@ $my_site_hand_module_total = count($my_site_hand_all_modules);
 										<span class="msh-switch-text" data-on="<?php esc_attr_e('On', 'my-site-hand'); ?>" data-off="<?php esc_attr_e('Paused', 'my-site-hand'); ?>"></span>
 										<label class="msh-switch">
 											<input type="checkbox" name="mysitehand_enabled" value="1" <?php checked(get_option('mysitehand_enabled', true)); ?>
-												onchange="msh.saveOption('mysitehand_enabled', this.checked)" />
+												onchange="mysitehand.saveOption('mysitehand_enabled', this.checked)" />
 											<span class="msh-slider"></span>
 										</label>
 									</span>
@@ -388,7 +331,7 @@ $my_site_hand_module_total = count($my_site_hand_all_modules);
 										value="<?php echo esc_attr(get_option('mysitehand_display_name', '')); ?>"
 										class="msh-input"
 										placeholder="<?php esc_attr_e('e.g. My Website Agent', 'my-site-hand'); ?>"
-										onblur="msh.saveOption('mysitehand_display_name', this.value)" />
+										onblur="mysitehand.saveOption('mysitehand_display_name', this.value)" />
 									<span class="msh-hint msh-hint--right"><?php esc_html_e('Blank uses the site title.', 'my-site-hand'); ?></span>
 								</div>
 							</div>
@@ -403,7 +346,7 @@ $my_site_hand_module_total = count($my_site_hand_all_modules);
 										<span class="msh-switch-text" data-on="<?php esc_attr_e('Trusting', 'my-site-hand'); ?>" data-off="<?php esc_attr_e('Ignoring', 'my-site-hand'); ?>"></span>
 										<label class="msh-switch">
 											<input type="checkbox" name="mysitehand_trust_proxy" value="1" <?php checked(get_option('mysitehand_trust_proxy', false)); ?>
-												onchange="msh.saveOption('mysitehand_trust_proxy', this.checked)" />
+												onchange="mysitehand.saveOption('mysitehand_trust_proxy', this.checked)" />
 											<span class="msh-slider"></span>
 										</label>
 									</span>
@@ -479,7 +422,7 @@ $my_site_hand_module_total = count($my_site_hand_all_modules);
 											<label class="msh-switch">
 												<input type="checkbox" name="mysitehand_enabled_modules[]"
 													value="<?php echo esc_attr($my_site_hand_slug); ?>" <?php checked($my_site_hand_is_active); ?> <?php echo !$my_site_hand_wc_available ? 'disabled' : ''; ?>
-													onchange="msh.toggleModule('<?php echo esc_js($my_site_hand_slug); ?>', this.checked)" />
+													onchange="mysitehand.toggleModule('<?php echo esc_js($my_site_hand_slug); ?>', this.checked)" />
 												<span class="msh-slider"></span>
 											</label>
 										</span>
@@ -508,7 +451,7 @@ $my_site_hand_module_total = count($my_site_hand_all_modules);
 									<input type="number" name="mysitehand_hourly_limit"
 										value="<?php echo esc_attr(get_option('mysitehand_hourly_limit', 200)); ?>"
 										class="msh-input msh-num" style="max-width: 130px; text-align: right;"
-										onblur="msh.saveOption('mysitehand_hourly_limit', this.value)" />
+										onblur="mysitehand.saveOption('mysitehand_hourly_limit', this.value)" />
 								</div>
 							</div>
 
@@ -521,7 +464,7 @@ $my_site_hand_module_total = count($my_site_hand_all_modules);
 									<input type="number" name="mysitehand_daily_limit"
 										value="<?php echo esc_attr(get_option('mysitehand_daily_limit', 2000)); ?>"
 										class="msh-input msh-num" style="max-width: 130px; text-align: right;"
-										onblur="msh.saveOption('mysitehand_daily_limit', this.value)" />
+										onblur="mysitehand.saveOption('mysitehand_daily_limit', this.value)" />
 								</div>
 							</div>
 
@@ -535,10 +478,10 @@ $my_site_hand_module_total = count($my_site_hand_all_modules);
 										<input type="number" name="mysitehand_cache_ttl"
 											value="<?php echo esc_attr(get_option('mysitehand_cache_ttl', 3600)); ?>"
 											class="msh-input msh-num" style="max-width: 110px; text-align: right;"
-											onblur="msh.saveOption('mysitehand_cache_ttl', this.value)" />
+											onblur="mysitehand.saveOption('mysitehand_cache_ttl', this.value)" />
 										<span><?php esc_html_e('sec', 'my-site-hand'); ?></span>
 										<button type="button" id="msh-clear-cache-btn" class="msh-btn msh-btn--sm"
-											onclick="msh.clearCache()"><?php esc_html_e('Flush', 'my-site-hand'); ?></button>
+											onclick="mysitehand.clearCache()"><?php esc_html_e('Flush', 'my-site-hand'); ?></button>
 									</div>
 									<span class="msh-inline-result" id="msh-cache-result"></span>
 								</div>
@@ -563,7 +506,7 @@ $my_site_hand_module_total = count($my_site_hand_all_modules);
 								</div>
 								<div class="msh-setting-control">
 									<select name="mysitehand_log_level" class="msh-select"
-										onchange="msh.saveOption('mysitehand_log_level', this.value)">
+										onchange="mysitehand.saveOption('mysitehand_log_level', this.value)">
 										<option value="all" <?php selected(get_option('mysitehand_log_level', 'all'), 'all'); ?>><?php esc_html_e('Every call, with payloads', 'my-site-hand'); ?></option>
 										<option value="errors-only" <?php selected(get_option('mysitehand_log_level'), 'errors-only'); ?>><?php esc_html_e('Failures only', 'my-site-hand'); ?></option>
 										<option value="none" <?php selected(get_option('mysitehand_log_level'), 'none'); ?>><?php esc_html_e('Nothing', 'my-site-hand'); ?></option>
@@ -581,7 +524,7 @@ $my_site_hand_module_total = count($my_site_hand_all_modules);
 										<span class="msh-switch-text" data-on="<?php esc_attr_e('Allowed', 'my-site-hand'); ?>" data-off="<?php esc_attr_e('Blocked', 'my-site-hand'); ?>"></span>
 										<label class="msh-switch">
 											<input type="checkbox" name="mysitehand_allow_query_token" value="1" <?php checked(get_option('mysitehand_allow_query_token', false)); ?>
-												onchange="msh.saveOption('mysitehand_allow_query_token', this.checked)" />
+												onchange="mysitehand.saveOption('mysitehand_allow_query_token', this.checked)" />
 											<span class="msh-slider"></span>
 										</label>
 									</span>
@@ -591,62 +534,17 @@ $my_site_hand_module_total = count($my_site_hand_all_modules);
 							</div>
 						</details>
 
-						<!-- 05 Irreversible -->
-						<div class="msh-card msh-danger-card" id="msh-set-danger">
-							<div class="msh-card-header">
-								<div class="msh-card-title-group">
-									<div>
-										<h3 class="msh-danger-title"><?php esc_html_e('Delete everything', 'my-site-hand'); ?></h3>
-										<p><?php esc_html_e('This cannot be undone. Your pages and posts are not touched.', 'my-site-hand'); ?></p>
-									</div>
-								</div>
-							</div>
-
-							<div class="msh-setting-item">
-								<div class="msh-setting-info">
-									<span class="msh-setting-title"><?php esc_html_e('Reset everything', 'my-site-hand'); ?></span>
-									<span class="msh-setting-desc"><?php esc_html_e('Disconnects every AI app, deletes the history and all settings of this plugin, and starts fresh.', 'my-site-hand'); ?></span>
-								</div>
-								<div class="msh-setting-control">
-									<button type="button" class="msh-btn msh-btn--danger"
-										onclick="msh.dangerAction('reset_all', '<?php echo esc_js(wp_create_nonce('my_site_hand_admin')); ?>')">
-										<?php esc_html_e('Reset all data', 'my-site-hand'); ?>
-									</button>
-								</div>
-							</div>
-
-							<div class="msh-setting-item">
-								<div class="msh-setting-info">
-									<span class="msh-setting-title"><?php esc_html_e('Delete data on uninstall', 'my-site-hand'); ?></span>
-									<span class="msh-setting-desc"><?php esc_html_e('Off means your setup survives a deactivate and reactivate — useful when moving hosts.', 'my-site-hand'); ?></span>
-								</div>
-								<div class="msh-setting-control">
-									<span class="msh-switch-label">
-										<span class="msh-switch-text" data-on="<?php esc_attr_e('Deleting', 'my-site-hand'); ?>" data-off="<?php esc_attr_e('Keeping', 'my-site-hand'); ?>"></span>
-										<label class="msh-switch">
-											<input type="checkbox" name="mysitehand_delete_data_on_uninstall" value="1"
-												<?php checked(get_option('mysitehand_delete_data_on_uninstall', false)); ?>
-												onchange="msh.saveOption('mysitehand_delete_data_on_uninstall', this.checked)" />
-											<span class="msh-slider"></span>
-										</label>
-									</span>
-								</div>
-							</div>
-						</div>
-
-						<p class="msh-small"><?php
-						printf(
-							/* translators: 1: version number, 2: opening link tag, 3: closing link tag */
-							esc_html__('My Site Hand %1$s. %2$sReport a problem%3$s', 'my-site-hand'),
-							esc_html(MYSITEHAND_VERSION),
-							'<a href="https://github.com/taninrahman21/my-site-hand/issues" target="_blank" rel="noopener noreferrer">',
-							'</a>'
-						);
-						?> &middot; <a href="<?php echo esc_url(admin_url('admin.php?page=my-site-hand-feature-request')); ?>"><?php esc_html_e('Suggest an idea', 'my-site-hand'); ?></a></p>
-				</div>
-
-			</div>
 		</div>
+
+		<p class="msh-hist-end"><?php
+		printf(
+			/* translators: 1: version number, 2: opening link tag, 3: closing link tag */
+			esc_html__('My Site Hand %1$s. %2$sReport a problem%3$s', 'my-site-hand'),
+			esc_html(MYSITEHAND_VERSION),
+			'<a href="https://github.com/taninrahman21/my-site-hand/issues" target="_blank" rel="noopener noreferrer">',
+			'</a>'
+		);
+		?> <a href="<?php echo esc_url(admin_url('admin.php?page=my-site-hand-feature-request')); ?>"><?php esc_html_e('Suggest an idea', 'my-site-hand'); ?></a></p>
 	</div>
 
 	<?php require MYSITEHAND_PATH . 'templates/partials/footer.php'; ?>

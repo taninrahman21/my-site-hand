@@ -1,0 +1,330 @@
+{
+	"slug": "design-build",
+	"name": "Design and build studio",
+	"category": "construction",
+	"description": "For architects, interior designers and builders. A drawing turns into a finished house as you scroll. A page for each project, how you work week by week, honest prices, and a contact form.",
+	"version": "1.0.0",
+	"pages": [
+		{
+			"slug": "home",
+			"title": "Home",
+			"sections": [
+				{
+					"id": "hero",
+					"label": "Opening: one house in four stages",
+					"file": "pages/home/hero.html"
+				},
+				{
+					"id": "why",
+					"label": "Why a model",
+					"file": "pages/home/why.html"
+				},
+				{
+					"id": "projects",
+					"label": "Projects",
+					"file": "pages/home/projects.html"
+				},
+				{
+					"id": "inside",
+					"label": "Lift the roof",
+					"file": "pages/home/inside.html"
+				},
+				{
+					"id": "price",
+					"label": "One price",
+					"file": "pages/home/price.html"
+				},
+				{
+					"id": "quote",
+					"label": "Client quote",
+					"file": "pages/home/quote.html"
+				},
+				{
+					"id": "cta",
+					"label": "Call to action",
+					"file": "pages/home/cta.html"
+				}
+			],
+			"template": "starter-full-width",
+			"is_front_page": true
+		},
+		{
+			"slug": "projects",
+			"title": "Projects",
+			"sections": [
+				{
+					"id": "intro",
+					"label": "Introduction",
+					"file": "pages/projects/intro.html"
+				},
+				{
+					"id": "list",
+					"label": "All projects",
+					"file": "pages/projects/list.html"
+				},
+				{
+					"id": "cta",
+					"label": "Call to action",
+					"file": "pages/projects/cta.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "hillside-house",
+			"title": "Hillside House",
+			"sections": [
+				{
+					"id": "project",
+					"label": "The project",
+					"file": "pages/hillside-house/project.html"
+				},
+				{
+					"id": "story",
+					"label": "The story",
+					"file": "pages/hillside-house/story.html"
+				},
+				{
+					"id": "changes",
+					"label": "What the model changed",
+					"file": "pages/hillside-house/changes.html"
+				},
+				{
+					"id": "next",
+					"label": "Next project",
+					"file": "pages/hillside-house/next.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "long-barn",
+			"title": "Long Barn",
+			"sections": [
+				{
+					"id": "project",
+					"label": "The project",
+					"file": "pages/long-barn/project.html"
+				},
+				{
+					"id": "story",
+					"label": "The story",
+					"file": "pages/long-barn/story.html"
+				},
+				{
+					"id": "changes",
+					"label": "What the model changed",
+					"file": "pages/long-barn/changes.html"
+				},
+				{
+					"id": "next",
+					"label": "Next project",
+					"file": "pages/long-barn/next.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "courtyard-house",
+			"title": "Courtyard House",
+			"sections": [
+				{
+					"id": "project",
+					"label": "The project",
+					"file": "pages/courtyard-house/project.html"
+				},
+				{
+					"id": "story",
+					"label": "The story",
+					"file": "pages/courtyard-house/story.html"
+				},
+				{
+					"id": "changes",
+					"label": "What the model changed",
+					"file": "pages/courtyard-house/changes.html"
+				},
+				{
+					"id": "next",
+					"label": "Next project",
+					"file": "pages/courtyard-house/next.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "narrow-house",
+			"title": "Narrow House",
+			"sections": [
+				{
+					"id": "project",
+					"label": "The project",
+					"file": "pages/narrow-house/project.html"
+				},
+				{
+					"id": "story",
+					"label": "The story",
+					"file": "pages/narrow-house/story.html"
+				},
+				{
+					"id": "changes",
+					"label": "What the model changed",
+					"file": "pages/narrow-house/changes.html"
+				},
+				{
+					"id": "next",
+					"label": "Next project",
+					"file": "pages/narrow-house/next.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "how-we-work",
+			"title": "How we work",
+			"sections": [
+				{
+					"id": "intro",
+					"label": "Introduction",
+					"file": "pages/how-we-work/intro.html"
+				},
+				{
+					"id": "weeks",
+					"label": "Week by week",
+					"file": "pages/how-we-work/weeks.html"
+				},
+				{
+					"id": "bench",
+					"label": "Wide picture",
+					"file": "pages/how-we-work/bench.html"
+				},
+				{
+					"id": "questions",
+					"label": "Questions",
+					"file": "pages/how-we-work/questions.html"
+				},
+				{
+					"id": "cta",
+					"label": "Call to action",
+					"file": "pages/how-we-work/cta.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "prices",
+			"title": "Prices",
+			"sections": [
+				{
+					"id": "intro",
+					"label": "Introduction",
+					"file": "pages/prices/intro.html"
+				},
+				{
+					"id": "kinds",
+					"label": "Three kinds of work",
+					"file": "pages/prices/kinds.html"
+				},
+				{
+					"id": "example",
+					"label": "One house, all the costs",
+					"file": "pages/prices/example.html"
+				},
+				{
+					"id": "questions",
+					"label": "Questions",
+					"file": "pages/prices/questions.html"
+				},
+				{
+					"id": "cta",
+					"label": "Call to action",
+					"file": "pages/prices/cta.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "studio",
+			"title": "Studio",
+			"sections": [
+				{
+					"id": "intro",
+					"label": "Introduction",
+					"file": "pages/studio/intro.html"
+				},
+				{
+					"id": "bench",
+					"label": "Wide picture",
+					"file": "pages/studio/bench.html"
+				},
+				{
+					"id": "story",
+					"label": "Our story",
+					"file": "pages/studio/story.html"
+				},
+				{
+					"id": "people",
+					"label": "People",
+					"file": "pages/studio/people.html"
+				},
+				{
+					"id": "cta",
+					"label": "Call to action",
+					"file": "pages/studio/cta.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "contact",
+			"title": "Contact",
+			"sections": [
+				{
+					"id": "form",
+					"label": "Contact form",
+					"file": "pages/contact/form.html"
+				},
+				{
+					"id": "next",
+					"label": "What happens next",
+					"file": "pages/contact/next.html"
+				}
+			],
+			"template": "starter-full-width"
+		}
+	],
+	"template_parts": {
+		"header": "parts/header.html",
+		"footer": "parts/footer.html"
+	},
+	"templates": {
+		"starter-full-width": {
+			"title": "Full width, no title",
+			"file": "templates/starter-full-width.html"
+		}
+	},
+	"global_styles": "styles.json",
+	"palettes": "palettes.json",
+	"font_pairs": "fonts.json",
+	"navigation": [
+		{
+			"label": "Projects",
+			"page": "projects"
+		},
+		{
+			"label": "How we work",
+			"page": "how-we-work"
+		},
+		{
+			"label": "Prices",
+			"page": "prices"
+		},
+		{
+			"label": "Studio",
+			"page": "studio"
+		}
+	],
+	"slots_schema": "slots.json",
+	"screenshots": [
+		"screenshots/home.webp"
+	]
+}

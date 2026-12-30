@@ -8,7 +8,7 @@
 
 [![WordPress](https://img.shields.io/badge/WordPress-6.6%2B-21759B?style=flat-square&logo=wordpress&logoColor=white)](https://wordpress.org/plugins/my-site-hand/)
 [![PHP](https://img.shields.io/badge/PHP-8.1%2B-777BB4?style=flat-square&logo=php&logoColor=white)](https://php.net)
-[![Version](https://img.shields.io/badge/Version-1.5.0-1B4FD8?style=flat-square)](https://wordpress.org/plugins/my-site-hand/)
+[![Version](https://img.shields.io/badge/Version-1.6.0-1B4FD8?style=flat-square)](https://wordpress.org/plugins/my-site-hand/)
 [![License](https://img.shields.io/badge/License-GPL%20v2-green?style=flat-square)](https://www.gnu.org/licenses/gpl-2.0.html)
 
 **[WordPress.org page](https://wordpress.org/plugins/my-site-hand/) · [Report a problem or suggest an idea](https://github.com/taninrahman21/my-site-hand/issues)**
@@ -21,10 +21,10 @@
 
 An extra hand for your WordPress site. Build, manage and check it with Claude, ChatGPT or another AI app, or do it by hand.
 
-- **Website.** Ten finished starter sites in plain WordPress blocks. Edit the words, pictures, colours and sections in a private draft, preview it, put it live, undo it. No AI needed and no lock-in.
+- **Website.** Ten finished starter sites in plain WordPress blocks. Edit words, pictures, colours, sections and pages right on the page, in a private draft. Preview it, put it live, undo it. No AI needed and no lock-in.
 - **Checkup.** Twelve checks, a score out of 100, and a list in plain words with what to fix first. Many problems can be fixed right in the list.
 - **AI apps.** An MCP server for Claude, ChatGPT, Cursor, VS Code and other MCP clients. An app connects by signing in, and you choose look only, write drafts or full help. Pause or disconnect it any time.
-- **History.** Everything you and your AI apps changed, plus a full log of every request.
+- **History.** Everything you and your AI apps changed, with a button to put a change back, plus a full log of every request.
 
 ## The 52 Abilities
 
@@ -143,8 +143,8 @@ Install **My Site Hand** from **Plugins > Add New**, activate it, and choose wha
 
 ### Connect an AI app
 
-1. Open **My Site Hand > AI apps** and press **Connect an AI app**.
-2. Copy the address into your app.
+1. Open **My Site Hand > AI apps** and pick your app.
+2. Claude, Cursor and VS Code open with everything filled in. In ChatGPT and other apps, paste the link.
 3. Log in to your website, choose what the app may do and press **Allow**.
 
 Signing in is OAuth 2.1 with PKCE, dynamic client registration and client ID metadata documents. It needs HTTPS and pretty permalinks. Apps that cannot sign in use an access key:
@@ -172,7 +172,7 @@ Signing in is OAuth 2.1 with PKCE, dynamic client registration and client ID met
 | **Permissions** | Every ability checks the WordPress permissions of the user who connected the app, for each item it touches |
 | **Limits** | Hourly and daily request limits for each token |
 | **Log** | Every request is recorded with its input and result |
-| **Privacy** | No analytics, no tracking, no account |
+| **Privacy** | No account needed. Usage data through Freemius is opt-in and can be skipped |
 
 ---
 
@@ -189,7 +189,7 @@ templates/      Admin pages
 languages/      Translations
 ```
 
-The classes load through a static Composer classmap in `vendor/composer`. Add new classes there.
+The classes load through a static Composer classmap in `vendor/composer`. Add new classes there. `vendor/freemius` is the unchanged [Freemius SDK 2.13.5](https://github.com/Freemius/wordpress-sdk/tree/2.13.5).
 
 ---
 

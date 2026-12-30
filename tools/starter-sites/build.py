@@ -1,7 +1,7 @@
 """
 Generate a starter site package from its definition in sites/<slug>.py.
 
-    python tools/starter-sites/build.py clinic
+    python tools/starter-sites/build.py dental_clinic
     python tools/starter-sites/build.py _library
 
 Writes /starter-sites/<slug>/ (manifest, page sections, parts, templates,
@@ -54,7 +54,7 @@ def split_sections(site, page_slug, markup):
 
     for n, chunk in enumerate(c for c in markup.split("\n\n") if c.strip()):
         assert chunk.startswith("<!-- wp:"), "section %d of %s does not start with a block" % (n, page_slug)
-        sid, label = "section-%d" % (n + 1), "Section %d" % (n + 1)
+        sid, label, shared = "section-%d" % (n + 1), "Section %d" % (n + 1), None
         for token in TOKEN.findall(chunk):
             if token.startswith("page:") or token not in slot_group:
                 continue
@@ -63,6 +63,15 @@ def split_sections(site, page_slug, markup):
                 sid = gid.split("/", 1)[1]
                 label = groups[gid]["label"]
                 break
+            shared = shared or gid
+        else:
+            # Only texts shared with other pages: name it after what they are.
+            if shared:
+                sid, label = shared.split("/")[-1], groups[shared]["label"]
+                first = re.match(r"(\w+) 1: ", label)
+                if first:  # "Trip 1: The Tea Train" opens the list of all trips
+                    label = first.group(1) + "s"
+                    sid = label.lower()
         base, i = sid, 2
         while sid in seen:
             sid, i = "%s-%d" % (base, i), i + 1
@@ -150,7 +159,7 @@ def build_library():
         markup = fn(site).strip()
         assert "\n\n" not in markup, stype
         for token in TOKEN.findall(markup):
-            assert token.startswith(("s.x", "image:s.x", "page:-last")), (stype, token)
+            assert token.startswith(("s.x", "image:s.x", "page:-last", "biz.")), (stype, token)
         rel = "sections/%s.html" % stype
         write(os.path.join(out, rel), markup)
         slots = []
@@ -164,5 +173,5 @@ def build_library():
 
 
 if __name__ == "__main__":
-    for arg in sys.argv[1:] or ["clinic"]:
+    for arg in sys.argv[1:] or ["dental_clinic"]:
         build_library() if "_library" == arg else build_site(arg)

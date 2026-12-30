@@ -1,0 +1,21 @@
+<!-- wp:group {"align":"full","className":"hp-hero","style":{"spacing":{"margin":{"top":"0","bottom":"0"}}},"backgroundColor":"accent","layout":{"type":"default"}} -->
+<div class="wp-block-group hp-hero alignfull has-accent-background-color has-background" style="margin-top:0;margin-bottom:0"><!-- wp:group {"className":"hp-hero-text","layout":{"type":"default"}} -->
+<div class="wp-block-group hp-hero-text"><!-- wp:heading {"textAlign":"center","level":1,"fontSize":"huge"} -->
+<h1 class="wp-block-heading has-text-align-center has-huge-font-size">{{home.hero.heading}}</h1>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"align":"center","fontSize":"large"} -->
+<p class="has-text-align-center has-large-font-size">{{home.hero.subheading}}</p>
+<!-- /wp:paragraph -->
+<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} -->
+<div class="wp-block-buttons"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="{{page:courses}}">{{home.hero.cta_primary}}</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="{{page:how-it-works}}">{{home.hero.cta_secondary}}</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:group -->
+<!-- wp:image {"aspectRatio":"24/11","scale":"cover","sizeSlug":"large","style":{"border":{"radius":"var(--wp--custom--radius--media, 0px)"}},"className":"hp-desk"} -->
+<figure class="wp-block-image size-large has-custom-border hp-desk"><img src="{{image:home.hero-picture}}" alt="{{home.hero.picture_alt}}" style="border-radius:var(--wp--custom--radius--media, 0px);aspect-ratio:24/11;object-fit:cover"/></figure>
+<!-- /wp:image --></div>
+<!-- /wp:group -->

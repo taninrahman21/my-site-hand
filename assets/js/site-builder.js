@@ -5,13 +5,13 @@
  * write the user's private staged build through /builder/staged; nothing a
  * visitor can see changes until Apply.
  *
- * Data comes from window.mshBuilder (see Admin::enqueue_site_builder()).
+ * Data comes from window.mysitehandBuilder (see Admin::enqueue_site_builder()).
  */
 (function () {
 	'use strict';
 
 	const { __, _n, sprintf } = wp.i18n;
-	const D = window.mshBuilder;
+	const D = window.mysitehandBuilder;
 	const root = document.getElementById('msh-sb-app');
 
 	if (!D || !root) {
@@ -28,7 +28,10 @@
 		timer: null,
 		saving: null,
 		status: 'saved',
+		past: [],
+		future: [],
 	};
+	const { cleanNodes, serialize } = window.mysitehandRichText;
 
 	/* ------------------------------------------------------------------ */
 	/* Helpers                                                            */
@@ -86,9 +89,20 @@
 		return data;
 	}
 
+	/**
+	 * Change the draft. One at a time and in order: each save starts from the
+	 * draft on the server, so two at once could undo each other.
+	 */
+	function patch(changes) {
+		const run = () => api('PATCH', 'staged', changes);
+		const next = (S.queue || Promise.resolve()).then(run, run);
+		S.queue = next;
+		return next;
+	}
+
 	function toast(message, type) {
-		if (window.msh && window.msh._showToast) {
-			window.msh._showToast(message, type || 'success');
+		if (window.mysitehand && window.mysitehand._showToast) {
+			window.mysitehand._showToast(message, type || 'success');
 		}
 	}
 
@@ -129,6 +143,7 @@
 					)
 				)
 			);
+			dialog._choose = close;
 			const overlay = el('div', { class: 'msh-sb-overlay', onclick: (e) => e.target === overlay && close(null) }, dialog);
 			document.body.append(overlay);
 			document.addEventListener('keydown', onKey);
@@ -150,210 +165,50 @@
 		});
 	}
 
-	function siteSummary(slug) {
-		return S.sites.find((s) => s.slug === slug) || null;
-	}
+	const page = window.mysitehandPageEditor({
+		S, D, el, api, toast, modal, flush, setStatus, scheduleSave, value, isEdited, change, resetSlot, pickImage,
+		groupFields, sharedGroups, saveLayout, travel, putBack, difference, continuing, setMode, useImage, saveDesign, loadFonts, optionLabel,
+		paletteEditor, aiColors, aiRewrite, aiWritable, applyPlan, applyNow, field,
+		setView, leave, discard, aiFill, aiRedesign, commit, saved, parts: () => parts,
+	});
+	const parts = window.mysitehandSiteParts({
+		S, D, el, toast, modal, confirmDialog, value, isEdited, change, resetSlot, scheduleSave, groupFields, saveLayout, commit, saved,
+		refreshField: (id) => refreshField(id),
+		stale: (id) => page.stale(id),
+		showPage: (slug) => (page.isOpen() ? page.show(slug) : showFormPage(slug)),
+	});
 
 	/* ------------------------------------------------------------------ */
 	/* Gallery                                                            */
 	/* ------------------------------------------------------------------ */
 
+	const picker = window.mysitehandPick({ S, D, el, modal, useSite });
+
+	/** The designs, one at a time and as large as the screen allows. */
 	function renderGallery() {
-		const intro = el(
-			'div',
-			{ class: 'msh-head' },
-			el('div', {},
-				el(S.live || S.staged ? 'h2' : 'h1', { class: 'msh-h1' }, S.live || S.staged
-					? __('Or start a new website', 'my-site-hand')
-					: __('Start a new website', 'my-site-hand')),
-				el('p', { class: 'msh-lead' }, __('Pick your kind of business. It opens as a private draft, so your live website does not change until you say yes. You can undo it later.', 'my-site-hand')))
-		);
-
-		const grid = el('div', { class: 'msh-sb-grid' }, S.sites.map(card));
-
-		// Category chips, so a user can jump straight to their kind of business.
-		const categories = [...new Set(S.sites.map((site) => site.category).filter(Boolean))].sort();
-		const filter = categories.length > 1
-			? el('div', { class: 'msh-sb-filter', role: 'group', 'aria-label': __('Filter starter sites by type', 'my-site-hand') },
-				[''].concat(categories).map((cat) => el('button', {
-					type: 'button',
-					class: 'msh-sb-chip' + ('' === cat ? ' is-current' : ''),
-					'aria-pressed': '' === cat ? 'true' : 'false',
-					onclick: (event) => {
-						filter.querySelectorAll('.msh-sb-chip').forEach((chip) => {
-							const on = chip === event.currentTarget;
-							chip.classList.toggle('is-current', on);
-							chip.setAttribute('aria-pressed', on ? 'true' : 'false');
-						});
-						grid.querySelectorAll('.msh-sb-card').forEach((node) => {
-							node.hidden = '' !== cat && node.dataset.category !== cat;
-						});
-					},
-				}, '' === cat ? sprintf(
-					/* translators: %d: number of starter sites */
-					__('All (%d)', 'my-site-hand'), S.sites.length) : cat.charAt(0).toUpperCase() + cat.slice(1))))
-			: null;
-
-		root.replaceChildren(...[stage(), intro, filter, grid, renderHistorySlot()].filter(Boolean));
+		page.close();
+		picker.draw(root);
+		undoAsked();
 		document.dispatchEvent(new CustomEvent('msh-sb:gallery'));
 	}
 
+	/** Back to the Website screen, which shows the live site or the draft. */
+	function leave(news) {
+		const url = new URL(D.websiteUrl);
+		if (news) {
+			url.searchParams.set('msh-news', news);
+		}
+		window.location.assign(url);
+	}
+
 	/**
-	 * The user's own website, or the draft they are working on, on a dark
-	 * stage above the gallery. Null when there is neither.
+	 * Start a draft from a design. With a name, that name is already on the
+	 * page when it opens.
 	 */
-	function stage() {
-		if (!S.live && !S.staged) {
-			return null;
-		}
-		const continuesLive = S.staged && S.live && S.staged.state && S.staged.state.based_on === S.live.id;
-		const name = S.staged ? S.staged.name : (D.siteName || S.live.starter);
-		const site = siteSummary(S.staged ? S.staged.slug : S.live.slug);
-		const shots = (site && site.screenshots) || [];
-		let text;
-		if (continuesLive) {
-			text = __('You have changes that visitors cannot see yet. Finish them, then update your website.', 'my-site-hand');
-		} else if (S.staged) {
-			text = __('Only you can see this draft. Your live website stays as it is until you say yes.', 'my-site-hand');
-		} else {
-			text = sprintf(
-				/* translators: 1: starter site name, 2: date */
-				__('Made from %1$s and live since %2$s. Change words, pictures, colours or sections, look at the result, then update your website.', 'my-site-hand'),
-				S.live.starter, S.live.date);
-		}
-		const viewLink = S.live && S.live.front_url
-			? el('a', { class: 'msh-btn msh-btn--onnight', href: S.live.front_url, target: '_blank', rel: 'noopener' }, S.staged ? __('View live website', 'my-site-hand') : __('View it', 'my-site-hand'))
-			: null;
-
-		// The live website is shown as it really is, a draft by its template.
-		let picture;
-		if (!S.staged && D.homeUrl) {
-			picture = el('div', { class: 'msh-sitepic' },
-				el('iframe', { src: D.homeUrl, title: __('Your home page', 'my-site-hand'), sandbox: 'allow-same-origin', tabindex: '-1' }),
-				el('span', { class: 'msh-sitepic-name' }, name));
-			if (window.msh && window.msh.showSitePic) {
-				window.msh.showSitePic(picture);
-			}
-		} else {
-			picture = shots[0] ? el('img', { src: shots[0], alt: '' }) : el('span', { class: 'msh-sb-card-placeholder' }, name);
-		}
-
-		return el('section', { class: 'msh-stage', id: 'msh-sb-live', 'aria-labelledby': 'msh-stage-name' },
-			el('div', { class: 'msh-stage-top' },
-				el('div', { class: 'msh-stage-window', 'aria-hidden': 'true' },
-					el('div', { class: 'msh-stage-dots' }, el('i'), el('i'), el('i')),
-					picture),
-				el('div', { class: 'msh-stage-text' },
-					el('span', { class: 'msh-pill ' + (S.staged ? 'msh-pill--warn' : 'msh-pill--ok') }, S.staged ? __('Draft', 'my-site-hand') : __('Live', 'my-site-hand')),
-					el('h1', { class: 'msh-h1', id: 'msh-stage-name' }, name),
-					el('p', {}, text),
-					el('div', { class: 'msh-actions' },
-						S.staged
-							? el('button', { type: 'button', class: 'msh-btn msh-btn--primary', onclick: () => openEditor() }, __('Continue editing', 'my-site-hand'))
-							: el('button', { type: 'button', class: 'msh-btn msh-btn--primary', id: 'msh-sb-customize-live', onclick: customizeLive }, __('Edit website', 'my-site-hand')),
-						viewLink,
-						S.staged ? el('button', { type: 'button', class: 'msh-textlink msh-textlink--onnight', onclick: discard }, __('Delete draft', 'my-site-hand')) : null))),
-			S.staged && shots.length > 1
-				? el('div', { class: 'msh-stage-pages' }, shots.slice(0, 6).map((shot, i) => el('figure', {},
-					el('img', { src: shot, alt: '', loading: 'lazy' }),
-					el('figcaption', {}, site.pages[i] || ''))))
-				: null);
-	}
-
-	function card(site) {
-		const shot = site.screenshots && site.screenshots[0];
-		const isLive = S.live && S.live.slug === site.slug;
-		const isDraft = S.staged && S.staged.slug === site.slug;
-		const badge = isDraft ? __('Your draft', 'my-site-hand') : __('On your website', 'my-site-hand');
-		return el(
-			'button',
-			{
-				type: 'button',
-				class: 'msh-sb-card',
-				dataset: { category: site.category || '', slug: site.slug },
-				onclick: () => lightbox(site),
-				'aria-label': sprintf(
-					/* translators: %s: starter site name */
-					__('Look at the %s website', 'my-site-hand'), site.name),
-			},
-			el('span', { class: 'msh-sb-card-shot' },
-				shot ? el('img', { src: shot, alt: '', loading: 'lazy' }) : el('span', { class: 'msh-sb-card-placeholder' }, site.name)),
-			isLive || isDraft ? el('span', { class: 'msh-pill msh-sb-card-badge ' + (isDraft ? 'msh-pill--warn' : 'msh-pill--ok') }, badge) : null,
-			el('span', { class: 'msh-sb-card-foot' }, el('strong', {}, site.name), el('span', { class: 'msh-sb-card-arrow', 'aria-hidden': 'true' }, '→'))
-		);
-	}
-
-	/** What the main button of a starter site does, in words. */
-	function useLabel(site) {
-		if (S.staged && S.staged.slug === site.slug) {
-			return __('Continue editing', 'my-site-hand');
-		}
-		if (S.live && S.live.slug === site.slug) {
-			return __('Edit website', 'my-site-hand');
-		}
-		return __('Use this website', 'my-site-hand');
-	}
-
-	function lightbox(site) {
-		const shots = site.screenshots || [];
-		if (!shots.length) {
-			modal({
-				title: site.name,
-				body: el('p', {}, site.description),
-				actions: [
-					{ label: __('Close', 'my-site-hand'), value: null },
-					{ label: useLabel(site), class: 'msh-btn--primary', onClick: (close) => { close(null); useSite(site); } },
-				],
-			});
-			return;
-		}
-		let index = 0;
-		const img = el('img', { src: shots[0], alt: '' });
-		const counter = el('span', { class: 'msh-sb-lightbox-count' });
-		const show = (i) => {
-			index = (i + shots.length) % shots.length;
-			img.src = shots[index];
-			img.alt = sprintf(
-				/* translators: 1: starter site name, 2: page number, 3: page count */
-				__('%1$s screenshot %2$d of %3$d', 'my-site-hand'), site.name, index + 1, shots.length);
-			counter.textContent = (index + 1) + ' / ' + shots.length;
-		};
-		show(0);
-		const body = el(
-			'div',
-			{ class: 'msh-sb-lightbox' },
-			el('p', {}, site.description),
-			el('div', { class: 'msh-sb-lightbox-frame' }, img),
-			shots.length > 1
-				? el('div', { class: 'msh-sb-lightbox-nav' },
-					el('button', { type: 'button', class: 'msh-btn', onclick: () => show(index - 1) }, __('Previous', 'my-site-hand')),
-					counter,
-					el('button', { type: 'button', class: 'msh-btn', onclick: () => show(index + 1) }, __('Next', 'my-site-hand')))
-				: null
-		);
-		modal({
-			title: site.name,
-			body,
-			wide: true,
-			actions: [
-				{ label: __('Close', 'my-site-hand'), value: null },
-				{ label: useLabel(site), class: 'msh-btn--primary', onClick: (close) => { close(null); useSite(site); } },
-			],
-		});
-	}
-
-	async function useSite(site) {
-		if (S.staged && S.staged.slug === site.slug) {
-			openEditor();
-			return;
-		}
-		if (S.live && S.live.slug === site.slug) {
-			customizeLive();
-			return;
-		}
+	async function useSite(site, { palette, name } = {}) {
 		if (S.staged) {
 			const ok = await confirmDialog(
-				__('Start over with a different site?', 'my-site-hand'),
+				__('Start over with this design?', 'my-site-hand'),
 				sprintf(
 					/* translators: 1: current starter site name, 2: new starter site name */
 					__('Your draft of %1$s will be replaced by %2$s, and your edits to it will be lost. Your live site is not affected.', 'my-site-hand'),
@@ -366,7 +221,15 @@
 			}
 		}
 		try {
-			const res = await api('POST', 'staged', { slug: site.slug });
+			const body = { slug: site.slug };
+			if (palette) {
+				body.palette = palette;
+			}
+			if (name) {
+				body.values = { 'site.title': name, 'biz.name': name };
+			}
+			const res = await api('POST', 'staged', body);
+			forget();
 			S.staged = res.staged;
 			openEditor();
 		} catch (e) {
@@ -374,8 +237,16 @@
 		}
 	}
 
+	/** A new draft has no steps to undo. */
+	function forget() {
+		S.past = [];
+		S.future = [];
+		S.page = null;
+	}
+
 	/** Open the live site again, with the text, colours and sections it was applied with. */
-	async function customizeLive() {
+	async function customizeLive(to) {
+		const slug = 'string' === typeof to ? to : null;
 		if (S.staged && !(S.staged.state && S.staged.state.based_on === S.live.id)) {
 			const ok = await confirmDialog(
 				__('Replace your current draft?', 'my-site-hand'),
@@ -390,16 +261,29 @@
 				return;
 			}
 		} else if (S.staged) {
+			S.page = slug || S.page;
 			openEditor();
 			return;
 		}
 		try {
 			const res = await api('POST', 'live/customize');
+			forget();
+			S.page = slug;
 			S.staged = res.staged;
 			delete S.details[S.staged.slug];
 			await openEditor();
 			if (!res.has_edits) {
-				toast(__('This site was applied with an older version, so its edits were not kept. It opens with the starter text. Applying it still replaces the pages it made.', 'my-site-hand'));
+				toast(__('This site was applied with an older version, so its edits were not kept. It opens with the starter text. Updating still changes the pages it made.', 'my-site-hand'));
+			} else if (res.edited && res.edited.length) {
+				modal({
+					title: __('Some of your site was changed in WordPress', 'my-site-hand'),
+					body: el('div', {},
+						el('p', {}, sprintf(
+							/* translators: %s: list of pages or parts of the site */
+							__('Changed there: %s. This editor shows its own version, without those changes.', 'my-site-hand'), res.edited.join(', '))),
+						el('p', {}, __('Nothing is lost. If you do not change them here, they stay as they are on your site. If you do, you choose which version to keep when you update.', 'my-site-hand'))),
+					actions: [{ label: __('OK', 'my-site-hand'), value: null, class: 'msh-btn--primary' }],
+				});
 			}
 		} catch (e) {
 			toast(e.message, 'error');
@@ -420,8 +304,8 @@
 			await flush();
 			await api('DELETE', 'staged');
 			S.staged = null;
-			toast(__('Draft discarded.', 'my-site-hand'));
-			setView('gallery');
+			forget();
+			leave('dropped');
 		} catch (e) {
 			toast(e.message, 'error');
 		}
@@ -453,15 +337,261 @@
 
 	/** Is the draft a new version of the live site? */
 	function continuing() {
-		return !!(S.staged && S.staged.state && S.staged.state.based_on && S.live && S.staged.state.based_on === S.live.id);
+		return !!(S.staged && S.staged.state && S.staged.state.based_on && S.live && S.staged.slug === S.live.slug);
 	}
 
-	/** Reload the schema after a layout change and redraw, keeping the scroll position. */
-	async function reloadEditor() {
+	/** Reload the schema after a layout change and redraw, keeping the user's place. */
+	async function reloadEditor(schema, options) {
+		S.details[S.staged.slug] = schema || await api('GET', 'staged/schema');
+		if (page.isOpen()) {
+			page.reload(options);
+			return;
+		}
+		if (options && options.page) {
+			S.page = options.page;
+		}
 		const y = window.scrollY;
-		S.details[S.staged.slug] = await api('GET', 'staged/schema');
 		renderEditor(S.details[S.staged.slug]);
 		window.scrollTo(0, y);
+	}
+
+	/**
+	 * Make a change that needs the page drawn again. Resolves with the
+	 * server's answer, or null when it did not work.
+	 *
+	 * @param {Object}          changes What to change.
+	 * @param {Object|Function} options Where to go afterwards: page, section or pick.
+	 */
+	async function commit(changes, options) {
+		page.busy(true);
+		try {
+			await flush();
+			if ('error' === S.status) {
+				page.busy(false);
+				return null;
+			}
+			setStatus('saving');
+			const res = await patch(changes);
+			took(res.staged);
+			setStatus('saved');
+			await reloadEditor(res.schema, 'function' === typeof options ? options(res) : options);
+			document.dispatchEvent(new CustomEvent('msh-sb:saved'));
+			return res;
+		} catch (e) {
+			page.busy(false);
+			setStatus('saved');
+			toast(e.message, 'error');
+			return null;
+		}
+	}
+
+	/** Values that only show after the page is drawn again were changed. */
+	async function saved() {
+		page.busy(true);
+		await flush();
+		if ('error' === S.status) {
+			page.busy(false);
+			return;
+		}
+		await reloadEditor(S.details[S.staged.slug]);
+	}
+
+	function showFormPage(slug) {
+		S.page = slug;
+		renderEditor(S.details[S.staged.slug]);
+		const top = document.getElementById('msh-sb-pages');
+		if (top) {
+			top.scrollIntoView();
+			top.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+		}
+	}
+
+	/** Edit on the page itself, or as a form. Remembered in this browser. */
+	function mode() {
+		if (!D.isBlockTheme) {
+			return 'form';
+		}
+		if (!S.mode) {
+			try {
+				S.mode = window.localStorage.getItem('msh-sb-mode');
+			} catch (e) {
+				S.mode = null;
+			}
+		}
+		return 'form' === S.mode ? 'form' : 'page';
+	}
+
+	function setMode(next, forNow) {
+		S.mode = next;
+		if (!forNow) {
+			try {
+				window.localStorage.setItem('msh-sb-mode', next);
+			} catch (e) {
+				// Private windows may refuse; the choice lasts for this visit.
+			}
+		}
+		renderEditor(S.details[S.staged.slug]);
+	}
+
+	/* ------------------------------------------------------------------ */
+	/* Undo and redo                                                      */
+	/* ------------------------------------------------------------------ */
+
+	/**
+	 * Take the server's answer to a change, and remember what was there
+	 * before. Typing in one field counts as one step.
+	 */
+	function took(staged, field) {
+		const before = S.staged;
+		S.staged = staged;
+		if (!before || before.slug !== staged.slug || JSON.stringify(before.state) === JSON.stringify(staged.state)) {
+			return;
+		}
+		const last = S.past[S.past.length - 1];
+		if (field && last && last.field === field && Date.now() - last.at < 5000) {
+			last.at = Date.now();
+		} else {
+			S.past.push({ state: before.state, field, at: Date.now() });
+			S.past = S.past.slice(-60);
+		}
+		S.future = [];
+		updateHistory();
+	}
+
+	/** The change that turns one draft state into another. */
+	function difference(from, to) {
+		const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+		const changes = { values: {}, reset: [] };
+		const was = from.values || {};
+		const will = to.values || {};
+		Object.keys(will).forEach((id) => {
+			if (was[id] !== will[id]) {
+				changes.values[id] = will[id];
+			}
+		});
+		changes.reset = Object.keys(was).filter((id) => !(id in will));
+		const text = Object.keys(changes.values).concat(changes.reset);
+		const layout = {};
+		Object.keys(to.layout).forEach((slug) => {
+			if (!same(from.layout[slug], to.layout[slug])) {
+				layout[slug] = to.layout[slug];
+			}
+		});
+		const look = ['design', 'palette', 'custom_color', 'font_pair'].some((key) => !same(from[key], to[key]));
+		if (Object.keys(layout).length) {
+			changes.layout = layout;
+		}
+		if (look) {
+			Object.assign(changes, { design: to.design, palette: to.palette, custom_color: to.custom_color, font_pair: to.font_pair });
+		}
+		['pages', 'site'].forEach((key) => {
+			if (!same(from[key], to[key])) {
+				changes[key] = to[key];
+			}
+		});
+		// Links are not seen on the page; what is drawn from settings is.
+		const drawn = text.some((id) => 'image:site.logo' === id || ['images', 'icon', 'url'].includes((slotInfo(id) || {}).type) || /\.(address|to|button|thanks)$/.test(id));
+		return { changes, text, redraw: look || drawn || !!changes.layout || !!changes.pages || !!changes.site };
+	}
+
+	const slotInfo = (id) => S.details[S.staged.slug].slots.find((slot) => slot.id === id);
+
+	/**
+	 * Turn the draft into another state and show it.
+	 *
+	 * @param {Object}   target State to become.
+	 * @param {Function} done   Called with the state before, once it is saved.
+	 */
+	async function become(target, done) {
+		const now = S.staged.state;
+		const { changes, text, redraw } = difference(now, target);
+		setStatus('saving');
+		page.busy(redraw);
+		const res = await patch(changes);
+		done(now);
+		S.staged = res.staged;
+		setStatus('saved');
+		const pictures = text.filter((id) => id.startsWith('image:'));
+		pictures.forEach((id) => S.imageUrls && delete S.imageUrls[id]);
+		if (redraw) {
+			await reloadEditor();
+		} else {
+			text.forEach((id) => {
+				refreshField(id);
+				page.sync(id, true);
+			});
+		}
+		document.dispatchEvent(new CustomEvent('msh-sb:saved'));
+	}
+
+	/** One at a time: undo, redo and putting a change back. */
+	async function alone(run) {
+		if (S.travelling) {
+			return;
+		}
+		S.travelling = true;
+		try {
+			await flush();
+			if ('error' !== S.status) {
+				await run();
+			}
+		} catch (e) {
+			page.busy(false);
+			setStatus('error');
+			toast(e.message, 'error');
+		} finally {
+			S.travelling = false;
+			updateHistory();
+		}
+	}
+
+	/** Undo or redo one step. */
+	function travel(direction) {
+		return alone(async () => {
+			const [from, to] = direction < 0 ? [S.past, S.future] : [S.future, S.past];
+			const step = from[from.length - 1];
+			if (step) {
+				await become(step.state, (now) => {
+					from.pop();
+					to.push({ state: now });
+				});
+			}
+		});
+	}
+
+	/** Put part of the draft back to how it is on the live site. Undo works on it too. */
+	function putBack(edit) {
+		return alone(async () => {
+			const target = JSON.parse(JSON.stringify(S.staged.state));
+			// PHP sends an empty list of values as [], which would lose what is set on it.
+			target.values = Object.assign({}, target.values);
+			edit(target);
+			await become(target, (now) => {
+				S.past.push({ state: now, at: Date.now() });
+				S.past = S.past.slice(-60);
+				S.future = [];
+			});
+		});
+	}
+
+	function historyButtons() {
+		return [
+			el('button', { type: 'button', class: 'msh-btn', dataset: { history: 'undo' }, disabled: !S.past.length, onclick: () => travel(-1) }, __('Undo', 'my-site-hand')),
+			el('button', { type: 'button', class: 'msh-btn', dataset: { history: 'redo' }, disabled: !S.future.length, onclick: () => travel(1) }, __('Redo', 'my-site-hand')),
+		];
+	}
+
+	function updateHistory() {
+		root.querySelectorAll('[data-history]').forEach((button) => {
+			button.disabled = !('undo' === button.dataset.history ? S.past : S.future).length;
+		});
+	}
+
+	function refreshField(id) {
+		const wrap = root.querySelector('.msh-sb-field[data-slot="' + CSS.escape(id) + '"]');
+		if (wrap && wrap._refreshValue) {
+			wrap._refreshValue();
+		}
 	}
 
 	function value(slot) {
@@ -485,58 +615,76 @@
 		return Object.prototype.hasOwnProperty.call(S.staged.state.values || {}, slot.id);
 	}
 
+	/** Groups shown on every page: business details, products, then header and footer. */
+	function sharedGroups(groups) {
+		const last = ['site/header', 'site/footer'];
+		const shared = groups.filter((g) => 'site' === g.page);
+		return shared.filter((g) => 'site/basics' === g.id)
+			.concat(shared.filter((g) => 'site/basics' !== g.id && !last.includes(g.id)))
+			.concat(shared.filter((g) => last.includes(g.id)));
+	}
+
 	function renderEditor(details) {
+		if ('page' === mode()) {
+			page.open(root);
+			return;
+		}
+		page.close();
+
 		const groups = details.groups;
 		const slotsByGroup = {};
 		details.slots.forEach((slot) => {
 			(slotsByGroup[slot.group] = slotsByGroup[slot.group] || []).push(slot);
 		});
 
-		const pageTitle = {};
-		details.page_list.forEach((p) => (pageTitle[p.slug] = p.title));
-
 		const nav = el('nav', { class: 'msh-sb-nav', 'aria-label': __('Editor sections', 'my-site-hand') });
 		const form = el('div', { class: 'msh-sb-form' });
 
 		const addNav = (id, label, level) =>
 			nav.append(el('a', { href: '#' + id, class: 'msh-sb-nav-link' + (level ? ' msh-sb-nav-link--sub' : '') }, label));
+		const addGroup = (g, intro, pageTitle, level) => {
+			addNav(groupDomId(g), g.label, level);
+			form.append(groupCard(g, (slotsByGroup[g.id] || []).filter((slot) => slot.id !== parts.LOGO), intro, pageTitle));
+		};
 
-		// Business basics first, then the design panel.
-		const basics = groups.find((g) => 'site/basics' === g.id);
-		if (basics) {
-			addNav('msh-sb-g-site-basics', basics.label);
-			form.append(groupCard(basics, slotsByGroup[basics.id] || [], __('These fill your business details everywhere they appear, on every page.', 'my-site-hand')));
-		}
+		// Business basics and products first, then the design panel.
+		sharedGroups(groups).filter((g) => !['site/header', 'site/footer'].includes(g.id)).forEach((g) => {
+			addGroup(g, 'site/basics' === g.id ? __('These fill your business details everywhere they appear, on every page.', 'my-site-hand') : '');
+		});
 
+		addNav('msh-sb-site-pages', __('Pages and menu', 'my-site-hand'));
+		form.append(...parts.siteCards());
 		addNav('msh-sb-design', __('Design', 'my-site-hand'));
 		form.append(designCard(details));
 
-		// Pages, each with its sections in the order the user chose.
-		details.page_list.forEach((page) => {
-			const entries = (details.layout && details.layout[page.slug]) || [];
-			nav.append(el('p', { class: 'msh-sb-nav-page' }, page.title));
-			form.append(el('h3', { class: 'msh-sb-page-title', id: 'msh-sb-page-' + page.slug }, page.title));
-			addNav('msh-sb-layout-' + page.slug, __('Page sections', 'my-site-hand'), 1);
-			form.append(layoutCard(details, page, entries));
-			entries.forEach((entry) => {
-				const g = groups.find((x) => x.id === page.slug + '/' + entry.id);
-				if (!g || entry.hidden) {
-					return;
-				}
-				addNav(groupDomId(g), g.label, 1);
-				form.append(groupCard(g, slotsByGroup[g.id] || [], '', page.title));
-			});
+		// One page at a time, its sections in the order the user chose.
+		const current = details.page_list.find((p) => p.slug === S.page) || details.page_list.find((p) => p.is_front_page) || details.page_list[0];
+		nav.append(el('p', { class: 'msh-sb-nav-page' }, current.title));
+		form.append(el('div', { class: 'msh-sb-pages', id: 'msh-sb-pages', role: 'group', 'aria-label': __('Page to edit', 'my-site-hand') },
+			details.page_list.map((p) => el('button', {
+				type: 'button',
+				class: 'msh-sb-chip' + (p === current ? ' is-current' : ''),
+				'aria-pressed': p === current ? 'true' : 'false',
+				onclick: () => showFormPage(p.slug),
+			}, p.title))));
+		const entries = (details.layout && details.layout[current.slug]) || [];
+		addNav('msh-sb-layout-' + current.slug, __('Page sections', 'my-site-hand'), 1);
+		form.append(layoutCard(details, current, entries));
+		entries.forEach((entry) => {
+			const g = groups.find((x) => x.id === current.slug + '/' + entry.id);
+			if (g && !entry.hidden) {
+				addGroup(g, '', current.title, 1);
+				form.lastChild.querySelector('.msh-card-body').append(el('details', { class: 'msh-sb-alts' },
+					el('summary', {}, __('Background, space and alignment', 'my-site-hand')), parts.styleCard(current.slug, entry)));
+			}
 		});
 
 		// Header and footer last.
-		const shared = groups.filter((g) => 'site' === g.page && 'site/basics' !== g.id);
+		const shared = groups.filter((g) => ['site/header', 'site/footer'].includes(g.id));
 		if (shared.length) {
 			nav.append(el('p', { class: 'msh-sb-nav-page' }, __('Every page', 'my-site-hand')));
 			form.append(el('h3', { class: 'msh-sb-page-title' }, __('Every page', 'my-site-hand')));
-			shared.forEach((g) => {
-				addNav(groupDomId(g), g.label, 1);
-				form.append(groupCard(g, slotsByGroup[g.id] || []));
-			});
+			shared.forEach((g) => addGroup(g, '', '', 1));
 		}
 
 		const status = el('span', { class: 'msh-sb-status', id: 'msh-sb-status' });
@@ -551,9 +699,10 @@
 				status),
 			el('div', { class: 'msh-sb-bar-actions', id: 'msh-sb-bar-actions' },
 				el('button', { type: 'button', class: 'msh-btn msh-btn--danger', onclick: discard }, __('Discard', 'my-site-hand')),
+				historyButtons(),
 				D.ai ? el('button', { type: 'button', class: 'msh-btn', id: 'msh-sb-ai-redesign', onclick: () => aiRedesign() }, __('Redesign with AI', 'my-site-hand')) : null,
 				D.ai ? el('button', { type: 'button', class: 'msh-btn', id: 'msh-sb-ai-fill', onclick: () => aiFill(details) }, __('Fill with AI', 'my-site-hand')) : null,
-				S.undoRedesign ? el('button', { type: 'button', class: 'msh-btn', id: 'msh-sb-undo-redesign', onclick: undoRedesign }, __('Undo redesign', 'my-site-hand')) : null,
+				D.isBlockTheme ? el('button', { type: 'button', class: 'msh-btn', onclick: async () => { await flush(); setMode('page'); } }, __('Edit on the page', 'my-site-hand')) : null,
 				el('button', { type: 'button', class: 'msh-btn', id: 'msh-sb-preview-btn', onclick: () => openPreview() }, __('Preview', 'my-site-hand')),
 				el('button', { type: 'button', class: 'msh-btn msh-btn--primary', id: 'msh-sb-apply-btn', onclick: () => startApply() }, continuing() ? __('Update my site', 'my-site-hand') : __('Apply to my site', 'my-site-hand')))
 		);
@@ -576,8 +725,25 @@
 		return 'msh-sb-g-' + group.id.replace(/[^a-z0-9]+/gi, '-');
 	}
 
+	/** A picture description, for people who cannot see the picture. */
+	function isAlt(slot) {
+		return /[._]alt\d*$/.test(slot.id);
+	}
+
+	/** Fields of one group, with the picture descriptions tucked away. */
+	function groupFields(slots) {
+		const unused = S.details[S.staged.slug].unused || [];
+		slots = slots.filter((slot) => !unused.includes(slot.id));
+		const alts = slots.filter(isAlt);
+		return el('div', { class: 'msh-sb-fields' },
+			slots.filter((slot) => !isAlt(slot)).map(field),
+			alts.length ? el('details', { class: 'msh-sb-alts' },
+				el('summary', {}, __('Picture descriptions', 'my-site-hand')),
+				el('div', { class: 'msh-sb-fields' }, alts.map(field))) : null);
+	}
+
 	function groupCard(group, slots, intro, pageTitle) {
-		const fields = el('div', { class: 'msh-sb-fields' }, slots.map(field));
+		const fields = groupFields(slots);
 		const reset = el('button', {
 			type: 'button',
 			class: 'msh-sb-link',
@@ -628,6 +794,15 @@
 			case 'url':
 				control = urlField(slot, id, refresh);
 				break;
+			case 'link':
+				control = parts.linkField(slot, id, refresh);
+				break;
+			case 'images':
+				control = parts.imagesField(slot, id, refresh);
+				break;
+			case 'icon':
+				control = parts.iconField(slot, id, refresh);
+				break;
 			default:
 				control = textField(slot, id, refresh, meta);
 		}
@@ -671,7 +846,7 @@
 			'aria-describedby': slot.hint ? id + '-hint' : null,
 		});
 		input.value = value(slot);
-		const update = () => counter(meta, input.value.length, slot.max);
+		const update = () => slot.max && counter(meta, input.value.length, slot.max);
 		input.addEventListener('input', () => {
 			update();
 			change(slot, input.value, refresh);
@@ -696,7 +871,10 @@
 				change(slot, input.value, refresh);
 			}
 		});
-		const box = el('div', {}, input, error);
+		const box = el('div', {}, input, error, /\.video$/.test(slot.id) ? parts.videoButton(slot, (url) => {
+			input.value = url;
+			input.dispatchEvent(new Event('input'));
+		}) : null);
 		box._set = (v) => (input.value = v);
 		return box;
 	}
@@ -757,52 +935,35 @@
 		return box;
 	}
 
-	/** Parse HTML into nodes keeping only strong/em/a[href]/br and text. */
-	function cleanNodes(html) {
-		const doc = new DOMParser().parseFromString('<div>' + (html || '') + '</div>', 'text/html');
-		const out = [];
-		const walk = (node, parent) => {
-			node.childNodes.forEach((child) => {
-				if (3 === child.nodeType) {
-					parent.push(document.createTextNode(child.textContent));
-					return;
-				}
-				if (1 !== child.nodeType) {
-					return;
-				}
-				const tag = child.tagName.toLowerCase();
-				const map = { b: 'strong', strong: 'strong', i: 'em', em: 'em', a: 'a', br: 'br' };
-				if (map[tag]) {
-					const clean = document.createElement(map[tag]);
-					if ('a' === tag) {
-						const href = child.getAttribute('href') || '';
-						if (!/^(https?:\/\/|mailto:|tel:|\/)/i.test(href)) {
-							walk(child, parent);
-							return;
-						}
-						clean.setAttribute('href', href);
-					}
-					const kids = [];
-					walk(child, kids);
-					clean.append(...kids);
-					parent.push(clean);
-				} else {
-					// Block-level wrappers from contenteditable become line breaks.
-					if (('div' === tag || 'p' === tag) && parent.length) {
-						parent.push(document.createElement('br'));
-					}
-					walk(child, parent);
-				}
-			});
-		};
-		walk(doc.body.firstChild, out);
-		return out;
+	/** Choose a picture from the media library for a slot. */
+	function pickImage(slot, done) {
+		if (!window.wp || !wp.media) {
+			toast(__('The media library could not be loaded.', 'my-site-hand'), 'error');
+			return;
+		}
+		const frame = wp.media({
+			title: slot.label,
+			library: { type: 'image' },
+			multiple: false,
+			button: { text: __('Use this image', 'my-site-hand') },
+		});
+		frame.on('select', () => {
+			const att = frame.state().get('selection').first().toJSON();
+			const size = (name) => (att.sizes && att.sizes[name] && att.sizes[name].url) || att.url;
+			useImage(slot, att.id, size('full'), size('medium'));
+			done();
+		});
+		frame.open();
 	}
 
-	function serialize(area) {
-		const holder = document.createElement('div');
-		holder.append(...cleanNodes(area.innerHTML));
-		return holder.innerHTML.replace(/<br>$/, '').trim();
+	/** Put a picture from the media library in a slot. */
+	function useImage(slot, id, full, medium) {
+		S.imageUrls = S.imageUrls || {};
+		S.imageFull = S.imageFull || {};
+		S.imageUrls[slot.id] = medium;
+		S.imageFull[slot.id] = { id, url: full };
+		change(slot, id);
+		page.sync(slot.id);
 	}
 
 	function imageField(slot, id, refresh) {
@@ -810,37 +971,29 @@
 		const showThumb = () => {
 			const v = value(slot);
 			const chosen = S.staged.images && S.staged.images[slot.id];
-			thumb.src = 'number' === typeof v || /^\d+$/.test(String(v)) ? (S.imageUrls[slot.id] || chosen || slot.default) : slot.default;
+			const src = 'number' === typeof v || /^\d+$/.test(String(v)) ? (S.imageUrls[slot.id] || chosen || slot.default) : slot.default;
+			thumb.hidden = !src;
+			if (src) {
+				thumb.src = src;
+			}
+			keep.hidden = !slot.default && !src;
 		};
 		S.imageUrls = S.imageUrls || {};
-		showThumb();
 
 		const pick = el('button', {
 			type: 'button',
 			id,
 			class: 'msh-btn',
 			onclick: () => {
-				if (!window.wp || !wp.media) {
-					toast(__('The media library could not be loaded.', 'my-site-hand'), 'error');
-					return;
-				}
-				const frame = wp.media({
-					title: slot.label,
-					library: { type: 'image' },
-					multiple: false,
-					button: { text: __('Use this image', 'my-site-hand') },
-				});
-				frame.on('select', () => {
-					const att = frame.state().get('selection').first().toJSON();
-					S.imageUrls[slot.id] = (att.sizes && att.sizes.medium && att.sizes.medium.url) || att.url;
-					change(slot, att.id, refresh);
+				pickImage(slot, () => {
+					refresh();
 					showThumb();
 				});
-				frame.open();
 			},
 		}, __('Choose from media library', 'my-site-hand'));
 
-		const keep = el('button', { type: 'button', class: 'msh-sb-link', onclick: () => { resetSlot(slot); scheduleSave(true); showThumb(); } }, __('Keep default image', 'my-site-hand'));
+		const keep = el('button', { type: 'button', class: 'msh-sb-link', onclick: () => { resetSlot(slot); scheduleSave(true); showThumb(); } }, slot.default ? __('Keep default image', 'my-site-hand') : __('Remove', 'my-site-hand'));
+		showThumb();
 
 		const box = el('div', { class: 'msh-sb-image' }, thumb, el('div', { class: 'msh-sb-image-actions' }, pick, keep));
 		box._set = showThumb;
@@ -852,6 +1005,7 @@
 		S.pending[slot.id] = newValue;
 		if (refresh) {
 			refresh();
+			page.sync(slot.id);
 		}
 		scheduleSave();
 	}
@@ -859,10 +1013,8 @@
 	function resetSlot(slot, quiet) {
 		delete S.pending[slot.id];
 		S.resets.add(slot.id);
-		const wrap = root.querySelector('.msh-sb-field[data-slot="' + CSS.escape(slot.id) + '"]');
-		if (wrap && wrap._refreshValue) {
-			wrap._refreshValue();
-		}
+		refreshField(slot.id);
+		page.sync(slot.id);
 		if (!quiet) {
 			setStatus('dirty');
 		}
@@ -872,23 +1024,15 @@
 	/* Page layout                                                        */
 	/* ------------------------------------------------------------------ */
 
+	/** Save the sections of one page. Resolves true when saved. */
+	async function saveLayout(slug, next, options) {
+		// What is not sent, such as copied cards, stays as it is on the server.
+		return !!await commit({ layout: { [slug]: next.map((e) => ({ id: e.id, type: e.type, copy: e.copy, hidden: !!e.hidden, style: e.style })) } }, options);
+	}
+
 	/** Sections of one page: reorder, hide, remove added ones, add new ones. */
-	function layoutCard(details, page, entries) {
-		const save = async (next) => {
-			try {
-				await flush();
-				setStatus('saving');
-				const res = await api('PATCH', 'staged', { layout: { [page.slug]: next.map((e) => ({ id: e.id, type: e.type, hidden: !!e.hidden })) } });
-				S.staged = res.staged;
-				S.undoRedesign = null;
-				setStatus('saved');
-				await reloadEditor();
-				document.dispatchEvent(new CustomEvent('msh-sb:saved'));
-			} catch (e) {
-				setStatus('error');
-				toast(e.message, 'error');
-			}
-		};
+	function layoutCard(details, page, entries, onChoose) {
+		const save = (next) => saveLayout(page.slug, next);
 		const move = (i, dir) => {
 			const next = entries.slice();
 			const j = i + dir;
@@ -901,8 +1045,8 @@
 
 		const rows = entries.map((entry, i) => el('li', { class: 'msh-sb-layout-row' + (entry.hidden ? ' is-hidden' : ''), dataset: { section: entry.id } },
 			el('span', { class: 'msh-sb-layout-name' },
-				entry.label,
-				entry.type ? el('span', { class: 'msh-sb-tag' }, __('Added', 'my-site-hand')) : null,
+				onChoose && !entry.hidden ? el('button', { type: 'button', class: 'msh-sb-link', onclick: () => onChoose(entry.id) }, entry.label) : entry.label,
+				entry.type || entry.copy ? el('span', { class: 'msh-sb-tag' }, __('Added', 'my-site-hand')) : null,
 				entry.hidden ? el('span', { class: 'msh-sb-tag' }, __('Hidden', 'my-site-hand')) : null),
 			el('span', { class: 'msh-sb-layout-tools' },
 				el('button', { type: 'button', class: 'msh-sb-icon', title: __('Move up', 'my-site-hand'), 'aria-label': sprintf(
@@ -913,7 +1057,8 @@
 					__('Move %s down', 'my-site-hand'), entry.label), disabled: i === entries.length - 1, onclick: () => move(i, 1) }, '↓'),
 				el('button', { type: 'button', class: 'msh-sb-link', onclick: () => save(entries.map((e, k) => (k === i ? Object.assign({}, e, { hidden: !e.hidden }) : e))) },
 					entry.hidden ? __('Show', 'my-site-hand') : __('Hide', 'my-site-hand')),
-				entry.type ? el('button', { type: 'button', class: 'msh-sb-link msh-sb-danger', onclick: () => save(entries.filter((e, k) => k !== i)) }, __('Remove', 'my-site-hand')) : null)));
+				el('button', { type: 'button', class: 'msh-sb-link', onclick: () => commit({ op: { do: 'duplicate', page: page.slug, section: entry.id } }, (res) => ({ section: res.focus })) }, __('Duplicate', 'my-site-hand')),
+				entry.type || entry.copy ? el('button', { type: 'button', class: 'msh-sb-link msh-sb-danger', onclick: () => save(entries.filter((e, k) => k !== i)) }, __('Remove', 'my-site-hand')) : null)));
 
 		const picker = el('select', { class: 'msh-sb-input msh-sb-add-type', 'aria-label': __('Section to add', 'my-site-hand') },
 			(details.section_types || []).map((t) => el('option', { value: t.type, title: t.description }, t.label)));
@@ -1036,19 +1181,10 @@
 		}
 
 		const before = S.staged.state;
-		const beforeLayout = {};
-		Object.keys(res.changes.layout || {}).forEach((slug) => (beforeLayout[slug] = before.layout[slug]));
 		try {
 			setStatus('saving');
-			const saved = await api('PATCH', 'staged', res.changes);
-			S.staged = saved.staged;
-			S.undoRedesign = {
-				design: before.design,
-				font_pair: before.font_pair,
-				palette: before.palette,
-				custom_color: before.custom_color,
-				layout: beforeLayout,
-			};
+			const saved = await patch(res.changes);
+			took(saved.staged);
 			setStatus('saved');
 			await reloadEditor();
 			document.dispatchEvent(new CustomEvent('msh-sb:saved'));
@@ -1086,30 +1222,7 @@
 				}
 			}
 		}
-		toast(__('Redesign applied to your draft. Use Preview to see it.', 'my-site-hand'));
-	}
-
-	async function undoRedesign() {
-		if (!S.undoRedesign) {
-			return;
-		}
-		const back = S.undoRedesign;
-		try {
-			setStatus('saving');
-			const changes = { design: Object.assign({}, back.design), font_pair: back.font_pair, custom_color: back.custom_color, layout: back.layout };
-			if (!back.custom_color && !(back.design && back.design.palette)) {
-				changes.palette = back.palette;
-			}
-			const res = await api('PATCH', 'staged', changes);
-			S.staged = res.staged;
-			S.undoRedesign = null;
-			setStatus('saved');
-			await reloadEditor();
-			toast(__('Redesign undone.', 'my-site-hand'));
-		} catch (e) {
-			setStatus('error');
-			toast(e.message, 'error');
-		}
+		toast(__('Redesign applied to your draft. Press Undo to go back.', 'my-site-hand'));
 	}
 
 	/* ------------------------------------------------------------------ */
@@ -1179,6 +1292,19 @@
 			['primary', 'contrast', 'surface', 'accent', 'base'].map((slug) => el('span', { style: 'background:' + colors[slug] })));
 	}
 
+	/** Bundled fonts, so each sample is drawn in its real font. */
+	function loadFonts(details) {
+		S.fontsLoaded = S.fontsLoaded || {};
+		details.font_pairs.forEach((f) => [f.heading, f.body].forEach((font) => (font.files || []).forEach((file) => {
+			if (S.fontsLoaded[file.url] || !window.FontFace) {
+				return;
+			}
+			S.fontsLoaded[file.url] = true;
+			const face = new FontFace(font.fontFamily.split(',')[0].replace(/['"]/g, '').trim(), 'url("' + file.url + '")', { weight: file.weight || '400', style: file.style || 'normal', unicodeRange: file.range || 'U+0-10FFFF' });
+			document.fonts.add(face);
+		})));
+	}
+
 	function designCard(details) {
 		const state = S.staged.state;
 
@@ -1193,6 +1319,8 @@
 					onclick: () => saveDesign({ palette: p.id, design: { palette: null } }),
 				}, swatches(p.colors), el('span', {}, p.name));
 			}));
+
+		loadFonts(details);
 
 		const fonts = el('div', { class: 'msh-sb-options msh-sb-options--fonts', role: 'radiogroup', 'aria-label': __('Font pairs', 'my-site-hand') },
 			details.font_pairs.map((f) => {
@@ -1224,7 +1352,7 @@
 		return el('section', { class: 'msh-card msh-sb-group', id: 'msh-sb-design' },
 			el('div', { class: 'msh-card-header' }, el('div', {},
 				el('h3', {}, __('Design', 'my-site-hand')),
-				el('p', {}, __('Every palette passes WCAG AA contrast for text. Fonts load from the visitor\'s device, so nothing is fetched from other servers.', 'my-site-hand')))),
+				el('p', {}, __('Every palette passes WCAG AA contrast for text. Fonts load from your own site or the visitor\'s device, never from other servers.', 'my-site-hand')))),
 			el('div', { class: 'msh-card-body msh-card-body--pad' },
 				D.ai ? el('button', { type: 'button', class: 'msh-btn msh-sb-ai-colors', onclick: aiColors }, __('Suggest colours with AI', 'my-site-hand')) : null,
 				el('p', { class: 'msh-sb-label' }, __('Colour palette', 'my-site-hand')),
@@ -1238,18 +1366,21 @@
 	}
 
 	async function saveDesign(changes) {
+		page.busy(true);
 		try {
 			await flush();
 			setStatus('saving');
-			const res = await api('PATCH', 'staged', changes);
-			S.staged = res.staged;
+			const res = await patch(changes);
+			took(res.staged);
 			setStatus('saved');
+			page.reload();
 			const design = root.querySelector('#msh-sb-design');
 			if (design) {
 				design.replaceWith(designCard(S.details[S.staged.slug]));
 			}
 			document.dispatchEvent(new CustomEvent('msh-sb:saved'));
 		} catch (e) {
+			page.busy(false);
 			setStatus('error');
 			toast(e.message, 'error');
 		}
@@ -1266,7 +1397,7 @@
 			return;
 		}
 		const labels = {
-			saved: __('Draft saved', 'my-site-hand'),
+			saved: __('Saved. Only you see it', 'my-site-hand'),
 			dirty: __('Unsaved changes', 'my-site-hand'),
 			saving: __('Saving...', 'my-site-hand'),
 			error: __('Not saved. Check your connection.', 'my-site-hand'),
@@ -1295,9 +1426,12 @@
 		S.pending = {};
 		S.resets = new Set();
 		setStatus('saving');
-		S.saving = api('PATCH', 'staged', { values, reset })
+		S.saving = patch({ values, reset })
 			.then((res) => {
-				S.staged = res.staged;
+				const touched = Object.keys(values).concat(reset);
+				// Typing in one text is one step to undo; a new link is a step of its own.
+				const typed = 1 === touched.length && !reset.length && ['text', 'textarea', 'richtext'].includes((slotInfo(touched[0]) || {}).type);
+				took(res.staged, typed ? touched[0] : null);
 				setStatus(Object.keys(S.pending).length ? 'dirty' : 'saved');
 				document.dispatchEvent(new CustomEvent('msh-sb:saved'));
 			})
@@ -1330,7 +1464,7 @@
 	const AI_SKIP = ['biz.phone', 'biz.email', 'biz.address', 'biz.hours', 'site.title', 'biz.name'];
 
 	function aiWritable(slot) {
-		return ('text' === slot.type || 'richtext' === slot.type) && !AI_SKIP.includes(slot.id) && !/_alt$/.test(slot.id);
+		return ('text' === slot.type || 'richtext' === slot.type) && !AI_SKIP.includes(slot.id) && !isAlt(slot);
 	}
 
 	function spendLine() {
@@ -1474,10 +1608,8 @@
 			if (boxes[id].checked) {
 				S.resets.delete(id);
 				S.pending[id] = res.proposals[id];
-				const wrap = root.querySelector('.msh-sb-field[data-slot="' + CSS.escape(id) + '"]');
-				if (wrap && wrap._refreshValue) {
-					wrap._refreshValue();
-				}
+				refreshField(id);
+				page.sync(id);
 				used++;
 			}
 		});
@@ -1526,6 +1658,7 @@
 					S.resets.delete(slot.id);
 					S.pending[slot.id] = res.value;
 					wrap._refreshValue();
+					page.sync(slot.id);
 					scheduleSave(true);
 					panel.remove();
 				} }, __('Accept', 'my-site-hand')));
@@ -1702,6 +1835,20 @@
 		const view = url.searchParams.get('view');
 		const action = url.searchParams.get('msh-action');
 
+		// "Edit with My Site Hand" on a page of the live site.
+		const edit = url.searchParams.get('msh-edit');
+		if (null !== edit) {
+			url.searchParams.delete('msh-edit');
+			window.history.replaceState(window.history.state, '', url);
+			if (S.live) {
+				await customizeLive(edit);
+				if (!page.isOpen()) {
+					leave();
+				}
+				return;
+			}
+		}
+
 		if ('gallery' !== view && S.staged) {
 			await openEditor();
 		} else {
@@ -1715,66 +1862,53 @@
 			if ('discard' === action) {
 				discard();
 			} else if ('apply' === action) {
-				startApply();
+				// The list of changes, with the button that puts them live.
+				if (page.isOpen()) {
+					page.review();
+				} else {
+					startApply();
+				}
 			} else {
 				document.dispatchEvent(new CustomEvent('msh-sb:action', { detail: { action } }));
 			}
 		}
 	}
 
-	/** The "Site history" list: the last five applies, each with Undo. */
-	function renderHistorySlot() {
-		const box = el('section', { id: 'msh-sb-history', class: 'msh-card msh-sb-history', hidden: true });
-		loadHistory(box);
-		return box;
-	}
-
-	async function loadHistory(box) {
-		let list;
+	/** The Undo button in History and on the Website screen links here with the version to undo. */
+	async function undoAsked() {
+		const url = new URL(window.location.href);
+		const wanted = url.searchParams.get('msh-undo');
+		if (!wanted) {
+			return;
+		}
+		url.searchParams.delete('msh-undo');
+		window.history.replaceState(window.history.state, '', url);
+		let list = [];
 		try {
 			list = await api('GET', 'snapshots');
 		} catch (e) {
+			toast(e.message, 'error');
 			return;
 		}
-		if (!list.length) {
-			box.hidden = true;
-			return;
-		}
-		const rows = list.map((snap) => el('li', { class: 'msh-sb-history-row' + ('undone' === snap.status ? ' is-undone' : '') },
-			el('div', {},
-				el('strong', {}, snap.starter),
-				el('span', { class: 'msh-sb-history-meta' }, snap.date + ' · ' + sprintf(
-					/* translators: %d: number of pages */
-					_n('%d page', '%d pages', snap.pages, 'my-site-hand'), snap.pages))),
-			'undone' === snap.status
-				? el('span', { class: 'msh-sb-history-status' }, __('Undone', 'my-site-hand'))
-				: el('button', { type: 'button', class: 'msh-btn', onclick: () => undo(snap, list) }, __('Undo', 'my-site-hand'))));
-
-		box.replaceChildren(
-			el('div', { class: 'msh-card-header' }, el('div', {},
-				el('h2', { class: 'msh-h2' }, __('Earlier versions', 'my-site-hand')),
-				el('p', {}, __('A copy is kept every time you put a new website live. Undo brings back what you had before, and moves the new pages to the trash.', 'my-site-hand')))),
-			el('ul', { class: 'msh-sb-history-list' }, rows));
-		box.hidden = false;
-
-		// The Undo button in History links here with the version to undo.
-		const url = new URL(window.location.href);
-		const wanted = url.searchParams.get('msh-undo');
-		if (wanted) {
-			url.searchParams.delete('msh-undo');
-			window.history.replaceState(window.history.state, '', url);
-			const snap = list.find((item) => String(item.id) === wanted && 'undone' !== item.status);
-			if (snap) {
-				undo(snap, list);
-			} else {
-				toast(__('That version was already undone.', 'my-site-hand'));
-			}
+		const snap = list.find((item) => String(item.id) === wanted && 'undone' !== item.status);
+		if (snap) {
+			undo(snap, list);
+		} else {
+			toast(__('That version was already undone.', 'my-site-hand'));
 		}
 	}
 
 	async function undo(snap, list) {
 		const newer = list.filter((s) => 'applied' === s.status && s.created_at > snap.created_at);
-		const body = el('div', {},
+		const later = newer.length ? el('p', { class: 'msh-sb-warn' }, sprintf(
+			/* translators: %d: number of later versions */
+			_n('%d later version will be undone first.', '%d later versions will be undone first.', newer.length, 'my-site-hand'), newer.length)) : null;
+		const body = 'update' === snap.kind ? el('div', {},
+			el('p', {}, sprintf(
+				/* translators: 1: date, 2: list of what changed */
+				__('This undoes the update of %1$s. These go back to how they were before it: %2$s.', 'my-site-hand'), snap.date, snap.changed.length ? snap.changed.join(', ') : __('site details', 'my-site-hand'))),
+			later,
+			el('p', {}, __('Pages this update did not change stay as they are. If you edited one of these pages in WordPress after the update, that version stays in the page\'s revisions.', 'my-site-hand'))) : el('div', {},
 			el('p', {}, sprintf(
 				/* translators: 1: starter site name, 2: date */
 				__('This undoes the %1$s site applied on %2$s:', 'my-site-hand'), snap.starter, snap.date)),
@@ -1782,13 +1916,11 @@
 				el('li', {}, __('Your previous front page, site title and tagline come back.', 'my-site-hand')),
 				el('li', {}, __('Your previous header, footer and global styles come back.', 'my-site-hand')),
 				el('li', {}, __('The pages, menu and images that were created move to the trash. You can restore them from the trash if you change your mind.', 'my-site-hand'))),
-			newer.length ? el('p', { class: 'msh-sb-warn' }, sprintf(
-				/* translators: %d: number of later builds */
-				_n('%d later build will be undone first.', '%d later builds will be undone first.', newer.length, 'my-site-hand'), newer.length)) : null,
+			later,
 			el('p', {}, __('Edits you made to those pages after applying go to the trash with them.', 'my-site-hand')));
 
 		const ok = await modal({
-			title: __('Undo this build?', 'my-site-hand'),
+			title: 'update' === snap.kind ? __('Undo this update?', 'my-site-hand') : __('Undo this website?', 'my-site-hand'),
 			body,
 			actions: [
 				{ label: __('Cancel', 'my-site-hand'), value: false },
@@ -1802,11 +1934,11 @@
 			const res = await api('POST', 'snapshots/' + snap.id + '/restore', { confirm: true });
 			if (res.errors && res.errors.length) {
 				toast(res.errors.join(' '), 'error');
-			} else {
-				toast(__('Undone. Your previous site is back.', 'my-site-hand'));
+				S.live = await api('GET', 'live');
+				renderGallery();
+				return;
 			}
-			S.live = await api('GET', 'live');
-			renderGallery();
+			leave('undone');
 		} catch (e) {
 			toast(e.message, 'error');
 		}
@@ -1817,18 +1949,13 @@
 	/* ------------------------------------------------------------------ */
 
 	/** Show exactly what will change, then apply only on a clear yes. */
-	async function startApply() {
-		if (!D.isBlockTheme) {
-			openPreview();
-			return;
-		}
-		let plan;
-		try {
-			await flush();
-			plan = await api('GET', 'apply');
-		} catch (e) {
-			toast(e.message, 'error');
-			return;
+	/** What putting the draft live would do: the server's plan, in words. */
+	async function applyPlan() {
+		await flush();
+		const plan = await api('GET', 'apply');
+		const old = plan.replaces;
+		if (old && old.nothing) {
+			return { plan, nothing: true };
 		}
 
 		const item = (label, detail) => el('li', {}, el('strong', {}, label), ' ', detail);
@@ -1836,7 +1963,38 @@
 			/* translators: 1: old value, 2: new value */
 			__('"%1$s" becomes "%2$s"', 'my-site-hand'), from || __('(empty)', 'my-site-hand'), to));
 
-		const body = el('div', {},
+		// Changed here and in WordPress: the user picks. Theirs is safe until they do.
+		const choices = {};
+		const conflicts = !old ? [] : old.conflicts.map((c) => {
+			choices[c.key] = 'keep';
+			const option = (value, label) => el('label', {},
+				el('input', {
+					type: 'radio',
+					name: 'msh-keep-' + c.key,
+					value,
+					checked: 'keep' === value,
+					onchange: () => { choices[c.key] = value; },
+				}), ' ', label);
+			return el('fieldset', { class: 'msh-sb-choice' },
+				el('legend', {}, c.title),
+				option('keep', __('Keep the version on my site', 'my-site-hand')),
+				option('replace', c.gone ? __('Move it to the trash', 'my-site-hand') : __('Use the version from this editor', 'my-site-hand')));
+		});
+
+		const body = old ? el('div', {},
+			el('p', {}, __('Only what you changed is updated. Your pages keep their web address, comments and SEO settings.', 'my-site-hand')),
+			el('ul', { class: 'msh-sb-plan' },
+				old.updated.length ? item(__('Pages updated:', 'my-site-hand'), old.updated.join(', ')) : null,
+				old.added.length ? item(__('Pages added:', 'my-site-hand'), old.added.join(', ')) : null,
+				old.removed.length ? item(__('Pages moved to the trash:', 'my-site-hand'), old.removed.join(', ')) : null,
+				old.shared.length ? item(__('Across the whole site:', 'my-site-hand'), old.shared.join(', ')) : null,
+				old.options.includes('blogname') ? item(__('Site title:', 'my-site-hand'), change(plan.site_title.from, plan.site_title.to)) : null,
+				old.options.includes('blogdescription') ? item(__('Tagline:', 'my-site-hand'), change(plan.tagline.from, plan.tagline.to)) : null,
+				old.options.includes('site_logo') ? item(__('Logo:', 'my-site-hand'), __('changed', 'my-site-hand')) : null,
+				old.untouched ? item(__('Not touched:', 'my-site-hand'), sprintf(
+					/* translators: %d: number of pages */
+					_n('%d other page', '%d other pages', old.untouched, 'my-site-hand'), old.untouched)) : null),
+			el('p', {}, __('You can undo this update at any time.', 'my-site-hand'))) : el('div', {},
 			el('p', {}, sprintf(
 				/* translators: %s: theme name */
 				__('Applying makes these changes to your live site, using your %s theme:', 'my-site-hand'), plan.theme)),
@@ -1851,59 +2009,70 @@
 				plan.images ? item(__('Media library:', 'my-site-hand'), sprintf(
 					/* translators: %d: number of images */
 					_n('up to %d image added', 'up to %d images added', plan.images, 'my-site-hand'), plan.images)) : null),
-			plan.replaces ? el('p', {}, sprintf(
-				/* translators: 1: number of pages, 2: starter site name, 3: date */
-				_n('The %1$d page from your current %2$s site (applied on %3$s) goes to the trash, and the new version takes its web address. Undo brings it back.', 'The %1$d pages from your current %2$s site (applied on %3$s) go to the trash, and the new versions take their web addresses. Undo brings them back.', plan.replaces.pages, 'my-site-hand'),
-				plan.replaces.pages, plan.replaces.name, plan.replaces.date)) : null,
-			plan.replaces && plan.replaces.edited.length ? el('p', { class: 'msh-sb-warn' }, sprintf(
-				/* translators: %s: list of page titles */
-				__('These pages were changed outside My Site Hand after applying: %s. Those changes go to the trash with the old pages. Copy anything you want to keep first.', 'my-site-hand'),
-				plan.replaces.edited.join(', '))) : null,
 			plan.existing_slugs.length ? el('p', { class: 'msh-sb-warn' }, __('You already have pages with some of these names. Yours are kept, and the new pages get a number added to their web address.', 'my-site-hand')) : null,
 			el('p', {}, __('A snapshot is taken first, so you can undo all of this from Site history at any time. Your existing posts and pages are not changed.', 'my-site-hand')));
 
+		// Shown apart from the rest: these need an answer.
+		const asks = conflicts.length ? el('div', { class: 'msh-sb-warn' },
+			el('p', {}, __('These were also changed on your site since you last updated. Which version do you want?', 'my-site-hand')),
+			conflicts) : null;
+
+		return { plan, body, asks, choices };
+	}
+
+	async function startApply() {
+		if (!D.isBlockTheme) {
+			openPreview();
+			return;
+		}
+		let ready;
+		try {
+			ready = await applyPlan();
+		} catch (e) {
+			toast(e.message, 'error');
+			return;
+		}
+		if (ready.nothing) {
+			modal({
+				title: __('Nothing to update', 'my-site-hand'),
+				body: el('p', {}, __('Your site already has everything in this draft.', 'my-site-hand')),
+				actions: [{ label: __('OK', 'my-site-hand'), value: null, class: 'msh-btn--primary' }],
+			});
+			return;
+		}
+		const plan = ready.plan;
 		const ok = await modal({
 			title: plan.replaces
 				? __('Update your site?', 'my-site-hand')
 				: sprintf(
 					/* translators: %s: starter site name */
 					__('Apply %s to your site?', 'my-site-hand'), plan.name),
-			body,
+			body: el('div', {}, ready.body, ready.asks),
 			wide: false,
 			actions: [
 				{ label: __('Cancel', 'my-site-hand'), value: false },
 				{ label: plan.replaces ? __('Yes, update my site', 'my-site-hand') : __('Yes, apply to my site', 'my-site-hand'), value: true, class: 'msh-btn--primary' },
 			],
 		});
-		if (!ok) {
-			return;
+		if (ok) {
+			applyNow(ready);
 		}
+	}
 
-		const busy = el('div', { class: 'msh-sb-overlay' }, el('div', { class: 'msh-sb-modal', role: 'alert' }, el('h2', {}, __('Applying...', 'my-site-hand')), el('p', {}, __('Publishing pages and saving your header, footer and styles. This takes a few seconds.', 'my-site-hand'))));
+	/** Put the draft live. Only ever called from a button that says so. */
+	async function applyNow({ plan, choices }) {
+		const old = plan.replaces;
+		const busy = el('div', { class: 'msh-sb-overlay' }, el('div', { class: 'msh-sb-modal', role: 'alert' }, el('h2', {}, old ? __('Updating...', 'my-site-hand') : __('Applying...', 'my-site-hand')), el('p', {}, old
+			? __('Saving your changes. This takes a few seconds.', 'my-site-hand')
+			: __('Publishing pages and saving your header, footer and styles. This takes a few seconds.', 'my-site-hand'))));
 		document.body.append(busy);
 		try {
-			const res = await api('POST', 'apply', { confirm: true });
-			busy.remove();
+			const res = await api('POST', 'apply', { confirm: true, choices });
 			S.staged = null;
+			forget();
 			S.live = res.live || null;
 			S.details = {};
-			setView('gallery');
-			const done = await modal({
-				title: plan.replaces ? __('Your site is updated', 'my-site-hand') : __('Your new site is live', 'my-site-hand'),
-				body: el('div', {},
-					el('p', {}, __('Everything is ordinary WordPress content now. You can keep editing it in the Site Editor, with or without this plugin.', 'my-site-hand')),
-					el('p', {}, __('To change it again, press Edit website at the top of this page. Changed your mind? Use Undo under Earlier versions, or in History.', 'my-site-hand'))),
-				actions: [
-					{ label: __('Close', 'my-site-hand'), value: null },
-					{ label: __('Edit in Site Editor', 'my-site-hand'), value: 'editor' },
-					{ label: __('View my site', 'my-site-hand'), value: 'view', class: 'msh-btn--primary' },
-				],
-			});
-			if ('view' === done) {
-				window.open(res.snapshot.front_url || '/', '_blank', 'noopener');
-			} else if ('editor' === done) {
-				window.location.href = D.siteEditorUrl;
-			}
+			leave(old ? 'updated' : 'live');
 		} catch (e) {
 			busy.remove();
 			modal({
@@ -1938,8 +2107,8 @@
 		});
 	}
 
-	// Shared with the preview, apply and AI layers.
-	window.mshSiteBuilder = { S, D, el, api, toast, modal, confirmDialog, flush, setStatus, openEditor, openPreview, startApply, setView, renderGallery, siteSummary, field, value, change };
+	// Shared with other layers.
+	window.mysitehandSiteBuilder = { S, D, el, api, toast, modal, confirmDialog, flush, setStatus, openEditor, openPreview, startApply, setView, renderGallery, field, value, change };
 
 	route();
 })();

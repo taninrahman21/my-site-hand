@@ -127,8 +127,8 @@ $my_site_hand_last  = min( $my_site_hand_total, $my_site_hand_filters['page'] * 
 							<div class="msh-audit-stat-value"><?php echo esc_html( number_format_i18n( $my_site_hand_today_calls ) ); ?></div>
 							<div class="msh-audit-stat-desc"><?php
 							printf(
-								/* translators: %d: number of tokens */
-								esc_html( _n( 'Across %d token', 'Across %d tokens', count( $my_site_hand_tokens ), 'my-site-hand' ) ),
+								/* translators: %d: number of AI apps */
+								esc_html( _n( '%d app connected', '%d apps connected', count( $my_site_hand_tokens ), 'my-site-hand' ) ),
 								(int) count( $my_site_hand_tokens )
 							); ?></div>
 						</div>
@@ -167,13 +167,13 @@ $my_site_hand_last  = min( $my_site_hand_total, $my_site_hand_filters['page'] * 
 							<div class="msh-audit-filters-row-1">
 								<div class="msh-audit-search-wrap">
 									<svg class="msh-audit-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-									<input type="text" name="search" class="msh-input msh-audit-search-input" placeholder="<?php esc_attr_e( 'Search ability or client', 'my-site-hand' ); ?>" value="<?php echo esc_attr( $my_site_hand_search_val ); ?>" onchange="this.form.submit()" />
+									<input type="text" name="search" class="msh-input msh-audit-search-input" placeholder="<?php esc_attr_e( 'Search an action or app', 'my-site-hand' ); ?>" value="<?php echo esc_attr( $my_site_hand_search_val ); ?>" onchange="this.form.submit()" />
 								</div>
 							</div>
 
 							<div class="msh-audit-filters-row-2">
 								<select name="token_id" class="msh-select msh-audit-token-select" onchange="this.form.submit()">
-									<option value=""><?php esc_html_e( 'All tokens', 'my-site-hand' ); ?></option>
+									<option value=""><?php esc_html_e( 'All apps', 'my-site-hand' ); ?></option>
 									<?php foreach ( $my_site_hand_tokens as $my_site_hand_token ) : ?>
 										<option value="<?php echo esc_attr( $my_site_hand_token['id'] ); ?>" <?php selected( $my_site_hand_token_id_val, $my_site_hand_token['id'] ); ?>>
 											<?php echo esc_html( $my_site_hand_token['label'] ); ?>
@@ -203,7 +203,7 @@ $my_site_hand_last  = min( $my_site_hand_total, $my_site_hand_filters['page'] * 
 							<div class="msh-card-title-group">
 								<div>
 									<h3><?php esc_html_e( 'Entries', 'my-site-hand' ); ?></h3>
-									<p><?php esc_html_e( 'Click a row for the payload and the exact reason a call failed.', 'my-site-hand' ); ?></p>
+									<p><?php esc_html_e( 'Open a row to see what was sent and why a request failed.', 'my-site-hand' ); ?></p>
 								</div>
 							</div>
 							<span class="msh-sheet-tag"><?php
@@ -243,16 +243,15 @@ $my_site_hand_last  = min( $my_site_hand_total, $my_site_hand_filters['page'] * 
 										</a>
 										<p class="msh-tokens-empty-desc"><?php
 										printf(
-											/* translators: %s: link to the Checkup page */
-											esc_html__( 'Not using an AI assistant? %s scans your site on its own, with no setup.', 'my-site-hand' ),
-											'<a href="' . esc_url( admin_url( 'admin.php?page=my-site-hand-health' ) ) . '">' . esc_html__( 'Checkup', 'my-site-hand' ) . '</a>'
+											/* translators: %s: link to the Website screen */
+											esc_html__( 'Not using an AI assistant? %s checks your site without one.', 'my-site-hand' ),
+											'<a href="' . esc_url( admin_url( 'admin.php?page=my-site-hand' ) ) . '">' . esc_html__( 'Website', 'my-site-hand' ) . '</a>'
 										);
 										?></p>
 									<?php endif; ?>
 								</div>
 							<?php else : ?>
 								<?php foreach ( $my_site_hand_logs as $my_site_hand_log ) :
-									$my_site_hand_id = $my_site_hand_log['id'];
 									$my_site_hand_input_data = json_decode( $my_site_hand_log['input_json'], true );
 
 									// Determine status class and label.
@@ -276,21 +275,11 @@ $my_site_hand_last  = min( $my_site_hand_total, $my_site_hand_filters['page'] * 
 									$my_site_hand_formatted_time = wp_date( 'j M, H:i:s', $my_site_hand_time );
 									$my_site_hand_full_timestamp = wp_date( 'j M Y H:i:s', $my_site_hand_time );
 									?>
-									<div class="msh-audit-log-card">
-										<div class="msh-audit-log-header" onclick="
-											const detail = document.getElementById('log-detail-<?php echo esc_js( $my_site_hand_id ); ?>');
-											const chevron = document.getElementById('log-chevron-<?php echo esc_js( $my_site_hand_id ); ?>');
-											if (detail.style.display === 'none') {
-												detail.style.display = 'block';
-												chevron.style.transform = 'rotate(90deg)';
-											} else {
-												detail.style.display = 'none';
-												chevron.style.transform = 'none';
-											}
-										">
+									<details class="msh-audit-log-card">
+										<summary class="msh-audit-log-header">
 											<div class="msh-audit-log-header-left">
 												<div class="msh-audit-log-chevron-wrap">
-													<svg id="log-chevron-<?php echo esc_attr( $my_site_hand_id ); ?>" class="msh-audit-log-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square">
+													<svg class="msh-audit-log-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square">
 														<polyline points="9 18 15 12 9 6"></polyline>
 													</svg>
 												</div>
@@ -313,9 +302,9 @@ $my_site_hand_last  = min( $my_site_hand_total, $my_site_hand_filters['page'] * 
 													: esc_html( '—' );
 												?></span>
 											</div>
-										</div>
+										</summary>
 
-										<div class="msh-audit-log-body" id="log-detail-<?php echo esc_attr( $my_site_hand_id ); ?>" style="display: none;">
+										<div class="msh-audit-log-body">
 											<div class="msh-audit-meta-row">
 												<span class="msh-audit-meta-label"><?php esc_html_e( 'When', 'my-site-hand' ); ?></span>
 												<span class="msh-audit-meta-val"><?php echo esc_html( $my_site_hand_full_timestamp ); ?></span>
@@ -357,7 +346,7 @@ $my_site_hand_last  = min( $my_site_hand_total, $my_site_hand_filters['page'] * 
 												<span class="msh-audit-meta-val" style="font-family: var(--msh-font-mono); font-size: 11.5px;"><?php echo esc_html( $my_site_hand_log['user_agent'] ?: '—' ); ?></span>
 											</div>
 										</div>
-									</div>
+									</details>
 								<?php endforeach; ?>
 							<?php endif; ?>
 						</div>

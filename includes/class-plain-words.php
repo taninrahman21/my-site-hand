@@ -254,28 +254,39 @@ class Plain_Words {
 	}
 
 	/**
-	 * The one sentence at the top of the checkup.
+	 * The one sentence at the top of the Website screen.
 	 *
-	 * @param int $first Number of results in the 'first' group.
-	 * @param int $next  Number of results in the 'next' group.
-	 * @param int $small Number of smaller results.
+	 * @param int $count Number of things that need the owner.
 	 * @return string
 	 */
-	public static function headline( int $first, int $next, int $small ): string {
-		if ( $first > 0 ) {
-			return 1 === $first
-				? __( 'Fix one thing first. The rest can wait.', 'my-site-hand' )
-				/* translators: %d: number of urgent results, two or more */
-				: sprintf( _n( 'Fix %d thing first. The rest can wait.', 'Fix %d things first. The rest can wait.', $first, 'my-site-hand' ), $first );
+	public static function headline( int $count ): string {
+		if ( $count < 1 ) {
+			return __( 'Live, and nothing needs you', 'my-site-hand' );
 		}
 
-		if ( $next > 0 ) {
-			return __( 'Nothing urgent. A few things to improve.', 'my-site-hand' );
+		return 1 === $count
+			? __( 'Live, and one thing needs you', 'my-site-hand' )
+			/* translators: %d: number of things to do, two or more */
+			: sprintf( _n( 'Live, and %d thing needs you', 'Live, and %d things need you', $count, 'my-site-hand' ), $count );
+	}
+
+	/**
+	 * How many things need the owner, from the stored report alone. Cheap
+	 * enough for the number in the WordPress menu.
+	 *
+	 * @return int
+	 */
+	public static function waiting(): int {
+		$report = get_option( Site_Health_Scanner::REPORT_OPTION, null );
+		$count  = 0;
+
+		foreach ( is_array( $report ) ? (array) ( $report['checks'] ?? [] ) : [] as $entry ) {
+			if ( 'rest' !== self::group( (string) ( $entry['status'] ?? '' ), (string) ( $entry['severity'] ?? '' ), (int) ( $entry['issue_count'] ?? 0 ) ) ) {
+				$count++;
+			}
 		}
 
-		return $small > 0
-			? __( 'Your website is in good shape.', 'my-site-hand' )
-			: __( 'Everything we checked is fine.', 'my-site-hand' );
+		return $count;
 	}
 
 	/**

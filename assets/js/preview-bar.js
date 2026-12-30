@@ -8,7 +8,7 @@
 (function () {
 	'use strict';
 
-	const P = window.mshPreview;
+	const P = window.mysitehandPreview;
 	if (!P || !P.token) {
 		return;
 	}

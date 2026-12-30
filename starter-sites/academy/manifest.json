@@ -1,0 +1,394 @@
+{
+	"slug": "academy",
+	"name": "Academy and courses",
+	"category": "education",
+	"description": "A cheerful site for courses, a school or a workshop. A notebook draws a whole lesson as you scroll. A page for each course with its weekly plan and price, teachers, prices and a form to join.",
+	"version": "1.0.0",
+	"pages": [
+		{
+			"slug": "home",
+			"title": "Home",
+			"sections": [
+				{
+					"id": "hero",
+					"label": "Opening",
+					"file": "pages/home/hero.html"
+				},
+				{
+					"id": "lesson",
+					"label": "The notebook lesson",
+					"file": "pages/home/lesson.html"
+				},
+				{
+					"id": "courses",
+					"label": "Courses",
+					"file": "pages/home/courses.html"
+				},
+				{
+					"id": "why",
+					"label": "Why it works",
+					"file": "pages/home/why.html"
+				},
+				{
+					"id": "voices",
+					"label": "What people say",
+					"file": "pages/home/voices.html"
+				},
+				{
+					"id": "cta",
+					"label": "Call to action",
+					"file": "pages/home/cta.html"
+				}
+			],
+			"template": "starter-full-width",
+			"is_front_page": true
+		},
+		{
+			"slug": "courses",
+			"title": "Courses",
+			"sections": [
+				{
+					"id": "intro",
+					"label": "Introduction",
+					"file": "pages/courses/intro.html"
+				},
+				{
+					"id": "list",
+					"label": "All courses",
+					"file": "pages/courses/list.html"
+				},
+				{
+					"id": "cta",
+					"label": "Call to action",
+					"file": "pages/courses/cta.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "drawing",
+			"title": "Drawing from zero",
+			"sections": [
+				{
+					"id": "course",
+					"label": "The course",
+					"file": "pages/drawing/course.html"
+				},
+				{
+					"id": "end",
+					"label": "By the end",
+					"file": "pages/drawing/end.html"
+				},
+				{
+					"id": "weeks",
+					"label": "Week by week",
+					"file": "pages/drawing/weeks.html"
+				},
+				{
+					"id": "teacher",
+					"label": "Teacher",
+					"file": "pages/drawing/teacher.html"
+				},
+				{
+					"id": "more",
+					"label": "Other courses",
+					"file": "pages/drawing/more.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "photography",
+			"title": "Photos, not snaps",
+			"sections": [
+				{
+					"id": "course",
+					"label": "The course",
+					"file": "pages/photography/course.html"
+				},
+				{
+					"id": "end",
+					"label": "By the end",
+					"file": "pages/photography/end.html"
+				},
+				{
+					"id": "weeks",
+					"label": "Week by week",
+					"file": "pages/photography/weeks.html"
+				},
+				{
+					"id": "teacher",
+					"label": "Teacher",
+					"file": "pages/photography/teacher.html"
+				},
+				{
+					"id": "more",
+					"label": "Other courses",
+					"file": "pages/photography/more.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "clay",
+			"title": "First clay",
+			"sections": [
+				{
+					"id": "course",
+					"label": "The course",
+					"file": "pages/clay/course.html"
+				},
+				{
+					"id": "end",
+					"label": "By the end",
+					"file": "pages/clay/end.html"
+				},
+				{
+					"id": "weeks",
+					"label": "Week by week",
+					"file": "pages/clay/weeks.html"
+				},
+				{
+					"id": "teacher",
+					"label": "Teacher",
+					"file": "pages/clay/teacher.html"
+				},
+				{
+					"id": "more",
+					"label": "Other courses",
+					"file": "pages/clay/more.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "short-stories",
+			"title": "Very short stories",
+			"sections": [
+				{
+					"id": "course",
+					"label": "The course",
+					"file": "pages/short-stories/course.html"
+				},
+				{
+					"id": "end",
+					"label": "By the end",
+					"file": "pages/short-stories/end.html"
+				},
+				{
+					"id": "weeks",
+					"label": "Week by week",
+					"file": "pages/short-stories/weeks.html"
+				},
+				{
+					"id": "teacher",
+					"label": "Teacher",
+					"file": "pages/short-stories/teacher.html"
+				},
+				{
+					"id": "more",
+					"label": "Other courses",
+					"file": "pages/short-stories/more.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "first-code",
+			"title": "First lines of code",
+			"sections": [
+				{
+					"id": "course",
+					"label": "The course",
+					"file": "pages/first-code/course.html"
+				},
+				{
+					"id": "end",
+					"label": "By the end",
+					"file": "pages/first-code/end.html"
+				},
+				{
+					"id": "weeks",
+					"label": "Week by week",
+					"file": "pages/first-code/weeks.html"
+				},
+				{
+					"id": "teacher",
+					"label": "Teacher",
+					"file": "pages/first-code/teacher.html"
+				},
+				{
+					"id": "more",
+					"label": "Other courses",
+					"file": "pages/first-code/more.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "bread",
+			"title": "Slow bread",
+			"sections": [
+				{
+					"id": "course",
+					"label": "The course",
+					"file": "pages/bread/course.html"
+				},
+				{
+					"id": "end",
+					"label": "By the end",
+					"file": "pages/bread/end.html"
+				},
+				{
+					"id": "weeks",
+					"label": "Week by week",
+					"file": "pages/bread/weeks.html"
+				},
+				{
+					"id": "teacher",
+					"label": "Teacher",
+					"file": "pages/bread/teacher.html"
+				},
+				{
+					"id": "more",
+					"label": "Other courses",
+					"file": "pages/bread/more.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "how-it-works",
+			"title": "How it works",
+			"sections": [
+				{
+					"id": "intro",
+					"label": "Introduction",
+					"file": "pages/how-it-works/intro.html"
+				},
+				{
+					"id": "evening",
+					"label": "One evening",
+					"file": "pages/how-it-works/evening.html"
+				},
+				{
+					"id": "questions",
+					"label": "Questions",
+					"file": "pages/how-it-works/questions.html"
+				},
+				{
+					"id": "cta",
+					"label": "Call to action",
+					"file": "pages/how-it-works/cta.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "teachers",
+			"title": "Teachers",
+			"sections": [
+				{
+					"id": "intro",
+					"label": "Introduction",
+					"file": "pages/teachers/intro.html"
+				},
+				{
+					"id": "list",
+					"label": "Teachers",
+					"file": "pages/teachers/list.html"
+				},
+				{
+					"id": "cta",
+					"label": "Call to action",
+					"file": "pages/teachers/cta.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "prices",
+			"title": "Prices",
+			"sections": [
+				{
+					"id": "intro",
+					"label": "Introduction",
+					"file": "pages/prices/intro.html"
+				},
+				{
+					"id": "courses",
+					"label": "Courses",
+					"file": "pages/prices/courses.html"
+				},
+				{
+					"id": "help",
+					"label": "Paying less",
+					"file": "pages/prices/help.html"
+				},
+				{
+					"id": "questions",
+					"label": "Questions",
+					"file": "pages/prices/questions.html"
+				},
+				{
+					"id": "cta",
+					"label": "Call to action",
+					"file": "pages/prices/cta.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "join",
+			"title": "Join",
+			"sections": [
+				{
+					"id": "form",
+					"label": "Join form",
+					"file": "pages/join/form.html"
+				},
+				{
+					"id": "next",
+					"label": "What happens next",
+					"file": "pages/join/next.html"
+				}
+			],
+			"template": "starter-full-width"
+		}
+	],
+	"template_parts": {
+		"header": "parts/header.html",
+		"footer": "parts/footer.html"
+	},
+	"templates": {
+		"starter-full-width": {
+			"title": "Full width, no title",
+			"file": "templates/starter-full-width.html"
+		}
+	},
+	"global_styles": "styles.json",
+	"palettes": "palettes.json",
+	"font_pairs": "fonts.json",
+	"navigation": [
+		{
+			"label": "Courses",
+			"page": "courses"
+		},
+		{
+			"label": "How it works",
+			"page": "how-it-works"
+		},
+		{
+			"label": "Teachers",
+			"page": "teachers"
+		},
+		{
+			"label": "Prices",
+			"page": "prices"
+		}
+	],
+	"slots_schema": "slots.json",
+	"screenshots": [
+		"screenshots/home.webp"
+	]
+}

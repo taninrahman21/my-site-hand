@@ -201,7 +201,7 @@ $my_site_hand_svg_allowed = [
 								<span class="msh-setting-desc"><?php esc_html_e( 'Your browser calls it without logging in, the way an app does. If something blocks it, you will see what answered instead.', 'my-site-hand' ); ?></span>
 							</div>
 							<div class="msh-setting-control">
-								<button type="button" class="msh-btn msh-btn--primary" onclick="msh.runDiagnostic('endpoint')">
+								<button type="button" class="msh-btn msh-btn--primary" onclick="mysitehand.runDiagnostic('endpoint')">
 									<?php esc_html_e( 'Run test', 'my-site-hand' ); ?>
 								</button>
 							</div>
@@ -213,7 +213,7 @@ $my_site_hand_svg_allowed = [
 								<span class="msh-setting-desc"><?php esc_html_e( 'Fetches the two documents an app reads before it asks you to log in.', 'my-site-hand' ); ?></span>
 							</div>
 							<div class="msh-setting-control">
-								<button type="button" class="msh-btn" onclick="msh.runDiagnostic('signin')">
+								<button type="button" class="msh-btn" onclick="mysitehand.runDiagnostic('signin')">
 									<?php esc_html_e( 'Run test', 'my-site-hand' ); ?>
 								</button>
 							</div>
@@ -237,7 +237,7 @@ $my_site_hand_svg_allowed = [
 								<span class="msh-setting-desc"><?php esc_html_e( 'Use this when you turned on a group of actions and it does not show up.', 'my-site-hand' ); ?></span>
 							</div>
 							<div class="msh-setting-control">
-								<button type="button" class="msh-btn" onclick="msh.fixAction('regen_cache')">
+								<button type="button" class="msh-btn" onclick="mysitehand.fixAction('regen_cache')">
 									<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M23 4v6h-6"></path><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
 									<?php esc_html_e( 'Refresh', 'my-site-hand' ); ?>
 								</button>
@@ -250,7 +250,7 @@ $my_site_hand_svg_allowed = [
 								<span class="msh-setting-desc"><?php esc_html_e( 'Creates any missing database table again. What is already stored stays.', 'my-site-hand' ); ?></span>
 							</div>
 							<div class="msh-setting-control">
-								<button type="button" class="msh-btn" onclick="msh.fixAction('repair_tables')">
+								<button type="button" class="msh-btn" onclick="mysitehand.fixAction('repair_tables')">
 									<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
 									<?php esc_html_e( 'Repair', 'my-site-hand' ); ?>
 								</button>

@@ -1,0 +1,2644 @@
+{
+	"groups": [
+		{
+			"id": "site/basics",
+			"page": "site",
+			"label": "Business basics"
+		},
+		{
+			"id": "site/header",
+			"page": "site",
+			"label": "Header"
+		},
+		{
+			"id": "site/footer",
+			"page": "site",
+			"label": "Footer"
+		},
+		{
+			"id": "home/hero",
+			"page": "home",
+			"label": "Opening"
+		},
+		{
+			"id": "home/names",
+			"page": "home",
+			"label": "Customer names"
+		},
+		{
+			"id": "home/morning",
+			"page": "home",
+			"label": "Before and after"
+		},
+		{
+			"id": "home/why",
+			"page": "home",
+			"label": "Why it works"
+		},
+		{
+			"id": "home/start",
+			"page": "home",
+			"label": "How to start"
+		},
+		{
+			"id": "home/quote",
+			"page": "home",
+			"label": "Customer quote"
+		},
+		{
+			"id": "home/questions",
+			"page": "home",
+			"label": "Questions"
+		},
+		{
+			"id": "home/cta",
+			"page": "home",
+			"label": "Call to action"
+		},
+		{
+			"id": "product/intro",
+			"page": "product",
+			"label": "Introduction"
+		},
+		{
+			"id": "product/reads",
+			"page": "product",
+			"label": "It reads"
+		},
+		{
+			"id": "product/checks",
+			"page": "product",
+			"label": "It checks"
+		},
+		{
+			"id": "product/writes",
+			"page": "product",
+			"label": "It writes"
+		},
+		{
+			"id": "product/asks",
+			"page": "product",
+			"label": "It asks"
+		},
+		{
+			"id": "product/connects",
+			"page": "product",
+			"label": "Works with"
+		},
+		{
+			"id": "product/cta",
+			"page": "product",
+			"label": "Call to action"
+		},
+		{
+			"id": "pricing/intro",
+			"page": "pricing",
+			"label": "Introduction"
+		},
+		{
+			"id": "pricing/plans",
+			"page": "pricing",
+			"label": "Plans"
+		},
+		{
+			"id": "pricing/sum",
+			"page": "pricing",
+			"label": "What it saves"
+		},
+		{
+			"id": "pricing/questions",
+			"page": "pricing",
+			"label": "Questions"
+		},
+		{
+			"id": "pricing/cta",
+			"page": "pricing",
+			"label": "Call to action"
+		},
+		{
+			"id": "customers/intro",
+			"page": "customers",
+			"label": "Introduction"
+		},
+		{
+			"id": "customers/oat",
+			"page": "customers",
+			"label": "First story"
+		},
+		{
+			"id": "customers/tide",
+			"page": "customers",
+			"label": "Second story"
+		},
+		{
+			"id": "customers/parcel",
+			"page": "customers",
+			"label": "Third story"
+		},
+		{
+			"id": "customers/cta",
+			"page": "customers",
+			"label": "Call to action"
+		},
+		{
+			"id": "changelog/intro",
+			"page": "changelog",
+			"label": "Introduction"
+		},
+		{
+			"id": "changelog/entry-1",
+			"page": "changelog",
+			"label": "News 1"
+		},
+		{
+			"id": "changelog/entry-2",
+			"page": "changelog",
+			"label": "News 2"
+		},
+		{
+			"id": "changelog/entry-3",
+			"page": "changelog",
+			"label": "News 3"
+		},
+		{
+			"id": "changelog/entry-4",
+			"page": "changelog",
+			"label": "News 4"
+		},
+		{
+			"id": "changelog/cta",
+			"page": "changelog",
+			"label": "Call to action"
+		},
+		{
+			"id": "about/intro",
+			"page": "about",
+			"label": "Introduction"
+		},
+		{
+			"id": "about/story",
+			"page": "about",
+			"label": "Our story"
+		},
+		{
+			"id": "about/believe",
+			"page": "about",
+			"label": "What we believe"
+		},
+		{
+			"id": "about/team",
+			"page": "about",
+			"label": "Team"
+		},
+		{
+			"id": "about/cta",
+			"page": "about",
+			"label": "Call to action"
+		},
+		{
+			"id": "contact/form",
+			"page": "contact",
+			"label": "Contact form"
+		},
+		{
+			"id": "contact/other",
+			"page": "contact",
+			"label": "Other ways"
+		}
+	],
+	"slots": [
+		{
+			"id": "site.title",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Site title",
+			"default": "Kestrel",
+			"max": 60,
+			"hint": "Shown in the header, browser tab and search results."
+		},
+		{
+			"id": "site.tagline",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Tagline",
+			"default": "Answers for every customer, in your own voice",
+			"max": 100
+		},
+		{
+			"id": "biz.name",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Business name",
+			"default": "Kestrel",
+			"max": 80
+		},
+		{
+			"id": "biz.phone",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Phone",
+			"default": "(555) 016-7730",
+			"max": 32
+		},
+		{
+			"id": "biz.email",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Email",
+			"default": "hello@kestrel.example",
+			"max": 80
+		},
+		{
+			"id": "biz.address",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Address",
+			"default": "Unit 4, 220 Harbour Street, Eastport",
+			"max": 120
+		},
+		{
+			"id": "biz.hours",
+			"group": "site/basics",
+			"type": "richtext",
+			"label": "Support hours",
+			"default": "Monday to Friday: 8am to 6pm",
+			"max": 240,
+			"hint": "One line per item."
+		},
+		{
+			"id": "header.cta",
+			"group": "site/header",
+			"type": "text",
+			"label": "Header button",
+			"default": "Start free",
+			"max": 24
+		},
+		{
+			"id": "footer.about",
+			"group": "site/footer",
+			"type": "text",
+			"label": "About text",
+			"default": "Made by nine people who used to answer the emails themselves.",
+			"max": 120
+		},
+		{
+			"id": "footer.product_heading",
+			"group": "site/footer",
+			"type": "text",
+			"label": "First links heading",
+			"default": "Product",
+			"max": 40
+		},
+		{
+			"id": "footer.link_product",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Link: How it works",
+			"default": "How it works",
+			"max": 40
+		},
+		{
+			"id": "footer.link_pricing",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Link: Pricing",
+			"default": "Pricing",
+			"max": 40
+		},
+		{
+			"id": "footer.link_changelog",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Link: What's new",
+			"default": "What's new",
+			"max": 40
+		},
+		{
+			"id": "footer.company_heading",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Second links heading",
+			"default": "Company",
+			"max": 40
+		},
+		{
+			"id": "footer.link_about",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Link: About us",
+			"default": "About us",
+			"max": 40
+		},
+		{
+			"id": "footer.link_customers",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Link: Customers",
+			"default": "Customers",
+			"max": 40
+		},
+		{
+			"id": "footer.link_contact",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Link: Contact",
+			"default": "Contact",
+			"max": 40
+		},
+		{
+			"id": "footer.contact_heading",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Contact heading",
+			"default": "Talk to us",
+			"max": 40
+		},
+		{
+			"id": "footer.legal",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Small print",
+			"default": "We never sell or share your customers' messages.",
+			"max": 120
+		},
+		{
+			"id": "home.hero.inbox_title",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Window: list title",
+			"default": "Inbox",
+			"max": 30
+		},
+		{
+			"id": "home.hero.ticket1_name",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Window: customer 1",
+			"default": "Priya N.",
+			"max": 30
+		},
+		{
+			"id": "home.hero.ticket1_text",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Window: question 1",
+			"default": "Where is my order?",
+			"max": 60
+		},
+		{
+			"id": "home.hero.ticket1_state",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Window: status 1",
+			"default": "Answered",
+			"max": 20
+		},
+		{
+			"id": "home.hero.ticket2_name",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Window: customer 2",
+			"default": "Tom Bell",
+			"max": 30
+		},
+		{
+			"id": "home.hero.ticket2_text",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Window: question 2",
+			"default": "Can I change the size?",
+			"max": 60
+		},
+		{
+			"id": "home.hero.ticket2_state",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Window: status 2",
+			"default": "Answered",
+			"max": 20
+		},
+		{
+			"id": "home.hero.ticket3_name",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Window: customer 3",
+			"default": "Lena Fox",
+			"max": 30
+		},
+		{
+			"id": "home.hero.ticket3_text",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Window: question 3",
+			"default": "Refund for a broken cup",
+			"max": 60
+		},
+		{
+			"id": "home.hero.ticket3_state",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Window: status 3",
+			"default": "Needs you",
+			"max": 20
+		},
+		{
+			"id": "home.hero.ticket4_name",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Window: customer 4",
+			"default": "Omar H.",
+			"max": 30
+		},
+		{
+			"id": "home.hero.ticket4_text",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Window: question 4",
+			"default": "Do you ship to Norway?",
+			"max": 60
+		},
+		{
+			"id": "home.hero.ticket4_state",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Window: status 4",
+			"default": "Answered",
+			"max": 20
+		},
+		{
+			"id": "home.hero.ask",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Window: customer message",
+			"default": "Hi! I ordered the blue mugs last Tuesday and they are still not here. Can you check?",
+			"max": 180
+		},
+		{
+			"id": "home.hero.work1",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Window: step 1",
+			"default": "Found order 4821",
+			"max": 60
+		},
+		{
+			"id": "home.hero.work2",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Window: step 2",
+			"default": "Checked the parcel: arrives tomorrow",
+			"max": 60
+		},
+		{
+			"id": "home.hero.work3",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Window: step 3",
+			"default": "Matched your tone of voice",
+			"max": 60
+		},
+		{
+			"id": "home.hero.reply",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Window: reply",
+			"default": "Hi Priya, good news: your mugs left us on Friday and will be with you tomorrow before noon. I have added free delivery to your next order, for the wait.",
+			"max": 260
+		},
+		{
+			"id": "home.hero.send",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Window: first button",
+			"default": "Send reply",
+			"max": 24
+		},
+		{
+			"id": "home.hero.edit",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Window: second button",
+			"default": "Edit first",
+			"max": 24
+		},
+		{
+			"id": "home.hero.time",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Window: small note",
+			"default": "Written in 4 seconds",
+			"max": 40
+		},
+		{
+			"id": "home.hero.heading",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Heading",
+			"default": "Every customer gets an answer in two minutes.",
+			"max": 70,
+			"hint": "Say what changes for the customer."
+		},
+		{
+			"id": "home.hero.subheading",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Text under heading",
+			"default": "Kestrel reads the question, checks the order, and writes back the way your team would. You approve it, or let it send.",
+			"max": 220
+		},
+		{
+			"id": "home.hero.cta_primary",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Main button",
+			"default": "Start free",
+			"max": 28
+		},
+		{
+			"id": "home.hero.cta_secondary",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Second button",
+			"default": "See how it works",
+			"max": 28
+		},
+		{
+			"id": "home.names.text",
+			"group": "home/names",
+			"type": "text",
+			"label": "Text",
+			"default": "Small teams with big inboxes use it every day",
+			"max": 80
+		},
+		{
+			"id": "home.names.name1",
+			"group": "home/names",
+			"type": "text",
+			"label": "Name 1",
+			"default": "Fernhollow",
+			"max": 24
+		},
+		{
+			"id": "home.names.name2",
+			"group": "home/names",
+			"type": "text",
+			"label": "Name 2",
+			"default": "Parcelo",
+			"max": 24
+		},
+		{
+			"id": "home.names.name3",
+			"group": "home/names",
+			"type": "text",
+			"label": "Name 3",
+			"default": "Oat & Oak",
+			"max": 24
+		},
+		{
+			"id": "home.names.name4",
+			"group": "home/names",
+			"type": "text",
+			"label": "Name 4",
+			"default": "Tidewell",
+			"max": 24
+		},
+		{
+			"id": "home.names.name5",
+			"group": "home/names",
+			"type": "text",
+			"label": "Name 5",
+			"default": "Kippo",
+			"max": 24
+		},
+		{
+			"id": "home.names.name6",
+			"group": "home/names",
+			"type": "text",
+			"label": "Name 6",
+			"default": "Lumenry",
+			"max": 24
+		},
+		{
+			"id": "image:home.morning-mess",
+			"group": "home/morning",
+			"type": "image",
+			"label": "First picture",
+			"default": "assets/mess.webp",
+			"size": "full",
+			"hint": "Take both pictures from the same spot."
+		},
+		{
+			"id": "home.morning.mess_alt",
+			"group": "home/morning",
+			"type": "text",
+			"label": "First picture description",
+			"default": "A big untidy pile of envelopes on a green background",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "image:home.morning-tidy",
+			"group": "home/morning",
+			"type": "image",
+			"label": "Second picture",
+			"default": "assets/tidy.webp",
+			"size": "full"
+		},
+		{
+			"id": "home.morning.tidy_alt",
+			"group": "home/morning",
+			"type": "text",
+			"label": "Second picture description",
+			"default": "The same envelopes sorted into three neat trays",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "home.morning.before",
+			"group": "home/morning",
+			"type": "richtext",
+			"label": "Words before",
+			"default": "Monday, 8:58.<br>The weekend arrives.",
+			"max": 60
+		},
+		{
+			"id": "home.morning.after",
+			"group": "home/morning",
+			"type": "richtext",
+			"label": "Words after",
+			"default": "Monday, 9:06.<br>Three need you.",
+			"max": 60
+		},
+		{
+			"id": "home.why.heading",
+			"group": "home/why",
+			"type": "text",
+			"label": "Heading",
+			"default": "It does the work, not just the talking",
+			"max": 80
+		},
+		{
+			"id": "home.why.check_title",
+			"group": "home/why",
+			"type": "text",
+			"label": "Check title",
+			"default": "It checks before it speaks",
+			"max": 60
+		},
+		{
+			"id": "home.why.check_text",
+			"group": "home/why",
+			"type": "text",
+			"label": "Check text",
+			"default": "Orders, stock, refunds, your own rules. If it cannot find the answer, it says so.",
+			"max": 160
+		},
+		{
+			"id": "home.why.fact1_name",
+			"group": "home/why",
+			"type": "text",
+			"label": "Card: label 1",
+			"default": "Order",
+			"max": 30
+		},
+		{
+			"id": "home.why.fact1_value",
+			"group": "home/why",
+			"type": "text",
+			"label": "Card: value 1",
+			"default": "4821, two blue mugs",
+			"max": 40
+		},
+		{
+			"id": "home.why.fact2_name",
+			"group": "home/why",
+			"type": "text",
+			"label": "Card: label 2",
+			"default": "Parcel",
+			"max": 30
+		},
+		{
+			"id": "home.why.fact2_value",
+			"group": "home/why",
+			"type": "text",
+			"label": "Card: value 2",
+			"default": "Out for delivery",
+			"max": 40
+		},
+		{
+			"id": "home.why.fact3_name",
+			"group": "home/why",
+			"type": "text",
+			"label": "Card: label 3",
+			"default": "Refund rule",
+			"max": 30
+		},
+		{
+			"id": "home.why.fact3_value",
+			"group": "home/why",
+			"type": "text",
+			"label": "Card: value 3",
+			"default": "Up to $40, no approval",
+			"max": 40
+		},
+		{
+			"id": "home.why.fact4_name",
+			"group": "home/why",
+			"type": "text",
+			"label": "Card: label 4",
+			"default": "Customer since",
+			"max": 30
+		},
+		{
+			"id": "home.why.fact4_value",
+			"group": "home/why",
+			"type": "text",
+			"label": "Card: value 4",
+			"default": "March, five orders",
+			"max": 40
+		},
+		{
+			"id": "home.why.voice_title",
+			"group": "home/why",
+			"type": "text",
+			"label": "Voice title",
+			"default": "It sounds like you",
+			"max": 40
+		},
+		{
+			"id": "home.why.voice_text",
+			"group": "home/why",
+			"type": "text",
+			"label": "Voice text",
+			"default": "It learns from the replies you already sent.",
+			"max": 80
+		},
+		{
+			"id": "image:home.why-voice",
+			"group": "home/why",
+			"type": "image",
+			"label": "Voice picture",
+			"default": "assets/talk.webp"
+		},
+		{
+			"id": "home.why.voice_alt",
+			"group": "home/why",
+			"type": "text",
+			"label": "Voice picture description",
+			"default": "Two speech bubbles, one white and one dark green",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "home.why.human_title",
+			"group": "home/why",
+			"type": "text",
+			"label": "Human title",
+			"default": "It knows when to ring",
+			"max": 40
+		},
+		{
+			"id": "home.why.human_text",
+			"group": "home/why",
+			"type": "text",
+			"label": "Human text",
+			"default": "Angry, unusual or expensive? It calls a person and explains.",
+			"max": 120
+		},
+		{
+			"id": "image:home.why-human",
+			"group": "home/why",
+			"type": "image",
+			"label": "Bell picture",
+			"default": "assets/bell.webp"
+		},
+		{
+			"id": "home.why.human_alt",
+			"group": "home/why",
+			"type": "text",
+			"label": "Bell picture description",
+			"default": "A bright red bell beside a small green envelope",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "home.why.week_title",
+			"group": "home/why",
+			"type": "text",
+			"label": "Week title",
+			"default": "Better every day",
+			"max": 40
+		},
+		{
+			"id": "home.why.week_text",
+			"group": "home/why",
+			"type": "text",
+			"label": "Week text",
+			"default": "The share of questions solved without your team, in one customer's first week.",
+			"max": 160
+		},
+		{
+			"id": "home.why.day1",
+			"group": "home/why",
+			"type": "text",
+			"label": "Day 1",
+			"default": "Mon",
+			"max": 8
+		},
+		{
+			"id": "home.why.day2",
+			"group": "home/why",
+			"type": "text",
+			"label": "Day 2",
+			"default": "Tue",
+			"max": 8
+		},
+		{
+			"id": "home.why.day3",
+			"group": "home/why",
+			"type": "text",
+			"label": "Day 3",
+			"default": "Wed",
+			"max": 8
+		},
+		{
+			"id": "home.why.day4",
+			"group": "home/why",
+			"type": "text",
+			"label": "Day 4",
+			"default": "Thu",
+			"max": 8
+		},
+		{
+			"id": "home.why.day5",
+			"group": "home/why",
+			"type": "text",
+			"label": "Day 5",
+			"default": "Fri",
+			"max": 8
+		},
+		{
+			"id": "home.why.day6",
+			"group": "home/why",
+			"type": "text",
+			"label": "Day 6",
+			"default": "Sat",
+			"max": 8
+		},
+		{
+			"id": "home.why.day7",
+			"group": "home/why",
+			"type": "text",
+			"label": "Day 7",
+			"default": "Sun",
+			"max": 8
+		},
+		{
+			"id": "home.why.safe_title",
+			"group": "home/why",
+			"type": "text",
+			"label": "Safe title",
+			"default": "Private by default",
+			"max": 40
+		},
+		{
+			"id": "home.why.safe_text",
+			"group": "home/why",
+			"type": "text",
+			"label": "Safe text",
+			"default": "Your messages train your Kestrel, and nobody else's.",
+			"max": 120
+		},
+		{
+			"id": "image:home.why-safe",
+			"group": "home/why",
+			"type": "image",
+			"label": "Lock picture",
+			"default": "assets/lock.webp"
+		},
+		{
+			"id": "home.why.safe_alt",
+			"group": "home/why",
+			"type": "text",
+			"label": "Lock picture description",
+			"default": "A lime green padlock on a dark green background",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "home.start.heading",
+			"group": "home/start",
+			"type": "text",
+			"label": "Heading",
+			"default": "Live by Thursday",
+			"max": 40
+		},
+		{
+			"id": "home.start.text",
+			"group": "home/start",
+			"type": "text",
+			"label": "Text",
+			"default": "No project, no consultant. One person and about an hour of coffee.",
+			"max": 120
+		},
+		{
+			"id": "home.start.link",
+			"group": "home/start",
+			"type": "text",
+			"label": "Link text",
+			"default": "See each step",
+			"max": 40
+		},
+		{
+			"id": "home.start.step1_day",
+			"group": "home/start",
+			"type": "text",
+			"label": "Step 1 day",
+			"default": "Tuesday",
+			"max": 20
+		},
+		{
+			"id": "home.start.step1_title",
+			"group": "home/start",
+			"type": "text",
+			"label": "Step 1 title",
+			"default": "Connect your inbox",
+			"max": 40
+		},
+		{
+			"id": "home.start.step1_text",
+			"group": "home/start",
+			"type": "text",
+			"label": "Step 1 text",
+			"default": "Email, chat and your shop. Sign in, press allow, done.",
+			"max": 120
+		},
+		{
+			"id": "home.start.step2_day",
+			"group": "home/start",
+			"type": "text",
+			"label": "Step 2 day",
+			"default": "Wednesday",
+			"max": 20
+		},
+		{
+			"id": "home.start.step2_title",
+			"group": "home/start",
+			"type": "text",
+			"label": "Step 2 title",
+			"default": "Let it read",
+			"max": 24
+		},
+		{
+			"id": "home.start.step2_text",
+			"group": "home/start",
+			"type": "text",
+			"label": "Step 2 text",
+			"default": "It goes through last year's replies and shows you what it learned. Fix anything that is off.",
+			"max": 160
+		},
+		{
+			"id": "home.start.step3_day",
+			"group": "home/start",
+			"type": "text",
+			"label": "Step 3 day",
+			"default": "Thursday",
+			"max": 20
+		},
+		{
+			"id": "home.start.step3_title",
+			"group": "home/start",
+			"type": "text",
+			"label": "Step 3 title",
+			"default": "Say yes",
+			"max": 24
+		},
+		{
+			"id": "home.start.step3_text",
+			"group": "home/start",
+			"type": "text",
+			"label": "Step 3 text",
+			"default": "It writes, you approve. When you trust it with a topic, let it send on its own.",
+			"max": 160
+		},
+		{
+			"id": "home.quote.text",
+			"group": "home/quote",
+			"type": "richtext",
+			"label": "Quote",
+			"default": "“We used to lose Monday to the inbox. Now <strong>we lose about eight minutes</strong>, and the customers think we hired someone.”",
+			"max": 220,
+			"hint": "Words in bold get the marker colour."
+		},
+		{
+			"id": "home.quote.name",
+			"group": "home/quote",
+			"type": "text",
+			"label": "Name",
+			"default": "Maya Ferris, runs Oat & Oak with a team of five",
+			"max": 80
+		},
+		{
+			"id": "home.quote.link",
+			"group": "home/quote",
+			"type": "text",
+			"label": "Link text",
+			"default": "Read more stories",
+			"max": 40
+		},
+		{
+			"id": "home.questions.heading",
+			"group": "home/questions",
+			"type": "text",
+			"label": "Heading",
+			"default": "Fair questions",
+			"max": 24
+		},
+		{
+			"id": "home.questions.q1",
+			"group": "home/questions",
+			"type": "text",
+			"label": "Question 1",
+			"default": "What if it gets something wrong?",
+			"max": 140
+		},
+		{
+			"id": "home.questions.a1",
+			"group": "home/questions",
+			"type": "richtext",
+			"label": "Answer 1",
+			"default": "For the first weeks nothing leaves without your yes. After that you choose, topic by topic, what it may send alone. Every reply is logged and can be corrected.",
+			"max": 480
+		},
+		{
+			"id": "home.questions.q2",
+			"group": "home/questions",
+			"type": "text",
+			"label": "Question 2",
+			"default": "Will customers know it is not a person?",
+			"max": 140
+		},
+		{
+			"id": "home.questions.a2",
+			"group": "home/questions",
+			"type": "richtext",
+			"label": "Answer 2",
+			"default": "That is up to you. Many teams sign replies with <strong>“Kestrel, with the team”</strong>. If someone asks, it always tells the truth.",
+			"max": 480
+		},
+		{
+			"id": "home.questions.q3",
+			"group": "home/questions",
+			"type": "text",
+			"label": "Question 3",
+			"default": "Which languages does it speak?",
+			"max": 140
+		},
+		{
+			"id": "home.questions.a3",
+			"group": "home/questions",
+			"type": "richtext",
+			"label": "Answer 3",
+			"default": "It answers in the language of the question. You can check a translation before it goes out.",
+			"max": 480
+		},
+		{
+			"id": "home.questions.q4",
+			"group": "home/questions",
+			"type": "text",
+			"label": "Question 4",
+			"default": "Can we leave?",
+			"max": 140
+		},
+		{
+			"id": "home.questions.a4",
+			"group": "home/questions",
+			"type": "richtext",
+			"label": "Answer 4",
+			"default": "Any time. You take your replies, rules and history with you in one file.",
+			"max": 480
+		},
+		{
+			"id": "home.cta.heading",
+			"group": "home/cta",
+			"type": "text",
+			"label": "Heading",
+			"default": "Give Monday back to your team.",
+			"max": 60
+		},
+		{
+			"id": "home.cta.text",
+			"group": "home/cta",
+			"type": "text",
+			"label": "Text",
+			"default": "Free for the first 100 answers. No card needed.",
+			"max": 80
+		},
+		{
+			"id": "home.cta.button",
+			"group": "home/cta",
+			"type": "text",
+			"label": "Button text",
+			"default": "Start free",
+			"max": 28
+		},
+		{
+			"id": "product.intro.heading",
+			"group": "product/intro",
+			"type": "text",
+			"label": "Heading",
+			"default": "It reads, checks, writes and learns",
+			"max": 60
+		},
+		{
+			"id": "product.intro.lead",
+			"group": "product/intro",
+			"type": "text",
+			"label": "Intro text",
+			"default": "Four quiet jobs, done in the time it takes to find your glasses.",
+			"max": 280
+		},
+		{
+			"id": "product.reads.heading",
+			"group": "product/reads",
+			"type": "text",
+			"label": "Heading",
+			"default": "It reads the whole story",
+			"max": 40
+		},
+		{
+			"id": "product.reads.text",
+			"group": "product/reads",
+			"type": "text",
+			"label": "Text",
+			"default": "Not just the last message. It looks at earlier emails, past orders and the mood, so nobody has to explain things twice.",
+			"max": 300
+		},
+		{
+			"id": "product.reads.point1",
+			"group": "product/reads",
+			"type": "text",
+			"label": "Point 1",
+			"default": "Email, chat and shop messages in one list",
+			"max": 90
+		},
+		{
+			"id": "product.reads.point2",
+			"group": "product/reads",
+			"type": "text",
+			"label": "Point 2",
+			"default": "Sorts by what is urgent, not by what is new",
+			"max": 90
+		},
+		{
+			"id": "product.reads.point3",
+			"group": "product/reads",
+			"type": "text",
+			"label": "Point 3",
+			"default": "Finds the question inside a long email",
+			"max": 90
+		},
+		{
+			"id": "product.reads.card_title",
+			"group": "product/reads",
+			"type": "text",
+			"label": "Card title",
+			"default": "What it noticed",
+			"max": 40
+		},
+		{
+			"id": "product.reads.row1_name",
+			"group": "product/reads",
+			"type": "text",
+			"label": "Card: label 1",
+			"default": "Question",
+			"max": 50
+		},
+		{
+			"id": "product.reads.row1_value",
+			"group": "product/reads",
+			"type": "text",
+			"label": "Card: value 1",
+			"default": "Where is my parcel?",
+			"max": 50
+		},
+		{
+			"id": "product.reads.row2_name",
+			"group": "product/reads",
+			"type": "text",
+			"label": "Card: label 2",
+			"default": "Mood",
+			"max": 50
+		},
+		{
+			"id": "product.reads.row2_value",
+			"group": "product/reads",
+			"type": "text",
+			"label": "Card: value 2",
+			"default": "Patient, for now",
+			"max": 50
+		},
+		{
+			"id": "product.reads.row3_name",
+			"group": "product/reads",
+			"type": "text",
+			"label": "Card: label 3",
+			"default": "Last contact",
+			"max": 50
+		},
+		{
+			"id": "product.reads.row3_value",
+			"group": "product/reads",
+			"type": "text",
+			"label": "Card: value 3",
+			"default": "Two weeks ago, solved",
+			"max": 50
+		},
+		{
+			"id": "product.reads.row4_name",
+			"group": "product/reads",
+			"type": "text",
+			"label": "Card: label 4",
+			"default": "Worth knowing",
+			"max": 50
+		},
+		{
+			"id": "product.reads.row4_value",
+			"group": "product/reads",
+			"type": "text",
+			"label": "Card: value 4",
+			"default": "Birthday gift, needed Friday",
+			"max": 50
+		},
+		{
+			"id": "product.checks.heading",
+			"group": "product/checks",
+			"type": "text",
+			"label": "Heading",
+			"default": "It checks before it answers",
+			"max": 60
+		},
+		{
+			"id": "product.checks.text",
+			"group": "product/checks",
+			"type": "text",
+			"label": "Text",
+			"default": "Kestrel looks things up in the tools you already use. It never guesses a date, a price or a policy.",
+			"max": 300
+		},
+		{
+			"id": "product.checks.point1",
+			"group": "product/checks",
+			"type": "text",
+			"label": "Point 1",
+			"default": "Live orders, stock and tracking",
+			"max": 90
+		},
+		{
+			"id": "product.checks.point2",
+			"group": "product/checks",
+			"type": "text",
+			"label": "Point 2",
+			"default": "Your refund and delivery rules",
+			"max": 90
+		},
+		{
+			"id": "product.checks.point3",
+			"group": "product/checks",
+			"type": "text",
+			"label": "Point 3",
+			"default": "Says “I will find out” when it does not know",
+			"max": 90
+		},
+		{
+			"id": "product.checks.card_title",
+			"group": "product/checks",
+			"type": "text",
+			"label": "Card title",
+			"default": "Your rules",
+			"max": 40
+		},
+		{
+			"id": "product.checks.row1_name",
+			"group": "product/checks",
+			"type": "text",
+			"label": "Card: label 1",
+			"default": "Refund under $40",
+			"max": 50
+		},
+		{
+			"id": "product.checks.row1_value",
+			"group": "product/checks",
+			"type": "text",
+			"label": "Card: value 1",
+			"default": "Yes, right away",
+			"max": 50
+		},
+		{
+			"id": "product.checks.row2_name",
+			"group": "product/checks",
+			"type": "text",
+			"label": "Card: label 2",
+			"default": "Late parcel",
+			"max": 50
+		},
+		{
+			"id": "product.checks.row2_value",
+			"group": "product/checks",
+			"type": "text",
+			"label": "Card: value 2",
+			"default": "Say sorry, offer free delivery",
+			"max": 50
+		},
+		{
+			"id": "product.checks.row3_name",
+			"group": "product/checks",
+			"type": "text",
+			"label": "Card: label 3",
+			"default": "Damaged item",
+			"max": 50
+		},
+		{
+			"id": "product.checks.row3_value",
+			"group": "product/checks",
+			"type": "text",
+			"label": "Card: value 3",
+			"default": "Ask for a photo, send a new one",
+			"max": 50
+		},
+		{
+			"id": "product.checks.row4_name",
+			"group": "product/checks",
+			"type": "text",
+			"label": "Card: label 4",
+			"default": "Anything legal",
+			"max": 50
+		},
+		{
+			"id": "product.checks.row4_value",
+			"group": "product/checks",
+			"type": "text",
+			"label": "Card: value 4",
+			"default": "Call a person",
+			"max": 50
+		},
+		{
+			"id": "product.writes.heading",
+			"group": "product/writes",
+			"type": "text",
+			"label": "Heading",
+			"default": "It writes like your team",
+			"max": 40
+		},
+		{
+			"id": "product.writes.text",
+			"group": "product/writes",
+			"type": "text",
+			"label": "Text",
+			"default": "Warm, short, or a little cheeky. It picks up the words you use and leaves out the ones you never would.",
+			"max": 300
+		},
+		{
+			"id": "product.writes.point1",
+			"group": "product/writes",
+			"type": "text",
+			"label": "Point 1",
+			"default": "Learns from replies you have already sent",
+			"max": 90
+		},
+		{
+			"id": "product.writes.point2",
+			"group": "product/writes",
+			"type": "text",
+			"label": "Point 2",
+			"default": "Change one sentence and it remembers",
+			"max": 90
+		},
+		{
+			"id": "product.writes.point3",
+			"group": "product/writes",
+			"type": "text",
+			"label": "Point 3",
+			"default": "Answers in the customer's own language",
+			"max": 90
+		},
+		{
+			"id": "image:product.writes-picture",
+			"group": "product/writes",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/talk.webp"
+		},
+		{
+			"id": "product.writes.picture_alt",
+			"group": "product/writes",
+			"type": "text",
+			"label": "Picture description",
+			"default": "Two speech bubbles, one white and one dark green",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "product.asks.heading",
+			"group": "product/asks",
+			"type": "text",
+			"label": "Heading",
+			"default": "It knows when to stop",
+			"max": 40
+		},
+		{
+			"id": "product.asks.text",
+			"group": "product/asks",
+			"type": "text",
+			"label": "Text",
+			"default": "Some messages deserve a person. Kestrel hands them over with a summary, so you start in the middle, not at the beginning.",
+			"max": 300
+		},
+		{
+			"id": "product.asks.point1",
+			"group": "product/asks",
+			"type": "text",
+			"label": "Point 1",
+			"default": "Hands over angry or unusual messages",
+			"max": 90
+		},
+		{
+			"id": "product.asks.point2",
+			"group": "product/asks",
+			"type": "text",
+			"label": "Point 2",
+			"default": "Explains what it already checked",
+			"max": 90
+		},
+		{
+			"id": "product.asks.point3",
+			"group": "product/asks",
+			"type": "text",
+			"label": "Point 3",
+			"default": "Goes quiet when you take over",
+			"max": 90
+		},
+		{
+			"id": "image:product.asks-picture",
+			"group": "product/asks",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/bell.webp"
+		},
+		{
+			"id": "product.asks.picture_alt",
+			"group": "product/asks",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A bright red bell beside a small green envelope",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "product.connects.heading",
+			"group": "product/connects",
+			"type": "text",
+			"label": "Heading",
+			"default": "Works with what you have",
+			"max": 40
+		},
+		{
+			"id": "product.connects.item1_title",
+			"group": "product/connects",
+			"type": "text",
+			"label": "Item 1 title",
+			"default": "Your inbox",
+			"max": 24
+		},
+		{
+			"id": "product.connects.item1_text",
+			"group": "product/connects",
+			"type": "text",
+			"label": "Item 1 text",
+			"default": "Any email address, shared or personal.",
+			"max": 80
+		},
+		{
+			"id": "product.connects.item2_title",
+			"group": "product/connects",
+			"type": "text",
+			"label": "Item 2 title",
+			"default": "Your shop",
+			"max": 24
+		},
+		{
+			"id": "product.connects.item2_text",
+			"group": "product/connects",
+			"type": "text",
+			"label": "Item 2 text",
+			"default": "Orders, stock, refunds and tracking.",
+			"max": 60
+		},
+		{
+			"id": "product.connects.item3_title",
+			"group": "product/connects",
+			"type": "text",
+			"label": "Item 3 title",
+			"default": "Your chat",
+			"max": 24
+		},
+		{
+			"id": "product.connects.item3_text",
+			"group": "product/connects",
+			"type": "text",
+			"label": "Item 3 text",
+			"default": "The bubble on your site, and team chat for the handover.",
+			"max": 120
+		},
+		{
+			"id": "product.cta.heading",
+			"group": "product/cta",
+			"type": "text",
+			"label": "Heading",
+			"default": "See it answer a real question.",
+			"max": 60
+		},
+		{
+			"id": "product.cta.text",
+			"group": "product/cta",
+			"type": "text",
+			"label": "Text",
+			"default": "Send us three emails you are tired of. We will show you what Kestrel writes.",
+			"max": 160
+		},
+		{
+			"id": "product.cta.button",
+			"group": "product/cta",
+			"type": "text",
+			"label": "Button text",
+			"default": "Book a demo",
+			"max": 28
+		},
+		{
+			"id": "pricing.intro.heading",
+			"group": "pricing/intro",
+			"type": "text",
+			"label": "Heading",
+			"default": "Pay for answers, not for seats",
+			"max": 60
+		},
+		{
+			"id": "pricing.intro.lead",
+			"group": "pricing/intro",
+			"type": "text",
+			"label": "Intro text",
+			"default": "Invite the whole team. You only pay when Kestrel solves something.",
+			"max": 280
+		},
+		{
+			"id": "pricing.plans.plan1_name",
+			"group": "pricing/plans",
+			"type": "text",
+			"label": "Plan 1 name",
+			"default": "Starter",
+			"max": 30
+		},
+		{
+			"id": "pricing.plans.plan1_who",
+			"group": "pricing/plans",
+			"type": "text",
+			"label": "Plan 1 for whom",
+			"default": "To see if it is any good.",
+			"max": 80
+		},
+		{
+			"id": "pricing.plans.plan1_price",
+			"group": "pricing/plans",
+			"type": "text",
+			"label": "Plan 1 price",
+			"default": "$0",
+			"max": 12
+		},
+		{
+			"id": "pricing.plans.plan1_per",
+			"group": "pricing/plans",
+			"type": "text",
+			"label": "Plan 1 text under price",
+			"default": "for the first 100 answers",
+			"max": 50
+		},
+		{
+			"id": "pricing.plans.plan1_button",
+			"group": "pricing/plans",
+			"type": "text",
+			"label": "Plan 1 button",
+			"default": "Start free",
+			"max": 28
+		},
+		{
+			"id": "pricing.plans.plan1_item1",
+			"group": "pricing/plans",
+			"type": "text",
+			"label": "Plan 1, point 1",
+			"default": "One inbox",
+			"max": 80
+		},
+		{
+			"id": "pricing.plans.plan1_item2",
+			"group": "pricing/plans",
+			"type": "text",
+			"label": "Plan 1, point 2",
+			"default": "You approve every reply",
+			"max": 80
+		},
+		{
+			"id": "pricing.plans.plan1_item3",
+			"group": "pricing/plans",
+			"type": "text",
+			"label": "Plan 1, point 3",
+			"default": "Help by email",
+			"max": 80
+		},
+		{
+			"id": "pricing.plans.plan2_name",
+			"group": "pricing/plans",
+			"type": "text",
+			"label": "Plan 2 name",
+			"default": "Team",
+			"max": 30
+		},
+		{
+			"id": "pricing.plans.plan2_who",
+			"group": "pricing/plans",
+			"type": "text",
+			"label": "Plan 2 for whom",
+			"default": "For teams who want Monday back.",
+			"max": 80
+		},
+		{
+			"id": "pricing.plans.plan2_price",
+			"group": "pricing/plans",
+			"type": "text",
+			"label": "Plan 2 price",
+			"default": "$79",
+			"max": 12
+		},
+		{
+			"id": "pricing.plans.plan2_per",
+			"group": "pricing/plans",
+			"type": "text",
+			"label": "Plan 2 text under price",
+			"default": "a month, 1,000 answers",
+			"max": 50
+		},
+		{
+			"id": "pricing.plans.plan2_button",
+			"group": "pricing/plans",
+			"type": "text",
+			"label": "Plan 2 button",
+			"default": "Start with Team",
+			"max": 28
+		},
+		{
+			"id": "pricing.plans.plan2_item1",
+			"group": "pricing/plans",
+			"type": "text",
+			"label": "Plan 2, point 1",
+			"default": "Every inbox and your shop",
+			"max": 80
+		},
+		{
+			"id": "pricing.plans.plan2_item2",
+			"group": "pricing/plans",
+			"type": "text",
+			"label": "Plan 2, point 2",
+			"default": "Sends on its own, when you allow it",
+			"max": 80
+		},
+		{
+			"id": "pricing.plans.plan2_item3",
+			"group": "pricing/plans",
+			"type": "text",
+			"label": "Plan 2, point 3",
+			"default": "Rules, tone of voice, reports",
+			"max": 80
+		},
+		{
+			"id": "pricing.plans.plan2_item4",
+			"group": "pricing/plans",
+			"type": "text",
+			"label": "Plan 2, point 4",
+			"default": "Help within an hour",
+			"max": 80
+		},
+		{
+			"id": "pricing.plans.plan3_name",
+			"group": "pricing/plans",
+			"type": "text",
+			"label": "Plan 3 name",
+			"default": "Busy season",
+			"max": 30
+		},
+		{
+			"id": "pricing.plans.plan3_who",
+			"group": "pricing/plans",
+			"type": "text",
+			"label": "Plan 3 for whom",
+			"default": "For when it gets loud.",
+			"max": 80
+		},
+		{
+			"id": "pricing.plans.plan3_price",
+			"group": "pricing/plans",
+			"type": "text",
+			"label": "Plan 3 price",
+			"default": "$249",
+			"max": 12
+		},
+		{
+			"id": "pricing.plans.plan3_per",
+			"group": "pricing/plans",
+			"type": "text",
+			"label": "Plan 3 text under price",
+			"default": "a month, 5,000 answers",
+			"max": 50
+		},
+		{
+			"id": "pricing.plans.plan3_button",
+			"group": "pricing/plans",
+			"type": "text",
+			"label": "Plan 3 button",
+			"default": "Talk to us",
+			"max": 28
+		},
+		{
+			"id": "pricing.plans.plan3_item1",
+			"group": "pricing/plans",
+			"type": "text",
+			"label": "Plan 3, point 1",
+			"default": "Everything in Team",
+			"max": 80
+		},
+		{
+			"id": "pricing.plans.plan3_item2",
+			"group": "pricing/plans",
+			"type": "text",
+			"label": "Plan 3, point 2",
+			"default": "Several shops and brands",
+			"max": 80
+		},
+		{
+			"id": "pricing.plans.plan3_item3",
+			"group": "pricing/plans",
+			"type": "text",
+			"label": "Plan 3, point 3",
+			"default": "Someone who knows your name",
+			"max": 80
+		},
+		{
+			"id": "pricing.sum.item1_value",
+			"group": "pricing/sum",
+			"type": "text",
+			"label": "Number 1",
+			"default": "7 cents",
+			"max": 16
+		},
+		{
+			"id": "pricing.sum.item1_text",
+			"group": "pricing/sum",
+			"type": "text",
+			"label": "Number 1 text",
+			"default": "is what one answer costs on the Team plan",
+			"max": 80
+		},
+		{
+			"id": "pricing.sum.item2_value",
+			"group": "pricing/sum",
+			"type": "text",
+			"label": "Number 2",
+			"default": "4 minutes",
+			"max": 16
+		},
+		{
+			"id": "pricing.sum.item2_text",
+			"group": "pricing/sum",
+			"type": "text",
+			"label": "Number 2 text",
+			"default": "is what one answer costs a person",
+			"max": 60
+		},
+		{
+			"id": "pricing.sum.item3_value",
+			"group": "pricing/sum",
+			"type": "text",
+			"label": "Number 3",
+			"default": "1,000",
+			"max": 16
+		},
+		{
+			"id": "pricing.sum.item3_text",
+			"group": "pricing/sum",
+			"type": "text",
+			"label": "Number 3 text",
+			"default": "answers is about two full weeks of typing",
+			"max": 80
+		},
+		{
+			"id": "pricing.questions.heading",
+			"group": "pricing/questions",
+			"type": "text",
+			"label": "Heading",
+			"default": "About the bill",
+			"max": 24
+		},
+		{
+			"id": "pricing.questions.q1",
+			"group": "pricing/questions",
+			"type": "text",
+			"label": "Question 1",
+			"default": "What counts as an answer?",
+			"max": 140
+		},
+		{
+			"id": "pricing.questions.a1",
+			"group": "pricing/questions",
+			"type": "richtext",
+			"label": "Answer 1",
+			"default": "A conversation Kestrel finishes without a person. If someone on your team has to step in, it is free.",
+			"max": 480
+		},
+		{
+			"id": "pricing.questions.q2",
+			"group": "pricing/questions",
+			"type": "text",
+			"label": "Question 2",
+			"default": "What if we use more?",
+			"max": 140
+		},
+		{
+			"id": "pricing.questions.a2",
+			"group": "pricing/questions",
+			"type": "richtext",
+			"label": "Answer 2",
+			"default": "We write to you first. Extra answers cost <strong>9 cents</strong> each, and you can set a limit.",
+			"max": 480
+		},
+		{
+			"id": "pricing.questions.q3",
+			"group": "pricing/questions",
+			"type": "text",
+			"label": "Question 3",
+			"default": "Is there a contract?",
+			"max": 140
+		},
+		{
+			"id": "pricing.questions.a3",
+			"group": "pricing/questions",
+			"type": "richtext",
+			"label": "Answer 3",
+			"default": "No. Pay by the month and stop when you like. Pay for a year and get two months free.",
+			"max": 480
+		},
+		{
+			"id": "pricing.questions.q4",
+			"group": "pricing/questions",
+			"type": "text",
+			"label": "Question 4",
+			"default": "Do you have a price for charities?",
+			"max": 140
+		},
+		{
+			"id": "pricing.questions.a4",
+			"group": "pricing/questions",
+			"type": "richtext",
+			"label": "Answer 4",
+			"default": "Yes, half price. Write to us from your work address.",
+			"max": 480
+		},
+		{
+			"id": "pricing.cta.heading",
+			"group": "pricing/cta",
+			"type": "text",
+			"label": "Heading",
+			"default": "The first hundred are on us.",
+			"max": 60
+		},
+		{
+			"id": "pricing.cta.text",
+			"group": "pricing/cta",
+			"type": "text",
+			"label": "Text",
+			"default": "That is usually enough to know.",
+			"max": 60
+		},
+		{
+			"id": "pricing.cta.button",
+			"group": "pricing/cta",
+			"type": "text",
+			"label": "Button text",
+			"default": "Start free",
+			"max": 28
+		},
+		{
+			"id": "customers.intro.heading",
+			"group": "customers/intro",
+			"type": "text",
+			"label": "Heading",
+			"default": "Small teams, big inboxes",
+			"max": 40
+		},
+		{
+			"id": "customers.intro.lead",
+			"group": "customers/intro",
+			"type": "text",
+			"label": "Intro text",
+			"default": "Three businesses, their numbers, and what they do with the time.",
+			"max": 280
+		},
+		{
+			"id": "customers.oat.number",
+			"group": "customers/oat",
+			"type": "text",
+			"label": "Big number",
+			"default": "8 min",
+			"max": 12
+		},
+		{
+			"id": "customers.oat.caption",
+			"group": "customers/oat",
+			"type": "text",
+			"label": "Text under number",
+			"default": "a day in the inbox, down from three hours",
+			"max": 80
+		},
+		{
+			"id": "customers.oat.heading",
+			"group": "customers/oat",
+			"type": "text",
+			"label": "Heading",
+			"default": "Oat & Oak bakes again",
+			"max": 40
+		},
+		{
+			"id": "customers.oat.text",
+			"group": "customers/oat",
+			"type": "text",
+			"label": "Text",
+			"default": "Maya sells bread boxes by post. Every Monday began with ninety emails about parcels. Kestrel answers those now, and Maya is back at the oven by nine.",
+			"max": 420
+		},
+		{
+			"id": "customers.oat.who",
+			"group": "customers/oat",
+			"type": "text",
+			"label": "Name",
+			"default": "Maya Ferris, founder",
+			"max": 40
+		},
+		{
+			"id": "customers.tide.number",
+			"group": "customers/tide",
+			"type": "text",
+			"label": "Big number",
+			"default": "91%",
+			"max": 12
+		},
+		{
+			"id": "customers.tide.caption",
+			"group": "customers/tide",
+			"type": "text",
+			"label": "Text under number",
+			"default": "of questions solved the same minute",
+			"max": 60
+		},
+		{
+			"id": "customers.tide.heading",
+			"group": "customers/tide",
+			"type": "text",
+			"label": "Heading",
+			"default": "Tidewell stopped saying sorry",
+			"max": 60
+		},
+		{
+			"id": "customers.tide.text",
+			"group": "customers/tide",
+			"type": "text",
+			"label": "Text",
+			"default": "In summer everyone wants to move their surf lesson. Kestrel checks the tide table, offers two new times and books the one they pick. The team is in the water, where they should be.",
+			"max": 420
+		},
+		{
+			"id": "customers.tide.who",
+			"group": "customers/tide",
+			"type": "text",
+			"label": "Name",
+			"default": "Jules Arden, head of lessons",
+			"max": 60
+		},
+		{
+			"id": "customers.parcel.number",
+			"group": "customers/parcel",
+			"type": "text",
+			"label": "Big number",
+			"default": "11",
+			"max": 12
+		},
+		{
+			"id": "customers.parcel.caption",
+			"group": "customers/parcel",
+			"type": "text",
+			"label": "Text under number",
+			"default": "languages, answered by a team of four",
+			"max": 60
+		},
+		{
+			"id": "customers.parcel.heading",
+			"group": "customers/parcel",
+			"type": "text",
+			"label": "Heading",
+			"default": "Parcelo went abroad",
+			"max": 40
+		},
+		{
+			"id": "customers.parcel.text",
+			"group": "customers/parcel",
+			"type": "text",
+			"label": "Text",
+			"default": "They wanted to sell in Norway but nobody spoke Norwegian. Kestrel does. The team reads a translation of every reply, and has learned some very polite Norwegian on the way.",
+			"max": 420
+		},
+		{
+			"id": "customers.parcel.who",
+			"group": "customers/parcel",
+			"type": "text",
+			"label": "Name",
+			"default": "Ravi Menon, customer team",
+			"max": 40
+		},
+		{
+			"id": "customers.cta.heading",
+			"group": "customers/cta",
+			"type": "text",
+			"label": "Heading",
+			"default": "Your turn?",
+			"max": 24
+		},
+		{
+			"id": "customers.cta.text",
+			"group": "customers/cta",
+			"type": "text",
+			"label": "Text",
+			"default": "Tell us how many emails you get. We will tell you, honestly, if we can help.",
+			"max": 160
+		},
+		{
+			"id": "customers.cta.button",
+			"group": "customers/cta",
+			"type": "text",
+			"label": "Button text",
+			"default": "Write to us",
+			"max": 28
+		},
+		{
+			"id": "changelog.intro.heading",
+			"group": "changelog/intro",
+			"type": "text",
+			"label": "Heading",
+			"default": "What's new",
+			"max": 24
+		},
+		{
+			"id": "changelog.intro.lead",
+			"group": "changelog/intro",
+			"type": "text",
+			"label": "Intro text",
+			"default": "We ship something small every week and something big every season.",
+			"max": 280
+		},
+		{
+			"id": "changelog.entry-1.date",
+			"group": "changelog/entry-1",
+			"type": "text",
+			"label": "Date",
+			"default": "9 June",
+			"max": 24
+		},
+		{
+			"id": "changelog.entry-1.tag",
+			"group": "changelog/entry-1",
+			"type": "text",
+			"label": "Label",
+			"default": "New",
+			"max": 16
+		},
+		{
+			"id": "changelog.entry-1.heading",
+			"group": "changelog/entry-1",
+			"type": "text",
+			"label": "Heading",
+			"default": "It can move appointments",
+			"max": 40
+		},
+		{
+			"id": "changelog.entry-1.text",
+			"group": "changelog/entry-1",
+			"type": "text",
+			"label": "Text",
+			"default": "Kestrel now sees your calendar. When someone asks for another time, it offers two that are really free and books the one they choose.",
+			"max": 360
+		},
+		{
+			"id": "changelog.entry-1.point1",
+			"group": "changelog/entry-1",
+			"type": "text",
+			"label": "Point 1",
+			"default": "Works with any shared calendar",
+			"max": 90
+		},
+		{
+			"id": "changelog.entry-1.point2",
+			"group": "changelog/entry-1",
+			"type": "text",
+			"label": "Point 2",
+			"default": "Asks you first, until you say otherwise",
+			"max": 90
+		},
+		{
+			"id": "changelog.entry-2.date",
+			"group": "changelog/entry-2",
+			"type": "text",
+			"label": "Date",
+			"default": "22 May",
+			"max": 24
+		},
+		{
+			"id": "changelog.entry-2.tag",
+			"group": "changelog/entry-2",
+			"type": "text",
+			"label": "Label",
+			"default": "Better",
+			"max": 16
+		},
+		{
+			"id": "changelog.entry-2.heading",
+			"group": "changelog/entry-2",
+			"type": "text",
+			"label": "Heading",
+			"default": "Shorter replies, same warmth",
+			"max": 60
+		},
+		{
+			"id": "changelog.entry-2.text",
+			"group": "changelog/entry-2",
+			"type": "text",
+			"label": "Text",
+			"default": "You told us some answers were a little long. They are now about a third shorter, and people write back less often to ask what we meant.",
+			"max": 360
+		},
+		{
+			"id": "changelog.entry-2.point1",
+			"group": "changelog/entry-2",
+			"type": "text",
+			"label": "Point 1",
+			"default": "Set the length for each topic",
+			"max": 90
+		},
+		{
+			"id": "changelog.entry-2.point2",
+			"group": "changelog/entry-2",
+			"type": "text",
+			"label": "Point 2",
+			"default": "See old and new side by side",
+			"max": 90
+		},
+		{
+			"id": "changelog.entry-3.date",
+			"group": "changelog/entry-3",
+			"type": "text",
+			"label": "Date",
+			"default": "3 May",
+			"max": 24
+		},
+		{
+			"id": "changelog.entry-3.tag",
+			"group": "changelog/entry-3",
+			"type": "text",
+			"label": "Label",
+			"default": "New",
+			"max": 16
+		},
+		{
+			"id": "changelog.entry-3.heading",
+			"group": "changelog/entry-3",
+			"type": "text",
+			"label": "Heading",
+			"default": "Photos in messages",
+			"max": 40
+		},
+		{
+			"id": "changelog.entry-3.text",
+			"group": "changelog/entry-3",
+			"type": "text",
+			"label": "Text",
+			"default": "Send a picture of a chipped cup, and Kestrel sees the chip. It matches it with the order and starts a replacement.",
+			"max": 360
+		},
+		{
+			"id": "changelog.entry-3.point1",
+			"group": "changelog/entry-3",
+			"type": "text",
+			"label": "Point 1",
+			"default": "Photos are deleted after 30 days",
+			"max": 90
+		},
+		{
+			"id": "changelog.entry-3.point2",
+			"group": "changelog/entry-3",
+			"type": "text",
+			"label": "Point 2",
+			"default": "You can turn this off",
+			"max": 90
+		},
+		{
+			"id": "changelog.entry-4.date",
+			"group": "changelog/entry-4",
+			"type": "text",
+			"label": "Date",
+			"default": "14 April",
+			"max": 24
+		},
+		{
+			"id": "changelog.entry-4.tag",
+			"group": "changelog/entry-4",
+			"type": "text",
+			"label": "Label",
+			"default": "Fixed",
+			"max": 16
+		},
+		{
+			"id": "changelog.entry-4.heading",
+			"group": "changelog/entry-4",
+			"type": "text",
+			"label": "Heading",
+			"default": "Names with accents",
+			"max": 40
+		},
+		{
+			"id": "changelog.entry-4.text",
+			"group": "changelog/entry-4",
+			"type": "text",
+			"label": "Text",
+			"default": "Zoë is Zoë again. We are sorry, Zoë.",
+			"max": 360
+		},
+		{
+			"id": "changelog.entry-4.point1",
+			"group": "changelog/entry-4",
+			"type": "text",
+			"label": "Point 1",
+			"default": "Also fixed: Søren, Łucja and José",
+			"max": 90
+		},
+		{
+			"id": "changelog.cta.heading",
+			"group": "changelog/cta",
+			"type": "text",
+			"label": "Heading",
+			"default": "Missing something?",
+			"max": 40
+		},
+		{
+			"id": "changelog.cta.text",
+			"group": "changelog/cta",
+			"type": "text",
+			"label": "Text",
+			"default": "Half of this list began as an email from a customer.",
+			"max": 120
+		},
+		{
+			"id": "changelog.cta.button",
+			"group": "changelog/cta",
+			"type": "text",
+			"label": "Button text",
+			"default": "Send us an idea",
+			"max": 28
+		},
+		{
+			"id": "about.intro.heading",
+			"group": "about/intro",
+			"type": "text",
+			"label": "Heading",
+			"default": "We used to be the inbox",
+			"max": 40
+		},
+		{
+			"id": "about.intro.lead",
+			"group": "about/intro",
+			"type": "text",
+			"label": "Intro text",
+			"default": "Before we wrote software, we answered emails. Around two hundred thousand of them.",
+			"max": 280
+		},
+		{
+			"id": "image:about.story-picture",
+			"group": "about/story",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/mess-square.webp"
+		},
+		{
+			"id": "about.story.picture_alt",
+			"group": "about/story",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A big untidy pile of envelopes on a green background",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "about.story.p1",
+			"group": "about/story",
+			"type": "text",
+			"label": "Paragraph 1",
+			"default": "Kestrel began in the back room of an online shop. Ines and Daniel answered customers all day and packed boxes at night. Most questions were the same nine questions.",
+			"max": 480
+		},
+		{
+			"id": "about.story.p2",
+			"group": "about/story",
+			"type": "text",
+			"label": "Paragraph 2",
+			"default": "They wrote a small program to look up parcels. Then one to write the first line. A year later it was doing half the work, and other shops asked if they could have it too.",
+			"max": 480
+		},
+		{
+			"id": "about.story.p3",
+			"group": "about/story",
+			"type": "text",
+			"label": "Paragraph 3",
+			"default": "We are nine people now. Everyone here still answers customers one morning a week, by hand. It keeps us honest.",
+			"max": 480
+		},
+		{
+			"id": "about.believe.heading",
+			"group": "about/believe",
+			"type": "text",
+			"label": "Heading",
+			"default": "Three things we argue about",
+			"max": 60
+		},
+		{
+			"id": "about.believe.item1_title",
+			"group": "about/believe",
+			"type": "text",
+			"label": "Item 1 title",
+			"default": "Say when you do not know",
+			"max": 40
+		},
+		{
+			"id": "about.believe.item1_text",
+			"group": "about/believe",
+			"type": "text",
+			"label": "Item 1 text",
+			"default": "A wrong answer costs more than a slow one. Ours admits it, and asks.",
+			"max": 120
+		},
+		{
+			"id": "about.believe.item2_title",
+			"group": "about/believe",
+			"type": "text",
+			"label": "Item 2 title",
+			"default": "People first, always one click away",
+			"max": 60
+		},
+		{
+			"id": "about.believe.item2_text",
+			"group": "about/believe",
+			"type": "text",
+			"label": "Item 2 text",
+			"default": "Nobody should have to type “human” five times.",
+			"max": 80
+		},
+		{
+			"id": "about.believe.item3_title",
+			"group": "about/believe",
+			"type": "text",
+			"label": "Item 3 title",
+			"default": "Boring where it matters",
+			"max": 40
+		},
+		{
+			"id": "about.believe.item3_text",
+			"group": "about/believe",
+			"type": "text",
+			"label": "Item 3 text",
+			"default": "Your data, your bill and your exit should never be a surprise.",
+			"max": 120
+		},
+		{
+			"id": "about.team.heading",
+			"group": "about/team",
+			"type": "text",
+			"label": "Heading",
+			"default": "Nine people, one parrot",
+			"max": 40
+		},
+		{
+			"id": "about.team.person1_name",
+			"group": "about/team",
+			"type": "text",
+			"label": "Person 1 name",
+			"default": "Ines Calder",
+			"max": 40
+		},
+		{
+			"id": "about.team.person1_text",
+			"group": "about/team",
+			"type": "text",
+			"label": "Person 1 role",
+			"default": "Co-founder. Answered the first email and will answer the last.",
+			"max": 100
+		},
+		{
+			"id": "about.team.person2_name",
+			"group": "about/team",
+			"type": "text",
+			"label": "Person 2 name",
+			"default": "Daniel Osei",
+			"max": 40
+		},
+		{
+			"id": "about.team.person2_text",
+			"group": "about/team",
+			"type": "text",
+			"label": "Person 2 role",
+			"default": "Co-founder. Builds the part that checks things.",
+			"max": 100
+		},
+		{
+			"id": "about.team.person3_name",
+			"group": "about/team",
+			"type": "text",
+			"label": "Person 3 name",
+			"default": "Yuki Tanabe",
+			"max": 40
+		},
+		{
+			"id": "about.team.person3_text",
+			"group": "about/team",
+			"type": "text",
+			"label": "Person 3 role",
+			"default": "Teaches it to write, and more often, to stop.",
+			"max": 100
+		},
+		{
+			"id": "about.team.person4_name",
+			"group": "about/team",
+			"type": "text",
+			"label": "Person 4 name",
+			"default": "Sofia Brandt",
+			"max": 40
+		},
+		{
+			"id": "about.team.person4_text",
+			"group": "about/team",
+			"type": "text",
+			"label": "Person 4 role",
+			"default": "Makes the screens calm.",
+			"max": 100
+		},
+		{
+			"id": "about.team.person5_name",
+			"group": "about/team",
+			"type": "text",
+			"label": "Person 5 name",
+			"default": "Theo Marsh",
+			"max": 40
+		},
+		{
+			"id": "about.team.person5_text",
+			"group": "about/team",
+			"type": "text",
+			"label": "Person 5 role",
+			"default": "Looks after customers in the first weeks.",
+			"max": 100
+		},
+		{
+			"id": "about.cta.heading",
+			"group": "about/cta",
+			"type": "text",
+			"label": "Heading",
+			"default": "Come and work here.",
+			"max": 40
+		},
+		{
+			"id": "about.cta.text",
+			"group": "about/cta",
+			"type": "text",
+			"label": "Text",
+			"default": "We hire slowly and read every letter. A person does, we promise.",
+			"max": 120
+		},
+		{
+			"id": "about.cta.button",
+			"group": "about/cta",
+			"type": "text",
+			"label": "Button text",
+			"default": "Write to us",
+			"max": 28
+		},
+		{
+			"id": "contact.form.heading",
+			"group": "contact/form",
+			"type": "text",
+			"label": "Heading",
+			"default": "Show us your inbox",
+			"max": 40
+		},
+		{
+			"id": "contact.form.lead",
+			"group": "contact/form",
+			"type": "text",
+			"label": "Intro text",
+			"default": "Tell us what you sell and what people keep asking. You get a free account and a short video of Kestrel answering your questions.",
+			"max": 280
+		},
+		{
+			"id": "contact.form.point1",
+			"group": "contact/form",
+			"type": "text",
+			"label": "Point 1",
+			"default": "Free for the first 100 answers",
+			"max": 90
+		},
+		{
+			"id": "contact.form.point2",
+			"group": "contact/form",
+			"type": "text",
+			"label": "Point 2",
+			"default": "No card, no call unless you want one",
+			"max": 90
+		},
+		{
+			"id": "contact.form.point3",
+			"group": "contact/form",
+			"type": "text",
+			"label": "Point 3",
+			"default": "We reply within one working day",
+			"max": 90
+		},
+		{
+			"id": "contact.form.to",
+			"group": "contact/form",
+			"type": "text",
+			"label": "Send messages to",
+			"default": "",
+			"max": 100,
+			"hint": "An email address. Leave empty to use the one WordPress has for your site.",
+			"optional": true
+		},
+		{
+			"id": "contact.form.form_button",
+			"group": "contact/form",
+			"type": "text",
+			"label": "Form button",
+			"default": "Send it over",
+			"max": 40
+		},
+		{
+			"id": "contact.form.thanks",
+			"group": "contact/form",
+			"type": "text",
+			"label": "Message after sending",
+			"default": "Thank you. A real person will write back within one working day.",
+			"max": 200
+		},
+		{
+			"id": "contact.other.email_label",
+			"group": "contact/other",
+			"type": "text",
+			"label": "Write label",
+			"default": "Write",
+			"max": 30
+		},
+		{
+			"id": "contact.other.phone_label",
+			"group": "contact/other",
+			"type": "text",
+			"label": "Call label",
+			"default": "Call",
+			"max": 30
+		},
+		{
+			"id": "contact.other.hours_label",
+			"group": "contact/other",
+			"type": "text",
+			"label": "We are here label",
+			"default": "We are here",
+			"max": 30
+		},
+		{
+			"id": "contact.other.address_label",
+			"group": "contact/other",
+			"type": "text",
+			"label": "Visit label",
+			"default": "Visit",
+			"max": 30
+		}
+	]
+}

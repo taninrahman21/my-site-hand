@@ -10,6 +10,8 @@
  * Writes /starter-sites/<slug>/screenshots/<page>.jpg (800px wide, the top
  * 1600px of the 1280px desktop layout). Re-run build.py afterwards so the
  * manifest lists them. Dev tooling only, never shipped.
+ *
+ * Then run shrink_pictures.py: only a light .webp of the home page ships.
  */
 const puppeteer = require('puppeteer-core');
 const fs = require('fs');

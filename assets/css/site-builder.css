@@ -714,6 +714,28 @@
 	border: 1px solid var(--msh-al);
 }
 
+.msh-sb-choice {
+	margin: 12px 0 0;
+	padding: 0;
+	border: 0;
+}
+
+.msh-sb-choice legend {
+	padding: 0 0 4px;
+	font-weight: 600;
+}
+
+.msh-sb-choice label {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 32px;
+}
+
+.msh-sb-choice input {
+	margin: 0;
+}
+
 .msh-sb-history-list {
 	margin: 0;
 	padding: 0;
@@ -1028,4 +1050,222 @@
 
 .msh-sb-bar-title .msh-sb-tag {
 	margin-left: 6px;
+}
+
+/* Form: one page at a time, picture descriptions tucked away */
+.msh-sb-pages {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	scroll-margin-top: 110px;
+}
+
+.msh-sb-alts {
+	padding-top: 14px;
+	border-top: 1px solid var(--msh-n2);
+}
+
+.msh-sb-alts > summary {
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--msh-n7);
+	cursor: pointer;
+}
+
+.msh-sb-alts > .msh-sb-fields {
+	margin-top: 14px;
+}
+
+/* What can be added, as a grid of choices */
+.msh-pe-types {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+	gap: 10px;
+}
+
+.msh-pe-type {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 14px 16px;
+	font: 400 14px/1.45 var(--msh-font);
+	text-align: left;
+	color: var(--msh-n7);
+	background: var(--msh-s);
+	border: 1px solid var(--msh-n3);
+	border-radius: 12px;
+	cursor: pointer;
+}
+
+.msh-pe-type strong {
+	font-size: 15px;
+	color: var(--msh-k);
+}
+
+.msh-pe-type:hover,
+.msh-pe-type:focus-visible {
+	background: var(--msh-cw);
+	border-color: var(--msh-c);
+}
+
+/* ============================================================
+   Links, pages, menu, logo, social links and section style
+   ============================================================ */
+.msh-sb-check {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 14.5px;
+}
+
+.msh-sb-check[hidden] {
+	display: none;
+}
+
+.msh-sb-link-field,
+.msh-sb-site-add,
+.msh-sb-site-actions,
+.msh-sb-range {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+}
+
+.msh-sb-link-to {
+	flex: 1 1 140px;
+	min-width: 0;
+	font-size: 14.5px;
+	overflow-wrap: anywhere;
+}
+
+.msh-sb-site-add .msh-sb-input {
+	flex: 1 1 180px;
+	width: auto;
+}
+
+.msh-sb-range input {
+	flex: 1;
+}
+
+.msh-sb-thumbs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-bottom: 8px;
+}
+
+.msh-sb-thumbs:empty {
+	display: none;
+}
+
+.msh-sb-thumbs img {
+	width: 56px;
+	height: 56px;
+	object-fit: cover;
+	border-radius: 8px;
+}
+
+.msh-sb-icons {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+	gap: 6px;
+	max-height: 55vh;
+	overflow-y: auto;
+	padding: 4px;
+}
+
+.msh-sb-icon-choice {
+	display: grid;
+	place-items: center;
+	aspect-ratio: 1;
+	background: var(--msh-s);
+	border: 1px solid var(--msh-n3);
+	border-radius: 10px;
+	cursor: pointer;
+}
+
+.msh-sb-icon-choice:hover,
+.msh-sb-icon-choice:focus-visible,
+.msh-sb-icon-choice.is-current {
+	background: var(--msh-cw);
+	border-color: var(--msh-c);
+}
+
+.msh-sb-icon-choice img,
+.msh-sb-icon-now img {
+	display: block;
+	width: 26px;
+	height: 26px;
+}
+
+.msh-sb-site-list {
+	margin: 0 0 14px;
+	padding: 0;
+	list-style: none;
+}
+
+.msh-sb-site-list li {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 12px;
+	min-height: 44px;
+	margin: 0;
+	padding: 6px 0;
+	border-bottom: 1px solid var(--msh-n2);
+}
+
+.msh-sb-site-list .msh-sb-layout-tools {
+	flex: none;
+}
+
+.msh-sb-site-name {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 2px 8px;
+	min-width: 0;
+	font-size: 15px;
+	overflow-wrap: anywhere;
+}
+
+.msh-sb-site-name .msh-sb-link {
+	font-size: 15px;
+	text-align: left;
+	text-decoration: none;
+}
+
+.msh-sb-site-name small {
+	flex-basis: 100%;
+	font-size: 13px;
+	color: var(--msh-n6);
+}
+
+.msh-sb-gone {
+	margin-right: 10px;
+}
+
+.msh-sb-look {
+	display: grid;
+	gap: 14px;
+	margin-top: 10px;
+}
+
+.msh-sb-dot {
+	display: inline-block;
+	width: 14px;
+	height: 14px;
+	margin-right: 4px;
+	vertical-align: -2px;
+	border-radius: 50%;
+	box-shadow: 0 0 0 1px rgba(12, 20, 38, 0.3);
+}
+
+.msh-sb-error + .msh-btn {
+	margin-top: 8px;
+}
+
+#msh-sb-site-logo .msh-sb-reset {
+	display: none;
 }

@@ -437,6 +437,7 @@ class MCP_Server {
 			'result_status' => 'success',
 			'result_summary' => is_string( $result_summary ) ? substr( $result_summary, 0, 500 ) : '',
 			'duration_ms'   => $duration,
+			'change'        => Plugin::get_instance()->get_way_back()->take(),
 		] );
 
 		// Format result as MCP tool result.

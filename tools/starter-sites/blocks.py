@@ -29,7 +29,7 @@ class Site:
             self.groups.append({"id": group_id, "page": page, "label": label})
         self._group = group_id
 
-    def slot(self, slot_id, default, *, type="text", max=None, label=None, hint=""):
+    def slot(self, slot_id, default, *, type="text", max=None, label=None, hint="", size=None, optional=False):
         """Declare a slot (or reuse one) and return its token."""
         token = "{{" + slot_id + "}}"
         if slot_id in self._ids:
@@ -49,8 +49,12 @@ class Site:
             entry["max"] = max
         elif type in ("text", "richtext"):
             entry["max"] = max_for(default)
+        if size:
+            entry["size"] = size
         if hint:
             entry["hint"] = hint
+        if optional:
+            entry["optional"] = True
         self.slots.append(entry)
         self._ids.add(slot_id)
         return token
@@ -165,6 +169,9 @@ def style_css(style):
             out.append("%s-%s:%s" % (prop, side, css_value(v)))
     for k, v in style.get("typography", {}).items():
         out.append("%s:%s" % (kebab(k), css_value(v)))
+    # Custom colours: only for text that sits on a picture.
+    if "text" in style.get("color", {}):
+        out.append("color:%s" % style["color"]["text"])
     dims = style.get("dimensions", {})
     if "minHeight" in dims:
         out.append("min-height:%s" % dims["minHeight"])
@@ -208,13 +215,17 @@ def apply_common(attrs, *, text=None, bg=None, font_size=None, style=None, class
 # Blocks
 # ---------------------------------------------------------------------------
 
+def _custom_text(style):
+    return ["has-text-color"] if "text" in (style or {}).get("color", {}) else []
+
+
 def paragraph(content, *, text=None, font_size=None, align=None, style=None, class_name=None):
     attrs = {}
     if align:
         attrs["align"] = align
     apply_common(attrs, text=text, font_size=font_size, style=style, class_name=class_name)
     classes = ([class_name] if class_name else []) + (["has-text-align-" + align] if align else [])
-    classes += color_classes(text=text, font_size=font_size)
+    classes += _custom_text(style) + color_classes(text=text, font_size=font_size)
     return wrap("paragraph", attrs, tag("p", classes, style_css(style or {}), content))
 
 
@@ -229,19 +240,20 @@ def eyebrow(content, *, align=None, text="primary"):
     )
 
 
-def heading(content, level=2, *, font_size=None, align=None, text=None, style=None):
+def heading(content, level=2, *, font_size=None, align=None, text=None, style=None, class_name=None):
     attrs = {}
     if align:
         attrs["textAlign"] = align
     if level != 2:
         attrs["level"] = level
-    apply_common(attrs, text=text, font_size=font_size, style=style)
-    classes = ["wp-block-heading"] + (["has-text-align-" + align] if align else [])
-    classes += color_classes(text=text, font_size=font_size)
+    apply_common(attrs, text=text, font_size=font_size, style=style, class_name=class_name)
+    classes = ["wp-block-heading"] + ([class_name] if class_name else []) + (["has-text-align-" + align] if align else [])
+    classes += _custom_text(style) + color_classes(text=text, font_size=font_size)
     return wrap("heading", attrs, tag("h%d" % level, classes, style_css(style or {}), content))
 
 
-def button(label, href, *, outline=False, bg=None, text=None, width=None):
+def button(label, href, *, outline=False, bg=None, text=None, width=None, color=None):
+    """color: (background, text) hex pair, only for buttons on a picture."""
     attrs = {}
     if outline:
         attrs["className"] = "is-style-outline"
@@ -257,7 +269,12 @@ def button(label, href, *, outline=False, bg=None, text=None, width=None):
     if outline:
         outer.append("is-style-outline")
     link_classes = ["wp-block-button__link"] + color_classes(text=text, bg=bg) + ["wp-element-button"]
-    link = '<a class="%s" href="%s">%s</a>' % (" ".join(link_classes), href, label)
+    css = ""
+    if color:
+        attrs["style"] = {"color": {"background": color[0], "text": color[1]}}
+        link_classes[1:1] = ["has-text-color", "has-background"]
+        css = ' style="color:%s;background-color:%s"' % (color[1], color[0])
+    link = '<a class="%s" href="%s"%s>%s</a>' % (" ".join(link_classes), href, css, label)
     return wrap("button", attrs, '<div class="%s">%s</div>' % (" ".join(outer), link))
 
 
@@ -281,7 +298,35 @@ def radius_var(kind, fallback):
     return "var(--wp--custom--radius--%s, %s)" % (kind, fallback or "0px")
 
 
-def image(src, alt, *, aspect="4/3", radius="16px", size="large"):
+def cover(*children, src, alt, gradient, align="full", min_height=None, unit="vh", position=None,
+          radius=None, class_name=None, layout=None):
+    """Picture with content on top. The gradient keeps the text readable."""
+    attrs = {"url": src, "alt": alt, "dimRatio": 100, "customGradient": gradient}
+    if min_height:
+        attrs.update({"minHeight": min_height, "minHeightUnit": unit})
+    if position:
+        attrs["contentPosition"] = position
+    if align:
+        attrs["align"] = align
+    style = {"border": {"radius": radius_var("media", radius)}} if radius else {}
+    apply_common(attrs, style=style, class_name=class_name)
+    attrs["layout"] = layout or {"type": "constrained"}
+    classes = ["wp-block-cover"] + (["align" + align] if align else []) + ([class_name] if class_name else [])
+    if position:
+        classes += ["has-custom-content-position", "is-position-" + position.replace(" ", "-")]
+    css = [style_css(style)] if style else []
+    if min_height:
+        css.append("min-height:%s%s" % (min_height, unit))
+    html = (
+        '<img class="wp-block-cover__image-background" alt="%s" src="%s" data-object-fit="cover"/>'
+        '<span aria-hidden="true" class="wp-block-cover__background has-background-dim-100 has-background-dim '
+        'wp-block-cover__gradient-background has-background-gradient" style="background:%s"></span>'
+        '<div class="wp-block-cover__inner-container">%s</div>' % (alt, src, gradient, "\n".join(children))
+    )
+    return wrap("cover", attrs, tag("div", classes, ";".join(css), html))
+
+
+def image(src, alt, *, aspect="4/3", radius="16px", size="large", class_name=None, href=None):
     attrs = {"aspectRatio": aspect, "scale": "cover", "sizeSlug": size}
     classes = ["wp-block-image", "size-" + size]
     img_style = "aspect-ratio:%s;object-fit:cover" % aspect
@@ -291,6 +336,12 @@ def image(src, alt, *, aspect="4/3", radius="16px", size="large"):
         classes.append("has-custom-border")
         img_style = "border-radius:%s;%s" % (radius, img_style)
     img = '<img src="%s" alt="%s" style="%s"/>' % (src, alt, img_style)
+    if href:
+        attrs["linkDestination"] = "custom"
+        img = '<a href="%s">%s</a>' % (href, img)
+    if class_name:
+        attrs["className"] = class_name
+        classes.append(class_name)
     return wrap("image", attrs, '<figure class="%s">%s</figure>' % (" ".join(classes), img))
 
 
@@ -326,7 +377,7 @@ def group(*children, align=None, bg=None, text=None, padding=None, margin=None, 
     return wrap("group", attrs, tag(tag_name or "div", classes, css, "\n".join(children)))
 
 
-def section(*children, bg=None, text=None, pad="80", layout=None):
+def section(*children, bg=None, text=None, pad="80", layout=None, class_name=None):
     """Full-width page section. Margins are zeroed so coloured bands touch."""
     return group(
         *children,
@@ -336,6 +387,7 @@ def section(*children, bg=None, text=None, pad="80", layout=None):
         margin={"top": "0", "bottom": "0"},
         padding={"top": "var:preset|spacing|%s" % pad, "bottom": "var:preset|spacing|%s" % pad},
         layout=layout or {"type": "constrained"},
+        class_name=class_name,
     )
 
 
@@ -350,8 +402,8 @@ def card(*children, bg="base", pad="50", radius="16px"):
     )
 
 
-def columns(*children, align="wide", vcenter=False, gap=None):
-    attrs = {}
+def columns(*children, align="wide", vcenter=False, gap=None, class_name=None):
+    attrs = {"className": class_name} if class_name else {}
     if vcenter:
         attrs["verticalAlignment"] = "center"
     if align:
@@ -361,16 +413,18 @@ def columns(*children, align="wide", vcenter=False, gap=None):
     classes = ["wp-block-columns"] + (["align" + align] if align else [])
     if vcenter:
         classes.append("are-vertically-aligned-center")
+    if class_name:
+        classes.append(class_name)
     return wrap("columns", attrs, tag("div", classes, "", "\n".join(children)))
 
 
-def column(*children, width=None, vcenter=False):
-    attrs = {}
+def column(*children, width=None, vcenter=False, class_name=None):
+    attrs = {"className": class_name} if class_name else {}
     if vcenter:
         attrs["verticalAlignment"] = "center"
     if width:
         attrs["width"] = width
-    classes = ["wp-block-column"] + (["is-vertically-aligned-center"] if vcenter else [])
+    classes = ["wp-block-column"] + (["is-vertically-aligned-center"] if vcenter else []) + ([class_name] if class_name else [])
     return wrap("column", attrs, tag("div", classes, "flex-basis:%s" % width if width else "", "\n".join(children)))
 
 

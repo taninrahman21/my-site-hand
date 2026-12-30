@@ -220,6 +220,23 @@ class Rest_Controller {
 			]
 		);
 
+		// POST /history/{id}/swap — put a change back, or do it again.
+		register_rest_route(
+			self::NAMESPACE,
+			'/history/(?P<id>\d+)/swap',
+			[
+				'methods'             => 'POST',
+				'callback'            => [ $this, 'swap_change' ],
+				'permission_callback' => [ $this, 'require_manage_options' ],
+				'args'                => [
+					'undone' => [
+						'type'     => 'boolean',
+						'required' => true,
+					],
+				],
+			]
+		);
+
 		// POST /cache/clear.
 		register_rest_route(
 			self::NAMESPACE,
@@ -728,6 +745,9 @@ class Rest_Controller {
 		$fix_type = (string) $request->get_param( 'fix_type' );
 		$meta     = (array) $request->get_param( 'fix_meta' );
 		$value    = (string) $request->get_param( 'value' );
+		$way_back = \MySiteHand\Plugin::get_instance()->get_way_back();
+
+		$way_back->begin( [ $meta['attachment_id'] ?? $meta['post_id'] ?? 0 ] );
 
 		switch ( $fix_type ) {
 			case 'inline_text':
@@ -755,7 +775,7 @@ class Rest_Controller {
 			return $result;
 		}
 
-		$this->log_fix( $check, $fix_type, $meta, 'success', $result['summary'] );
+		$this->log_fix( $check, $fix_type, $meta, 'success', $result['summary'], 'my-site-hand/quick-fix', $this->fix_record( $check, $meta, $result['value'] ) );
 
 		$fixes = \MySiteHand\Plugin::get_instance()->get_site_health_scanner()->record_fix();
 
@@ -808,7 +828,7 @@ class Rest_Controller {
 			);
 		}
 
-		update_post_meta( $object_id, $meta_key, $clean );
+		update_post_meta( $object_id, $meta_key, wp_slash( $clean ) );
 
 		return [
 			'value'   => $clean,
@@ -878,10 +898,12 @@ class Rest_Controller {
 			);
 		}
 
+		// Slashed, because wp_update_post() takes one level away. Without it
+		// the escaped characters inside block settings would be lost.
 		$result = wp_update_post(
 			[
 				'ID'           => $post_id,
-				'post_content' => $updated,
+				'post_content' => wp_slash( $updated ),
 			],
 			true
 		);
@@ -1061,9 +1083,10 @@ class Rest_Controller {
 	 * @param string               $status   'success' or 'error'.
 	 * @param string               $summary  Human-readable result.
 	 * @param string               $ability  Audit log ability name. Quick Fix unless AI Bulk Fix applied it.
+	 * @param array<string, mixed>|null $change What was replaced, so History can put it back.
 	 * @return void
 	 */
-	private function log_fix( string $check, string $fix_type, array $meta, string $status, string $summary, string $ability = 'my-site-hand/quick-fix' ): void {
+	private function log_fix( string $check, string $fix_type, array $meta, string $status, string $summary, string $ability = 'my-site-hand/quick-fix', ?array $change = null ): void {
 		$input = [
 			'check'    => $check,
 			'fix_type' => $fix_type,
@@ -1083,7 +1106,83 @@ class Rest_Controller {
 				'result_status'  => $status,
 				'result_summary' => $summary,
 				'duration_ms'    => 0,
+				'change'         => $change,
 			]
+		);
+	}
+
+	/**
+	 * What a repair replaced, and take it off the list of problems.
+	 *
+	 * @param string               $check Check ID.
+	 * @param array<string, mixed> $meta  Fix metadata.
+	 * @param string               $value New value.
+	 * @return array<string, mixed>|null
+	 */
+	private function fix_record( string $check, array $meta, string $value ): ?array {
+		$way_back = \MySiteHand\Plugin::get_instance()->get_way_back();
+		$record   = $way_back->finish() ?? [];
+
+		if ( ! empty( $meta['old_url'] ) ) {
+			$record['old'] = (string) $meta['old_url'];
+			$record['now'] = $value;
+		}
+
+		if ( empty( $record['settled'] ) ) {
+			$way_back->settle( $record, $check, $meta );
+		}
+
+		return $record ?: null;
+	}
+
+	/**
+	 * POST /history/{id}/swap — put a change back, or do it again.
+	 *
+	 * @param \WP_REST_Request $request REST request.
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function swap_change( \WP_REST_Request $request ): \WP_REST_Response|\WP_Error {
+		$id     = (int) $request->get_param( 'id' );
+		$row    = $this->audit->get( $id );
+		$change = null !== $row ? json_decode( (string) ( $row['change_json'] ?? '' ), true ) : null;
+
+		if ( ! is_array( $change ) || empty( $change['items'] ) ) {
+			return new \WP_Error( 'my_site_hand_back_missing', __( 'There is nothing to put back for this change.', 'my-site-hand' ), [ 'status' => 404 ] );
+		}
+
+		// The page may be old: somebody else pressed the button already.
+		if ( (bool) $request->get_param( 'undone' ) === ! empty( $change['undone'] ) ) {
+			return new \WP_Error( 'my_site_hand_back_done', __( 'That was done already. Reload the page.', 'my-site-hand' ), [ 'status' => 409 ] );
+		}
+
+		$result = \MySiteHand\Plugin::get_instance()->get_way_back()->swap( $change );
+
+		if ( is_wp_error( $result ) ) {
+			return $result;
+		}
+
+		$this->audit->set_change( $id, $result['record'] );
+		$this->audit->log(
+			[
+				'token_id'       => null,
+				'user_id'        => get_current_user_id(),
+				'ability_name'   => \MySiteHand\Activity::PUT_BACK,
+				'input'          => [
+					'entry'  => $id,
+					'undone' => ! empty( $result['record']['undone'] ),
+				],
+				'result_status'  => 'success',
+				'result_summary' => sprintf( 'Changed %1$d, left %2$d alone', $result['done'], $result['kept'] ),
+				'duration_ms'    => 0,
+			]
+		);
+
+		return new \WP_REST_Response(
+			[
+				'undone' => ! empty( $result['record']['undone'] ),
+				'kept'   => $result['kept'],
+			],
+			200
 		);
 	}
 
@@ -1249,6 +1348,8 @@ class Rest_Controller {
 	 * @return array{value: string, fixes: int}|\WP_Error
 	 */
 	private function write_bulk_fix( string $check, array $meta, string $value ): array|\WP_Error {
+		\MySiteHand\Plugin::get_instance()->get_way_back()->begin( [ $meta['attachment_id'] ?? $meta['post_id'] ?? 0 ] );
+
 		$result = $this->fix_inline_text( $meta, $value );
 
 		if ( is_wp_error( $result ) ) {
@@ -1256,7 +1357,7 @@ class Rest_Controller {
 			return $result;
 		}
 
-		$this->log_fix( $check, 'inline_text', $meta, 'success', $result['summary'], self::BULK_FIX_ABILITY );
+		$this->log_fix( $check, 'inline_text', $meta, 'success', $result['summary'], self::BULK_FIX_ABILITY, $this->fix_record( $check, $meta, $result['value'] ) );
 
 		return [
 			'value' => $result['value'],
@@ -1530,7 +1631,7 @@ class Rest_Controller {
 	}
 
 	/**
-	 * Send a plain, self-contained error page from the public endpoint and stop.
+	 * Send a plain error page from the public endpoint and stop.
 	 *
 	 * Deliberately says nothing about why. Every failure looks the same.
 	 *
@@ -1543,14 +1644,23 @@ class Rest_Controller {
 		status_header( $status );
 		header( 'Content-Type: text/html; charset=utf-8' );
 
-		printf(
-			'<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>%1$s</title>'
-			. '<style>body{margin:0;padding:64px 20px;background:#f4f4f4;color:#1c1c1c;font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;text-align:center}'
-			. 'h1{font-size:18px;margin:0 0 8px}p{margin:0;color:#5f5f5f}</style></head>'
-			. '<body><h1>%1$s</h1><p>%2$s</p></body></html>',
-			esc_html( $title ),
-			esc_html( $message )
-		);
+		wp_register_style( 'mysitehand-report-error', MYSITEHAND_URL . 'assets/css/report-error.css', [], MYSITEHAND_VERSION );
+		?>
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="robots" content="noindex, nofollow">
+	<title><?php echo esc_html( $title ); ?></title>
+	<?php wp_print_styles( 'mysitehand-report-error' ); ?>
+</head>
+<body>
+	<h1><?php echo esc_html( $title ); ?></h1>
+	<p><?php echo esc_html( $message ); ?></p>
+</body>
+</html>
+		<?php
 
 		exit;
 	}

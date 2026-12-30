@@ -25,11 +25,26 @@ class Activity {
 	public const REPAIRS = [ 'my-site-hand/quick-fix', 'my-site-hand/ai-bulk-fix' ];
 
 	/**
+	 * Entry written when a change is put back or done again. The change itself
+	 * shows its state, so this one is only in the full log.
+	 *
+	 * @var string
+	 */
+	public const PUT_BACK = 'my-site-hand/put-back';
+
+	/**
 	 * How close a log entry must be to a snapshot to describe the same build.
 	 *
 	 * @var int
 	 */
 	private const SAME_BUILD = 3 * MINUTE_IN_SECONDS;
+
+	/**
+	 * Log name of opening the live website in the editor. It changes nothing.
+	 *
+	 * @var string
+	 */
+	private const OPENED = 'my-site-hand/customize-live-site';
 
 	/**
 	 * Abilities that prepare something private and change nothing visitors see.
@@ -115,8 +130,9 @@ class Activity {
 			'per_page'          => max( 1, (int) ( $args['per_page'] ?? 30 ) ),
 			'page'              => $page,
 			'status'            => 'success',
-			'exclude_abilities' => array_keys(
-				array_filter( $this->registry->get_all(), static fn( $a ) => ! empty( $a['annotations']['readonly'] ) )
+			'exclude_abilities' => array_merge(
+				[ self::PUT_BACK, self::OPENED ],
+				array_keys( array_filter( $this->registry->get_all(), static fn( $a ) => ! empty( $a['annotations']['readonly'] ) ) )
 			),
 		];
 
@@ -204,6 +220,10 @@ class Activity {
 			return __( 'AI Bulk Fix', 'my-site-hand' );
 		}
 
+		if ( self::PUT_BACK === $ability ) {
+			return __( 'Put back', 'my-site-hand' );
+		}
+
 		return (string) ( $this->registry->get( $ability )['label'] ?? $ability );
 	}
 
@@ -280,7 +300,17 @@ class Activity {
 
 		[ $who, $app ] = $this->who( $row );
 
+		$change = json_decode( (string) ( $row['change_json'] ?? '' ), true );
+		$change = is_array( $change ) ? $change : [];
+		$swap   = ! empty( $change['items'] ) && Way_Back::is_possible( $change );
+
 		return [
+			'id'      => (int) $row['id'],
+			'old'     => (string) ( $change['old'] ?? '' ),
+			'now'     => (string) ( $change['now'] ?? '' ),
+			'more'    => (int) ( $change['more'] ?? 0 ),
+			'swap'    => $swap,
+			'undone'  => ! empty( $change['undone'] ),
 			'ability' => $ability,
 			'time'    => self::log_time( $row ),
 			'by'      => (int) ( $row['token_id'] ?? 0 ),
@@ -289,7 +319,7 @@ class Activity {
 			'host'    => $this->hosts[ (int) ( $row['token_id'] ?? 0 ) ] ?? '',
 			'title'   => $this->sentence( $ability, $input, $row ),
 			'note'    => in_array( $ability, self::PRIVATE_WORK, true ) ? __( 'Private draft. Not live.', 'my-site-hand' ) : '',
-			'action'  => $this->way_back( $ability, $input ),
+			'action'  => $swap ? null : $this->way_back( $ability, $input ),
 		];
 	}
 
@@ -303,20 +333,34 @@ class Activity {
 		$undone = 'applied' !== $snapshot['status'];
 
 		return [
+			'id'      => 0,
+			'old'     => '',
+			'now'     => '',
+			'more'    => 0,
+			'swap'    => false,
+			'undone'  => $undone,
 			'ability' => '',
 			'time'    => (int) strtotime( (string) $snapshot['created_at'] ),
 			'by'      => 0,
 			'who'     => $this->person( (int) ( $snapshot['user_id'] ?? 0 ) ),
 			'app'     => false,
 			'host'    => '',
-			'title'   => sprintf(
-				/* translators: %s: starter site name */
-				__( 'Put a new website live: %s', 'my-site-hand' ),
-				(string) $snapshot['starter']
-			),
-			'note'    => $undone ? __( 'Undone.', 'my-site-hand' ) : __( 'Your old website is saved.', 'my-site-hand' ),
+			'title'   => 'update' === ( $snapshot['kind'] ?? 'new' )
+				? ( $snapshot['changed']
+					? sprintf(
+						/* translators: %s: list of changed pages and parts */
+						__( 'Updated your website: %s', 'my-site-hand' ),
+						implode( ', ', $snapshot['changed'] )
+					)
+					: __( 'Updated your website', 'my-site-hand' ) )
+				: sprintf(
+					/* translators: %s: starter site name */
+					__( 'Put a new website live: %s', 'my-site-hand' ),
+					(string) $snapshot['starter']
+				),
+			'note'    => $undone ? '' : __( 'Your old website is saved.', 'my-site-hand' ),
 			'action'  => $undone ? null : [
-				'label' => __( 'Undo', 'my-site-hand' ),
+				'label' => __( 'Put back', 'my-site-hand' ),
 				'icon'  => 'undo',
 				'url'   => add_query_arg(
 					[

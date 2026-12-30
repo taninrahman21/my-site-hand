@@ -1,0 +1,2833 @@
+{
+	"groups": [
+		{
+			"id": "site/basics",
+			"page": "site",
+			"label": "Business basics"
+		},
+		{
+			"id": "site/project-hill",
+			"page": "site",
+			"label": "Project 1: Hillside House"
+		},
+		{
+			"id": "site/project-barn",
+			"page": "site",
+			"label": "Project 2: Long Barn"
+		},
+		{
+			"id": "site/project-court",
+			"page": "site",
+			"label": "Project 3: Courtyard House"
+		},
+		{
+			"id": "site/project-row",
+			"page": "site",
+			"label": "Project 4: Narrow House"
+		},
+		{
+			"id": "site/header",
+			"page": "site",
+			"label": "Header"
+		},
+		{
+			"id": "site/footer",
+			"page": "site",
+			"label": "Footer"
+		},
+		{
+			"id": "home/hero",
+			"page": "home",
+			"label": "Opening: one house in four stages"
+		},
+		{
+			"id": "home/why",
+			"page": "home",
+			"label": "Why a model"
+		},
+		{
+			"id": "home/projects",
+			"page": "home",
+			"label": "Projects"
+		},
+		{
+			"id": "home/inside",
+			"page": "home",
+			"label": "Lift the roof"
+		},
+		{
+			"id": "home/price",
+			"page": "home",
+			"label": "One price"
+		},
+		{
+			"id": "home/quote",
+			"page": "home",
+			"label": "Client quote"
+		},
+		{
+			"id": "home/cta",
+			"page": "home",
+			"label": "Call to action"
+		},
+		{
+			"id": "projects/intro",
+			"page": "projects",
+			"label": "Introduction"
+		},
+		{
+			"id": "projects/list",
+			"page": "projects",
+			"label": "All projects"
+		},
+		{
+			"id": "projects/cta",
+			"page": "projects",
+			"label": "Call to action"
+		},
+		{
+			"id": "hillside-house/project",
+			"page": "hillside-house",
+			"label": "The project"
+		},
+		{
+			"id": "hillside-house/story",
+			"page": "hillside-house",
+			"label": "The story"
+		},
+		{
+			"id": "hillside-house/changes",
+			"page": "hillside-house",
+			"label": "What the model changed"
+		},
+		{
+			"id": "hillside-house/next",
+			"page": "hillside-house",
+			"label": "Next project"
+		},
+		{
+			"id": "long-barn/project",
+			"page": "long-barn",
+			"label": "The project"
+		},
+		{
+			"id": "long-barn/story",
+			"page": "long-barn",
+			"label": "The story"
+		},
+		{
+			"id": "long-barn/changes",
+			"page": "long-barn",
+			"label": "What the model changed"
+		},
+		{
+			"id": "long-barn/next",
+			"page": "long-barn",
+			"label": "Next project"
+		},
+		{
+			"id": "courtyard-house/project",
+			"page": "courtyard-house",
+			"label": "The project"
+		},
+		{
+			"id": "courtyard-house/story",
+			"page": "courtyard-house",
+			"label": "The story"
+		},
+		{
+			"id": "courtyard-house/changes",
+			"page": "courtyard-house",
+			"label": "What the model changed"
+		},
+		{
+			"id": "courtyard-house/next",
+			"page": "courtyard-house",
+			"label": "Next project"
+		},
+		{
+			"id": "narrow-house/project",
+			"page": "narrow-house",
+			"label": "The project"
+		},
+		{
+			"id": "narrow-house/story",
+			"page": "narrow-house",
+			"label": "The story"
+		},
+		{
+			"id": "narrow-house/changes",
+			"page": "narrow-house",
+			"label": "What the model changed"
+		},
+		{
+			"id": "narrow-house/next",
+			"page": "narrow-house",
+			"label": "Next project"
+		},
+		{
+			"id": "how-we-work/intro",
+			"page": "how-we-work",
+			"label": "Introduction"
+		},
+		{
+			"id": "how-we-work/weeks",
+			"page": "how-we-work",
+			"label": "Week by week"
+		},
+		{
+			"id": "how-we-work/bench",
+			"page": "how-we-work",
+			"label": "Wide picture"
+		},
+		{
+			"id": "how-we-work/questions",
+			"page": "how-we-work",
+			"label": "Questions"
+		},
+		{
+			"id": "how-we-work/cta",
+			"page": "how-we-work",
+			"label": "Call to action"
+		},
+		{
+			"id": "prices/intro",
+			"page": "prices",
+			"label": "Introduction"
+		},
+		{
+			"id": "prices/kinds",
+			"page": "prices",
+			"label": "Three kinds of work"
+		},
+		{
+			"id": "prices/example",
+			"page": "prices",
+			"label": "One house, all the costs"
+		},
+		{
+			"id": "prices/questions",
+			"page": "prices",
+			"label": "Questions"
+		},
+		{
+			"id": "prices/cta",
+			"page": "prices",
+			"label": "Call to action"
+		},
+		{
+			"id": "studio/intro",
+			"page": "studio",
+			"label": "Introduction"
+		},
+		{
+			"id": "studio/bench",
+			"page": "studio",
+			"label": "Wide picture"
+		},
+		{
+			"id": "studio/story",
+			"page": "studio",
+			"label": "Our story"
+		},
+		{
+			"id": "studio/people",
+			"page": "studio",
+			"label": "People"
+		},
+		{
+			"id": "studio/cta",
+			"page": "studio",
+			"label": "Call to action"
+		},
+		{
+			"id": "contact/form",
+			"page": "contact",
+			"label": "Contact form"
+		},
+		{
+			"id": "contact/next",
+			"page": "contact",
+			"label": "What happens next"
+		}
+	],
+	"slots": [
+		{
+			"id": "site.title",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Site title",
+			"default": "Balsa",
+			"max": 60,
+			"hint": "Shown in the header, browser tab and search results."
+		},
+		{
+			"id": "site.tagline",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Tagline",
+			"default": "Houses, small first",
+			"max": 100
+		},
+		{
+			"id": "biz.name",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Business name",
+			"default": "Balsa",
+			"max": 80
+		},
+		{
+			"id": "biz.phone",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Phone",
+			"default": "(555) 017-4420",
+			"max": 32
+		},
+		{
+			"id": "biz.email",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Email",
+			"default": "hello@balsa.example",
+			"max": 80
+		},
+		{
+			"id": "biz.address",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Address",
+			"default": "The Old Joinery, 9 Mill Yard, Eastport",
+			"max": 120
+		},
+		{
+			"id": "biz.hours",
+			"group": "site/basics",
+			"type": "richtext",
+			"label": "Opening hours",
+			"default": "Monday to Friday, 8am to 5pm<br>Model days on the first Saturday of the month",
+			"max": 240,
+			"hint": "One line per item."
+		},
+		{
+			"id": "project.hill.name",
+			"group": "site/project-hill",
+			"type": "text",
+			"label": "Name",
+			"default": "Hillside House",
+			"max": 50,
+			"hint": "Changes everywhere this project appears."
+		},
+		{
+			"id": "project.hill.short",
+			"group": "site/project-hill",
+			"type": "text",
+			"label": "Short description",
+			"default": "A family of five on a steep plot",
+			"max": 80
+		},
+		{
+			"id": "project.hill.year",
+			"group": "site/project-hill",
+			"type": "text",
+			"label": "Year and size",
+			"default": "2025, 212 m²",
+			"max": 40
+		},
+		{
+			"id": "image:project.hill",
+			"group": "site/project-hill",
+			"type": "image",
+			"label": "Main picture",
+			"default": "assets/hill-day.webp"
+		},
+		{
+			"id": "project.hill.alt",
+			"group": "site/project-hill",
+			"type": "text",
+			"label": "Main picture description",
+			"default": "A scale model of a house with a concrete ground floor and a timber box on top, on stacked plywood contours with a pool",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "project.barn.name",
+			"group": "site/project-barn",
+			"type": "text",
+			"label": "Name",
+			"default": "Long Barn",
+			"max": 50,
+			"hint": "Changes everywhere this project appears."
+		},
+		{
+			"id": "project.barn.short",
+			"group": "site/project-barn",
+			"type": "text",
+			"label": "Short description",
+			"default": "Two potters and a very long table",
+			"max": 80
+		},
+		{
+			"id": "project.barn.year",
+			"group": "site/project-barn",
+			"type": "text",
+			"label": "Year and size",
+			"default": "2024, 148 m²",
+			"max": 40
+		},
+		{
+			"id": "image:project.barn",
+			"group": "site/project-barn",
+			"type": "image",
+			"label": "Main picture",
+			"default": "assets/barn.webp"
+		},
+		{
+			"id": "project.barn.alt",
+			"group": "site/project-barn",
+			"type": "text",
+			"label": "Main picture description",
+			"default": "A scale model of a long black timber house with a metal roof and one large glass opening",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "project.court.name",
+			"group": "site/project-court",
+			"type": "text",
+			"label": "Name",
+			"default": "Courtyard House",
+			"max": 50,
+			"hint": "Changes everywhere this project appears."
+		},
+		{
+			"id": "project.court.short",
+			"group": "site/project-court",
+			"type": "text",
+			"label": "Short description",
+			"default": "A house that looks at one tree",
+			"max": 80
+		},
+		{
+			"id": "project.court.year",
+			"group": "site/project-court",
+			"type": "text",
+			"label": "Year and size",
+			"default": "2024, 176 m²",
+			"max": 40
+		},
+		{
+			"id": "image:project.court",
+			"group": "site/project-court",
+			"type": "image",
+			"label": "Main picture",
+			"default": "assets/court.webp"
+		},
+		{
+			"id": "project.court.alt",
+			"group": "site/project-court",
+			"type": "text",
+			"label": "Main picture description",
+			"default": "A scale model of a low brick house with a white roof around a square courtyard with one tree",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "project.row.name",
+			"group": "site/project-row",
+			"type": "text",
+			"label": "Name",
+			"default": "Narrow House",
+			"max": 50,
+			"hint": "Changes everywhere this project appears."
+		},
+		{
+			"id": "project.row.short",
+			"group": "site/project-row",
+			"type": "text",
+			"label": "Short description",
+			"default": "Four metres wide, three floors, one couple",
+			"max": 80
+		},
+		{
+			"id": "project.row.year",
+			"group": "site/project-row",
+			"type": "text",
+			"label": "Year and size",
+			"default": "2023, 118 m²",
+			"max": 40
+		},
+		{
+			"id": "image:project.row",
+			"group": "site/project-row",
+			"type": "image",
+			"label": "Main picture",
+			"default": "assets/row.webp"
+		},
+		{
+			"id": "project.row.alt",
+			"group": "site/project-row",
+			"type": "text",
+			"label": "Main picture description",
+			"default": "A scale model of a narrow timber house squeezed between two white town houses",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "header.cta",
+			"group": "site/header",
+			"type": "text",
+			"label": "Header button",
+			"default": "Start a project",
+			"max": 24
+		},
+		{
+			"id": "footer.line",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Large line",
+			"default": "Bring a sketch. We will bring the glue.",
+			"max": 60
+		},
+		{
+			"id": "footer.link_projects",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Link: Projects",
+			"default": "Projects",
+			"max": 40
+		},
+		{
+			"id": "footer.link_how_we_work",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Link: How we work",
+			"default": "How we work",
+			"max": 40
+		},
+		{
+			"id": "footer.link_prices",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Link: Prices",
+			"default": "Prices",
+			"max": 40
+		},
+		{
+			"id": "footer.link_studio",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Link: Studio",
+			"default": "Studio",
+			"max": 40
+		},
+		{
+			"id": "footer.link_contact",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Link: Contact",
+			"default": "Contact",
+			"max": 40
+		},
+		{
+			"id": "footer.legal",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Small print",
+			"default": "No trees were moved without asking.",
+			"max": 120
+		},
+		{
+			"id": "home.hero.heading",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Heading",
+			"default": "We build it small first",
+			"max": 40,
+			"hint": "Four or five short words look best."
+		},
+		{
+			"id": "home.hero.subheading",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Text under heading",
+			"default": "Balsa designs and builds houses. One team, one price, and a model you can hold before anyone digs a hole.",
+			"max": 160
+		},
+		{
+			"id": "home.hero.cta_primary",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Main button",
+			"default": "See the houses",
+			"max": 28
+		},
+		{
+			"id": "image:home.hero-stage1",
+			"group": "home/hero",
+			"type": "image",
+			"label": "Stage 1 picture",
+			"default": "assets/hill-drawing.webp",
+			"size": "full",
+			"hint": "All four pictures should show the same thing from the same angle, at least 1900 pixels wide."
+		},
+		{
+			"id": "home.hero.stage1_alt",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Stage 1 picture description",
+			"default": "A line drawing of a two storey house on a slope",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "home.hero.stage1_title",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Stage 1",
+			"default": "Drawn",
+			"max": 24
+		},
+		{
+			"id": "home.hero.stage1_text",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Stage 1 text",
+			"default": "Every wall, to the millimetre. Three weeks.",
+			"max": 100
+		},
+		{
+			"id": "image:home.hero-stage2",
+			"group": "home/hero",
+			"type": "image",
+			"label": "Stage 2 picture",
+			"default": "assets/hill-frame.webp",
+			"size": "full",
+			"hint": "All four pictures should show the same thing from the same angle, at least 1900 pixels wide."
+		},
+		{
+			"id": "home.hero.stage2_alt",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Stage 2 picture description",
+			"default": "The same house as a small timber frame on plywood contours",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "home.hero.stage2_title",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Stage 2",
+			"default": "Framed",
+			"max": 24
+		},
+		{
+			"id": "home.hero.stage2_text",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Stage 2 text",
+			"default": "In balsa wood, on our table. You can move walls with your fingers.",
+			"max": 100
+		},
+		{
+			"id": "image:home.hero-stage3",
+			"group": "home/hero",
+			"type": "image",
+			"label": "Stage 3 picture",
+			"default": "assets/hill-day.webp",
+			"size": "full",
+			"hint": "All four pictures should show the same thing from the same angle, at least 1900 pixels wide."
+		},
+		{
+			"id": "home.hero.stage3_alt",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Stage 3 picture description",
+			"default": "The finished model, with a concrete ground floor, timber upper floor and a pool",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "home.hero.stage3_title",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Stage 3",
+			"default": "Finished",
+			"max": 24
+		},
+		{
+			"id": "home.hero.stage3_text",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Stage 3 text",
+			"default": "Then we build exactly that, only fifty times larger.",
+			"max": 100
+		},
+		{
+			"id": "image:home.hero-stage4",
+			"group": "home/hero",
+			"type": "image",
+			"label": "Stage 4 picture",
+			"default": "assets/hill-night.webp",
+			"size": "full",
+			"hint": "All four pictures should show the same thing from the same angle, at least 1900 pixels wide."
+		},
+		{
+			"id": "home.hero.stage4_alt",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Stage 4 picture description",
+			"default": "The same house in the evening with warm light in every room",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "home.hero.stage4_title",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Stage 4",
+			"default": "Lived in",
+			"max": 24
+		},
+		{
+			"id": "home.hero.stage4_text",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Stage 4 text",
+			"default": "The first evening. We bring the soup.",
+			"max": 100
+		},
+		{
+			"id": "home.why.text",
+			"group": "home/why",
+			"type": "richtext",
+			"label": "Large text",
+			"default": "Most people walk through their house for the first time when it is <strong>too late to change it</strong>. Ours hold it in both hands in week five.",
+			"max": 240
+		},
+		{
+			"id": "home.why.link",
+			"group": "home/why",
+			"type": "text",
+			"label": "Link text",
+			"default": "How we work, week by week",
+			"max": 40
+		},
+		{
+			"id": "home.projects.link",
+			"group": "home/projects",
+			"type": "text",
+			"label": "Link text",
+			"default": "All projects",
+			"max": 40
+		},
+		{
+			"id": "home.inside.heading",
+			"group": "home/inside",
+			"type": "text",
+			"label": "Heading",
+			"default": "Lift off the roof and look around",
+			"max": 60
+		},
+		{
+			"id": "image:home.inside-picture",
+			"group": "home/inside",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/inside.webp",
+			"size": "full",
+			"hint": "A wide picture, at least 1900 pixels."
+		},
+		{
+			"id": "home.inside.picture_alt",
+			"group": "home/inside",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A model of a house without its roof: living room, orange kitchen, long table, bedroom and bathroom",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "home.inside.item1_title",
+			"group": "home/inside",
+			"type": "text",
+			"label": "Point 1 title",
+			"default": "Put the sofa in",
+			"max": 24
+		},
+		{
+			"id": "home.inside.item1_text",
+			"group": "home/inside",
+			"type": "text",
+			"label": "Point 1 text",
+			"default": "We make your furniture too, at the same scale. The big sofa is always the first surprise.",
+			"max": 160
+		},
+		{
+			"id": "home.inside.item2_title",
+			"group": "home/inside",
+			"type": "text",
+			"label": "Point 2 title",
+			"default": "Follow the light",
+			"max": 40
+		},
+		{
+			"id": "home.inside.item2_text",
+			"group": "home/inside",
+			"type": "text",
+			"label": "Point 2 text",
+			"default": "A lamp plays the sun. You see breakfast in March and dinner in June.",
+			"max": 120
+		},
+		{
+			"id": "home.inside.item3_title",
+			"group": "home/inside",
+			"type": "text",
+			"label": "Point 3 title",
+			"default": "Change your mind",
+			"max": 40
+		},
+		{
+			"id": "home.inside.item3_text",
+			"group": "home/inside",
+			"type": "text",
+			"label": "Point 3 text",
+			"default": "Moving a wall takes a minute here. On site it takes a week and an argument.",
+			"max": 120
+		},
+		{
+			"id": "home.price.heading",
+			"group": "home/price",
+			"type": "text",
+			"label": "Heading",
+			"default": "One team. One price. One phone number.",
+			"max": 80
+		},
+		{
+			"id": "home.price.text",
+			"group": "home/price",
+			"type": "text",
+			"label": "Text",
+			"default": "The people who draw your house are the people who build it. So nobody can blame the other half.",
+			"max": 200
+		},
+		{
+			"id": "home.price.button",
+			"group": "home/price",
+			"type": "text",
+			"label": "Button text",
+			"default": "See our prices",
+			"max": 32
+		},
+		{
+			"id": "home.price.row1_label",
+			"group": "home/price",
+			"type": "text",
+			"label": "Row 1",
+			"default": "You ask about",
+			"max": 40
+		},
+		{
+			"id": "home.price.row1_before",
+			"group": "home/price",
+			"type": "text",
+			"label": "Row 1, the usual way",
+			"default": "The usual way",
+			"max": 60
+		},
+		{
+			"id": "home.price.row1_after",
+			"group": "home/price",
+			"type": "text",
+			"label": "Row 1, with you",
+			"default": "With us",
+			"max": 60
+		},
+		{
+			"id": "home.price.row2_label",
+			"group": "home/price",
+			"type": "text",
+			"label": "Row 2",
+			"default": "Contracts",
+			"max": 40
+		},
+		{
+			"id": "home.price.row2_before",
+			"group": "home/price",
+			"type": "text",
+			"label": "Row 2, the usual way",
+			"default": "One for the architect, one for the builder, six more later",
+			"max": 60
+		},
+		{
+			"id": "home.price.row2_after",
+			"group": "home/price",
+			"type": "text",
+			"label": "Row 2, with you",
+			"default": "One",
+			"max": 60
+		},
+		{
+			"id": "home.price.row3_label",
+			"group": "home/price",
+			"type": "text",
+			"label": "Row 3",
+			"default": "The price",
+			"max": 40
+		},
+		{
+			"id": "home.price.row3_before",
+			"group": "home/price",
+			"type": "text",
+			"label": "Row 3, the usual way",
+			"default": "An estimate, then a surprise",
+			"max": 60
+		},
+		{
+			"id": "home.price.row3_after",
+			"group": "home/price",
+			"type": "text",
+			"label": "Row 3, with you",
+			"default": "Fixed before we start",
+			"max": 60
+		},
+		{
+			"id": "home.price.row4_label",
+			"group": "home/price",
+			"type": "text",
+			"label": "Row 4",
+			"default": "Changes",
+			"max": 40
+		},
+		{
+			"id": "home.price.row4_before",
+			"group": "home/price",
+			"type": "text",
+			"label": "Row 4, the usual way",
+			"default": "On site, on paper, on your bill",
+			"max": 60
+		},
+		{
+			"id": "home.price.row4_after",
+			"group": "home/price",
+			"type": "text",
+			"label": "Row 4, with you",
+			"default": "On the model, for free",
+			"max": 60
+		},
+		{
+			"id": "home.price.row5_label",
+			"group": "home/price",
+			"type": "text",
+			"label": "Row 5",
+			"default": "When it leaks",
+			"max": 40
+		},
+		{
+			"id": "home.price.row5_before",
+			"group": "home/price",
+			"type": "text",
+			"label": "Row 5, the usual way",
+			"default": "It was the other company",
+			"max": 60
+		},
+		{
+			"id": "home.price.row5_after",
+			"group": "home/price",
+			"type": "text",
+			"label": "Row 5, with you",
+			"default": "It was us. We are on our way",
+			"max": 60
+		},
+		{
+			"id": "image:home.quote-picture",
+			"group": "home/quote",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/row-2.webp"
+		},
+		{
+			"id": "home.quote.picture_alt",
+			"group": "home/quote",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A narrow house at night with every floor lit and a small figure at the door",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "home.quote.quote",
+			"group": "home/quote",
+			"type": "text",
+			"label": "Quote",
+			"default": "“Our son keeps the model by his bed. He puts the little orange man to sleep every night.”",
+			"max": 200
+		},
+		{
+			"id": "home.quote.name",
+			"group": "home/quote",
+			"type": "text",
+			"label": "Name",
+			"default": "Lena and Ossi, the Narrow House",
+			"max": 60
+		},
+		{
+			"id": "home.cta.heading",
+			"group": "home/cta",
+			"type": "text",
+			"label": "Heading",
+			"default": "Got a plot, or half an idea?",
+			"max": 60
+		},
+		{
+			"id": "home.cta.text",
+			"group": "home/cta",
+			"type": "text",
+			"label": "Text",
+			"default": "Send us a photo, a map or a drawing on a napkin. The first meeting is free and there is cake.",
+			"max": 160
+		},
+		{
+			"id": "home.cta.button",
+			"group": "home/cta",
+			"type": "text",
+			"label": "Button text",
+			"default": "Tell us about your plot",
+			"max": 32
+		},
+		{
+			"id": "projects.intro.heading",
+			"group": "projects/intro",
+			"type": "text",
+			"label": "Heading",
+			"default": "Forty-one small houses",
+			"max": 40
+		},
+		{
+			"id": "projects.intro.lead",
+			"group": "projects/intro",
+			"type": "text",
+			"label": "Intro text",
+			"default": "And forty-one big ones that look just like them. Here are four.",
+			"max": 240
+		},
+		{
+			"id": "projects.list.note",
+			"group": "projects/list",
+			"type": "text",
+			"label": "Note",
+			"default": "The models live in our studio. Come and lift the roofs on the first Saturday of the month.",
+			"max": 140
+		},
+		{
+			"id": "projects.cta.heading",
+			"group": "projects/cta",
+			"type": "text",
+			"label": "Heading",
+			"default": "Yours could be number forty-two",
+			"max": 60
+		},
+		{
+			"id": "projects.cta.text",
+			"group": "projects/cta",
+			"type": "text",
+			"label": "Text",
+			"default": "Tell us where it is and who will live there. We will tell you what we think, for free.",
+			"max": 160
+		},
+		{
+			"id": "projects.cta.button",
+			"group": "projects/cta",
+			"type": "text",
+			"label": "Button text",
+			"default": "Tell us about your plot",
+			"max": 32
+		},
+		{
+			"id": "hillside-house.project.line",
+			"group": "hillside-house/project",
+			"type": "text",
+			"label": "One line",
+			"default": "Everyone told them to flatten the hill. We left it where it was.",
+			"max": 120
+		},
+		{
+			"id": "hillside-house.story.fact1_label",
+			"group": "hillside-house/story",
+			"type": "text",
+			"label": "Fact 1 label",
+			"default": "Finished",
+			"max": 24
+		},
+		{
+			"id": "hillside-house.story.fact1_value",
+			"group": "hillside-house/story",
+			"type": "text",
+			"label": "Fact 1",
+			"default": "May 2025",
+			"max": 40
+		},
+		{
+			"id": "hillside-house.story.fact2_label",
+			"group": "hillside-house/story",
+			"type": "text",
+			"label": "Fact 2 label",
+			"default": "Size",
+			"max": 24
+		},
+		{
+			"id": "hillside-house.story.fact2_value",
+			"group": "hillside-house/story",
+			"type": "text",
+			"label": "Fact 2",
+			"default": "212 m²",
+			"max": 40
+		},
+		{
+			"id": "hillside-house.story.fact3_label",
+			"group": "hillside-house/story",
+			"type": "text",
+			"label": "Fact 3 label",
+			"default": "Time on site",
+			"max": 24
+		},
+		{
+			"id": "hillside-house.story.fact3_value",
+			"group": "hillside-house/story",
+			"type": "text",
+			"label": "Fact 3",
+			"default": "31 weeks",
+			"max": 40
+		},
+		{
+			"id": "hillside-house.story.fact4_label",
+			"group": "hillside-house/story",
+			"type": "text",
+			"label": "Fact 4 label",
+			"default": "Agreed price",
+			"max": 24
+		},
+		{
+			"id": "hillside-house.story.fact4_value",
+			"group": "hillside-house/story",
+			"type": "text",
+			"label": "Fact 4",
+			"default": "$684,000",
+			"max": 40
+		},
+		{
+			"id": "hillside-house.story.fact5_label",
+			"group": "hillside-house/story",
+			"type": "text",
+			"label": "Fact 5 label",
+			"default": "Final price",
+			"max": 24
+		},
+		{
+			"id": "hillside-house.story.fact5_value",
+			"group": "hillside-house/story",
+			"type": "text",
+			"label": "Fact 5",
+			"default": "$684,000",
+			"max": 40
+		},
+		{
+			"id": "hillside-house.story.body1",
+			"group": "hillside-house/story",
+			"type": "text",
+			"label": "First paragraph",
+			"default": "The plot drops four metres from the road to the garden. Levelling it would have cost more than the kitchen, the bathrooms and the pool together.",
+			"max": 320
+		},
+		{
+			"id": "hillside-house.story.body2",
+			"group": "hillside-house/story",
+			"type": "text",
+			"label": "Second paragraph",
+			"default": "So the house stands in the slope. Concrete below, where it touches the ground. Timber above, where it catches the sun. The upper floor reaches out over the terrace, which gave them shade in summer for free.",
+			"max": 480
+		},
+		{
+			"id": "image:hillside-house.changes-picture",
+			"group": "hillside-house/changes",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/hill-2.webp"
+		},
+		{
+			"id": "hillside-house.changes.picture_alt",
+			"group": "hillside-house/changes",
+			"type": "text",
+			"label": "Picture description",
+			"default": "The corner of the model where the timber floor hangs over the terrace and the pool",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "hillside-house.changes.heading",
+			"group": "hillside-house/changes",
+			"type": "text",
+			"label": "Heading",
+			"default": "What the model changed",
+			"max": 40
+		},
+		{
+			"id": "hillside-house.changes.item1_title",
+			"group": "hillside-house/changes",
+			"type": "text",
+			"label": "Item 1 title",
+			"default": "The stairs moved",
+			"max": 40
+		},
+		{
+			"id": "hillside-house.changes.item1_text",
+			"group": "hillside-house/changes",
+			"type": "text",
+			"label": "Item 1 text",
+			"default": "In the first model you walked past the bathroom to get to breakfast. The youngest noticed.",
+			"max": 160
+		},
+		{
+			"id": "hillside-house.changes.item2_title",
+			"group": "hillside-house/changes",
+			"type": "text",
+			"label": "Item 2 title",
+			"default": "The pool turned",
+			"max": 24
+		},
+		{
+			"id": "hillside-house.changes.item2_text",
+			"group": "hillside-house/changes",
+			"type": "text",
+			"label": "Item 2 text",
+			"default": "We put a lamp where the sun is at five o'clock. The pool was in the shade, so we turned it.",
+			"max": 160
+		},
+		{
+			"id": "hillside-house.changes.item3_title",
+			"group": "hillside-house/changes",
+			"type": "text",
+			"label": "Item 3 title",
+			"default": "The chimney shrank",
+			"max": 40
+		},
+		{
+			"id": "hillside-house.changes.item3_text",
+			"group": "hillside-house/changes",
+			"type": "text",
+			"label": "Item 3 text",
+			"default": "It looked like a hat.",
+			"max": 40
+		},
+		{
+			"id": "hillside-house.next.label",
+			"group": "hillside-house/next",
+			"type": "text",
+			"label": "Small label",
+			"default": "Next house",
+			"max": 30
+		},
+		{
+			"id": "long-barn.project.line",
+			"group": "long-barn/project",
+			"type": "text",
+			"label": "One line",
+			"default": "One roof, one room, one table that seats sixteen.",
+			"max": 80
+		},
+		{
+			"id": "long-barn.story.fact1_label",
+			"group": "long-barn/story",
+			"type": "text",
+			"label": "Fact 1 label",
+			"default": "Finished",
+			"max": 24
+		},
+		{
+			"id": "long-barn.story.fact1_value",
+			"group": "long-barn/story",
+			"type": "text",
+			"label": "Fact 1",
+			"default": "September 2024",
+			"max": 40
+		},
+		{
+			"id": "long-barn.story.fact2_label",
+			"group": "long-barn/story",
+			"type": "text",
+			"label": "Fact 2 label",
+			"default": "Size",
+			"max": 24
+		},
+		{
+			"id": "long-barn.story.fact2_value",
+			"group": "long-barn/story",
+			"type": "text",
+			"label": "Fact 2",
+			"default": "148 m²",
+			"max": 40
+		},
+		{
+			"id": "long-barn.story.fact3_label",
+			"group": "long-barn/story",
+			"type": "text",
+			"label": "Fact 3 label",
+			"default": "Time on site",
+			"max": 24
+		},
+		{
+			"id": "long-barn.story.fact3_value",
+			"group": "long-barn/story",
+			"type": "text",
+			"label": "Fact 3",
+			"default": "24 weeks",
+			"max": 40
+		},
+		{
+			"id": "long-barn.story.fact4_label",
+			"group": "long-barn/story",
+			"type": "text",
+			"label": "Fact 4 label",
+			"default": "Agreed price",
+			"max": 24
+		},
+		{
+			"id": "long-barn.story.fact4_value",
+			"group": "long-barn/story",
+			"type": "text",
+			"label": "Fact 4",
+			"default": "$398,000",
+			"max": 40
+		},
+		{
+			"id": "long-barn.story.fact5_label",
+			"group": "long-barn/story",
+			"type": "text",
+			"label": "Fact 5 label",
+			"default": "Final price",
+			"max": 24
+		},
+		{
+			"id": "long-barn.story.fact5_value",
+			"group": "long-barn/story",
+			"type": "text",
+			"label": "Fact 5",
+			"default": "$391,500",
+			"max": 40
+		},
+		{
+			"id": "long-barn.story.body1",
+			"group": "long-barn/story",
+			"type": "text",
+			"label": "First paragraph",
+			"default": "They had sold a town house with eleven doors. For the new one they asked for as few as we could manage. There are four.",
+			"max": 220
+		},
+		{
+			"id": "long-barn.story.body2",
+			"group": "long-barn/story",
+			"type": "text",
+			"label": "Second paragraph",
+			"default": "Everything happens in the middle: cooking, eating, arguing about glazes. The bedrooms sit at the far ends. The black boards are burned pine, which needs no paint for about fifty years.",
+			"max": 320
+		},
+		{
+			"id": "image:long-barn.changes-picture",
+			"group": "long-barn/changes",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/barn-2.webp"
+		},
+		{
+			"id": "long-barn.changes.picture_alt",
+			"group": "long-barn/changes",
+			"type": "text",
+			"label": "Picture description",
+			"default": "The same model at night, with warm light on a long table and orange stools",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "long-barn.changes.heading",
+			"group": "long-barn/changes",
+			"type": "text",
+			"label": "Heading",
+			"default": "What the model changed",
+			"max": 40
+		},
+		{
+			"id": "long-barn.changes.item1_title",
+			"group": "long-barn/changes",
+			"type": "text",
+			"label": "Item 1 title",
+			"default": "The opening grew",
+			"max": 40
+		},
+		{
+			"id": "long-barn.changes.item1_text",
+			"group": "long-barn/changes",
+			"type": "text",
+			"label": "Item 1 text",
+			"default": "From three metres to nearly five. They stood a paper table in it and could not stop smiling.",
+			"max": 160
+		},
+		{
+			"id": "long-barn.changes.item2_title",
+			"group": "long-barn/changes",
+			"type": "text",
+			"label": "Item 2 title",
+			"default": "One door left",
+			"max": 24
+		},
+		{
+			"id": "long-barn.changes.item2_text",
+			"group": "long-barn/changes",
+			"type": "text",
+			"label": "Item 2 text",
+			"default": "There were five in the plan. They took one out of the model with tweezers.",
+			"max": 120
+		},
+		{
+			"id": "long-barn.changes.item3_title",
+			"group": "long-barn/changes",
+			"type": "text",
+			"label": "Item 3 title",
+			"default": "The terrace got wood",
+			"max": 40
+		},
+		{
+			"id": "long-barn.changes.item3_text",
+			"group": "long-barn/changes",
+			"type": "text",
+			"label": "Item 3 text",
+			"default": "Concrete looked cold next to the black.",
+			"max": 80
+		},
+		{
+			"id": "long-barn.next.label",
+			"group": "long-barn/next",
+			"type": "text",
+			"label": "Small label",
+			"default": "Next house",
+			"max": 30
+		},
+		{
+			"id": "courtyard-house.project.line",
+			"group": "courtyard-house/project",
+			"type": "text",
+			"label": "One line",
+			"default": "The neighbours are close on every side. So the windows face in.",
+			"max": 120
+		},
+		{
+			"id": "courtyard-house.story.fact1_label",
+			"group": "courtyard-house/story",
+			"type": "text",
+			"label": "Fact 1 label",
+			"default": "Finished",
+			"max": 24
+		},
+		{
+			"id": "courtyard-house.story.fact1_value",
+			"group": "courtyard-house/story",
+			"type": "text",
+			"label": "Fact 1",
+			"default": "March 2024",
+			"max": 40
+		},
+		{
+			"id": "courtyard-house.story.fact2_label",
+			"group": "courtyard-house/story",
+			"type": "text",
+			"label": "Fact 2 label",
+			"default": "Size",
+			"max": 24
+		},
+		{
+			"id": "courtyard-house.story.fact2_value",
+			"group": "courtyard-house/story",
+			"type": "text",
+			"label": "Fact 2",
+			"default": "176 m²",
+			"max": 40
+		},
+		{
+			"id": "courtyard-house.story.fact3_label",
+			"group": "courtyard-house/story",
+			"type": "text",
+			"label": "Fact 3 label",
+			"default": "Time on site",
+			"max": 24
+		},
+		{
+			"id": "courtyard-house.story.fact3_value",
+			"group": "courtyard-house/story",
+			"type": "text",
+			"label": "Fact 3",
+			"default": "29 weeks",
+			"max": 40
+		},
+		{
+			"id": "courtyard-house.story.fact4_label",
+			"group": "courtyard-house/story",
+			"type": "text",
+			"label": "Fact 4 label",
+			"default": "Agreed price",
+			"max": 24
+		},
+		{
+			"id": "courtyard-house.story.fact4_value",
+			"group": "courtyard-house/story",
+			"type": "text",
+			"label": "Fact 4",
+			"default": "$512,000",
+			"max": 40
+		},
+		{
+			"id": "courtyard-house.story.fact5_label",
+			"group": "courtyard-house/story",
+			"type": "text",
+			"label": "Fact 5 label",
+			"default": "Final price",
+			"max": 24
+		},
+		{
+			"id": "courtyard-house.story.fact5_value",
+			"group": "courtyard-house/story",
+			"type": "text",
+			"label": "Fact 5",
+			"default": "$519,800",
+			"max": 40
+		},
+		{
+			"id": "courtyard-house.story.body1",
+			"group": "courtyard-house/story",
+			"type": "text",
+			"label": "First paragraph",
+			"default": "The plot is flat, narrow and overlooked by nine kitchens. A normal house here would have lived with its curtains closed.",
+			"max": 220
+		},
+		{
+			"id": "courtyard-house.story.body2",
+			"group": "courtyard-house/story",
+			"type": "text",
+			"label": "Second paragraph",
+			"default": "We turned it inside out. Brick to the street, glass to the middle. The tree was already there, an old hornbeam, and it now belongs to every room in the house.",
+			"max": 320
+		},
+		{
+			"id": "image:courtyard-house.changes-picture",
+			"group": "courtyard-house/changes",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/court-2.webp"
+		},
+		{
+			"id": "courtyard-house.changes.picture_alt",
+			"group": "courtyard-house/changes",
+			"type": "text",
+			"label": "Picture description",
+			"default": "Looking down into the courtyard of the model, with the tree and glass walls on all sides",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "courtyard-house.changes.heading",
+			"group": "courtyard-house/changes",
+			"type": "text",
+			"label": "Heading",
+			"default": "What the model changed",
+			"max": 40
+		},
+		{
+			"id": "courtyard-house.changes.item1_title",
+			"group": "courtyard-house/changes",
+			"type": "text",
+			"label": "Item 1 title",
+			"default": "The tree stayed",
+			"max": 24
+		},
+		{
+			"id": "courtyard-house.changes.item1_text",
+			"group": "courtyard-house/changes",
+			"type": "text",
+			"label": "Item 1 text",
+			"default": "It cost us one bathroom. Nobody has asked for it back.",
+			"max": 120
+		},
+		{
+			"id": "courtyard-house.changes.item2_title",
+			"group": "courtyard-house/changes",
+			"type": "text",
+			"label": "Item 2 title",
+			"default": "The roof got lower",
+			"max": 40
+		},
+		{
+			"id": "courtyard-house.changes.item2_text",
+			"group": "courtyard-house/changes",
+			"type": "text",
+			"label": "Item 2 text",
+			"default": "By forty centimetres, so the evening sun reaches the grass.",
+			"max": 120
+		},
+		{
+			"id": "courtyard-house.changes.item3_title",
+			"group": "courtyard-house/changes",
+			"type": "text",
+			"label": "Item 3 title",
+			"default": "Two skylights",
+			"max": 24
+		},
+		{
+			"id": "courtyard-house.changes.item3_text",
+			"group": "courtyard-house/changes",
+			"type": "text",
+			"label": "Item 3 text",
+			"default": "The hall was dark in the model. You can test that with a torch.",
+			"max": 120
+		},
+		{
+			"id": "courtyard-house.next.label",
+			"group": "courtyard-house/next",
+			"type": "text",
+			"label": "Small label",
+			"default": "Next house",
+			"max": 30
+		},
+		{
+			"id": "narrow-house.project.line",
+			"group": "narrow-house/project",
+			"type": "text",
+			"label": "One line",
+			"default": "Between two old neighbours there was a gap. Now there is a home.",
+			"max": 120
+		},
+		{
+			"id": "narrow-house.story.fact1_label",
+			"group": "narrow-house/story",
+			"type": "text",
+			"label": "Fact 1 label",
+			"default": "Finished",
+			"max": 24
+		},
+		{
+			"id": "narrow-house.story.fact1_value",
+			"group": "narrow-house/story",
+			"type": "text",
+			"label": "Fact 1",
+			"default": "November 2023",
+			"max": 40
+		},
+		{
+			"id": "narrow-house.story.fact2_label",
+			"group": "narrow-house/story",
+			"type": "text",
+			"label": "Fact 2 label",
+			"default": "Size",
+			"max": 24
+		},
+		{
+			"id": "narrow-house.story.fact2_value",
+			"group": "narrow-house/story",
+			"type": "text",
+			"label": "Fact 2",
+			"default": "118 m²",
+			"max": 40
+		},
+		{
+			"id": "narrow-house.story.fact3_label",
+			"group": "narrow-house/story",
+			"type": "text",
+			"label": "Fact 3 label",
+			"default": "Time on site",
+			"max": 24
+		},
+		{
+			"id": "narrow-house.story.fact3_value",
+			"group": "narrow-house/story",
+			"type": "text",
+			"label": "Fact 3",
+			"default": "33 weeks",
+			"max": 40
+		},
+		{
+			"id": "narrow-house.story.fact4_label",
+			"group": "narrow-house/story",
+			"type": "text",
+			"label": "Fact 4 label",
+			"default": "Agreed price",
+			"max": 24
+		},
+		{
+			"id": "narrow-house.story.fact4_value",
+			"group": "narrow-house/story",
+			"type": "text",
+			"label": "Fact 4",
+			"default": "$455,000",
+			"max": 40
+		},
+		{
+			"id": "narrow-house.story.fact5_label",
+			"group": "narrow-house/story",
+			"type": "text",
+			"label": "Fact 5 label",
+			"default": "Final price",
+			"max": 24
+		},
+		{
+			"id": "narrow-house.story.fact5_value",
+			"group": "narrow-house/story",
+			"type": "text",
+			"label": "Fact 5",
+			"default": "$455,000",
+			"max": 40
+		},
+		{
+			"id": "narrow-house.story.body1",
+			"group": "narrow-house/story",
+			"type": "text",
+			"label": "First paragraph",
+			"default": "It had been a parking space for thirty years. Two cars, badly. The city said nothing would fit, and then we brought the model to the meeting.",
+			"max": 320
+		},
+		{
+			"id": "narrow-house.story.body2",
+			"group": "narrow-house/story",
+			"type": "text",
+			"label": "Second paragraph",
+			"default": "Each floor is one room. The stairs run up the back wall with a skylight over them, so the light falls three floors down to the front door.",
+			"max": 320
+		},
+		{
+			"id": "image:narrow-house.changes-picture",
+			"group": "narrow-house/changes",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/row-2.webp"
+		},
+		{
+			"id": "narrow-house.changes.picture_alt",
+			"group": "narrow-house/changes",
+			"type": "text",
+			"label": "Picture description",
+			"default": "The narrow house at night, every floor lit, with a small orange figure at the door",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "narrow-house.changes.heading",
+			"group": "narrow-house/changes",
+			"type": "text",
+			"label": "Heading",
+			"default": "What the model changed",
+			"max": 40
+		},
+		{
+			"id": "narrow-house.changes.item1_title",
+			"group": "narrow-house/changes",
+			"type": "text",
+			"label": "Item 1 title",
+			"default": "The kitchen went up",
+			"max": 40
+		},
+		{
+			"id": "narrow-house.changes.item1_text",
+			"group": "narrow-house/changes",
+			"type": "text",
+			"label": "Item 1 text",
+			"default": "To the first floor, where the sun is. The groceries go up in a lift the size of a shoebox.",
+			"max": 160
+		},
+		{
+			"id": "narrow-house.changes.item2_title",
+			"group": "narrow-house/changes",
+			"type": "text",
+			"label": "Item 2 title",
+			"default": "Timber, not white",
+			"max": 40
+		},
+		{
+			"id": "narrow-house.changes.item2_text",
+			"group": "narrow-house/changes",
+			"type": "text",
+			"label": "Item 2 text",
+			"default": "We made both fronts. The white one looked like it was apologising.",
+			"max": 120
+		},
+		{
+			"id": "narrow-house.changes.item3_title",
+			"group": "narrow-house/changes",
+			"type": "text",
+			"label": "Item 3 title",
+			"default": "The roof opened",
+			"max": 24
+		},
+		{
+			"id": "narrow-house.changes.item3_text",
+			"group": "narrow-house/changes",
+			"type": "text",
+			"label": "Item 3 text",
+			"default": "One skylight became the best room in the house.",
+			"max": 80
+		},
+		{
+			"id": "narrow-house.next.label",
+			"group": "narrow-house/next",
+			"type": "text",
+			"label": "Small label",
+			"default": "Next house",
+			"max": 30
+		},
+		{
+			"id": "how-we-work.intro.heading",
+			"group": "how-we-work/intro",
+			"type": "text",
+			"label": "Heading",
+			"default": "Forty weeks, start to soup",
+			"max": 60
+		},
+		{
+			"id": "how-we-work.intro.lead",
+			"group": "how-we-work/intro",
+			"type": "text",
+			"label": "Intro text",
+			"default": "A normal house takes us about ten months. This is what happens, and when we need you.",
+			"max": 240
+		},
+		{
+			"id": "how-we-work.weeks.step1_time",
+			"group": "how-we-work/weeks",
+			"type": "text",
+			"label": "Step 1 weeks",
+			"default": "0",
+			"max": 24
+		},
+		{
+			"id": "how-we-work.weeks.step1_title",
+			"group": "how-we-work/weeks",
+			"type": "text",
+			"label": "Step 1 title",
+			"default": "We stand on your plot",
+			"max": 40
+		},
+		{
+			"id": "how-we-work.weeks.step1_text",
+			"group": "how-we-work/weeks",
+			"type": "text",
+			"label": "Step 1 text",
+			"default": "At breakfast, at noon and in the evening. We want to know where the wind comes from and what the neighbours can see.",
+			"max": 320
+		},
+		{
+			"id": "how-we-work.weeks.step1_you",
+			"group": "how-we-work/weeks",
+			"type": "text",
+			"label": "Step 1: your part",
+			"default": "You bring boots.",
+			"max": 100
+		},
+		{
+			"id": "how-we-work.weeks.step2_time",
+			"group": "how-we-work/weeks",
+			"type": "text",
+			"label": "Step 2 weeks",
+			"default": "1–4",
+			"max": 24
+		},
+		{
+			"id": "how-we-work.weeks.step2_title",
+			"group": "how-we-work/weeks",
+			"type": "text",
+			"label": "Step 2 title",
+			"default": "We draw",
+			"max": 24
+		},
+		{
+			"id": "how-we-work.weeks.step2_text",
+			"group": "how-we-work/weeks",
+			"type": "text",
+			"label": "Step 2 text",
+			"default": "Three ideas, by hand. You keep the one you cannot stop thinking about.",
+			"max": 320
+		},
+		{
+			"id": "how-we-work.weeks.step2_you",
+			"group": "how-we-work/weeks",
+			"type": "text",
+			"label": "Step 2: your part",
+			"default": "You need two evenings.",
+			"max": 100
+		},
+		{
+			"id": "how-we-work.weeks.step3_time",
+			"group": "how-we-work/weeks",
+			"type": "text",
+			"label": "Step 3 weeks",
+			"default": "5–7",
+			"max": 24
+		},
+		{
+			"id": "how-we-work.weeks.step3_title",
+			"group": "how-we-work/weeks",
+			"type": "text",
+			"label": "Step 3 title",
+			"default": "We build it small",
+			"max": 40
+		},
+		{
+			"id": "how-we-work.weeks.step3_text",
+			"group": "how-we-work/weeks",
+			"type": "text",
+			"label": "Step 3 text",
+			"default": "In balsa, card and plywood, fifty times smaller. You take the model home for a week and put it on the kitchen table.",
+			"max": 320
+		},
+		{
+			"id": "how-we-work.weeks.step3_you",
+			"group": "how-we-work/weeks",
+			"type": "text",
+			"label": "Step 3: your part",
+			"default": "You move the walls. Please use the tweezers.",
+			"max": 100
+		},
+		{
+			"id": "how-we-work.weeks.step4_time",
+			"group": "how-we-work/weeks",
+			"type": "text",
+			"label": "Step 4 weeks",
+			"default": "8",
+			"max": 24
+		},
+		{
+			"id": "how-we-work.weeks.step4_title",
+			"group": "how-we-work/weeks",
+			"type": "text",
+			"label": "Step 4 title",
+			"default": "We agree on a price",
+			"max": 40
+		},
+		{
+			"id": "how-we-work.weeks.step4_text",
+			"group": "how-we-work/weeks",
+			"type": "text",
+			"label": "Step 4 text",
+			"default": "We know every beam by now, so we can give you one number. It does not change unless you change the house.",
+			"max": 320
+		},
+		{
+			"id": "how-we-work.weeks.step4_you",
+			"group": "how-we-work/weeks",
+			"type": "text",
+			"label": "Step 4: your part",
+			"default": "You sign once.",
+			"max": 100
+		},
+		{
+			"id": "how-we-work.weeks.step5_time",
+			"group": "how-we-work/weeks",
+			"type": "text",
+			"label": "Step 5 weeks",
+			"default": "9–38",
+			"max": 24
+		},
+		{
+			"id": "how-we-work.weeks.step5_title",
+			"group": "how-we-work/weeks",
+			"type": "text",
+			"label": "Step 5 title",
+			"default": "We build it big",
+			"max": 24
+		},
+		{
+			"id": "how-we-work.weeks.step5_text",
+			"group": "how-we-work/weeks",
+			"type": "text",
+			"label": "Step 5 text",
+			"default": "Same people, larger tools. Every Friday you get photos, and what comes next, in five lines.",
+			"max": 320
+		},
+		{
+			"id": "how-we-work.weeks.step5_you",
+			"group": "how-we-work/weeks",
+			"type": "text",
+			"label": "Step 5: your part",
+			"default": "You visit whenever you like. There is a helmet with your name on it.",
+			"max": 100
+		},
+		{
+			"id": "how-we-work.weeks.step6_time",
+			"group": "how-we-work/weeks",
+			"type": "text",
+			"label": "Step 6 weeks",
+			"default": "39–40",
+			"max": 24
+		},
+		{
+			"id": "how-we-work.weeks.step6_title",
+			"group": "how-we-work/weeks",
+			"type": "text",
+			"label": "Step 6 title",
+			"default": "We hand over the keys",
+			"max": 40
+		},
+		{
+			"id": "how-we-work.weeks.step6_text",
+			"group": "how-we-work/weeks",
+			"type": "text",
+			"label": "Step 6 text",
+			"default": "We clean, test every tap, and fix the list. Then we cook soup in your new kitchen and leave.",
+			"max": 320
+		},
+		{
+			"id": "how-we-work.weeks.step6_you",
+			"group": "how-we-work/weeks",
+			"type": "text",
+			"label": "Step 6: your part",
+			"default": "You bring spoons.",
+			"max": 100
+		},
+		{
+			"id": "image:how-we-work.bench-picture",
+			"group": "how-we-work/bench",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/bench.webp",
+			"size": "full",
+			"hint": "A wide picture, at least 1600 pixels."
+		},
+		{
+			"id": "how-we-work.bench.picture_alt",
+			"group": "how-we-work/bench",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A workbench with a floor plan, an orange pencil, a small timber frame and samples of brick, wood and metal",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "how-we-work.questions.heading",
+			"group": "how-we-work/questions",
+			"type": "text",
+			"label": "Heading",
+			"default": "Fair questions",
+			"max": 24
+		},
+		{
+			"id": "how-we-work.questions.q1",
+			"group": "how-we-work/questions",
+			"type": "text",
+			"label": "Question 1",
+			"default": "Can you work with my architect?",
+			"max": 140
+		},
+		{
+			"id": "how-we-work.questions.a1",
+			"group": "how-we-work/questions",
+			"type": "richtext",
+			"label": "Answer 1",
+			"default": "Yes. We make the model from their drawings and build from there.",
+			"max": 480
+		},
+		{
+			"id": "how-we-work.questions.q2",
+			"group": "how-we-work/questions",
+			"type": "text",
+			"label": "Question 2",
+			"default": "Do you only build new houses?",
+			"max": 140
+		},
+		{
+			"id": "how-we-work.questions.a2",
+			"group": "how-we-work/questions",
+			"type": "richtext",
+			"label": "Answer 2",
+			"default": "No. Extensions, attics and the occasional very serious garden shed.",
+			"max": 480
+		},
+		{
+			"id": "how-we-work.questions.q3",
+			"group": "how-we-work/questions",
+			"type": "text",
+			"label": "Question 3",
+			"default": "Who gets the permits?",
+			"max": 140
+		},
+		{
+			"id": "how-we-work.questions.a3",
+			"group": "how-we-work/questions",
+			"type": "richtext",
+			"label": "Answer 3",
+			"default": "We do. It is boring and we are good at it.",
+			"max": 480
+		},
+		{
+			"id": "how-we-work.questions.q4",
+			"group": "how-we-work/questions",
+			"type": "text",
+			"label": "Question 4",
+			"default": "What if we are late?",
+			"max": 140
+		},
+		{
+			"id": "how-we-work.questions.a4",
+			"group": "how-we-work/questions",
+			"type": "richtext",
+			"label": "Answer 4",
+			"default": "We pay you <strong>$150 a day</strong> until you can move in. It has happened twice.",
+			"max": 480
+		},
+		{
+			"id": "how-we-work.questions.q5",
+			"group": "how-we-work/questions",
+			"type": "text",
+			"label": "Question 5",
+			"default": "Do we keep the model?",
+			"max": 140
+		},
+		{
+			"id": "how-we-work.questions.a5",
+			"group": "how-we-work/questions",
+			"type": "richtext",
+			"label": "Answer 5",
+			"default": "Of course. It is the only house you can dust in a minute.",
+			"max": 480
+		},
+		{
+			"id": "how-we-work.cta.heading",
+			"group": "how-we-work/cta",
+			"type": "text",
+			"label": "Heading",
+			"default": "Ready for week zero?",
+			"max": 40
+		},
+		{
+			"id": "how-we-work.cta.text",
+			"group": "how-we-work/cta",
+			"type": "text",
+			"label": "Text",
+			"default": "We have room for three new houses this year.",
+			"max": 80
+		},
+		{
+			"id": "how-we-work.cta.button",
+			"group": "how-we-work/cta",
+			"type": "text",
+			"label": "Button text",
+			"default": "Tell us about your plot",
+			"max": 32
+		},
+		{
+			"id": "prices.intro.heading",
+			"group": "prices/intro",
+			"type": "text",
+			"label": "Heading",
+			"default": "What it costs",
+			"max": 24
+		},
+		{
+			"id": "prices.intro.lead",
+			"group": "prices/intro",
+			"type": "text",
+			"label": "Intro text",
+			"default": "Real numbers from real houses. Yours will differ, but not by magic.",
+			"max": 240
+		},
+		{
+			"id": "prices.kinds.item1_title",
+			"group": "prices/kinds",
+			"type": "text",
+			"label": "Kind 1",
+			"default": "The model",
+			"max": 24
+		},
+		{
+			"id": "prices.kinds.item1_text",
+			"group": "prices/kinds",
+			"type": "text",
+			"label": "Kind 1 text",
+			"default": "For when you only have a plot and a question.",
+			"max": 80
+		},
+		{
+			"id": "prices.kinds.item1_price",
+			"group": "prices/kinds",
+			"type": "text",
+			"label": "Kind 1 price",
+			"default": "$6,400",
+			"max": 40
+		},
+		{
+			"id": "prices.kinds.item1_list",
+			"group": "prices/kinds",
+			"type": "richtext",
+			"label": "Kind 1 includes",
+			"default": "Three drawings<br>One model to keep<br>A price for the real thing<br>Taken off your bill if we build it",
+			"max": 240,
+			"hint": "One line per item."
+		},
+		{
+			"id": "prices.kinds.item2_title",
+			"group": "prices/kinds",
+			"type": "text",
+			"label": "Kind 2",
+			"default": "An extension",
+			"max": 24
+		},
+		{
+			"id": "prices.kinds.item2_text",
+			"group": "prices/kinds",
+			"type": "text",
+			"label": "Kind 2 text",
+			"default": "One good room more, and light where there was none.",
+			"max": 120
+		},
+		{
+			"id": "prices.kinds.item2_price",
+			"group": "prices/kinds",
+			"type": "text",
+			"label": "Kind 2 price",
+			"default": "from $3,100 a m²",
+			"max": 40
+		},
+		{
+			"id": "prices.kinds.item2_list",
+			"group": "prices/kinds",
+			"type": "richtext",
+			"label": "Kind 2 includes",
+			"default": "Drawings and permits<br>The model<br>Everything built and finished<br>Ten year guarantee",
+			"max": 240,
+			"hint": "One line per item."
+		},
+		{
+			"id": "prices.kinds.item3_title",
+			"group": "prices/kinds",
+			"type": "text",
+			"label": "Kind 3",
+			"default": "A house",
+			"max": 24
+		},
+		{
+			"id": "prices.kinds.item3_text",
+			"group": "prices/kinds",
+			"type": "text",
+			"label": "Kind 3 text",
+			"default": "From an empty plot to a full table.",
+			"max": 60
+		},
+		{
+			"id": "prices.kinds.item3_price",
+			"group": "prices/kinds",
+			"type": "text",
+			"label": "Kind 3 price",
+			"default": "from $2,650 a m²",
+			"max": 40
+		},
+		{
+			"id": "prices.kinds.item3_list",
+			"group": "prices/kinds",
+			"type": "richtext",
+			"label": "Kind 3 includes",
+			"default": "Drawings and permits<br>The model, with your furniture<br>Everything built and finished<br>Ten year guarantee, one soup",
+			"max": 240,
+			"hint": "One line per item."
+		},
+		{
+			"id": "prices.example.heading",
+			"group": "prices/example",
+			"type": "text",
+			"label": "Heading",
+			"default": "The Long Barn, every dollar",
+			"max": 60
+		},
+		{
+			"id": "prices.example.text",
+			"group": "prices/example",
+			"type": "text",
+			"label": "Text",
+			"default": "Gisela and Tom let us show you their bill. It came out $6,500 under the price we agreed, so we gave it back.",
+			"max": 220
+		},
+		{
+			"id": "prices.example.row1_label",
+			"group": "prices/example",
+			"type": "text",
+			"label": "Cost 1",
+			"default": "Ground and base",
+			"max": 40
+		},
+		{
+			"id": "prices.example.row1_value",
+			"group": "prices/example",
+			"type": "text",
+			"label": "Cost 1 amount",
+			"default": "$58,200",
+			"max": 24
+		},
+		{
+			"id": "prices.example.row2_label",
+			"group": "prices/example",
+			"type": "text",
+			"label": "Cost 2",
+			"default": "Timber frame and boards",
+			"max": 40
+		},
+		{
+			"id": "prices.example.row2_value",
+			"group": "prices/example",
+			"type": "text",
+			"label": "Cost 2 amount",
+			"default": "$121,900",
+			"max": 24
+		},
+		{
+			"id": "prices.example.row3_label",
+			"group": "prices/example",
+			"type": "text",
+			"label": "Cost 3",
+			"default": "Roof",
+			"max": 40
+		},
+		{
+			"id": "prices.example.row3_value",
+			"group": "prices/example",
+			"type": "text",
+			"label": "Cost 3 amount",
+			"default": "$46,300",
+			"max": 24
+		},
+		{
+			"id": "prices.example.row4_label",
+			"group": "prices/example",
+			"type": "text",
+			"label": "Cost 4",
+			"default": "Windows and doors",
+			"max": 40
+		},
+		{
+			"id": "prices.example.row4_value",
+			"group": "prices/example",
+			"type": "text",
+			"label": "Cost 4 amount",
+			"default": "$52,700",
+			"max": 24
+		},
+		{
+			"id": "prices.example.row5_label",
+			"group": "prices/example",
+			"type": "text",
+			"label": "Cost 5",
+			"default": "Kitchen, bath and floors",
+			"max": 40
+		},
+		{
+			"id": "prices.example.row5_value",
+			"group": "prices/example",
+			"type": "text",
+			"label": "Cost 5 amount",
+			"default": "$71,400",
+			"max": 24
+		},
+		{
+			"id": "prices.example.row6_label",
+			"group": "prices/example",
+			"type": "text",
+			"label": "Cost 6",
+			"default": "Drawing, model and permits",
+			"max": 40
+		},
+		{
+			"id": "prices.example.row6_value",
+			"group": "prices/example",
+			"type": "text",
+			"label": "Cost 6 amount",
+			"default": "$41,000",
+			"max": 24
+		},
+		{
+			"id": "prices.example.total_label",
+			"group": "prices/example",
+			"type": "text",
+			"label": "Total label",
+			"default": "Together",
+			"max": 30
+		},
+		{
+			"id": "prices.example.total",
+			"group": "prices/example",
+			"type": "text",
+			"label": "Total",
+			"default": "$391,500",
+			"max": 24
+		},
+		{
+			"id": "prices.questions.heading",
+			"group": "prices/questions",
+			"type": "text",
+			"label": "Heading",
+			"default": "About the money",
+			"max": 24
+		},
+		{
+			"id": "prices.questions.q1",
+			"group": "prices/questions",
+			"type": "text",
+			"label": "Question 1",
+			"default": "When do I pay?",
+			"max": 140
+		},
+		{
+			"id": "prices.questions.a1",
+			"group": "prices/questions",
+			"type": "richtext",
+			"label": "Answer 1",
+			"default": "In six parts, each one after something is finished. Never before.",
+			"max": 480
+		},
+		{
+			"id": "prices.questions.q2",
+			"group": "prices/questions",
+			"type": "text",
+			"label": "Question 2",
+			"default": "What is not included?",
+			"max": 140
+		},
+		{
+			"id": "prices.questions.a2",
+			"group": "prices/questions",
+			"type": "richtext",
+			"label": "Answer 2",
+			"default": "The plot, garden plants and furniture. We tell you about anything else before you sign.",
+			"max": 480
+		},
+		{
+			"id": "prices.questions.q3",
+			"group": "prices/questions",
+			"type": "text",
+			"label": "Question 3",
+			"default": "Can you work to a budget?",
+			"max": 140
+		},
+		{
+			"id": "prices.questions.a3",
+			"group": "prices/questions",
+			"type": "richtext",
+			"label": "Answer 3",
+			"default": "Yes, please tell us the real one. We will show you what it buys, in balsa.",
+			"max": 480
+		},
+		{
+			"id": "prices.questions.q4",
+			"group": "prices/questions",
+			"type": "text",
+			"label": "Question 4",
+			"default": "What if I want something bigger halfway?",
+			"max": 140
+		},
+		{
+			"id": "prices.questions.a4",
+			"group": "prices/questions",
+			"type": "richtext",
+			"label": "Answer 4",
+			"default": "Then we price it, you say yes or no, and it goes on one sheet of paper.",
+			"max": 480
+		},
+		{
+			"id": "prices.cta.heading",
+			"group": "prices/cta",
+			"type": "text",
+			"label": "Heading",
+			"default": "Want a number for yours?",
+			"max": 40
+		},
+		{
+			"id": "prices.cta.text",
+			"group": "prices/cta",
+			"type": "text",
+			"label": "Text",
+			"default": "Tell us the size and the place. You get an honest first guess within two days.",
+			"max": 160
+		},
+		{
+			"id": "prices.cta.button",
+			"group": "prices/cta",
+			"type": "text",
+			"label": "Button text",
+			"default": "Tell us about your plot",
+			"max": 32
+		},
+		{
+			"id": "studio.intro.heading",
+			"group": "studio/intro",
+			"type": "text",
+			"label": "Heading",
+			"default": "Nine people, one long bench",
+			"max": 60
+		},
+		{
+			"id": "studio.intro.lead",
+			"group": "studio/intro",
+			"type": "text",
+			"label": "Intro text",
+			"default": "Half of us draw, half of us build, and everyone sweeps.",
+			"max": 240
+		},
+		{
+			"id": "image:studio.bench-picture",
+			"group": "studio/bench",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/bench.webp",
+			"size": "full"
+		},
+		{
+			"id": "studio.bench.picture_alt",
+			"group": "studio/bench",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A workbench with a floor plan, an orange pencil, a small timber frame and material samples",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "image:studio.story-picture",
+			"group": "studio/story",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/inside-2.webp"
+		},
+		{
+			"id": "studio.story.picture_alt",
+			"group": "studio/story",
+			"type": "text",
+			"label": "Picture description",
+			"default": "The living room of a model: a green sofa, an orange chair and a round table",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "studio.story.heading",
+			"group": "studio/story",
+			"type": "text",
+			"label": "Heading",
+			"default": "It started with a mistake",
+			"max": 40
+		},
+		{
+			"id": "studio.story.body1",
+			"group": "studio/story",
+			"type": "text",
+			"label": "First paragraph",
+			"default": "In 2009 Marta drew a beautiful house for her sister. On moving day they found out that the fridge door opened into the stairs. The drawing had been correct. Nobody had been able to read it.",
+			"max": 400
+		},
+		{
+			"id": "studio.story.body2",
+			"group": "studio/story",
+			"type": "text",
+			"label": "Second paragraph",
+			"default": "The next house she built in balsa wood first, on the kitchen table. Her sister moved the fridge with one finger. We have worked that way ever since.",
+			"max": 400
+		},
+		{
+			"id": "studio.people.heading",
+			"group": "studio/people",
+			"type": "text",
+			"label": "Heading",
+			"default": "Who you will meet",
+			"max": 40
+		},
+		{
+			"id": "studio.people.name1",
+			"group": "studio/people",
+			"type": "text",
+			"label": "Person 1",
+			"default": "Marta Lindqvist",
+			"max": 40
+		},
+		{
+			"id": "studio.people.role1",
+			"group": "studio/people",
+			"type": "text",
+			"label": "Person 1 role",
+			"default": "Architect, founder",
+			"max": 60
+		},
+		{
+			"id": "studio.people.about1",
+			"group": "studio/people",
+			"type": "text",
+			"label": "Person 1 text",
+			"default": "Draws with a pencil the length of a match.",
+			"max": 80
+		},
+		{
+			"id": "studio.people.name2",
+			"group": "studio/people",
+			"type": "text",
+			"label": "Person 2",
+			"default": "Ravi Menon",
+			"max": 40
+		},
+		{
+			"id": "studio.people.role2",
+			"group": "studio/people",
+			"type": "text",
+			"label": "Person 2 role",
+			"default": "Architect",
+			"max": 60
+		},
+		{
+			"id": "studio.people.about2",
+			"group": "studio/people",
+			"type": "text",
+			"label": "Person 2 text",
+			"default": "Knows where the sun is. Always.",
+			"max": 60
+		},
+		{
+			"id": "studio.people.name3",
+			"group": "studio/people",
+			"type": "text",
+			"label": "Person 3",
+			"default": "Jonas Berg",
+			"max": 40
+		},
+		{
+			"id": "studio.people.role3",
+			"group": "studio/people",
+			"type": "text",
+			"label": "Person 3 role",
+			"default": "Site manager",
+			"max": 60
+		},
+		{
+			"id": "studio.people.about3",
+			"group": "studio/people",
+			"type": "text",
+			"label": "Person 3 text",
+			"default": "Has never raised his voice. It worries people.",
+			"max": 80
+		},
+		{
+			"id": "studio.people.name4",
+			"group": "studio/people",
+			"type": "text",
+			"label": "Person 4",
+			"default": "Ifeoma Obi",
+			"max": 40
+		},
+		{
+			"id": "studio.people.role4",
+			"group": "studio/people",
+			"type": "text",
+			"label": "Person 4 role",
+			"default": "Structures",
+			"max": 60
+		},
+		{
+			"id": "studio.people.about4",
+			"group": "studio/people",
+			"type": "text",
+			"label": "Person 4 text",
+			"default": "Tells us what will fall down, kindly.",
+			"max": 60
+		},
+		{
+			"id": "studio.people.name5",
+			"group": "studio/people",
+			"type": "text",
+			"label": "Person 5",
+			"default": "Pilar Santos",
+			"max": 40
+		},
+		{
+			"id": "studio.people.role5",
+			"group": "studio/people",
+			"type": "text",
+			"label": "Person 5 role",
+			"default": "Model maker",
+			"max": 60
+		},
+		{
+			"id": "studio.people.about5",
+			"group": "studio/people",
+			"type": "text",
+			"label": "Person 5 text",
+			"default": "Makes chairs the size of a fingernail.",
+			"max": 80
+		},
+		{
+			"id": "studio.people.name6",
+			"group": "studio/people",
+			"type": "text",
+			"label": "Person 6",
+			"default": "Bo",
+			"max": 40
+		},
+		{
+			"id": "studio.people.role6",
+			"group": "studio/people",
+			"type": "text",
+			"label": "Person 6 role",
+			"default": "Dog",
+			"max": 60
+		},
+		{
+			"id": "studio.people.about6",
+			"group": "studio/people",
+			"type": "text",
+			"label": "Person 6 text",
+			"default": "Eats samples.",
+			"max": 24
+		},
+		{
+			"id": "studio.cta.heading",
+			"group": "studio/cta",
+			"type": "text",
+			"label": "Heading",
+			"default": "Come and lift a roof",
+			"max": 40
+		},
+		{
+			"id": "studio.cta.text",
+			"group": "studio/cta",
+			"type": "text",
+			"label": "Text",
+			"default": "First Saturday of the month, ten to two. Children get glue.",
+			"max": 120
+		},
+		{
+			"id": "studio.cta.button",
+			"group": "studio/cta",
+			"type": "text",
+			"label": "Button text",
+			"default": "Tell us about your plot",
+			"max": 32
+		},
+		{
+			"id": "contact.form.heading",
+			"group": "contact/form",
+			"type": "text",
+			"label": "Heading",
+			"default": "Tell us about your plot",
+			"max": 40
+		},
+		{
+			"id": "contact.form.lead",
+			"group": "contact/form",
+			"type": "text",
+			"label": "Intro text",
+			"default": "Where is it, how big, and who will live there? If you have a drawing, tell us and we will ask for it. Marta answers within two days.",
+			"max": 280
+		},
+		{
+			"id": "contact.form.phone_label",
+			"group": "contact/form",
+			"type": "text",
+			"label": "Call label",
+			"default": "Call",
+			"max": 30
+		},
+		{
+			"id": "contact.form.email_label",
+			"group": "contact/form",
+			"type": "text",
+			"label": "Write label",
+			"default": "Write",
+			"max": 30
+		},
+		{
+			"id": "contact.form.address_label",
+			"group": "contact/form",
+			"type": "text",
+			"label": "Visit label",
+			"default": "Visit",
+			"max": 30
+		},
+		{
+			"id": "contact.form.hours_label",
+			"group": "contact/form",
+			"type": "text",
+			"label": "Open label",
+			"default": "Open",
+			"max": 30
+		},
+		{
+			"id": "contact.form.to",
+			"group": "contact/form",
+			"type": "text",
+			"label": "Send messages to",
+			"default": "",
+			"max": 100,
+			"hint": "An email address. Leave empty to use the one WordPress has for your site.",
+			"optional": true
+		},
+		{
+			"id": "contact.form.form_button",
+			"group": "contact/form",
+			"type": "text",
+			"label": "Form button",
+			"default": "Send it",
+			"max": 40
+		},
+		{
+			"id": "contact.form.thanks",
+			"group": "contact/form",
+			"type": "text",
+			"label": "Message after sending",
+			"default": "Thank you. Marta will write to you within two days.",
+			"max": 200
+		},
+		{
+			"id": "contact.next.item1_title",
+			"group": "contact/next",
+			"type": "text",
+			"label": "Step 1",
+			"default": "We write back",
+			"max": 24
+		},
+		{
+			"id": "contact.next.item1_text",
+			"group": "contact/next",
+			"type": "text",
+			"label": "Step 1 text",
+			"default": "With questions, and one honest first thought.",
+			"max": 80
+		},
+		{
+			"id": "contact.next.item2_title",
+			"group": "contact/next",
+			"type": "text",
+			"label": "Step 2",
+			"default": "We visit",
+			"max": 24
+		},
+		{
+			"id": "contact.next.item2_text",
+			"group": "contact/next",
+			"type": "text",
+			"label": "Step 2 text",
+			"default": "An hour on your plot. It costs nothing.",
+			"max": 80
+		},
+		{
+			"id": "contact.next.item3_title",
+			"group": "contact/next",
+			"type": "text",
+			"label": "Step 3",
+			"default": "You decide",
+			"max": 24
+		},
+		{
+			"id": "contact.next.item3_text",
+			"group": "contact/next",
+			"type": "text",
+			"label": "Step 3 text",
+			"default": "If you like us, we sharpen the pencils.",
+			"max": 80
+		}
+	]
+}

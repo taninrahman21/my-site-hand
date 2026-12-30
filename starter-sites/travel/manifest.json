@@ -1,0 +1,404 @@
+{
+	"slug": "travel",
+	"name": "Travel company",
+	"category": "travel",
+	"description": "A travel site for people who sell trips, tours or walks. The headline stands behind a mountain and one day runs down the page from sunrise to stars. A page for each trip with its days, price and pictures, the guides, good to know and a form to ask for a place.",
+	"version": "1.0.0",
+	"pages": [
+		{
+			"slug": "home",
+			"title": "Home",
+			"sections": [
+				{
+					"id": "hero",
+					"label": "Opening",
+					"file": "pages/home/hero.html"
+				},
+				{
+					"id": "trips",
+					"label": "Trips",
+					"file": "pages/home/trips.html"
+				},
+				{
+					"id": "day",
+					"label": "One day on the way",
+					"file": "pages/home/day.html"
+				},
+				{
+					"id": "why",
+					"label": "Why slow",
+					"file": "pages/home/why.html"
+				},
+				{
+					"id": "quote",
+					"label": "What people say",
+					"file": "pages/home/quote.html"
+				},
+				{
+					"id": "cta",
+					"label": "Call to action",
+					"file": "pages/home/cta.html"
+				}
+			],
+			"template": "starter-full-width",
+			"is_front_page": true
+		},
+		{
+			"slug": "trips",
+			"title": "Trips",
+			"sections": [
+				{
+					"id": "intro",
+					"label": "Introduction",
+					"file": "pages/trips/intro.html"
+				},
+				{
+					"id": "trips",
+					"label": "Trips",
+					"file": "pages/trips/trips.html"
+				},
+				{
+					"id": "questions",
+					"label": "Questions",
+					"file": "pages/trips/questions.html"
+				},
+				{
+					"id": "cta",
+					"label": "Call to action",
+					"file": "pages/trips/cta.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "tea-train",
+			"title": "The Tea Train",
+			"sections": [
+				{
+					"id": "trip",
+					"label": "The trip",
+					"file": "pages/tea-train/trip.html"
+				},
+				{
+					"id": "facts",
+					"label": "In short",
+					"file": "pages/tea-train/facts.html"
+				},
+				{
+					"id": "days",
+					"label": "Day by day",
+					"file": "pages/tea-train/days.html"
+				},
+				{
+					"id": "inside",
+					"label": "What is in the price",
+					"file": "pages/tea-train/inside.html"
+				},
+				{
+					"id": "more",
+					"label": "Other trips",
+					"file": "pages/tea-train/more.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "desert-road",
+			"title": "The Desert Road",
+			"sections": [
+				{
+					"id": "trip",
+					"label": "The trip",
+					"file": "pages/desert-road/trip.html"
+				},
+				{
+					"id": "facts",
+					"label": "In short",
+					"file": "pages/desert-road/facts.html"
+				},
+				{
+					"id": "days",
+					"label": "Day by day",
+					"file": "pages/desert-road/days.html"
+				},
+				{
+					"id": "inside",
+					"label": "What is in the price",
+					"file": "pages/desert-road/inside.html"
+				},
+				{
+					"id": "more",
+					"label": "Other trips",
+					"file": "pages/desert-road/more.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "red-cabins",
+			"title": "Three Red Cabins",
+			"sections": [
+				{
+					"id": "trip",
+					"label": "The trip",
+					"file": "pages/red-cabins/trip.html"
+				},
+				{
+					"id": "facts",
+					"label": "In short",
+					"file": "pages/red-cabins/facts.html"
+				},
+				{
+					"id": "days",
+					"label": "Day by day",
+					"file": "pages/red-cabins/days.html"
+				},
+				{
+					"id": "inside",
+					"label": "What is in the price",
+					"file": "pages/red-cabins/inside.html"
+				},
+				{
+					"id": "more",
+					"label": "Other trips",
+					"file": "pages/red-cabins/more.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "high-path",
+			"title": "The High Path",
+			"sections": [
+				{
+					"id": "trip",
+					"label": "The trip",
+					"file": "pages/high-path/trip.html"
+				},
+				{
+					"id": "facts",
+					"label": "In short",
+					"file": "pages/high-path/facts.html"
+				},
+				{
+					"id": "days",
+					"label": "Day by day",
+					"file": "pages/high-path/days.html"
+				},
+				{
+					"id": "inside",
+					"label": "What is in the price",
+					"file": "pages/high-path/inside.html"
+				},
+				{
+					"id": "more",
+					"label": "Other trips",
+					"file": "pages/high-path/more.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "two-boats",
+			"title": "Two Small Boats",
+			"sections": [
+				{
+					"id": "trip",
+					"label": "The trip",
+					"file": "pages/two-boats/trip.html"
+				},
+				{
+					"id": "facts",
+					"label": "In short",
+					"file": "pages/two-boats/facts.html"
+				},
+				{
+					"id": "days",
+					"label": "Day by day",
+					"file": "pages/two-boats/days.html"
+				},
+				{
+					"id": "inside",
+					"label": "What is in the price",
+					"file": "pages/two-boats/inside.html"
+				},
+				{
+					"id": "more",
+					"label": "Other trips",
+					"file": "pages/two-boats/more.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "old-engine",
+			"title": "The Old Engine",
+			"sections": [
+				{
+					"id": "trip",
+					"label": "The trip",
+					"file": "pages/old-engine/trip.html"
+				},
+				{
+					"id": "facts",
+					"label": "In short",
+					"file": "pages/old-engine/facts.html"
+				},
+				{
+					"id": "days",
+					"label": "Day by day",
+					"file": "pages/old-engine/days.html"
+				},
+				{
+					"id": "inside",
+					"label": "What is in the price",
+					"file": "pages/old-engine/inside.html"
+				},
+				{
+					"id": "more",
+					"label": "Other trips",
+					"file": "pages/old-engine/more.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "how-we-travel",
+			"title": "How we travel",
+			"sections": [
+				{
+					"id": "intro",
+					"label": "Introduction",
+					"file": "pages/how-we-travel/intro.html"
+				},
+				{
+					"id": "ways",
+					"label": "Three ways",
+					"file": "pages/how-we-travel/ways.html"
+				},
+				{
+					"id": "questions",
+					"label": "Questions",
+					"file": "pages/how-we-travel/questions.html"
+				},
+				{
+					"id": "cta",
+					"label": "Call to action",
+					"file": "pages/how-we-travel/cta.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "guides",
+			"title": "Guides",
+			"sections": [
+				{
+					"id": "intro",
+					"label": "Introduction",
+					"file": "pages/guides/intro.html"
+				},
+				{
+					"id": "list",
+					"label": "The guides",
+					"file": "pages/guides/list.html"
+				},
+				{
+					"id": "join",
+					"label": "Become a guide",
+					"file": "pages/guides/join.html"
+				},
+				{
+					"id": "cta",
+					"label": "Call to action",
+					"file": "pages/guides/cta.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "good-to-know",
+			"title": "Good to know",
+			"sections": [
+				{
+					"id": "intro",
+					"label": "Introduction",
+					"file": "pages/good-to-know/intro.html"
+				},
+				{
+					"id": "pack",
+					"label": "What to pack",
+					"file": "pages/good-to-know/pack.html"
+				},
+				{
+					"id": "money",
+					"label": "Money",
+					"file": "pages/good-to-know/money.html"
+				},
+				{
+					"id": "questions",
+					"label": "Questions",
+					"file": "pages/good-to-know/questions.html"
+				},
+				{
+					"id": "cta",
+					"label": "Call to action",
+					"file": "pages/good-to-know/cta.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "plan-a-trip",
+			"title": "Ask for a place",
+			"sections": [
+				{
+					"id": "form",
+					"label": "Ask for a place",
+					"file": "pages/plan-a-trip/form.html"
+				},
+				{
+					"id": "trips",
+					"label": "Trips",
+					"file": "pages/plan-a-trip/trips.html"
+				}
+			],
+			"template": "starter-full-width"
+		}
+	],
+	"template_parts": {
+		"header": "parts/header.html",
+		"footer": "parts/footer.html"
+	},
+	"templates": {
+		"starter-full-width": {
+			"title": "Full width, no title",
+			"file": "templates/starter-full-width.html"
+		}
+	},
+	"global_styles": "styles.json",
+	"palettes": "palettes.json",
+	"font_pairs": "fonts.json",
+	"navigation": [
+		{
+			"label": "Trips",
+			"page": "trips"
+		},
+		{
+			"label": "How we travel",
+			"page": "how-we-travel"
+		},
+		{
+			"label": "Guides",
+			"page": "guides"
+		},
+		{
+			"label": "Good to know",
+			"page": "good-to-know"
+		}
+	],
+	"slots_schema": "slots.json",
+	"screenshots": [
+		"screenshots/home.webp"
+	]
+}

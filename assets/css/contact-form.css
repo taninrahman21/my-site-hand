@@ -1,0 +1,20 @@
+.wp-block-my-site-hand-contact-form form { display: grid; gap: 1.25rem; }
+.wp-block-my-site-hand-contact-form form > * { margin: 0; }
+.wp-block-my-site-hand-contact-form label { display: block; margin-bottom: 0.4rem; font-weight: 600; font-size: 0.95em; }
+.wp-block-my-site-hand-contact-form input,
+.wp-block-my-site-hand-contact-form textarea {
+	box-sizing: border-box;
+	width: 100%;
+	padding: 0.75rem 0.9rem;
+	border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+	border-radius: min(var(--wp--custom--radius--button, 6px), 14px);
+	background: transparent;
+	color: inherit;
+	font: inherit;
+}
+.wp-block-my-site-hand-contact-form textarea { resize: vertical; }
+.wp-block-my-site-hand-contact-form :is(input, textarea):focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
+.wp-block-my-site-hand-contact-form button { border: 0; cursor: pointer; font-family: inherit; }
+.wp-block-my-site-hand-contact-form .msh-form-more { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.wp-block-my-site-hand-contact-form .msh-form-error { padding: 0.75rem 0.9rem; border-left: 3px solid #b3261e; font-weight: 600; }
+.wp-block-my-site-hand-contact-form .msh-form-done { font-size: 1.15em; font-weight: 600; }

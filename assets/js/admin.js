@@ -21,7 +21,7 @@
 	/** -----------------------------------------------------------------------
 	 * Core utilities
 	 * ---------------------------------------------------------------------- */
-	window.msh = {
+	window.mysitehand = {
 		/**
 		 * Toggle an individual ability via AJAX.
 		 * 
@@ -152,8 +152,17 @@
 				reset_all: __('Start fresh? This disconnects every AI app and deletes the history and all settings of this plugin. It cannot be undone.', 'my-site-hand')
 			};
 
-			if (!confirm(confirmMessages[action] || __('Are you sure?', 'my-site-hand'))) return;
+			this.ask(confirmMessages[action] || __('Are you sure?', 'my-site-hand'), __('Yes, do it', 'my-site-hand')).then(yes => yes && this._danger(action, nonce));
+		},
 
+		/**
+		 * Do a danger-zone action without asking again.
+		 *
+		 * @param {string} action - Action name.
+		 * @param {string} nonce  - Admin nonce.
+		 * @private
+		 */
+		_danger: function (action, nonce) {
 			fetch(cfg.ajaxUrl, {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -173,6 +182,44 @@
 				}
 			})
 			.catch(() => this._showToast(i18n.error || 'Error occurred.', 'error'));
+		},
+
+		/**
+		 * Ask before something that cannot be undone.
+		 *
+		 * @param {string} text - A question first, then what happens.
+		 * @param {string} yes  - Words on the button that does it.
+		 * @return {Promise<boolean>} Whether the person said yes.
+		 */
+		ask: function (text, yes) {
+			const at = text.indexOf('?') + 1;
+			const box = document.createElement('dialog');
+			const part = (tag, words, name) => {
+				const el = document.createElement(tag);
+				el.textContent = words;
+				if (name) el.className = name;
+				return el;
+			};
+			const row = part('div', '', 'msh-actions');
+			const go = part('button', yes, 'msh-btn msh-btn--danger');
+			const no = part('button', __('Cancel', 'my-site-hand'), 'msh-btn');
+			go.type = no.type = 'button';
+			row.append(go, no);
+			box.className = 'msh-ask';
+			box.append(part('h2', text.slice(0, at) || text), part('p', at ? text.slice(at).trim() : ''), row);
+			(document.querySelector('.msh-wrap') || document.body).append(box);
+
+			return new Promise(resolve => {
+				go.addEventListener('click', () => box.close('yes'));
+				no.addEventListener('click', () => box.close());
+				box.addEventListener('click', e => e.target === box && box.close());
+				box.addEventListener('close', () => {
+					box.remove();
+					resolve(box.returnValue === 'yes');
+				});
+				box.showModal();
+				no.focus();
+			});
 		},
 
 		/**
@@ -281,7 +328,7 @@
 	 * @param {string} test - 'endpoint' or 'signin'.
 	 * @return {Promise<{ok: boolean, message: string}>} Result.
 	 */
-	window.msh.testConnection = function (test) {
+	window.mysitehand.testConnection = function (test) {
 		const ask = (url, options) => fetch(url, Object.assign(
 			{ credentials: 'omit', cache: 'no-store', signal: AbortSignal.timeout(15000) },
 			options
@@ -335,7 +382,7 @@
 	 *
 	 * @param {string} test - 'endpoint' or 'signin'.
 	 */
-	window.msh.runDiagnostic = function (test) {
+	window.mysitehand.runDiagnostic = function (test) {
 		this._showToast(__('Running the test…', 'my-site-hand'));
 		this.testConnection(test).then(result => this._showToast(result.message, result.ok ? undefined : 'error'));
 	};
@@ -345,7 +392,7 @@
 	 *
 	 * @param {string} action - Action name.
 	 */
-	window.msh.fixAction = function (action) {
+	window.mysitehand.fixAction = function (action) {
 		if (action === 'regen_cache') {
 			this.clearCache();
 			return;
@@ -530,7 +577,7 @@
 		const serve = e.target.closest('[data-msh-serve]');
 		if (serve) {
 			serve.disabled = true;
-			window.msh.saveOption('mysitehand_enabled', serve.dataset.mshServe).then(saved => {
+			window.mysitehand.saveOption('mysitehand_enabled', serve.dataset.mshServe).then(saved => {
 				if (saved) {
 					window.location.reload();
 				} else {
@@ -542,7 +589,7 @@
 
 	// The real front page as a picture: no admin bar, scaled to the card. If
 	// the browser may not show it, the site name behind it stays visible.
-	window.msh.showSitePic = function (pic) {
+	window.mysitehand.showSitePic = function (pic) {
 		const frame = pic && pic.querySelector('iframe');
 		if (!frame) return;
 
@@ -566,7 +613,7 @@
 	};
 
 	document.addEventListener('DOMContentLoaded', function () {
-		window.msh.showSitePic(document.querySelector('[data-msh-sitepic]'));
+		window.mysitehand.showSitePic(document.querySelector('[data-msh-sitepic]'));
 	});
 
 	// A link to a section inside a closed fold opens that fold.

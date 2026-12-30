@@ -235,9 +235,21 @@ class Sign_In_Controller {
 		// These values are compared, signed or sent back exactly as they came,
 		// so a sanitizer that rewrites them would break the sign-in. Anything
 		// outside printable ASCII is dropped, and output is escaped.
-		// phpcs:ignore WordPress.Security.NonceVerification, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- See above. consent() checks the nonce.
-		$value = wp_unslash( ( $post ? $_POST : $_GET )[ $key ] ?? '' );
+		// phpcs:disable WordPress.Security.NonceVerification, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- printable() is the sanitizer. consent() checks the nonce.
+		return $post
+			? self::printable( wp_unslash( $_POST[ $key ] ?? '' ) )
+			: self::printable( wp_unslash( $_GET[ $key ] ?? '' ) );
+		// phpcs:enable WordPress.Security.NonceVerification, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+	}
 
+	/**
+	 * Sanitize a value that must not be rewritten: printable ASCII up to 4,000
+	 * characters stays as it is, anything else becomes ''.
+	 *
+	 * @param mixed $value Value.
+	 * @return string
+	 */
+	private static function printable( mixed $value ): string {
 		return is_string( $value ) && preg_match( '/^[\x20-\x7E]{1,4000}$/', $value ) ? $value : '';
 	}
 

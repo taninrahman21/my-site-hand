@@ -2,7 +2,7 @@
 Render the self-made SVG illustrations in art/<slug>/ to WebP in
 /starter-sites/<slug>/assets/.
 
-    python tools/starter-sites/render_art.py clinic
+    python tools/starter-sites/render_art.py _library
 
 Uses headless Microsoft Edge (or Chrome) to rasterise and PHP GD to encode
 WebP. Set MSH_BROWSER and MSH_PHP to override the executables.
@@ -62,5 +62,5 @@ def main(slug):
 
 
 if __name__ == "__main__":
-    for arg in sys.argv[1:] or ["clinic"]:
+    for arg in sys.argv[1:] or ["_library"]:
         main(arg)

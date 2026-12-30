@@ -90,6 +90,13 @@ class Plugin {
 	private ?Site_Health_Scanner $site_health_scanner = null;
 
 	/**
+	 * What changes replaced, and how to put it back.
+	 *
+	 * @var Way_Back|null
+	 */
+	private ?Way_Back $way_back = null;
+
+	/**
 	 * Scheduled health report instance.
 	 *
 	 * @var Health_Reporter|null
@@ -179,6 +186,8 @@ class Plugin {
 		$this->cache_manager      = new Cache_Manager();
 
 		$this->site_health_scanner = new Site_Health_Scanner( $this->cache_manager );
+		$this->way_back            = new Way_Back( $this->site_health_scanner );
+		$this->way_back->init();
 		$this->health_reporter     = new Health_Reporter( $this->site_health_scanner );
 		$this->health_reporter->init();
 
@@ -195,6 +204,8 @@ class Plugin {
 		$this->site_preview->init();
 
 		$this->site_applier = new Site_Applier( $this->site_builder );
+		( new Site_Edit_Links( $this->site_applier ) )->init();
+		( new Contact_Form() )->init();
 
 		// Make services accessible globally via plugin instance.
 		Error_Handler::init();
@@ -524,10 +535,9 @@ class Plugin {
 			wp_send_json_error( [ 'message' => __( 'Option not allowed via AJAX.', 'my-site-hand' ) ], 400 );
 		}
 
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized below based on option type.
-		$option_value = wp_unslash( $_POST['option_value'] ?? '' );
+		$option_value = sanitize_text_field( wp_unslash( $_POST['option_value'] ?? '' ) );
 
-		// Sanitize based on option type.
+		// Then narrow it down by option type.
 		if ( in_array( $option_name, [ 'mysitehand_enabled', 'mysitehand_delete_data_on_uninstall', 'mysitehand_trust_proxy', 'mysitehand_allow_query_token', 'mysitehand_weekly_report_enabled' ], true ) ) {
 			$option_value = rest_sanitize_boolean( $option_value );
 		} elseif ( in_array( $option_name, [ 'mysitehand_hourly_limit', 'mysitehand_daily_limit', 'mysitehand_cache_ttl', 'mysitehand_log_retention_days' ], true ) ) {
@@ -541,7 +551,7 @@ class Plugin {
 				wp_send_json_error( [ 'message' => __( 'That is not a valid email address.', 'my-site-hand' ) ], 400 );
 			}
 		} elseif ( 'mysitehand_report_frequency' === $option_name ) {
-			$option_value = in_array( $option_value, [ 'weekly', 'monthly', 'never' ], true ) ? $option_value : 'weekly';
+			$option_value = in_array( $option_value, [ 'weekly', 'monthly' ], true ) ? $option_value : 'never';
 		} elseif ( AI_Manager::OPTION_PROVIDER === $option_name ) {
 			$option_value = array_key_exists( $option_value, $this->ai_manager->get_providers() ) ? $option_value : '';
 		} elseif ( AI_Manager::OPTION_API_KEY === $option_name ) {
@@ -575,6 +585,12 @@ class Plugin {
 			$option_value = in_array( $option_value, [ 'all', 'errors-only', 'none' ], true ) ? $option_value : 'all';
 		} else {
 			$option_value = sanitize_text_field( $option_value );
+		}
+
+		// WordPress does not store "off" for an option that was never stored,
+		// and a chosen checkup sends its email until somebody says otherwise.
+		if ( 'mysitehand_weekly_report_enabled' === $option_name ) {
+			add_option( $option_name, true );
 		}
 
 		update_option( $option_name, $option_value );
@@ -684,6 +700,15 @@ class Plugin {
 	 */
 	public function get_auth_manager(): Auth_Manager {
 		return $this->auth_manager;
+	}
+
+	/**
+	 * Get the keeper of what changes replaced.
+	 *
+	 * @return Way_Back
+	 */
+	public function get_way_back(): Way_Back {
+		return $this->way_back;
 	}
 
 	/**

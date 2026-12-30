@@ -3,7 +3,7 @@
  * Site Builder page template.
  *
  * The gallery and editor are drawn by assets/js/site-builder.js from the
- * mshBuilder data. Everything on this screen works without an AI key.
+ * mysitehandBuilder data. Everything on this screen works without an AI key.
  *
  * @package MySiteHand
  */
@@ -17,7 +17,7 @@ $my_site_hand_block_theme = wp_is_block_theme();
 	<?php require MYSITEHAND_PATH . 'templates/partials/header.php'; ?>
 
 	<div class="msh-main-content">
-		<div class="msh-container msh-sb">
+		<div class="msh-sb msh-sb--stage">
 
 			<?php if (!$my_site_hand_block_theme): ?>
 				<div class="msh-sb-notice" id="msh-sb-theme-notice">

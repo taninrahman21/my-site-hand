@@ -1,0 +1,174 @@
+{
+	"font_pairs": [
+		{
+			"id": "site-sign",
+			"name": "Site sign",
+			"heading": {
+				"name": "Site sign headings",
+				"fontFamily": "'Barlow Condensed', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+				"files": [
+					{
+						"file": "fonts/barlow-condensed-latin-ext.woff2",
+						"weight": "600",
+						"style": "normal",
+						"range": "U+100-130, U+132-151, U+154-17E, U+218-21B, U+1E80-1E85, U+1E9E, U+1EF2-1EF3"
+					},
+					{
+						"file": "fonts/barlow-condensed-latin.woff2",
+						"weight": "600",
+						"style": "normal",
+						"range": "U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2190-2193, U+2212, U+2215"
+					}
+				],
+				"fontWeight": "600"
+			},
+			"body": {
+				"name": "Site sign body",
+				"fontFamily": "Barlow, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+				"files": [
+					{
+						"file": "fonts/barlow-400-latin-ext.woff2",
+						"weight": "400",
+						"style": "normal",
+						"range": "U+100-130, U+132-151, U+154-17E, U+218-21B, U+1E80-1E85, U+1E9E, U+1EF2-1EF3"
+					},
+					{
+						"file": "fonts/barlow-400-latin.woff2",
+						"weight": "400",
+						"style": "normal",
+						"range": "U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2190-2193, U+2212, U+2215"
+					},
+					{
+						"file": "fonts/barlow-600-latin-ext.woff2",
+						"weight": "600",
+						"style": "normal",
+						"range": "U+100-130, U+132-151, U+154-17E, U+218-21B, U+1E80-1E85, U+1E9E, U+1EF2-1EF3"
+					},
+					{
+						"file": "fonts/barlow-600-latin.woff2",
+						"weight": "600",
+						"style": "normal",
+						"range": "U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2190-2193, U+2212, U+2215"
+					}
+				]
+			}
+		},
+		{
+			"id": "quiet",
+			"name": "Quiet",
+			"heading": {
+				"name": "Quiet headings",
+				"fontFamily": "Barlow, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+				"files": [
+					{
+						"file": "fonts/barlow-400-latin-ext.woff2",
+						"weight": "400",
+						"style": "normal",
+						"range": "U+100-130, U+132-151, U+154-17E, U+218-21B, U+1E80-1E85, U+1E9E, U+1EF2-1EF3"
+					},
+					{
+						"file": "fonts/barlow-400-latin.woff2",
+						"weight": "400",
+						"style": "normal",
+						"range": "U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2190-2193, U+2212, U+2215"
+					},
+					{
+						"file": "fonts/barlow-600-latin-ext.woff2",
+						"weight": "600",
+						"style": "normal",
+						"range": "U+100-130, U+132-151, U+154-17E, U+218-21B, U+1E80-1E85, U+1E9E, U+1EF2-1EF3"
+					},
+					{
+						"file": "fonts/barlow-600-latin.woff2",
+						"weight": "600",
+						"style": "normal",
+						"range": "U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2190-2193, U+2212, U+2215"
+					}
+				],
+				"fontWeight": "600"
+			},
+			"body": {
+				"name": "Quiet body",
+				"fontFamily": "Barlow, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+				"files": [
+					{
+						"file": "fonts/barlow-400-latin-ext.woff2",
+						"weight": "400",
+						"style": "normal",
+						"range": "U+100-130, U+132-151, U+154-17E, U+218-21B, U+1E80-1E85, U+1E9E, U+1EF2-1EF3"
+					},
+					{
+						"file": "fonts/barlow-400-latin.woff2",
+						"weight": "400",
+						"style": "normal",
+						"range": "U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2190-2193, U+2212, U+2215"
+					},
+					{
+						"file": "fonts/barlow-600-latin-ext.woff2",
+						"weight": "600",
+						"style": "normal",
+						"range": "U+100-130, U+132-151, U+154-17E, U+218-21B, U+1E80-1E85, U+1E9E, U+1EF2-1EF3"
+					},
+					{
+						"file": "fonts/barlow-600-latin.woff2",
+						"weight": "600",
+						"style": "normal",
+						"range": "U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2190-2193, U+2212, U+2215"
+					}
+				]
+			}
+		},
+		{
+			"id": "bookish",
+			"name": "Bookish",
+			"heading": {
+				"name": "Bookish headings",
+				"fontFamily": "Charter, 'Bitstream Charter', 'Sitka Text', Cambria, serif",
+				"fontWeight": "500"
+			},
+			"body": {
+				"name": "Bookish body",
+				"fontFamily": "Barlow, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+				"files": [
+					{
+						"file": "fonts/barlow-400-latin-ext.woff2",
+						"weight": "400",
+						"style": "normal",
+						"range": "U+100-130, U+132-151, U+154-17E, U+218-21B, U+1E80-1E85, U+1E9E, U+1EF2-1EF3"
+					},
+					{
+						"file": "fonts/barlow-400-latin.woff2",
+						"weight": "400",
+						"style": "normal",
+						"range": "U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2190-2193, U+2212, U+2215"
+					},
+					{
+						"file": "fonts/barlow-600-latin-ext.woff2",
+						"weight": "600",
+						"style": "normal",
+						"range": "U+100-130, U+132-151, U+154-17E, U+218-21B, U+1E80-1E85, U+1E9E, U+1EF2-1EF3"
+					},
+					{
+						"file": "fonts/barlow-600-latin.woff2",
+						"weight": "600",
+						"style": "normal",
+						"range": "U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2190-2193, U+2212, U+2215"
+					}
+				]
+			}
+		},
+		{
+			"id": "native",
+			"name": "Native",
+			"heading": {
+				"name": "Native headings",
+				"fontFamily": "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+				"fontWeight": "700"
+			},
+			"body": {
+				"name": "Native body",
+				"fontFamily": "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+			}
+		}
+	]
+}

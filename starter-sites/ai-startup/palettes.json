@@ -1,0 +1,82 @@
+{
+	"palettes": [
+		{
+			"id": "lime",
+			"name": "Fresh lime",
+			"colors": {
+				"base": "#f8f9f4",
+				"surface": "#eceee4",
+				"accent": "#cdf463",
+				"contrast": "#10140c",
+				"muted": "#51594a",
+				"primary": "#1f5b2e",
+				"on-primary": "#ffffff"
+			}
+		},
+		{
+			"id": "sky",
+			"name": "Clear sky",
+			"colors": {
+				"base": "#f7f9fc",
+				"surface": "#e9eef6",
+				"accent": "#a9d3ff",
+				"contrast": "#0d1522",
+				"muted": "#4c5769",
+				"primary": "#1c4c9c",
+				"on-primary": "#ffffff"
+			}
+		},
+		{
+			"id": "coral",
+			"name": "Coral",
+			"colors": {
+				"base": "#fbf8f6",
+				"surface": "#f3ebe6",
+				"accent": "#ffbfa3",
+				"contrast": "#1c110c",
+				"muted": "#62524a",
+				"primary": "#a2380f",
+				"on-primary": "#ffffff"
+			}
+		},
+		{
+			"id": "iris",
+			"name": "Iris",
+			"colors": {
+				"base": "#f9f8fc",
+				"surface": "#eeebf6",
+				"accent": "#d3c3ff",
+				"contrast": "#140f20",
+				"muted": "#575067",
+				"primary": "#51309f",
+				"on-primary": "#ffffff"
+			}
+		},
+		{
+			"id": "midnight",
+			"name": "Midnight",
+			"colors": {
+				"base": "#0c100b",
+				"surface": "#171d14",
+				"accent": "#31511c",
+				"contrast": "#f0f6e6",
+				"muted": "#a5b098",
+				"primary": "#cdf463",
+				"on-primary": "#10140c"
+			}
+		},
+		{
+			"id": "mono",
+			"name": "Mono",
+			"colors": {
+				"base": "#ffffff",
+				"surface": "#f3f3f2",
+				"accent": "#e0e0dd",
+				"contrast": "#111111",
+				"muted": "#575757",
+				"primary": "#1b1b1b",
+				"on-primary": "#ffffff"
+			}
+		}
+	]
+}

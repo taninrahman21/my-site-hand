@@ -28,6 +28,7 @@ class Audit_Logger {
 	 *   @type string $result_status 'success' | 'error' | 'rate_limited'.
 	 *   @type string $result_summary Short summary of result or error message.
 	 *   @type int    $duration_ms   Execution time in milliseconds.
+	 *   @type array  $change        What was there before and after, from Way_Back. Optional.
 	 * }
 	 * @return int|false Insert ID or false on failure.
 	 */
@@ -74,11 +75,41 @@ class Audit_Logger {
 				'user_agent'    => $user_agent,
 				'duration_ms'   => isset( $data['duration_ms'] ) ? (int) $data['duration_ms'] : null,
 				'executed_at'   => current_time( 'mysql' ),
+				'change_json'   => ! empty( $data['change'] ) ? wp_json_encode( $data['change'] ) : null,
 			],
-			[ '%d', '%d', '%s', '%s', '%s', '%s', '%s', '%s', '%d', '%s' ]
+			[ '%d', '%d', '%s', '%s', '%s', '%s', '%s', '%s', '%d', '%s', '%s' ]
 		);
 
 		return $result ? (int) $wpdb->insert_id : false;
+	}
+
+	/**
+	 * Get one entry.
+	 *
+	 * @param int $id Row ID.
+	 * @return array<string, mixed>|null
+	 */
+	public function get( int $id ): ?array {
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$wpdb->prefix}mysitehand_audit_log WHERE id = %d", $id ), ARRAY_A );
+
+		return is_array( $row ) ? $row : null;
+	}
+
+	/**
+	 * Store what a change replaced, for an entry that exists.
+	 *
+	 * @param int                  $id     Row ID.
+	 * @param array<string, mixed> $change Record from Way_Back.
+	 * @return void
+	 */
+	public function set_change( int $id, array $change ): void {
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$wpdb->update( $wpdb->prefix . 'mysitehand_audit_log', [ 'change_json' => wp_json_encode( $change ) ], [ 'id' => $id ], [ '%s' ], [ '%d' ] );
 	}
 
 	/**

@@ -1,0 +1,283 @@
+{
+	"slug": "designer",
+	"name": "Designer portfolio",
+	"category": "portfolio",
+	"description": "A bold portfolio for a designer, illustrator or small studio. Full-screen projects that stack as you scroll, a case study for each one, services, and a contact page.",
+	"version": "1.0.0",
+	"pages": [
+		{
+			"slug": "home",
+			"title": "Home",
+			"sections": [
+				{
+					"id": "hero",
+					"label": "Opening",
+					"file": "pages/home/hero.html"
+				},
+				{
+					"id": "projects",
+					"label": "Projects",
+					"file": "pages/home/projects.html"
+				},
+				{
+					"id": "services",
+					"label": "What I do",
+					"file": "pages/home/services.html"
+				},
+				{
+					"id": "me",
+					"label": "About",
+					"file": "pages/home/me.html"
+				},
+				{
+					"id": "words",
+					"label": "Client quote",
+					"file": "pages/home/words.html"
+				},
+				{
+					"id": "hello",
+					"label": "Say hello",
+					"file": "pages/home/hello.html"
+				}
+			],
+			"template": "starter-full-width",
+			"is_front_page": true
+		},
+		{
+			"slug": "work",
+			"title": "Work",
+			"sections": [
+				{
+					"id": "intro",
+					"label": "Introduction",
+					"file": "pages/work/intro.html"
+				},
+				{
+					"id": "list",
+					"label": "Projects",
+					"file": "pages/work/list.html"
+				},
+				{
+					"id": "also",
+					"label": "Earlier work",
+					"file": "pages/work/also.html"
+				},
+				{
+					"id": "hello",
+					"label": "Say hello",
+					"file": "pages/work/hello.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "halden",
+			"title": "Halden",
+			"sections": [
+				{
+					"id": "top",
+					"label": "Opening picture",
+					"file": "pages/halden/top.html"
+				},
+				{
+					"id": "story",
+					"label": "The story",
+					"file": "pages/halden/story.html"
+				},
+				{
+					"id": "pictures",
+					"label": "Two pictures",
+					"file": "pages/halden/pictures.html"
+				},
+				{
+					"id": "line",
+					"label": "Large line",
+					"file": "pages/halden/line.html"
+				},
+				{
+					"id": "next",
+					"label": "Next project",
+					"file": "pages/halden/next.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "tempo",
+			"title": "Tempo",
+			"sections": [
+				{
+					"id": "top",
+					"label": "Opening picture",
+					"file": "pages/tempo/top.html"
+				},
+				{
+					"id": "story",
+					"label": "The story",
+					"file": "pages/tempo/story.html"
+				},
+				{
+					"id": "pictures",
+					"label": "Two pictures",
+					"file": "pages/tempo/pictures.html"
+				},
+				{
+					"id": "line",
+					"label": "Large line",
+					"file": "pages/tempo/line.html"
+				},
+				{
+					"id": "next",
+					"label": "Next project",
+					"file": "pages/tempo/next.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "murmur",
+			"title": "Murmur",
+			"sections": [
+				{
+					"id": "top",
+					"label": "Opening picture",
+					"file": "pages/murmur/top.html"
+				},
+				{
+					"id": "story",
+					"label": "The story",
+					"file": "pages/murmur/story.html"
+				},
+				{
+					"id": "pictures",
+					"label": "Two pictures",
+					"file": "pages/murmur/pictures.html"
+				},
+				{
+					"id": "line",
+					"label": "Large line",
+					"file": "pages/murmur/line.html"
+				},
+				{
+					"id": "next",
+					"label": "Next project",
+					"file": "pages/murmur/next.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "ostrova",
+			"title": "Ostrova",
+			"sections": [
+				{
+					"id": "top",
+					"label": "Opening picture",
+					"file": "pages/ostrova/top.html"
+				},
+				{
+					"id": "story",
+					"label": "The story",
+					"file": "pages/ostrova/story.html"
+				},
+				{
+					"id": "pictures",
+					"label": "Two pictures",
+					"file": "pages/ostrova/pictures.html"
+				},
+				{
+					"id": "line",
+					"label": "Large line",
+					"file": "pages/ostrova/line.html"
+				},
+				{
+					"id": "next",
+					"label": "Next project",
+					"file": "pages/ostrova/next.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "about",
+			"title": "About",
+			"sections": [
+				{
+					"id": "intro",
+					"label": "Introduction",
+					"file": "pages/about/intro.html"
+				},
+				{
+					"id": "story",
+					"label": "My story",
+					"file": "pages/about/story.html"
+				},
+				{
+					"id": "how",
+					"label": "How I work",
+					"file": "pages/about/how.html"
+				},
+				{
+					"id": "list",
+					"label": "Clients and prizes",
+					"file": "pages/about/list.html"
+				},
+				{
+					"id": "hello",
+					"label": "Say hello",
+					"file": "pages/about/hello.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "contact",
+			"title": "Contact",
+			"sections": [
+				{
+					"id": "intro",
+					"label": "Introduction",
+					"file": "pages/contact/intro.html"
+				},
+				{
+					"id": "form",
+					"label": "Contact form",
+					"file": "pages/contact/form.html"
+				},
+				{
+					"id": "before",
+					"label": "Before you write",
+					"file": "pages/contact/before.html"
+				}
+			],
+			"template": "starter-full-width"
+		}
+	],
+	"template_parts": {
+		"header": "parts/header.html",
+		"footer": "parts/footer.html"
+	},
+	"templates": {
+		"starter-full-width": {
+			"title": "Full width, no title",
+			"file": "templates/starter-full-width.html"
+		}
+	},
+	"global_styles": "styles.json",
+	"palettes": "palettes.json",
+	"font_pairs": "fonts.json",
+	"navigation": [
+		{
+			"label": "Work",
+			"page": "work"
+		},
+		{
+			"label": "About",
+			"page": "about"
+		}
+	],
+	"slots_schema": "slots.json",
+	"screenshots": [
+		"screenshots/home.webp"
+	]
+}

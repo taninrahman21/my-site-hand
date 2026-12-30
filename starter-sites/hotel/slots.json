@@ -1,0 +1,2322 @@
+{
+	"groups": [
+		{
+			"id": "site/basics",
+			"page": "site",
+			"label": "Business basics"
+		},
+		{
+			"id": "site/room-morning",
+			"page": "site",
+			"label": "Room 1: The Morning Room"
+		},
+		{
+			"id": "site/room-cove",
+			"page": "site",
+			"label": "Room 2: The Cove Room"
+		},
+		{
+			"id": "site/room-long",
+			"page": "site",
+			"label": "Room 3: The Long Room"
+		},
+		{
+			"id": "site/header",
+			"page": "site",
+			"label": "Header"
+		},
+		{
+			"id": "site/footer",
+			"page": "site",
+			"label": "Footer"
+		},
+		{
+			"id": "home/hero",
+			"page": "home",
+			"label": "Opening"
+		},
+		{
+			"id": "home/facts",
+			"page": "home",
+			"label": "In short"
+		},
+		{
+			"id": "home/rooms",
+			"page": "home",
+			"label": "Rooms"
+		},
+		{
+			"id": "home/view",
+			"page": "home",
+			"label": "Wide picture"
+		},
+		{
+			"id": "home/day",
+			"page": "home",
+			"label": "A day here"
+		},
+		{
+			"id": "home/table",
+			"page": "home",
+			"label": "Dining"
+		},
+		{
+			"id": "home/review",
+			"page": "home",
+			"label": "Guest review"
+		},
+		{
+			"id": "home/ask",
+			"page": "home",
+			"label": "Ask for dates"
+		},
+		{
+			"id": "rooms/intro",
+			"page": "rooms",
+			"label": "Introduction"
+		},
+		{
+			"id": "rooms/list",
+			"page": "rooms",
+			"label": "All rooms"
+		},
+		{
+			"id": "rooms/every",
+			"page": "rooms",
+			"label": "In every room"
+		},
+		{
+			"id": "rooms/questions",
+			"page": "rooms",
+			"label": "Questions"
+		},
+		{
+			"id": "rooms/ask",
+			"page": "rooms",
+			"label": "Ask for dates"
+		},
+		{
+			"id": "morning-room/room",
+			"page": "morning-room",
+			"label": "The room"
+		},
+		{
+			"id": "morning-room/more",
+			"page": "morning-room",
+			"label": "Other rooms"
+		},
+		{
+			"id": "cove-room/room",
+			"page": "cove-room",
+			"label": "The room"
+		},
+		{
+			"id": "cove-room/more",
+			"page": "cove-room",
+			"label": "Other rooms"
+		},
+		{
+			"id": "long-room/room",
+			"page": "long-room",
+			"label": "The room"
+		},
+		{
+			"id": "long-room/more",
+			"page": "long-room",
+			"label": "Other rooms"
+		},
+		{
+			"id": "dining/intro",
+			"page": "dining",
+			"label": "Introduction"
+		},
+		{
+			"id": "dining/terrace",
+			"page": "dining",
+			"label": "Wide picture"
+		},
+		{
+			"id": "dining/meals",
+			"page": "dining",
+			"label": "Three meals"
+		},
+		{
+			"id": "dining/menu",
+			"page": "dining",
+			"label": "Last Thursday"
+		},
+		{
+			"id": "dining/ask",
+			"page": "dining",
+			"label": "Ask for dates"
+		},
+		{
+			"id": "island/intro",
+			"page": "island",
+			"label": "Introduction"
+		},
+		{
+			"id": "island/above",
+			"page": "island",
+			"label": "Wide picture"
+		},
+		{
+			"id": "island/places",
+			"page": "island",
+			"label": "Places we like"
+		},
+		{
+			"id": "island/when",
+			"page": "island",
+			"label": "When to come"
+		},
+		{
+			"id": "island/ask",
+			"page": "island",
+			"label": "Ask for dates"
+		},
+		{
+			"id": "find-us/intro",
+			"page": "find-us",
+			"label": "Introduction"
+		},
+		{
+			"id": "find-us/steps",
+			"page": "find-us",
+			"label": "The way"
+		},
+		{
+			"id": "find-us/facts",
+			"page": "find-us",
+			"label": "Address and phone"
+		},
+		{
+			"id": "find-us/ask",
+			"page": "find-us",
+			"label": "Ask for dates"
+		},
+		{
+			"id": "book/form",
+			"page": "book",
+			"label": "Booking request"
+		},
+		{
+			"id": "book/prices",
+			"page": "book",
+			"label": "Prices"
+		},
+		{
+			"id": "book/evening",
+			"page": "book",
+			"label": "Wide picture"
+		}
+	],
+	"slots": [
+		{
+			"id": "site.title",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Site title",
+			"default": "Halia House",
+			"max": 60,
+			"hint": "Shown in the header, browser tab and search results."
+		},
+		{
+			"id": "site.tagline",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Tagline",
+			"default": "Nine rooms above the sea",
+			"max": 100
+		},
+		{
+			"id": "biz.name",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Business name",
+			"default": "Halia House",
+			"max": 80
+		},
+		{
+			"id": "biz.phone",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Phone",
+			"default": "(555) 019-6035",
+			"max": 32
+		},
+		{
+			"id": "biz.email",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Email",
+			"default": "stay@haliahouse.example",
+			"max": 80
+		},
+		{
+			"id": "biz.address",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Address",
+			"default": "Upper Steps 11, Halia",
+			"max": 120
+		},
+		{
+			"id": "biz.hours",
+			"group": "site/basics",
+			"type": "richtext",
+			"label": "Season and times",
+			"default": "Open from April to the end of October<br>Check in from 3pm, check out by 11am",
+			"max": 240,
+			"hint": "One line per item."
+		},
+		{
+			"id": "room.morning.name",
+			"group": "site/room-morning",
+			"type": "text",
+			"label": "Name",
+			"default": "The Morning Room",
+			"max": 50,
+			"hint": "Changes everywhere this room appears."
+		},
+		{
+			"id": "room.morning.price",
+			"group": "site/room-morning",
+			"type": "text",
+			"label": "Price",
+			"default": "from $180",
+			"max": 30
+		},
+		{
+			"id": "room.morning.short",
+			"group": "site/room-morning",
+			"type": "text",
+			"label": "Short description",
+			"default": "First light, white walls, a window on the lane",
+			"max": 100
+		},
+		{
+			"id": "image:room.morning",
+			"group": "site/room-morning",
+			"type": "image",
+			"label": "Main photo",
+			"default": "assets/bright.webp"
+		},
+		{
+			"id": "room.morning.alt",
+			"group": "site/room-morning",
+			"type": "text",
+			"label": "Main photo description",
+			"default": "A white bedroom in soft morning light, with a copper bedside lamp and a small vase",
+			"max": 160,
+			"hint": "Describe the photo for people who cannot see it."
+		},
+		{
+			"id": "room.cove.name",
+			"group": "site/room-cove",
+			"type": "text",
+			"label": "Name",
+			"default": "The Cove Room",
+			"max": 50,
+			"hint": "Changes everywhere this room appears."
+		},
+		{
+			"id": "room.cove.price",
+			"group": "site/room-cove",
+			"type": "text",
+			"label": "Price",
+			"default": "from $240",
+			"max": 30
+		},
+		{
+			"id": "room.cove.short",
+			"group": "site/room-cove",
+			"type": "text",
+			"label": "Short description",
+			"default": "Oak, linen and the sound of the harbour",
+			"max": 100
+		},
+		{
+			"id": "image:room.cove",
+			"group": "site/room-cove",
+			"type": "image",
+			"label": "Main photo",
+			"default": "assets/bed.webp"
+		},
+		{
+			"id": "room.cove.alt",
+			"group": "site/room-cove",
+			"type": "text",
+			"label": "Main photo description",
+			"default": "A wide bed with white linen beside sheer curtains and an oak wall",
+			"max": 160,
+			"hint": "Describe the photo for people who cannot see it."
+		},
+		{
+			"id": "room.long.name",
+			"group": "site/room-long",
+			"type": "text",
+			"label": "Name",
+			"default": "The Long Room",
+			"max": 50,
+			"hint": "Changes everywhere this room appears."
+		},
+		{
+			"id": "room.long.price",
+			"group": "site/room-long",
+			"type": "text",
+			"label": "Price",
+			"default": "from $320",
+			"max": 30
+		},
+		{
+			"id": "room.long.short",
+			"group": "site/room-long",
+			"type": "text",
+			"label": "Short description",
+			"default": "Two windows, a sofa, space for four",
+			"max": 100
+		},
+		{
+			"id": "image:room.long",
+			"group": "site/room-long",
+			"type": "image",
+			"label": "Main photo",
+			"default": "assets/suite.webp"
+		},
+		{
+			"id": "room.long.alt",
+			"group": "site/room-long",
+			"type": "text",
+			"label": "Main photo description",
+			"default": "A bright, wide bedroom with two tall windows, a large bed and a soft grey rug",
+			"max": 160,
+			"hint": "Describe the photo for people who cannot see it."
+		},
+		{
+			"id": "header.cta",
+			"group": "site/header",
+			"type": "text",
+			"label": "Header button",
+			"default": "Book",
+			"max": 24
+		},
+		{
+			"id": "footer.about",
+			"group": "site/footer",
+			"type": "text",
+			"label": "About text",
+			"default": "A small hotel in an old village, run by the family that lives next door.",
+			"max": 120
+		},
+		{
+			"id": "footer.rooms_heading",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Rooms heading",
+			"default": "Rooms",
+			"max": 40
+		},
+		{
+			"id": "footer.more_heading",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Links heading",
+			"default": "Your stay",
+			"max": 40
+		},
+		{
+			"id": "footer.link_dining",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Link: Dining",
+			"default": "Dining",
+			"max": 40
+		},
+		{
+			"id": "footer.link_island",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Link: The island",
+			"default": "The island",
+			"max": 40
+		},
+		{
+			"id": "footer.link_find_us",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Link: Find us",
+			"default": "Find us",
+			"max": 40
+		},
+		{
+			"id": "footer.link_book",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Link: Book",
+			"default": "Book",
+			"max": 40
+		},
+		{
+			"id": "footer.contact_heading",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Contact heading",
+			"default": "Say hello",
+			"max": 40
+		},
+		{
+			"id": "footer.legal",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Small print",
+			"default": "Please do not feed the cat. She has eaten.",
+			"max": 120
+		},
+		{
+			"id": "home.hero.heading",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Heading",
+			"default": "Sleep above the sea",
+			"max": 40,
+			"hint": "Three to five words look best."
+		},
+		{
+			"id": "image:home.hero-picture",
+			"group": "home/hero",
+			"type": "image",
+			"label": "Opening picture",
+			"default": "assets/steps.webp",
+			"size": "full",
+			"hint": "A wide photo, at least 1920 pixels. The title overlaps its top edge."
+		},
+		{
+			"id": "home.hero.picture_alt",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Opening picture description",
+			"default": "White steps with pebble mosaic leading down to a deep blue sea with small boats",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "home.hero.subheading",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Text under heading",
+			"default": "Halia House is nine rooms in an old cliff village. No lobby, no lift, and nothing between you and the water.",
+			"max": 200
+		},
+		{
+			"id": "home.hero.cta_primary",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Main button",
+			"default": "See the rooms",
+			"max": 28
+		},
+		{
+			"id": "home.hero.cta_secondary",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Second button",
+			"default": "Ask for dates",
+			"max": 28
+		},
+		{
+			"id": "home.facts.item1_title",
+			"group": "home/facts",
+			"type": "text",
+			"label": "Fact 1",
+			"default": "Nine rooms",
+			"max": 24
+		},
+		{
+			"id": "home.facts.item1_text",
+			"group": "home/facts",
+			"type": "text",
+			"label": "Fact 1 text",
+			"default": "and never more than twenty guests",
+			"max": 60
+		},
+		{
+			"id": "home.facts.item2_title",
+			"group": "home/facts",
+			"type": "text",
+			"label": "Fact 2",
+			"default": "84 steps",
+			"max": 24
+		},
+		{
+			"id": "home.facts.item2_text",
+			"group": "home/facts",
+			"type": "text",
+			"label": "Fact 2 text",
+			"default": "down to the water, 84 back up",
+			"max": 60
+		},
+		{
+			"id": "home.facts.item3_title",
+			"group": "home/facts",
+			"type": "text",
+			"label": "Fact 3",
+			"default": "Breakfast",
+			"max": 24
+		},
+		{
+			"id": "home.facts.item3_text",
+			"group": "home/facts",
+			"type": "text",
+			"label": "Fact 3 text",
+			"default": "until everyone has had some",
+			"max": 60
+		},
+		{
+			"id": "home.facts.item4_title",
+			"group": "home/facts",
+			"type": "text",
+			"label": "Fact 4",
+			"default": "April to October",
+			"max": 24
+		},
+		{
+			"id": "home.facts.item4_text",
+			"group": "home/facts",
+			"type": "text",
+			"label": "Fact 4 text",
+			"default": "then the village sleeps, and so do we",
+			"max": 60
+		},
+		{
+			"id": "home.rooms.heading",
+			"group": "home/rooms",
+			"type": "text",
+			"label": "Heading",
+			"default": "Three rooms to start with",
+			"max": 40
+		},
+		{
+			"id": "home.rooms.link",
+			"group": "home/rooms",
+			"type": "text",
+			"label": "Link text",
+			"default": "All about the rooms",
+			"max": 40
+		},
+		{
+			"id": "image:home.view-picture",
+			"group": "home/view",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/dome.webp",
+			"size": "full",
+			"hint": "A wide photo, at least 1900 pixels."
+		},
+		{
+			"id": "home.view.picture_alt",
+			"group": "home/view",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A white chapel with a blue dome above a calm, misty sea",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "home.day.heading",
+			"group": "home/day",
+			"type": "text",
+			"label": "Heading",
+			"default": "A day here",
+			"max": 24
+		},
+		{
+			"id": "image:home.day-pic1",
+			"group": "home/day",
+			"type": "image",
+			"label": "Picture 1",
+			"default": "assets/tray.webp"
+		},
+		{
+			"id": "home.day.pic1_alt",
+			"group": "home/day",
+			"type": "text",
+			"label": "Picture 1 description",
+			"default": "A small wooden tray with bottles, a jar and a flower on a white table by the sea",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "home.day.time1",
+			"group": "home/day",
+			"type": "text",
+			"label": "Time 1",
+			"default": "8:30",
+			"max": 16
+		},
+		{
+			"id": "home.day.title1",
+			"group": "home/day",
+			"type": "text",
+			"label": "Title 1",
+			"default": "Breakfast finds you",
+			"max": 40
+		},
+		{
+			"id": "home.day.text1",
+			"group": "home/day",
+			"type": "text",
+			"label": "Text 1",
+			"default": "On the terrace, on your step, or in bed. Bread from the corner, honey from the hill, coffee until you say stop.",
+			"max": 220
+		},
+		{
+			"id": "image:home.day-pic2",
+			"group": "home/day",
+			"type": "image",
+			"label": "Picture 2",
+			"default": "assets/beach.webp"
+		},
+		{
+			"id": "home.day.pic2_alt",
+			"group": "home/day",
+			"type": "text",
+			"label": "Picture 2 description",
+			"default": "A wooden path leading to straw umbrellas and a calm blue sea",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "home.day.time2",
+			"group": "home/day",
+			"type": "text",
+			"label": "Time 2",
+			"default": "13:00",
+			"max": 16
+		},
+		{
+			"id": "home.day.title2",
+			"group": "home/day",
+			"type": "text",
+			"label": "Title 2",
+			"default": "Down to the water",
+			"max": 40
+		},
+		{
+			"id": "home.day.text2",
+			"group": "home/day",
+			"type": "text",
+			"label": "Text 2",
+			"default": "Twelve minutes on foot, or three on the back of Niko's truck. We pack towels, peaches and a very old umbrella.",
+			"max": 220
+		},
+		{
+			"id": "image:home.day-pic3",
+			"group": "home/day",
+			"type": "image",
+			"label": "Picture 3",
+			"default": "assets/sun.webp"
+		},
+		{
+			"id": "home.day.pic3_alt",
+			"group": "home/day",
+			"type": "text",
+			"label": "Picture 3 description",
+			"default": "Low evening sun over the sea, seen from a terrace with a shade sail",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "home.day.time3",
+			"group": "home/day",
+			"type": "text",
+			"label": "Time 3",
+			"default": "20:10",
+			"max": 16
+		},
+		{
+			"id": "home.day.title3",
+			"group": "home/day",
+			"type": "text",
+			"label": "Title 3",
+			"default": "Everyone stops talking",
+			"max": 40
+		},
+		{
+			"id": "home.day.text3",
+			"group": "home/day",
+			"type": "text",
+			"label": "Text 3",
+			"default": "The sun goes down behind the far island. It takes four minutes. Then somebody opens a bottle.",
+			"max": 160
+		},
+		{
+			"id": "home.table.heading",
+			"group": "home/table",
+			"type": "text",
+			"label": "Heading",
+			"default": "One long table, one good dinner",
+			"max": 60
+		},
+		{
+			"id": "home.table.text",
+			"group": "home/table",
+			"type": "text",
+			"label": "Text",
+			"default": "Three evenings a week Eleni cooks for whoever is here. You eat what the boats brought, and you leave knowing everyone's name.",
+			"max": 260
+		},
+		{
+			"id": "home.table.button",
+			"group": "home/table",
+			"type": "text",
+			"label": "Button text",
+			"default": "About dinner",
+			"max": 32
+		},
+		{
+			"id": "image:home.table-picture",
+			"group": "home/table",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/orange.webp"
+		},
+		{
+			"id": "home.table.picture_alt",
+			"group": "home/table",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A small orange tree in a clay pot on a terrace, with the bay behind it",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "home.review.quote",
+			"group": "home/review",
+			"type": "text",
+			"label": "Quote",
+			"default": "“We came for three nights and stayed for nine. My phone is still somewhere under the bed.”",
+			"max": 200
+		},
+		{
+			"id": "home.review.name",
+			"group": "home/review",
+			"type": "text",
+			"label": "Name",
+			"default": "Imogen and Pál, the Cove Room",
+			"max": 60
+		},
+		{
+			"id": "home.ask.heading",
+			"group": "home/ask",
+			"type": "text",
+			"label": "Heading",
+			"default": "When would you like to come?",
+			"max": 60
+		},
+		{
+			"id": "home.ask.text",
+			"group": "home/ask",
+			"type": "text",
+			"label": "Text",
+			"default": "Tell us your dates. We answer the same day, usually with a joke about the steps.",
+			"max": 160
+		},
+		{
+			"id": "home.ask.button",
+			"group": "home/ask",
+			"type": "text",
+			"label": "Button text",
+			"default": "Ask for your dates",
+			"max": 32
+		},
+		{
+			"id": "rooms.intro.heading",
+			"group": "rooms/intro",
+			"type": "text",
+			"label": "Heading",
+			"default": "The rooms",
+			"max": 24
+		},
+		{
+			"id": "rooms.intro.lead",
+			"group": "rooms/intro",
+			"type": "text",
+			"label": "Intro text",
+			"default": "No two are alike. The house was built by hand, by people without a ruler.",
+			"max": 240
+		},
+		{
+			"id": "rooms.list.intro",
+			"group": "rooms/list",
+			"type": "text",
+			"label": "Line above the rooms",
+			"default": "Prices are for two people, with breakfast.",
+			"max": 80
+		},
+		{
+			"id": "rooms.every.heading",
+			"group": "rooms/every",
+			"type": "text",
+			"label": "Heading",
+			"default": "In every room",
+			"max": 24
+		},
+		{
+			"id": "rooms.every.text",
+			"group": "rooms/every",
+			"type": "text",
+			"label": "Text",
+			"default": "The things that matter at eleven at night.",
+			"max": 80
+		},
+		{
+			"id": "rooms.every.item1_title",
+			"group": "rooms/every",
+			"type": "text",
+			"label": "Item 1 title",
+			"default": "Linen sheets",
+			"max": 24
+		},
+		{
+			"id": "rooms.every.item1_text",
+			"group": "rooms/every",
+			"type": "text",
+			"label": "Item 1 text",
+			"default": "Dried outside, a little rough, very cool.",
+			"max": 80
+		},
+		{
+			"id": "rooms.every.item2_title",
+			"group": "rooms/every",
+			"type": "text",
+			"label": "Item 2 title",
+			"default": "Thick walls",
+			"max": 24
+		},
+		{
+			"id": "rooms.every.item2_text",
+			"group": "rooms/every",
+			"type": "text",
+			"label": "Item 2 text",
+			"default": "Quiet and cool, without a machine humming.",
+			"max": 80
+		},
+		{
+			"id": "rooms.every.item3_title",
+			"group": "rooms/every",
+			"type": "text",
+			"label": "Item 3 title",
+			"default": "A real shower",
+			"max": 24
+		},
+		{
+			"id": "rooms.every.item3_text",
+			"group": "rooms/every",
+			"type": "text",
+			"label": "Item 3 text",
+			"default": "Hot, strong and big enough to turn around in.",
+			"max": 80
+		},
+		{
+			"id": "rooms.every.item4_title",
+			"group": "rooms/every",
+			"type": "text",
+			"label": "Item 4 title",
+			"default": "Good coffee",
+			"max": 24
+		},
+		{
+			"id": "rooms.every.item4_text",
+			"group": "rooms/every",
+			"type": "text",
+			"label": "Item 4 text",
+			"default": "Ground that morning, with a small pot.",
+			"max": 80
+		},
+		{
+			"id": "rooms.every.item5_title",
+			"group": "rooms/every",
+			"type": "text",
+			"label": "Item 5 title",
+			"default": "No television",
+			"max": 24
+		},
+		{
+			"id": "rooms.every.item5_text",
+			"group": "rooms/every",
+			"type": "text",
+			"label": "Item 5 text",
+			"default": "There is one next door, if there is a final.",
+			"max": 80
+		},
+		{
+			"id": "rooms.every.item6_title",
+			"group": "rooms/every",
+			"type": "text",
+			"label": "Item 6 title",
+			"default": "Wifi that works",
+			"max": 24
+		},
+		{
+			"id": "rooms.every.item6_text",
+			"group": "rooms/every",
+			"type": "text",
+			"label": "Item 6 text",
+			"default": "We are romantic, not cruel.",
+			"max": 60
+		},
+		{
+			"id": "rooms.questions.heading",
+			"group": "rooms/questions",
+			"type": "text",
+			"label": "Heading",
+			"default": "Before you book",
+			"max": 24
+		},
+		{
+			"id": "rooms.questions.q1",
+			"group": "rooms/questions",
+			"type": "text",
+			"label": "Question 1",
+			"default": "Can I get here with a suitcase?",
+			"max": 140
+		},
+		{
+			"id": "rooms.questions.a1",
+			"group": "rooms/questions",
+			"type": "richtext",
+			"label": "Answer 1",
+			"default": "Yes. The village has no cars, but Niko's donkey-sized electric truck meets you at the gate.",
+			"max": 480
+		},
+		{
+			"id": "rooms.questions.q2",
+			"group": "rooms/questions",
+			"type": "text",
+			"label": "Question 2",
+			"default": "Are children welcome?",
+			"max": 140
+		},
+		{
+			"id": "rooms.questions.a2",
+			"group": "rooms/questions",
+			"type": "richtext",
+			"label": "Answer 2",
+			"default": "Always. The Long Room fits four, and we have cots, crayons and patience.",
+			"max": 480
+		},
+		{
+			"id": "rooms.questions.q3",
+			"group": "rooms/questions",
+			"type": "text",
+			"label": "Question 3",
+			"default": "Is there air conditioning?",
+			"max": 140
+		},
+		{
+			"id": "rooms.questions.a3",
+			"group": "rooms/questions",
+			"type": "richtext",
+			"label": "Answer 3",
+			"default": "In every room. Most guests turn it off after the first night.",
+			"max": 480
+		},
+		{
+			"id": "rooms.questions.q4",
+			"group": "rooms/questions",
+			"type": "text",
+			"label": "Question 4",
+			"default": "What if my plans change?",
+			"max": 140
+		},
+		{
+			"id": "rooms.questions.a4",
+			"group": "rooms/questions",
+			"type": "richtext",
+			"label": "Answer 4",
+			"default": "You can cancel for free up to <strong>14 days</strong> before you arrive.",
+			"max": 480
+		},
+		{
+			"id": "rooms.questions.q5",
+			"group": "rooms/questions",
+			"type": "text",
+			"label": "Question 5",
+			"default": "How many steps, honestly?",
+			"max": 140
+		},
+		{
+			"id": "rooms.questions.a5",
+			"group": "rooms/questions",
+			"type": "richtext",
+			"label": "Answer 5",
+			"default": "Eighty-four to the water and twenty-two to breakfast. If stairs are hard for you, ask for the Long Room.",
+			"max": 480
+		},
+		{
+			"id": "rooms.ask.heading",
+			"group": "rooms/ask",
+			"type": "text",
+			"label": "Heading",
+			"default": "Found yours?",
+			"max": 24
+		},
+		{
+			"id": "rooms.ask.text",
+			"group": "rooms/ask",
+			"type": "text",
+			"label": "Text",
+			"default": "Tell us which room and when. If it is taken, we will be honest and suggest another.",
+			"max": 160
+		},
+		{
+			"id": "rooms.ask.button",
+			"group": "rooms/ask",
+			"type": "text",
+			"label": "Button text",
+			"default": "Ask for your dates",
+			"max": 32
+		},
+		{
+			"id": "image:morning-room.room-second",
+			"group": "morning-room/room",
+			"type": "image",
+			"label": "Second photo",
+			"default": "assets/orchid.webp"
+		},
+		{
+			"id": "morning-room.room.second_alt",
+			"group": "morning-room/room",
+			"type": "text",
+			"label": "Second photo description",
+			"default": "A white orchid on a small round table beside a wall lamp",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "morning-room.room.back",
+			"group": "morning-room/room",
+			"type": "text",
+			"label": "Back link",
+			"default": "All rooms",
+			"max": 30
+		},
+		{
+			"id": "morning-room.room.lead",
+			"group": "morning-room/room",
+			"type": "text",
+			"label": "Short text",
+			"default": "The smallest room, and the one people ask for by name.",
+			"max": 120
+		},
+		{
+			"id": "morning-room.room.story",
+			"group": "morning-room/room",
+			"type": "text",
+			"label": "Story",
+			"default": "The sun comes in at seven and moves across the bed until nine. The walls are half a metre thick, so it stays cool while the lane outside wakes up. There is a table for one book and one coffee.",
+			"max": 480
+		},
+		{
+			"id": "morning-room.room.fact1_label",
+			"group": "morning-room/room",
+			"type": "text",
+			"label": "Fact 1 label",
+			"default": "For",
+			"max": 24
+		},
+		{
+			"id": "morning-room.room.fact1_value",
+			"group": "morning-room/room",
+			"type": "text",
+			"label": "Fact 1",
+			"default": "Two people",
+			"max": 60
+		},
+		{
+			"id": "morning-room.room.fact2_label",
+			"group": "morning-room/room",
+			"type": "text",
+			"label": "Fact 2 label",
+			"default": "Size",
+			"max": 24
+		},
+		{
+			"id": "morning-room.room.fact2_value",
+			"group": "morning-room/room",
+			"type": "text",
+			"label": "Fact 2",
+			"default": "19 m²",
+			"max": 60
+		},
+		{
+			"id": "morning-room.room.fact3_label",
+			"group": "morning-room/room",
+			"type": "text",
+			"label": "Fact 3 label",
+			"default": "Bed",
+			"max": 24
+		},
+		{
+			"id": "morning-room.room.fact3_value",
+			"group": "morning-room/room",
+			"type": "text",
+			"label": "Fact 3",
+			"default": "160 cm, linen sheets",
+			"max": 60
+		},
+		{
+			"id": "morning-room.room.fact4_label",
+			"group": "morning-room/room",
+			"type": "text",
+			"label": "Fact 4 label",
+			"default": "View",
+			"max": 24
+		},
+		{
+			"id": "morning-room.room.fact4_value",
+			"group": "morning-room/room",
+			"type": "text",
+			"label": "Fact 4",
+			"default": "The lane and a lemon tree",
+			"max": 60
+		},
+		{
+			"id": "morning-room.room.button",
+			"group": "morning-room/room",
+			"type": "text",
+			"label": "Button text",
+			"default": "Ask for this room",
+			"max": 32
+		},
+		{
+			"id": "morning-room.room.note",
+			"group": "morning-room/room",
+			"type": "text",
+			"label": "Small note",
+			"default": "Breakfast, towels for the beach and the wifi are included.",
+			"max": 120
+		},
+		{
+			"id": "morning-room.more.heading",
+			"group": "morning-room/more",
+			"type": "text",
+			"label": "Heading",
+			"default": "Or one of these",
+			"max": 24
+		},
+		{
+			"id": "image:cove-room.room-second",
+			"group": "cove-room/room",
+			"type": "image",
+			"label": "Second photo",
+			"default": "assets/alley.webp"
+		},
+		{
+			"id": "cove-room.room.second_alt",
+			"group": "cove-room/room",
+			"type": "text",
+			"label": "Second photo description",
+			"default": "A narrow white lane with a blue door and a tree above the wall",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "cove-room.room.back",
+			"group": "cove-room/room",
+			"type": "text",
+			"label": "Back link",
+			"default": "All rooms",
+			"max": 30
+		},
+		{
+			"id": "cove-room.room.lead",
+			"group": "cove-room/room",
+			"type": "text",
+			"label": "Short text",
+			"default": "A quiet room on the harbour side, made for sleeping late.",
+			"max": 120
+		},
+		{
+			"id": "cove-room.room.story",
+			"group": "cove-room/room",
+			"type": "text",
+			"label": "Story",
+			"default": "We lined one wall with oak from an old boat shed. The curtains are thin enough to see the light and thick enough to ignore it. In the evening you hear cups, chairs and somebody's radio, far below.",
+			"max": 480
+		},
+		{
+			"id": "cove-room.room.fact1_label",
+			"group": "cove-room/room",
+			"type": "text",
+			"label": "Fact 1 label",
+			"default": "For",
+			"max": 24
+		},
+		{
+			"id": "cove-room.room.fact1_value",
+			"group": "cove-room/room",
+			"type": "text",
+			"label": "Fact 1",
+			"default": "Two people",
+			"max": 60
+		},
+		{
+			"id": "cove-room.room.fact2_label",
+			"group": "cove-room/room",
+			"type": "text",
+			"label": "Fact 2 label",
+			"default": "Size",
+			"max": 24
+		},
+		{
+			"id": "cove-room.room.fact2_value",
+			"group": "cove-room/room",
+			"type": "text",
+			"label": "Fact 2",
+			"default": "26 m²",
+			"max": 60
+		},
+		{
+			"id": "cove-room.room.fact3_label",
+			"group": "cove-room/room",
+			"type": "text",
+			"label": "Fact 3 label",
+			"default": "Bed",
+			"max": 24
+		},
+		{
+			"id": "cove-room.room.fact3_value",
+			"group": "cove-room/room",
+			"type": "text",
+			"label": "Fact 3",
+			"default": "180 cm, linen sheets",
+			"max": 60
+		},
+		{
+			"id": "cove-room.room.fact4_label",
+			"group": "cove-room/room",
+			"type": "text",
+			"label": "Fact 4 label",
+			"default": "View",
+			"max": 24
+		},
+		{
+			"id": "cove-room.room.fact4_value",
+			"group": "cove-room/room",
+			"type": "text",
+			"label": "Fact 4",
+			"default": "The harbour, from the bath too",
+			"max": 60
+		},
+		{
+			"id": "cove-room.room.button",
+			"group": "cove-room/room",
+			"type": "text",
+			"label": "Button text",
+			"default": "Ask for this room",
+			"max": 32
+		},
+		{
+			"id": "cove-room.room.note",
+			"group": "cove-room/room",
+			"type": "text",
+			"label": "Small note",
+			"default": "Breakfast, towels for the beach and the wifi are included.",
+			"max": 120
+		},
+		{
+			"id": "cove-room.more.heading",
+			"group": "cove-room/more",
+			"type": "text",
+			"label": "Heading",
+			"default": "Or one of these",
+			"max": 24
+		},
+		{
+			"id": "image:long-room.room-second",
+			"group": "long-room/room",
+			"type": "image",
+			"label": "Second photo",
+			"default": "assets/lamp.webp"
+		},
+		{
+			"id": "long-room.room.second_alt",
+			"group": "long-room/room",
+			"type": "text",
+			"label": "Second photo description",
+			"default": "A bedside lamp and white flowers next to a bed with a brown blanket",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "long-room.room.back",
+			"group": "long-room/room",
+			"type": "text",
+			"label": "Back link",
+			"default": "All rooms",
+			"max": 30
+		},
+		{
+			"id": "long-room.room.lead",
+			"group": "long-room/room",
+			"type": "text",
+			"label": "Short text",
+			"default": "The old school room of the village. It still has the best windows.",
+			"max": 120
+		},
+		{
+			"id": "long-room.room.story",
+			"group": "long-room/room",
+			"type": "text",
+			"label": "Story",
+			"default": "Forty square metres, high ceilings and a sofa that turns into two beds. Families take it for a week and leave shells on every shelf. We have stopped tidying them away.",
+			"max": 480
+		},
+		{
+			"id": "long-room.room.fact1_label",
+			"group": "long-room/room",
+			"type": "text",
+			"label": "Fact 1 label",
+			"default": "For",
+			"max": 24
+		},
+		{
+			"id": "long-room.room.fact1_value",
+			"group": "long-room/room",
+			"type": "text",
+			"label": "Fact 1",
+			"default": "Up to four people",
+			"max": 60
+		},
+		{
+			"id": "long-room.room.fact2_label",
+			"group": "long-room/room",
+			"type": "text",
+			"label": "Fact 2 label",
+			"default": "Size",
+			"max": 24
+		},
+		{
+			"id": "long-room.room.fact2_value",
+			"group": "long-room/room",
+			"type": "text",
+			"label": "Fact 2",
+			"default": "41 m²",
+			"max": 60
+		},
+		{
+			"id": "long-room.room.fact3_label",
+			"group": "long-room/room",
+			"type": "text",
+			"label": "Fact 3 label",
+			"default": "Bed",
+			"max": 24
+		},
+		{
+			"id": "long-room.room.fact3_value",
+			"group": "long-room/room",
+			"type": "text",
+			"label": "Fact 3",
+			"default": "200 cm and a double sofa bed",
+			"max": 60
+		},
+		{
+			"id": "long-room.room.fact4_label",
+			"group": "long-room/room",
+			"type": "text",
+			"label": "Fact 4 label",
+			"default": "View",
+			"max": 24
+		},
+		{
+			"id": "long-room.room.fact4_value",
+			"group": "long-room/room",
+			"type": "text",
+			"label": "Fact 4",
+			"default": "Sea on one side, village on the other",
+			"max": 60
+		},
+		{
+			"id": "long-room.room.button",
+			"group": "long-room/room",
+			"type": "text",
+			"label": "Button text",
+			"default": "Ask for this room",
+			"max": 32
+		},
+		{
+			"id": "long-room.room.note",
+			"group": "long-room/room",
+			"type": "text",
+			"label": "Small note",
+			"default": "Breakfast, towels for the beach and the wifi are included.",
+			"max": 120
+		},
+		{
+			"id": "long-room.more.heading",
+			"group": "long-room/more",
+			"type": "text",
+			"label": "Heading",
+			"default": "Or one of these",
+			"max": 24
+		},
+		{
+			"id": "dining.intro.heading",
+			"group": "dining/intro",
+			"type": "text",
+			"label": "Heading",
+			"default": "Come hungry",
+			"max": 24
+		},
+		{
+			"id": "dining.intro.lead",
+			"group": "dining/intro",
+			"type": "text",
+			"label": "Intro text",
+			"default": "There is no restaurant here. There is a kitchen, a terrace and Eleni.",
+			"max": 240
+		},
+		{
+			"id": "image:dining.terrace-picture",
+			"group": "dining/terrace",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/lounge.webp",
+			"size": "full",
+			"hint": "A wide photo, at least 1900 pixels."
+		},
+		{
+			"id": "dining.terrace.picture_alt",
+			"group": "dining/terrace",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A shaded terrace room with low chairs, a stone floor and palm trees outside",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "dining.meals.item1_time",
+			"group": "dining/meals",
+			"type": "text",
+			"label": "Meal 1 time",
+			"default": "Every morning, from 8",
+			"max": 50
+		},
+		{
+			"id": "dining.meals.item1_title",
+			"group": "dining/meals",
+			"type": "text",
+			"label": "Meal 1 title",
+			"default": "Breakfast",
+			"max": 24
+		},
+		{
+			"id": "dining.meals.item1_text",
+			"group": "dining/meals",
+			"type": "text",
+			"label": "Meal 1 text",
+			"default": "Warm bread, thick yoghurt, eggs from two streets up, and fruit you have to lean over to eat.",
+			"max": 160
+		},
+		{
+			"id": "dining.meals.item1_price",
+			"group": "dining/meals",
+			"type": "text",
+			"label": "Meal 1 price",
+			"default": "Included",
+			"max": 40
+		},
+		{
+			"id": "dining.meals.item2_time",
+			"group": "dining/meals",
+			"type": "text",
+			"label": "Meal 2 time",
+			"default": "On request",
+			"max": 50
+		},
+		{
+			"id": "dining.meals.item2_title",
+			"group": "dining/meals",
+			"type": "text",
+			"label": "Meal 2 title",
+			"default": "A basket for the beach",
+			"max": 40
+		},
+		{
+			"id": "dining.meals.item2_text",
+			"group": "dining/meals",
+			"type": "text",
+			"label": "Meal 2 text",
+			"default": "Tomatoes, cheese, a small bottle, two peaches. We would like the basket back.",
+			"max": 160
+		},
+		{
+			"id": "dining.meals.item2_price",
+			"group": "dining/meals",
+			"type": "text",
+			"label": "Meal 2 price",
+			"default": "$22 for two",
+			"max": 40
+		},
+		{
+			"id": "dining.meals.item3_time",
+			"group": "dining/meals",
+			"type": "text",
+			"label": "Meal 3 time",
+			"default": "Tuesday, Thursday and Saturday",
+			"max": 50
+		},
+		{
+			"id": "dining.meals.item3_title",
+			"group": "dining/meals",
+			"type": "text",
+			"label": "Meal 3 title",
+			"default": "The long table",
+			"max": 24
+		},
+		{
+			"id": "dining.meals.item3_text",
+			"group": "dining/meals",
+			"type": "text",
+			"label": "Meal 3 text",
+			"default": "Four courses and one conversation. We sit down when the sun does.",
+			"max": 120
+		},
+		{
+			"id": "dining.meals.item3_price",
+			"group": "dining/meals",
+			"type": "text",
+			"label": "Meal 3 price",
+			"default": "$48 a person, with wine",
+			"max": 40
+		},
+		{
+			"id": "image:dining.menu-picture",
+			"group": "dining/menu",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/tray.webp"
+		},
+		{
+			"id": "dining.menu.picture_alt",
+			"group": "dining/menu",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A wooden tray with bottles, a jar and a flower on a white table by the sea",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "dining.menu.heading",
+			"group": "dining/menu",
+			"type": "text",
+			"label": "Heading",
+			"default": "Last Thursday we ate",
+			"max": 40
+		},
+		{
+			"id": "dining.menu.dish1",
+			"group": "dining/menu",
+			"type": "text",
+			"label": "Dish 1",
+			"default": "Tomatoes, still warm",
+			"max": 60
+		},
+		{
+			"id": "dining.menu.dish1_text",
+			"group": "dining/menu",
+			"type": "text",
+			"label": "Dish 1 text",
+			"default": "With salt from the rocks below the house",
+			"max": 80
+		},
+		{
+			"id": "dining.menu.dish2",
+			"group": "dining/menu",
+			"type": "text",
+			"label": "Dish 2",
+			"default": "Split peas and capers",
+			"max": 60
+		},
+		{
+			"id": "dining.menu.dish2_text",
+			"group": "dining/menu",
+			"type": "text",
+			"label": "Dish 2 text",
+			"default": "The way Eleni's aunt will not admit she makes them",
+			"max": 80
+		},
+		{
+			"id": "dining.menu.dish3",
+			"group": "dining/menu",
+			"type": "text",
+			"label": "Dish 3",
+			"default": "Whole fish, lemon, oregano",
+			"max": 60
+		},
+		{
+			"id": "dining.menu.dish3_text",
+			"group": "dining/menu",
+			"type": "text",
+			"label": "Dish 3 text",
+			"default": "It had been swimming at noon",
+			"max": 60
+		},
+		{
+			"id": "dining.menu.dish4",
+			"group": "dining/menu",
+			"type": "text",
+			"label": "Dish 4",
+			"default": "Orange cake",
+			"max": 60
+		},
+		{
+			"id": "dining.menu.dish4_text",
+			"group": "dining/menu",
+			"type": "text",
+			"label": "Dish 4 text",
+			"default": "From the small tree on the terrace",
+			"max": 60
+		},
+		{
+			"id": "dining.menu.dish5",
+			"group": "dining/menu",
+			"type": "text",
+			"label": "Dish 5",
+			"default": "Something from an unmarked bottle",
+			"max": 60
+		},
+		{
+			"id": "dining.menu.dish5_text",
+			"group": "dining/menu",
+			"type": "text",
+			"label": "Dish 5 text",
+			"default": "Please sit down first",
+			"max": 40
+		},
+		{
+			"id": "dining.menu.note",
+			"group": "dining/menu",
+			"type": "text",
+			"label": "Note",
+			"default": "Tell us what you do not eat. It is not a problem, it is a puzzle.",
+			"max": 120
+		},
+		{
+			"id": "dining.ask.heading",
+			"group": "dining/ask",
+			"type": "text",
+			"label": "Heading",
+			"default": "Save a chair?",
+			"max": 24
+		},
+		{
+			"id": "dining.ask.text",
+			"group": "dining/ask",
+			"type": "text",
+			"label": "Text",
+			"default": "Dinner is for guests of the house first. Friends from the village fill the rest.",
+			"max": 160
+		},
+		{
+			"id": "dining.ask.button",
+			"group": "dining/ask",
+			"type": "text",
+			"label": "Button text",
+			"default": "Ask for your dates",
+			"max": 32
+		},
+		{
+			"id": "island.intro.heading",
+			"group": "island/intro",
+			"type": "text",
+			"label": "Heading",
+			"default": "The island",
+			"max": 24
+		},
+		{
+			"id": "island.intro.lead",
+			"group": "island/intro",
+			"type": "text",
+			"label": "Intro text",
+			"default": "You can walk across it in a morning. Most people get as far as the first café.",
+			"max": 240
+		},
+		{
+			"id": "image:island.above-picture",
+			"group": "island/above",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/aerial.webp",
+			"size": "full",
+			"hint": "A wide photo, at least 1900 pixels."
+		},
+		{
+			"id": "island.above.picture_alt",
+			"group": "island/above",
+			"type": "text",
+			"label": "Picture description",
+			"default": "White houses, blue pools and narrow lanes on a hillside, seen from above",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "island.places.heading",
+			"group": "island/places",
+			"type": "text",
+			"label": "Heading",
+			"default": "Five places we send our friends",
+			"max": 60
+		},
+		{
+			"id": "image:island.places-pic1",
+			"group": "island/places",
+			"type": "image",
+			"label": "Picture 1",
+			"default": "assets/bay.webp"
+		},
+		{
+			"id": "island.places.pic1_alt",
+			"group": "island/places",
+			"type": "text",
+			"label": "Picture 1 description",
+			"default": "A clear green and blue bay below red and pale cliffs",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "island.places.name1",
+			"group": "island/places",
+			"type": "text",
+			"label": "Place 1",
+			"default": "Red cove",
+			"max": 24
+		},
+		{
+			"id": "island.places.text1",
+			"group": "island/places",
+			"type": "text",
+			"label": "Place 1 text",
+			"default": "Go before ten. Wear shoes you can swim in. Bring nothing you would miss.",
+			"max": 120
+		},
+		{
+			"id": "image:island.places-pic2",
+			"group": "island/places",
+			"type": "image",
+			"label": "Picture 2",
+			"default": "assets/beach.webp"
+		},
+		{
+			"id": "island.places.pic2_alt",
+			"group": "island/places",
+			"type": "text",
+			"label": "Picture 2 description",
+			"default": "A wooden path leading to straw umbrellas and the sea",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "island.places.name2",
+			"group": "island/places",
+			"type": "text",
+			"label": "Place 2",
+			"default": "The easy beach",
+			"max": 24
+		},
+		{
+			"id": "island.places.text2",
+			"group": "island/places",
+			"type": "text",
+			"label": "Place 2 text",
+			"default": "Sand, shade, cold drinks. Nobody will judge you.",
+			"max": 80
+		},
+		{
+			"id": "image:island.places-pic3",
+			"group": "island/places",
+			"type": "image",
+			"label": "Picture 3",
+			"default": "assets/alley.webp"
+		},
+		{
+			"id": "island.places.pic3_alt",
+			"group": "island/places",
+			"type": "text",
+			"label": "Picture 3 description",
+			"default": "A narrow white lane with a blue door and a tree above the wall",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "island.places.name3",
+			"group": "island/places",
+			"type": "text",
+			"label": "Place 3",
+			"default": "Tailor's Lane",
+			"max": 24
+		},
+		{
+			"id": "island.places.text3",
+			"group": "island/places",
+			"type": "text",
+			"label": "Place 3 text",
+			"default": "No shops, no signs, four cats. Turn left at the lemon tree.",
+			"max": 120
+		},
+		{
+			"id": "image:island.places-pic4",
+			"group": "island/places",
+			"type": "image",
+			"label": "Picture 4",
+			"default": "assets/sunset.webp"
+		},
+		{
+			"id": "island.places.pic4_alt",
+			"group": "island/places",
+			"type": "text",
+			"label": "Picture 4 description",
+			"default": "Evening sun behind a steep coast with white houses",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "island.places.name4",
+			"group": "island/places",
+			"type": "text",
+			"label": "Place 4",
+			"default": "The far point",
+			"max": 24
+		},
+		{
+			"id": "island.places.text4",
+			"group": "island/places",
+			"type": "text",
+			"label": "Place 4 text",
+			"default": "One hour on foot along the edge. Take water, and a torch for the way back.",
+			"max": 120
+		},
+		{
+			"id": "image:island.places-pic5",
+			"group": "island/places",
+			"type": "image",
+			"label": "Picture 5",
+			"default": "assets/houses.webp"
+		},
+		{
+			"id": "island.places.pic5_alt",
+			"group": "island/places",
+			"type": "text",
+			"label": "Picture 5 description",
+			"default": "White houses stepping down a steep hill above a dark blue sea",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "island.places.name5",
+			"group": "island/places",
+			"type": "text",
+			"label": "Place 5",
+			"default": "Upper village",
+			"max": 24
+		},
+		{
+			"id": "island.places.text5",
+			"group": "island/places",
+			"type": "text",
+			"label": "Place 5 text",
+			"default": "Climb until you run out of steps. The view is the café, and the café is Maria's kitchen.",
+			"max": 160
+		},
+		{
+			"id": "island.when.heading",
+			"group": "island/when",
+			"type": "text",
+			"label": "Heading",
+			"default": "When to come",
+			"max": 24
+		},
+		{
+			"id": "island.when.item1_title",
+			"group": "island/when",
+			"type": "text",
+			"label": "Season 1",
+			"default": "April and May",
+			"max": 24
+		},
+		{
+			"id": "island.when.item1_text",
+			"group": "island/when",
+			"type": "text",
+			"label": "Season 1 text",
+			"default": "Wild flowers, empty paths, and a sea for the brave.",
+			"max": 120
+		},
+		{
+			"id": "island.when.item1_temp",
+			"group": "island/when",
+			"type": "text",
+			"label": "Season 1 weather",
+			"default": "22 °C, sea 18 °C",
+			"max": 60
+		},
+		{
+			"id": "island.when.item2_title",
+			"group": "island/when",
+			"type": "text",
+			"label": "Season 2",
+			"default": "June to August",
+			"max": 24
+		},
+		{
+			"id": "island.when.item2_text",
+			"group": "island/when",
+			"type": "text",
+			"label": "Season 2 text",
+			"default": "Long evenings, loud crickets, cold melon. Book early.",
+			"max": 120
+		},
+		{
+			"id": "island.when.item2_temp",
+			"group": "island/when",
+			"type": "text",
+			"label": "Season 2 weather",
+			"default": "30 °C, sea 25 °C",
+			"max": 60
+		},
+		{
+			"id": "island.when.item3_title",
+			"group": "island/when",
+			"type": "text",
+			"label": "Season 3",
+			"default": "September and October",
+			"max": 40
+		},
+		{
+			"id": "island.when.item3_text",
+			"group": "island/when",
+			"type": "text",
+			"label": "Season 3 text",
+			"default": "Our favourite. Warm water, slow days, everyone in a good mood.",
+			"max": 120
+		},
+		{
+			"id": "island.when.item3_temp",
+			"group": "island/when",
+			"type": "text",
+			"label": "Season 3 weather",
+			"default": "25 °C, sea 24 °C",
+			"max": 60
+		},
+		{
+			"id": "island.ask.heading",
+			"group": "island/ask",
+			"type": "text",
+			"label": "Heading",
+			"default": "Seen enough?",
+			"max": 24
+		},
+		{
+			"id": "island.ask.text",
+			"group": "island/ask",
+			"type": "text",
+			"label": "Text",
+			"default": "We keep a hand-drawn map for you at breakfast. It is wrong in two places, on purpose.",
+			"max": 160
+		},
+		{
+			"id": "island.ask.button",
+			"group": "island/ask",
+			"type": "text",
+			"label": "Button text",
+			"default": "Ask for your dates",
+			"max": 32
+		},
+		{
+			"id": "find-us.intro.heading",
+			"group": "find-us/intro",
+			"type": "text",
+			"label": "Heading",
+			"default": "Getting here",
+			"max": 24
+		},
+		{
+			"id": "find-us.intro.lead",
+			"group": "find-us/intro",
+			"type": "text",
+			"label": "Intro text",
+			"default": "It takes a plane, a boat and one small truck. The last part is the best.",
+			"max": 240
+		},
+		{
+			"id": "image:find-us.steps-picture",
+			"group": "find-us/steps",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/cliff.webp"
+		},
+		{
+			"id": "find-us.steps.picture_alt",
+			"group": "find-us/steps",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A golden house built into a red cliff above the sea, with a white boat below",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "find-us.steps.step1_time",
+			"group": "find-us/steps",
+			"type": "text",
+			"label": "Step 1 time",
+			"default": "2 to 4 hours",
+			"max": 40
+		},
+		{
+			"id": "find-us.steps.step1_title",
+			"group": "find-us/steps",
+			"type": "text",
+			"label": "Step 1 title",
+			"default": "Fly to the mainland",
+			"max": 40
+		},
+		{
+			"id": "find-us.steps.step1_text",
+			"group": "find-us/steps",
+			"type": "text",
+			"label": "Step 1 text",
+			"default": "Eastport has flights from most large cities. Sit on the left if you like mountains.",
+			"max": 160
+		},
+		{
+			"id": "find-us.steps.step2_time",
+			"group": "find-us/steps",
+			"type": "text",
+			"label": "Step 2 time",
+			"default": "90 minutes",
+			"max": 40
+		},
+		{
+			"id": "find-us.steps.step2_title",
+			"group": "find-us/steps",
+			"type": "text",
+			"label": "Step 2 title",
+			"default": "Take the ferry",
+			"max": 24
+		},
+		{
+			"id": "find-us.steps.step2_text",
+			"group": "find-us/steps",
+			"type": "text",
+			"label": "Step 2 text",
+			"default": "Four boats a day in summer, two in spring. Buy the ticket at the harbour, and a cheese pie next to it.",
+			"max": 220
+		},
+		{
+			"id": "find-us.steps.step3_time",
+			"group": "find-us/steps",
+			"type": "text",
+			"label": "Step 3 time",
+			"default": "12 minutes",
+			"max": 40
+		},
+		{
+			"id": "find-us.steps.step3_title",
+			"group": "find-us/steps",
+			"type": "text",
+			"label": "Step 3 title",
+			"default": "Look for Niko",
+			"max": 24
+		},
+		{
+			"id": "find-us.steps.step3_text",
+			"group": "find-us/steps",
+			"type": "text",
+			"label": "Step 3 text",
+			"default": "He waits at the pier with a sign and a small blue truck. Your bags ride, and you may too.",
+			"max": 160
+		},
+		{
+			"id": "find-us.steps.step4_time",
+			"group": "find-us/steps",
+			"type": "text",
+			"label": "Step 4 time",
+			"default": "22 steps",
+			"max": 40
+		},
+		{
+			"id": "find-us.steps.step4_title",
+			"group": "find-us/steps",
+			"type": "text",
+			"label": "Step 4 title",
+			"default": "Ring the bell",
+			"max": 24
+		},
+		{
+			"id": "find-us.steps.step4_text",
+			"group": "find-us/steps",
+			"type": "text",
+			"label": "Step 4 text",
+			"default": "Or just come in. Somebody is always in the kitchen.",
+			"max": 120
+		},
+		{
+			"id": "find-us.facts.address_label",
+			"group": "find-us/facts",
+			"type": "text",
+			"label": "Address label",
+			"default": "Address",
+			"max": 30
+		},
+		{
+			"id": "find-us.facts.phone_label",
+			"group": "find-us/facts",
+			"type": "text",
+			"label": "Phone label",
+			"default": "Phone",
+			"max": 30
+		},
+		{
+			"id": "find-us.facts.email_label",
+			"group": "find-us/facts",
+			"type": "text",
+			"label": "Email label",
+			"default": "Email",
+			"max": 30
+		},
+		{
+			"id": "find-us.facts.hours_label",
+			"group": "find-us/facts",
+			"type": "text",
+			"label": "Season label",
+			"default": "Season",
+			"max": 30
+		},
+		{
+			"id": "find-us.ask.heading",
+			"group": "find-us/ask",
+			"type": "text",
+			"label": "Heading",
+			"default": "Need a hand?",
+			"max": 24
+		},
+		{
+			"id": "find-us.ask.text",
+			"group": "find-us/ask",
+			"type": "text",
+			"label": "Text",
+			"default": "Send us your flight and we will plan the rest.",
+			"max": 80
+		},
+		{
+			"id": "find-us.ask.button",
+			"group": "find-us/ask",
+			"type": "text",
+			"label": "Button text",
+			"default": "Ask for your dates",
+			"max": 32
+		},
+		{
+			"id": "book.form.heading",
+			"group": "book/form",
+			"type": "text",
+			"label": "Heading",
+			"default": "Ask for your dates",
+			"max": 40
+		},
+		{
+			"id": "book.form.lead",
+			"group": "book/form",
+			"type": "text",
+			"label": "Intro text",
+			"default": "Write when you want to come, how many you are, and which room you like. Eleni answers the same day with a price and a yes, or a better idea.",
+			"max": 280
+		},
+		{
+			"id": "book.form.phone_label",
+			"group": "book/form",
+			"type": "text",
+			"label": "Call label",
+			"default": "Call",
+			"max": 30
+		},
+		{
+			"id": "book.form.email_label",
+			"group": "book/form",
+			"type": "text",
+			"label": "Write label",
+			"default": "Write",
+			"max": 30
+		},
+		{
+			"id": "book.form.hours_label",
+			"group": "book/form",
+			"type": "text",
+			"label": "Season label",
+			"default": "Season",
+			"max": 30
+		},
+		{
+			"id": "book.form.to",
+			"group": "book/form",
+			"type": "text",
+			"label": "Send messages to",
+			"default": "",
+			"max": 100,
+			"hint": "An email address. Leave empty to use the one WordPress has for your site.",
+			"optional": true
+		},
+		{
+			"id": "book.form.form_button",
+			"group": "book/form",
+			"type": "text",
+			"label": "Form button",
+			"default": "Send request",
+			"max": 40
+		},
+		{
+			"id": "book.form.thanks",
+			"group": "book/form",
+			"type": "text",
+			"label": "Message after sending",
+			"default": "Thank you. Eleni will write to you today.",
+			"max": 200
+		},
+		{
+			"id": "book.prices.heading",
+			"group": "book/prices",
+			"type": "text",
+			"label": "Heading",
+			"default": "Prices, in short",
+			"max": 40
+		},
+		{
+			"id": "book.prices.note",
+			"group": "book/prices",
+			"type": "text",
+			"label": "Note",
+			"default": "Per night for two, with breakfast. Stay seven nights and the last one is ours.",
+			"max": 140
+		},
+		{
+			"id": "image:book.evening-picture",
+			"group": "book/evening",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/pool.webp",
+			"size": "full",
+			"hint": "A wide photo, at least 1900 pixels."
+		},
+		{
+			"id": "book.evening.picture_alt",
+			"group": "book/evening",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A round pool in the evening, with lights in the arches of a white house",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		}
+	]
+}

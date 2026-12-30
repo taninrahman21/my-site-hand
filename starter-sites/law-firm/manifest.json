@@ -1,0 +1,439 @@
+{
+	"slug": "law-firm",
+	"name": "Law or finance firm",
+	"category": "legal",
+	"description": "A quiet, confident site for a law firm, an accountant or an adviser. Legal sentences cross themselves out and turn into plain words as you scroll. A page for each area of work, a small dictionary, the people, fees and a contact form.",
+	"version": "1.0.0",
+	"pages": [
+		{
+			"slug": "home",
+			"title": "Home",
+			"sections": [
+				{
+					"id": "hero",
+					"label": "Opening",
+					"file": "pages/home/hero.html"
+				},
+				{
+					"id": "sentence",
+					"label": "Crossed-out sentence",
+					"file": "pages/home/sentence.html"
+				},
+				{
+					"id": "sentence-two",
+					"label": "Crossed-out sentence 2",
+					"file": "pages/home/sentence-two.html"
+				},
+				{
+					"id": "areas",
+					"label": "What we do",
+					"file": "pages/home/areas.html"
+				},
+				{
+					"id": "numbers",
+					"label": "Numbers",
+					"file": "pages/home/numbers.html"
+				},
+				{
+					"id": "quote",
+					"label": "What people say",
+					"file": "pages/home/quote.html"
+				},
+				{
+					"id": "cta",
+					"label": "Call to action",
+					"file": "pages/home/cta.html"
+				}
+			],
+			"template": "starter-full-width",
+			"is_front_page": true
+		},
+		{
+			"slug": "what-we-do",
+			"title": "What we do",
+			"sections": [
+				{
+					"id": "intro",
+					"label": "Introduction",
+					"file": "pages/what-we-do/intro.html"
+				},
+				{
+					"id": "areas",
+					"label": "Areas",
+					"file": "pages/what-we-do/areas.html"
+				},
+				{
+					"id": "questions",
+					"label": "Questions",
+					"file": "pages/what-we-do/questions.html"
+				},
+				{
+					"id": "cta",
+					"label": "Call to action",
+					"file": "pages/what-we-do/cta.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "work",
+			"title": "Work",
+			"sections": [
+				{
+					"id": "area",
+					"label": "The area",
+					"file": "pages/work/area.html"
+				},
+				{
+					"id": "sentence",
+					"label": "Crossed-out sentence",
+					"file": "pages/work/sentence.html"
+				},
+				{
+					"id": "when",
+					"label": "When to call",
+					"file": "pages/work/when.html"
+				},
+				{
+					"id": "steps",
+					"label": "How it goes",
+					"file": "pages/work/steps.html"
+				},
+				{
+					"id": "price",
+					"label": "Fixed price",
+					"file": "pages/work/price.html"
+				},
+				{
+					"id": "more",
+					"label": "Other areas",
+					"file": "pages/work/more.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "home-and-land",
+			"title": "Home and land",
+			"sections": [
+				{
+					"id": "area",
+					"label": "The area",
+					"file": "pages/home-and-land/area.html"
+				},
+				{
+					"id": "sentence",
+					"label": "Crossed-out sentence",
+					"file": "pages/home-and-land/sentence.html"
+				},
+				{
+					"id": "when",
+					"label": "When to call",
+					"file": "pages/home-and-land/when.html"
+				},
+				{
+					"id": "steps",
+					"label": "How it goes",
+					"file": "pages/home-and-land/steps.html"
+				},
+				{
+					"id": "price",
+					"label": "Fixed price",
+					"file": "pages/home-and-land/price.html"
+				},
+				{
+					"id": "more",
+					"label": "Other areas",
+					"file": "pages/home-and-land/more.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "family",
+			"title": "Family",
+			"sections": [
+				{
+					"id": "area",
+					"label": "The area",
+					"file": "pages/family/area.html"
+				},
+				{
+					"id": "sentence",
+					"label": "Crossed-out sentence",
+					"file": "pages/family/sentence.html"
+				},
+				{
+					"id": "when",
+					"label": "When to call",
+					"file": "pages/family/when.html"
+				},
+				{
+					"id": "steps",
+					"label": "How it goes",
+					"file": "pages/family/steps.html"
+				},
+				{
+					"id": "price",
+					"label": "Fixed price",
+					"file": "pages/family/price.html"
+				},
+				{
+					"id": "more",
+					"label": "Other areas",
+					"file": "pages/family/more.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "business",
+			"title": "Business",
+			"sections": [
+				{
+					"id": "area",
+					"label": "The area",
+					"file": "pages/business/area.html"
+				},
+				{
+					"id": "sentence",
+					"label": "Crossed-out sentence",
+					"file": "pages/business/sentence.html"
+				},
+				{
+					"id": "when",
+					"label": "When to call",
+					"file": "pages/business/when.html"
+				},
+				{
+					"id": "steps",
+					"label": "How it goes",
+					"file": "pages/business/steps.html"
+				},
+				{
+					"id": "price",
+					"label": "Fixed price",
+					"file": "pages/business/price.html"
+				},
+				{
+					"id": "more",
+					"label": "Other areas",
+					"file": "pages/business/more.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "wills",
+			"title": "Wills",
+			"sections": [
+				{
+					"id": "area",
+					"label": "The area",
+					"file": "pages/wills/area.html"
+				},
+				{
+					"id": "sentence",
+					"label": "Crossed-out sentence",
+					"file": "pages/wills/sentence.html"
+				},
+				{
+					"id": "when",
+					"label": "When to call",
+					"file": "pages/wills/when.html"
+				},
+				{
+					"id": "steps",
+					"label": "How it goes",
+					"file": "pages/wills/steps.html"
+				},
+				{
+					"id": "price",
+					"label": "Fixed price",
+					"file": "pages/wills/price.html"
+				},
+				{
+					"id": "more",
+					"label": "Other areas",
+					"file": "pages/wills/more.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "disputes",
+			"title": "Disputes",
+			"sections": [
+				{
+					"id": "area",
+					"label": "The area",
+					"file": "pages/disputes/area.html"
+				},
+				{
+					"id": "sentence",
+					"label": "Crossed-out sentence",
+					"file": "pages/disputes/sentence.html"
+				},
+				{
+					"id": "when",
+					"label": "When to call",
+					"file": "pages/disputes/when.html"
+				},
+				{
+					"id": "steps",
+					"label": "How it goes",
+					"file": "pages/disputes/steps.html"
+				},
+				{
+					"id": "price",
+					"label": "Fixed price",
+					"file": "pages/disputes/price.html"
+				},
+				{
+					"id": "more",
+					"label": "Other areas",
+					"file": "pages/disputes/more.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "dictionary",
+			"title": "Dictionary",
+			"sections": [
+				{
+					"id": "intro",
+					"label": "Introduction",
+					"file": "pages/dictionary/intro.html"
+				},
+				{
+					"id": "words",
+					"label": "Dictionary",
+					"file": "pages/dictionary/words.html"
+				},
+				{
+					"id": "books",
+					"label": "Missing a word?",
+					"file": "pages/dictionary/books.html"
+				},
+				{
+					"id": "cta",
+					"label": "Call to action",
+					"file": "pages/dictionary/cta.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "people",
+			"title": "People",
+			"sections": [
+				{
+					"id": "intro",
+					"label": "Introduction",
+					"file": "pages/people/intro.html"
+				},
+				{
+					"id": "cups",
+					"label": "Picture",
+					"file": "pages/people/cups.html"
+				},
+				{
+					"id": "list",
+					"label": "The people",
+					"file": "pages/people/list.html"
+				},
+				{
+					"id": "cta",
+					"label": "Call to action",
+					"file": "pages/people/cta.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "fees",
+			"title": "Fees",
+			"sections": [
+				{
+					"id": "intro",
+					"label": "Introduction",
+					"file": "pages/fees/intro.html"
+				},
+				{
+					"id": "list",
+					"label": "Fixed prices",
+					"file": "pages/fees/list.html"
+				},
+				{
+					"id": "cards",
+					"label": "Good to know",
+					"file": "pages/fees/cards.html"
+				},
+				{
+					"id": "questions",
+					"label": "Questions",
+					"file": "pages/fees/questions.html"
+				},
+				{
+					"id": "cta",
+					"label": "Call to action",
+					"file": "pages/fees/cta.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "contact",
+			"title": "Contact",
+			"sections": [
+				{
+					"id": "form",
+					"label": "Contact form",
+					"file": "pages/contact/form.html"
+				},
+				{
+					"id": "bring",
+					"label": "Before you come",
+					"file": "pages/contact/bring.html"
+				}
+			],
+			"template": "starter-full-width"
+		}
+	],
+	"template_parts": {
+		"header": "parts/header.html",
+		"footer": "parts/footer.html"
+	},
+	"templates": {
+		"starter-full-width": {
+			"title": "Full width, no title",
+			"file": "templates/starter-full-width.html"
+		}
+	},
+	"global_styles": "styles.json",
+	"palettes": "palettes.json",
+	"font_pairs": "fonts.json",
+	"navigation": [
+		{
+			"label": "What we do",
+			"page": "what-we-do"
+		},
+		{
+			"label": "Dictionary",
+			"page": "dictionary"
+		},
+		{
+			"label": "People",
+			"page": "people"
+		},
+		{
+			"label": "Fees",
+			"page": "fees"
+		}
+	],
+	"slots_schema": "slots.json",
+	"screenshots": [
+		"screenshots/home.webp"
+	]
+}

@@ -22,7 +22,7 @@
 (function () {
 	'use strict';
 
-	var cfg = window.mshAiFix || {};
+	var cfg = window.mysitehandAiFix || {};
 	var root = document.getElementById('msh-health');
 
 	var wpI18n = (window.wp && window.wp.i18n) || {};
@@ -995,8 +995,8 @@
 			note.setAttribute('role', 'status');
 		}
 
-		if (window.mshHealthScore && window.mshHealthScore.removeIssue) {
-			window.mshHealthScore.removeIssue(checkId, li.getAttribute('data-severity'));
+		if (window.mysitehandHealthScore && window.mysitehandHealthScore.removeIssue) {
+			window.mysitehandHealthScore.removeIssue(checkId, li.getAttribute('data-severity'));
 		}
 	}
 

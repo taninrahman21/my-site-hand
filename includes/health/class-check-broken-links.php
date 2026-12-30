@@ -437,7 +437,7 @@ class Check_Broken_Links extends Health_Check_Base {
 			'user-agent'  => $this->user_agent(),
 		];
 
-		$response = wp_remote_head( $url, $args );
+		$response = wp_safe_remote_head( $url, $args );
 
 		// A transport error is not evidence the link is broken.
 		if ( is_wp_error( $response ) ) {
@@ -467,7 +467,7 @@ class Check_Broken_Links extends Health_Check_Base {
 
 		// Many hosts refuse HEAD but answer GET. Ask for the first bytes only.
 		$args['headers'] = [ 'Range' => 'bytes=0-1023' ];
-		$retry           = wp_remote_get( $url, $args );
+		$retry           = wp_safe_remote_get( $url, $args );
 
 		if ( is_wp_error( $retry ) ) {
 			return [

@@ -1,0 +1,87 @@
+Pictures and fonts in the starter sites
+
+PHOTOGRAPHS
+
+The photographs in fine-dining/ and hotel/ come from StockSnap (https://stocksnap.io) and are
+in the public domain (CC0 1.0). They were cropped, enlarged and lightly corrected.
+
+fine-dining/assets/
+  ribs-wide.webp: "Beef Meat", https://stocksnap.io/photo/beef-meat-O5XT48TDV6
+  ribs.webp: "Beef Meat", https://stocksnap.io/photo/beef-meat-O5XT48TDV6
+  prawn.webp: "Seafood Dish", https://stocksnap.io/photo/seafood-dish-WRHZL4AVT0
+  steak.webp: "Steak Asparagus", https://stocksnap.io/photo/steak-asparagus-JMJZKYXUWD
+  pasta.webp: "Pasta Flour", https://stocksnap.io/photo/pasta-flour-I4MIIMHZ5M
+  plate.webp: "Restaurant Food", https://stocksnap.io/photo/restaurant-food-47E77904CB
+  room.webp: "Dark Restaurant", https://stocksnap.io/photo/dark-restaurant-VXU7CK0T65
+  pass.webp: "Food Chef", https://stocksnap.io/photo/food-chef-70RXKSHZDO
+  pour.webp: "Pouring Wine", https://stocksnap.io/photo/pouring-wine-6JMD0WXXTG
+  pour-wide.webp: "Pouring Wine", https://stocksnap.io/photo/pouring-wine-6JMD0WXXTG
+  table.webp: "Restaurant Tavern", https://stocksnap.io/photo/restaurant-tavern-IWUAHEIBSE
+  dough.webp: "Dough Floor", https://stocksnap.io/photo/dough-floor-506VE8GWD7
+  plating.webp: "Chef Cook", https://stocksnap.io/photo/chef-cook-J2W0D3CO2L
+  glass.webp: "Wine Vine", https://stocksnap.io/photo/wine-vine-KU28MAQUGG
+  chef.webp: "Restaurant Kitchen", https://stocksnap.io/photo/restaurant-kitchen-0HCMIT272C
+  dinner.webp: "White Wine", https://stocksnap.io/photo/white-wine-UG7LMXX5BD
+  tablewine.webp: "Wine Glass", https://stocksnap.io/photo/wine-glass-QI10VZZPBC
+  bar.webp: "Restaurant Dining", https://stocksnap.io/photo/restaurant-dining-CCF37A44AB
+
+hotel/assets/
+  steps.webp: "Santorini Greece", https://stocksnap.io/photo/santorini-greece-SNAOZYETD1
+  dome.webp: "Santorini White", https://stocksnap.io/photo/santorini-white-WSVGGWY1GB
+  bright.webp: "Bedroom Clean", https://stocksnap.io/photo/bedroom-clean-OE0F9BHXJQ
+  orchid.webp: "Travel Hotel", https://stocksnap.io/photo/travel-hotel-AIL2PEQAY9
+  bed.webp: "Hotel Bed", https://stocksnap.io/photo/hotel-bed-OJLOIYVJ9B
+  alley.webp: "Oia Walkway", https://stocksnap.io/photo/oia-walkway-F60ED0133D
+  suite.webp: "Bedroom Bed", https://stocksnap.io/photo/bedroom-bed-XWI13131WH
+  lamp.webp: "Bedroom Bed", https://stocksnap.io/photo/bedroom-bed-9R85GU3I2P
+  tray.webp: "Santorini Greece", https://stocksnap.io/photo/santorini-greece-SJI0APQTTY
+  beach.webp: "Beach Greece", https://stocksnap.io/photo/beach-greece-WJD2JVGVRD
+  sun.webp: "Santorini Greece", https://stocksnap.io/photo/santorini-greece-CA79EO5N7U
+  orange.webp: "Santorini Greece", https://stocksnap.io/photo/santorini-greece-CASAMAGZVK
+  lounge.webp: "Furniture Patio", https://stocksnap.io/photo/furniture-patio-KOIAWLY3SU
+  aerial.webp: "Santorini Greece", https://stocksnap.io/photo/santorini-greece-WTEE181A77
+  bay.webp: "Redbeach Santorini", https://stocksnap.io/photo/redbeach-santorini-BFDD6AA855
+  sunset.webp: "Santorini Sunset", https://stocksnap.io/photo/santorini-sunset-4OZ3WSZ8EQ
+  houses.webp: "Oia Santorini", https://stocksnap.io/photo/oia-santorini-CAA02FC040
+  cliff.webp: "Santorini Greece", https://stocksnap.io/photo/santorini-greece-FD2UPMDBBR
+  pool.webp: "Pool Backyard", https://stocksnap.io/photo/pool-backyard-8512A55AD8
+
+The photographs in travel/ come from the WordPress Photo Directory
+(https://wordpress.org/photos/) and are in the public domain (CC0 1.0). They were cropped
+and their colours were adjusted; the sky was cut out of mountain.webp.
+
+travel/assets/
+  mountain.webp: https://wordpress.org/photos/photo/7836b33326/
+  tea.webp: https://wordpress.org/photos/photo/6516a70b05/
+  tea-wide.webp: https://wordpress.org/photos/photo/156a36225b/
+  tea-road.webp: https://wordpress.org/photos/photo/576a2974e8/
+  tea-cup.webp: https://wordpress.org/photos/photo/3096a145b2/
+  window.webp: https://wordpress.org/photos/photo/876aa82eaf/
+  desert.webp: https://wordpress.org/photos/photo/96361eef91/
+  desert-wide.webp: https://wordpress.org/photos/photo/96361eef91/
+  arch.webp: https://wordpress.org/photos/photo/20963d16d3/
+  spices.webp: https://wordpress.org/photos/photo/7462250872/
+  cabins.webp: https://wordpress.org/photos/photo/7366a2174b/
+  cabins-wide.webp: https://wordpress.org/photos/photo/7366a2174b/
+  snow.webp: https://wordpress.org/photos/photo/9266482024/
+  boots.webp: https://wordpress.org/photos/photo/1496a2a8b9/
+  ridge.webp: https://wordpress.org/photos/photo/9536a26e9f/
+  peak-wide.webp: https://wordpress.org/photos/photo/7836b33326/
+  boats.webp: https://wordpress.org/photos/photo/2946ab826f/
+  boats-wide.webp: https://wordpress.org/photos/photo/3526b0d8f4/
+  sun.webp: https://wordpress.org/photos/photo/7426aa6c40/
+  engine.webp: https://wordpress.org/photos/photo/34462d4cfe/
+  engine-wide.webp: https://wordpress.org/photos/photo/45262ca2e6/
+  lake.webp: https://wordpress.org/photos/photo/4586a11bf2/
+  stars.webp: https://wordpress.org/photos/photo/512693d15a/
+  street.webp: https://wordpress.org/photos/photo/3606298b6c/
+
+3D PICTURES AND DRAWINGS
+
+All other pictures were made for My Site Hand and share its licence (GPL-2.0-or-later).
+The brands, people, companies and products shown in the starter sites are invented.
+
+FONTS
+
+The fonts in each fonts/ folder are under the SIL Open Font License 1.1. The licence text
+is next to the font files.

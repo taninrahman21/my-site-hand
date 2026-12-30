@@ -1,0 +1,284 @@
+{
+	"slug": "ai-startup",
+	"name": "AI startup",
+	"category": "startup",
+	"description": "A bright, confident site for a software or AI product. Product windows you can edit like text, pricing plans, customer stories, a changelog and a demo request form.",
+	"version": "1.0.0",
+	"pages": [
+		{
+			"slug": "home",
+			"title": "Home",
+			"sections": [
+				{
+					"id": "hero",
+					"label": "Opening",
+					"file": "pages/home/hero.html"
+				},
+				{
+					"id": "names",
+					"label": "Customer names",
+					"file": "pages/home/names.html"
+				},
+				{
+					"id": "morning",
+					"label": "Before and after",
+					"file": "pages/home/morning.html"
+				},
+				{
+					"id": "why",
+					"label": "Why it works",
+					"file": "pages/home/why.html"
+				},
+				{
+					"id": "start",
+					"label": "How to start",
+					"file": "pages/home/start.html"
+				},
+				{
+					"id": "quote",
+					"label": "Customer quote",
+					"file": "pages/home/quote.html"
+				},
+				{
+					"id": "questions",
+					"label": "Questions",
+					"file": "pages/home/questions.html"
+				},
+				{
+					"id": "cta",
+					"label": "Call to action",
+					"file": "pages/home/cta.html"
+				}
+			],
+			"template": "starter-full-width",
+			"is_front_page": true
+		},
+		{
+			"slug": "product",
+			"title": "Product",
+			"sections": [
+				{
+					"id": "intro",
+					"label": "Introduction",
+					"file": "pages/product/intro.html"
+				},
+				{
+					"id": "reads",
+					"label": "It reads",
+					"file": "pages/product/reads.html"
+				},
+				{
+					"id": "checks",
+					"label": "It checks",
+					"file": "pages/product/checks.html"
+				},
+				{
+					"id": "writes",
+					"label": "It writes",
+					"file": "pages/product/writes.html"
+				},
+				{
+					"id": "asks",
+					"label": "It asks",
+					"file": "pages/product/asks.html"
+				},
+				{
+					"id": "connects",
+					"label": "Works with",
+					"file": "pages/product/connects.html"
+				},
+				{
+					"id": "cta",
+					"label": "Call to action",
+					"file": "pages/product/cta.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "pricing",
+			"title": "Pricing",
+			"sections": [
+				{
+					"id": "intro",
+					"label": "Introduction",
+					"file": "pages/pricing/intro.html"
+				},
+				{
+					"id": "plans",
+					"label": "Plans",
+					"file": "pages/pricing/plans.html"
+				},
+				{
+					"id": "sum",
+					"label": "What it saves",
+					"file": "pages/pricing/sum.html"
+				},
+				{
+					"id": "questions",
+					"label": "Questions",
+					"file": "pages/pricing/questions.html"
+				},
+				{
+					"id": "cta",
+					"label": "Call to action",
+					"file": "pages/pricing/cta.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "customers",
+			"title": "Customers",
+			"sections": [
+				{
+					"id": "intro",
+					"label": "Introduction",
+					"file": "pages/customers/intro.html"
+				},
+				{
+					"id": "oat",
+					"label": "First story",
+					"file": "pages/customers/oat.html"
+				},
+				{
+					"id": "tide",
+					"label": "Second story",
+					"file": "pages/customers/tide.html"
+				},
+				{
+					"id": "parcel",
+					"label": "Third story",
+					"file": "pages/customers/parcel.html"
+				},
+				{
+					"id": "cta",
+					"label": "Call to action",
+					"file": "pages/customers/cta.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "changelog",
+			"title": "What's new",
+			"sections": [
+				{
+					"id": "intro",
+					"label": "Introduction",
+					"file": "pages/changelog/intro.html"
+				},
+				{
+					"id": "entry-1",
+					"label": "News 1",
+					"file": "pages/changelog/entry-1.html"
+				},
+				{
+					"id": "entry-2",
+					"label": "News 2",
+					"file": "pages/changelog/entry-2.html"
+				},
+				{
+					"id": "entry-3",
+					"label": "News 3",
+					"file": "pages/changelog/entry-3.html"
+				},
+				{
+					"id": "entry-4",
+					"label": "News 4",
+					"file": "pages/changelog/entry-4.html"
+				},
+				{
+					"id": "cta",
+					"label": "Call to action",
+					"file": "pages/changelog/cta.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "about",
+			"title": "About",
+			"sections": [
+				{
+					"id": "intro",
+					"label": "Introduction",
+					"file": "pages/about/intro.html"
+				},
+				{
+					"id": "story",
+					"label": "Our story",
+					"file": "pages/about/story.html"
+				},
+				{
+					"id": "believe",
+					"label": "What we believe",
+					"file": "pages/about/believe.html"
+				},
+				{
+					"id": "team",
+					"label": "Team",
+					"file": "pages/about/team.html"
+				},
+				{
+					"id": "cta",
+					"label": "Call to action",
+					"file": "pages/about/cta.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "contact",
+			"title": "Contact",
+			"sections": [
+				{
+					"id": "form",
+					"label": "Contact form",
+					"file": "pages/contact/form.html"
+				},
+				{
+					"id": "other",
+					"label": "Other ways",
+					"file": "pages/contact/other.html"
+				}
+			],
+			"template": "starter-full-width"
+		}
+	],
+	"template_parts": {
+		"header": "parts/header.html",
+		"footer": "parts/footer.html"
+	},
+	"templates": {
+		"starter-full-width": {
+			"title": "Full width, no title",
+			"file": "templates/starter-full-width.html"
+		}
+	},
+	"global_styles": "styles.json",
+	"palettes": "palettes.json",
+	"font_pairs": "fonts.json",
+	"navigation": [
+		{
+			"label": "Product",
+			"page": "product"
+		},
+		{
+			"label": "Pricing",
+			"page": "pricing"
+		},
+		{
+			"label": "Customers",
+			"page": "customers"
+		},
+		{
+			"label": "What's new",
+			"page": "changelog"
+		}
+	],
+	"slots_schema": "slots.json",
+	"screenshots": [
+		"screenshots/home.webp"
+	]
+}

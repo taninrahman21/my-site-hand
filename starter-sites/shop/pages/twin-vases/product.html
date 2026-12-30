@@ -1,0 +1,54 @@
+<!-- wp:group {"align":"full","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50)"><!-- wp:columns {"align":"wide","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|70","left":"var:preset|spacing|70"}}}} -->
+<div class="wp-block-columns alignwide"><!-- wp:column {"width":"56%"} -->
+<div class="wp-block-column" style="flex-basis:56%"><!-- wp:image {"aspectRatio":"9/10","scale":"cover","sizeSlug":"large","style":{"border":{"radius":"var(--wp--custom--radius--media, 18px)"}}} -->
+<figure class="wp-block-image size-large has-custom-border"><img src="{{image:product.twin}}" alt="{{product.twin.alt}}" style="border-radius:var(--wp--custom--radius--media, 18px);aspect-ratio:9/10;object-fit:cover"/></figure>
+<!-- /wp:image -->
+<!-- wp:image {"aspectRatio":"9/10","scale":"cover","sizeSlug":"large","style":{"border":{"radius":"var(--wp--custom--radius--media, 18px)"}},"className":"sl-zoom"} -->
+<figure class="wp-block-image size-large has-custom-border sl-zoom"><img src="{{image:product.twin-detail}}" alt="{{product.twin.alt2}}" style="border-radius:var(--wp--custom--radius--media, 18px);aspect-ratio:9/10;object-fit:cover"/></figure>
+<!-- /wp:image --></div>
+<!-- /wp:column -->
+<!-- wp:column {"className":"sl-stick","width":"44%"} -->
+<div class="wp-block-column sl-stick" style="flex-basis:44%"><!-- wp:paragraph {"className":"sl-link","fontSize":"small"} -->
+<p class="sl-link has-small-font-size"><a href="{{page:shop}}">{{twin-vases.product.back}}</a></p>
+<!-- /wp:paragraph -->
+<!-- wp:heading {"level":1,"fontSize":"xx-large"} -->
+<h1 class="wp-block-heading has-xx-large-font-size">{{product.twin.name}}</h1>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"style":{"typography":{"fontFamily":"var:preset|font-family|heading"}},"fontSize":"x-large"} -->
+<p class="has-x-large-font-size" style="font-family:var(--wp--preset--font-family--heading)">{{product.twin.price}}</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"fontSize":"large"} -->
+<p class="has-large-font-size">{{twin-vases.product.lead}}</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"textColor":"muted"} -->
+<p class="has-muted-color has-text-color">{{twin-vases.product.story}}</p>
+<!-- /wp:paragraph -->
+<!-- wp:buttons {"style":{"spacing":{"margin":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50"}}}} -->
+<div class="wp-block-buttons" style="margin-top:var(--wp--preset--spacing--50);margin-bottom:var(--wp--preset--spacing--50)"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="mailto:{{biz.email}}">{{biz.order_button}}</a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="{{page:order}}">{{twin-vases.product.cta}}</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->
+<!-- wp:group {"className":"sl-details","style":{"spacing":{"blockGap":"0"}}} -->
+<div class="wp-block-group sl-details"><!-- wp:details -->
+<details class="wp-block-details"><summary>{{twin-vases.product.size_title}}</summary><!-- wp:paragraph -->
+<p>{{twin-vases.product.size}}</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+<!-- wp:details -->
+<details class="wp-block-details"><summary>{{twin-vases.product.care_title}}</summary><!-- wp:paragraph -->
+<p>{{twin-vases.product.care}}</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+<!-- wp:details -->
+<details class="wp-block-details"><summary>{{twin-vases.product.delivery_title}}</summary><!-- wp:paragraph -->
+<p>{{twin-vases.product.delivery}}</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details --></div>
+<!-- /wp:group --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
+<!-- /wp:group -->

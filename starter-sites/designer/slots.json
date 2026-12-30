@@ -1,0 +1,1934 @@
+{
+	"groups": [
+		{
+			"id": "site/basics",
+			"page": "site",
+			"label": "Business basics"
+		},
+		{
+			"id": "site/project-halden",
+			"page": "site",
+			"label": "Project 1: Halden"
+		},
+		{
+			"id": "site/project-tempo",
+			"page": "site",
+			"label": "Project 2: Tempo"
+		},
+		{
+			"id": "site/project-murmur",
+			"page": "site",
+			"label": "Project 3: Murmur"
+		},
+		{
+			"id": "site/project-ostrova",
+			"page": "site",
+			"label": "Project 4: Ostrova"
+		},
+		{
+			"id": "site/header",
+			"page": "site",
+			"label": "Header"
+		},
+		{
+			"id": "site/footer",
+			"page": "site",
+			"label": "Footer"
+		},
+		{
+			"id": "home/hero",
+			"page": "home",
+			"label": "Opening"
+		},
+		{
+			"id": "home/projects",
+			"page": "home",
+			"label": "Projects"
+		},
+		{
+			"id": "home/services",
+			"page": "home",
+			"label": "What I do"
+		},
+		{
+			"id": "home/me",
+			"page": "home",
+			"label": "About"
+		},
+		{
+			"id": "home/words",
+			"page": "home",
+			"label": "Client quote"
+		},
+		{
+			"id": "home/hello",
+			"page": "home",
+			"label": "Say hello"
+		},
+		{
+			"id": "work/intro",
+			"page": "work",
+			"label": "Introduction"
+		},
+		{
+			"id": "work/list",
+			"page": "work",
+			"label": "Projects"
+		},
+		{
+			"id": "work/also",
+			"page": "work",
+			"label": "Earlier work"
+		},
+		{
+			"id": "work/hello",
+			"page": "work",
+			"label": "Say hello"
+		},
+		{
+			"id": "halden/top",
+			"page": "halden",
+			"label": "Opening picture"
+		},
+		{
+			"id": "halden/story",
+			"page": "halden",
+			"label": "The story"
+		},
+		{
+			"id": "halden/pictures",
+			"page": "halden",
+			"label": "Two pictures"
+		},
+		{
+			"id": "halden/line",
+			"page": "halden",
+			"label": "Large line"
+		},
+		{
+			"id": "halden/next",
+			"page": "halden",
+			"label": "Next project"
+		},
+		{
+			"id": "tempo/top",
+			"page": "tempo",
+			"label": "Opening picture"
+		},
+		{
+			"id": "tempo/story",
+			"page": "tempo",
+			"label": "The story"
+		},
+		{
+			"id": "tempo/pictures",
+			"page": "tempo",
+			"label": "Two pictures"
+		},
+		{
+			"id": "tempo/line",
+			"page": "tempo",
+			"label": "Large line"
+		},
+		{
+			"id": "tempo/next",
+			"page": "tempo",
+			"label": "Next project"
+		},
+		{
+			"id": "murmur/top",
+			"page": "murmur",
+			"label": "Opening picture"
+		},
+		{
+			"id": "murmur/story",
+			"page": "murmur",
+			"label": "The story"
+		},
+		{
+			"id": "murmur/pictures",
+			"page": "murmur",
+			"label": "Two pictures"
+		},
+		{
+			"id": "murmur/line",
+			"page": "murmur",
+			"label": "Large line"
+		},
+		{
+			"id": "murmur/next",
+			"page": "murmur",
+			"label": "Next project"
+		},
+		{
+			"id": "ostrova/top",
+			"page": "ostrova",
+			"label": "Opening picture"
+		},
+		{
+			"id": "ostrova/story",
+			"page": "ostrova",
+			"label": "The story"
+		},
+		{
+			"id": "ostrova/pictures",
+			"page": "ostrova",
+			"label": "Two pictures"
+		},
+		{
+			"id": "ostrova/line",
+			"page": "ostrova",
+			"label": "Large line"
+		},
+		{
+			"id": "ostrova/next",
+			"page": "ostrova",
+			"label": "Next project"
+		},
+		{
+			"id": "about/intro",
+			"page": "about",
+			"label": "Introduction"
+		},
+		{
+			"id": "about/story",
+			"page": "about",
+			"label": "My story"
+		},
+		{
+			"id": "about/how",
+			"page": "about",
+			"label": "How I work"
+		},
+		{
+			"id": "about/list",
+			"page": "about",
+			"label": "Clients and prizes"
+		},
+		{
+			"id": "about/hello",
+			"page": "about",
+			"label": "Say hello"
+		},
+		{
+			"id": "contact/intro",
+			"page": "contact",
+			"label": "Introduction"
+		},
+		{
+			"id": "contact/form",
+			"page": "contact",
+			"label": "Contact form"
+		},
+		{
+			"id": "contact/before",
+			"page": "contact",
+			"label": "Before you write"
+		}
+	],
+	"slots": [
+		{
+			"id": "site.title",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Site title",
+			"default": "Noor Adler",
+			"max": 60,
+			"hint": "Shown in the header, browser tab and search results."
+		},
+		{
+			"id": "site.tagline",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Tagline",
+			"default": "Brands, boxes and books",
+			"max": 100
+		},
+		{
+			"id": "biz.name",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Business name",
+			"default": "Noor Adler",
+			"max": 80
+		},
+		{
+			"id": "biz.phone",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Phone",
+			"default": "(555) 012-9087",
+			"max": 32
+		},
+		{
+			"id": "biz.email",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Email",
+			"default": "noor@adler.example",
+			"max": 80
+		},
+		{
+			"id": "biz.address",
+			"group": "site/basics",
+			"type": "text",
+			"label": "Address",
+			"default": "Studio 3, Old Print Works, Eastport",
+			"max": 120
+		},
+		{
+			"id": "biz.hours",
+			"group": "site/basics",
+			"type": "richtext",
+			"label": "Opening hours",
+			"default": "Monday to Thursday: 9am to 5pm",
+			"max": 240,
+			"hint": "One line per item."
+		},
+		{
+			"id": "project.halden.name",
+			"group": "site/project-halden",
+			"type": "text",
+			"label": "Name",
+			"default": "Halden",
+			"max": 30,
+			"hint": "Changes everywhere this project appears."
+		},
+		{
+			"id": "project.halden.kind",
+			"group": "site/project-halden",
+			"type": "text",
+			"label": "Short description",
+			"default": "Coffee, from label to lorry",
+			"max": 60
+		},
+		{
+			"id": "project.halden.year",
+			"group": "site/project-halden",
+			"type": "text",
+			"label": "Year",
+			"default": "2025",
+			"max": 12
+		},
+		{
+			"id": "image:project.halden",
+			"group": "site/project-halden",
+			"type": "image",
+			"label": "Main picture",
+			"default": "assets/halden.webp",
+			"size": "full",
+			"hint": "Wide, with one plain colour behind. The name sits at the top."
+		},
+		{
+			"id": "project.halden.alt",
+			"group": "site/project-halden",
+			"type": "text",
+			"label": "Main picture description",
+			"default": "Five coffee tins in white, red, black, pink and yellow on a cobalt blue background",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "project.tempo.name",
+			"group": "site/project-tempo",
+			"type": "text",
+			"label": "Name",
+			"default": "Tempo",
+			"max": 30,
+			"hint": "Changes everywhere this project appears."
+		},
+		{
+			"id": "project.tempo.kind",
+			"group": "site/project-tempo",
+			"type": "text",
+			"label": "Short description",
+			"default": "Clocks that do one thing",
+			"max": 60
+		},
+		{
+			"id": "project.tempo.year",
+			"group": "site/project-tempo",
+			"type": "text",
+			"label": "Year",
+			"default": "2024",
+			"max": 12
+		},
+		{
+			"id": "image:project.tempo",
+			"group": "site/project-tempo",
+			"type": "image",
+			"label": "Main picture",
+			"default": "assets/tempo.webp",
+			"size": "full",
+			"hint": "Wide, with one plain colour behind. The name sits at the top."
+		},
+		{
+			"id": "project.tempo.alt",
+			"group": "site/project-tempo",
+			"type": "text",
+			"label": "Main picture description",
+			"default": "Three round wall clocks in white, yellow and blue against a red wall",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "project.murmur.name",
+			"group": "site/project-murmur",
+			"type": "text",
+			"label": "Name",
+			"default": "Murmur",
+			"max": 30,
+			"hint": "Changes everywhere this project appears."
+		},
+		{
+			"id": "project.murmur.kind",
+			"group": "site/project-murmur",
+			"type": "text",
+			"label": "Short description",
+			"default": "A speaker with one knob",
+			"max": 60
+		},
+		{
+			"id": "project.murmur.year",
+			"group": "site/project-murmur",
+			"type": "text",
+			"label": "Year",
+			"default": "2024",
+			"max": 12
+		},
+		{
+			"id": "image:project.murmur",
+			"group": "site/project-murmur",
+			"type": "image",
+			"label": "Main picture",
+			"default": "assets/murmur.webp",
+			"size": "full",
+			"hint": "Wide, with one plain colour behind. The name sits at the top."
+		},
+		{
+			"id": "project.murmur.alt",
+			"group": "site/project-murmur",
+			"type": "text",
+			"label": "Main picture description",
+			"default": "Three speakers with round holes in front, in white, black and yellow, on a yellow background",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "project.ostrova.name",
+			"group": "site/project-ostrova",
+			"type": "text",
+			"label": "Name",
+			"default": "Ostrova",
+			"max": 30,
+			"hint": "Changes everywhere this project appears."
+		},
+		{
+			"id": "project.ostrova.kind",
+			"group": "site/project-ostrova",
+			"type": "text",
+			"label": "Short description",
+			"default": "Six covers, one shelf",
+			"max": 60
+		},
+		{
+			"id": "project.ostrova.year",
+			"group": "site/project-ostrova",
+			"type": "text",
+			"label": "Year",
+			"default": "2023",
+			"max": 12
+		},
+		{
+			"id": "image:project.ostrova",
+			"group": "site/project-ostrova",
+			"type": "image",
+			"label": "Main picture",
+			"default": "assets/ostrova.webp",
+			"size": "full",
+			"hint": "Wide, with one plain colour behind. The name sits at the top."
+		},
+		{
+			"id": "project.ostrova.alt",
+			"group": "site/project-ostrova",
+			"type": "text",
+			"label": "Main picture description",
+			"default": "Six books with simple geometric covers standing in a row on a dark green background",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "header.cta",
+			"group": "site/header",
+			"type": "text",
+			"label": "Header button",
+			"default": "Get in touch",
+			"max": 24
+		},
+		{
+			"id": "footer.about",
+			"group": "site/footer",
+			"type": "text",
+			"label": "About text",
+			"default": "Independent designer. One project at a time, two at most.",
+			"max": 120
+		},
+		{
+			"id": "footer.link_work",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Link: Work",
+			"default": "Work",
+			"max": 40
+		},
+		{
+			"id": "footer.link_about",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Link: About",
+			"default": "About",
+			"max": 40
+		},
+		{
+			"id": "footer.link_contact",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Link: Contact",
+			"default": "Contact",
+			"max": 40
+		},
+		{
+			"id": "footer.legal",
+			"group": "site/footer",
+			"type": "text",
+			"label": "Small print",
+			"default": "All work shown with the clients' permission.",
+			"max": 120
+		},
+		{
+			"id": "home.hero.heading",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Heading",
+			"default": "I make brands you can pick up and hold.",
+			"max": 60,
+			"hint": "One short sentence about what you do."
+		},
+		{
+			"id": "home.hero.subheading",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Text under heading",
+			"default": "Noor Adler, independent designer. Identities, packaging and books for people who make real things.",
+			"max": 180
+		},
+		{
+			"id": "home.hero.note",
+			"group": "home/hero",
+			"type": "text",
+			"label": "Short note",
+			"default": "Next free month: March",
+			"max": 50
+		},
+		{
+			"id": "home.projects.intro",
+			"group": "home/projects",
+			"type": "text",
+			"label": "Line above the projects",
+			"default": "Four recent projects",
+			"max": 60
+		},
+		{
+			"id": "home.services.heading",
+			"group": "home/services",
+			"type": "text",
+			"label": "Heading",
+			"default": "What people call me for",
+			"max": 40
+		},
+		{
+			"id": "home.services.item1_title",
+			"group": "home/services",
+			"type": "text",
+			"label": "Service 1",
+			"default": "Naming",
+			"max": 30
+		},
+		{
+			"id": "home.services.item1_text",
+			"group": "home/services",
+			"type": "text",
+			"label": "Service 1 text",
+			"default": "Short, sayable, and still free to register.",
+			"max": 80
+		},
+		{
+			"id": "home.services.item2_title",
+			"group": "home/services",
+			"type": "text",
+			"label": "Service 2",
+			"default": "Identity",
+			"max": 30
+		},
+		{
+			"id": "home.services.item2_text",
+			"group": "home/services",
+			"type": "text",
+			"label": "Service 2 text",
+			"default": "A mark, a voice, and rules that fit on one page.",
+			"max": 80
+		},
+		{
+			"id": "home.services.item3_title",
+			"group": "home/services",
+			"type": "text",
+			"label": "Service 3",
+			"default": "Packaging",
+			"max": 30
+		},
+		{
+			"id": "home.services.item3_text",
+			"group": "home/services",
+			"type": "text",
+			"label": "Service 3 text",
+			"default": "Boxes, tins and labels that survive a wet lorry.",
+			"max": 80
+		},
+		{
+			"id": "home.services.item4_title",
+			"group": "home/services",
+			"type": "text",
+			"label": "Service 4",
+			"default": "Books",
+			"max": 30
+		},
+		{
+			"id": "home.services.item4_text",
+			"group": "home/services",
+			"type": "text",
+			"label": "Service 4 text",
+			"default": "Covers, series and the quiet pages inside.",
+			"max": 80
+		},
+		{
+			"id": "home.services.item5_title",
+			"group": "home/services",
+			"type": "text",
+			"label": "Service 5",
+			"default": "Launch",
+			"max": 30
+		},
+		{
+			"id": "home.services.item5_text",
+			"group": "home/services",
+			"type": "text",
+			"label": "Service 5 text",
+			"default": "The site, the film, the first hundred posters.",
+			"max": 80
+		},
+		{
+			"id": "image:home.me-picture",
+			"group": "home/me",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/desk.webp"
+		},
+		{
+			"id": "home.me.picture_alt",
+			"group": "home/me",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A still life of a coffee tin, a yellow clock, two books and a red mug",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "home.me.heading",
+			"group": "home/me",
+			"type": "text",
+			"label": "Heading",
+			"default": "One person, both hands",
+			"max": 40
+		},
+		{
+			"id": "home.me.text",
+			"group": "home/me",
+			"type": "text",
+			"label": "Text",
+			"default": "I work alone, on purpose. You talk to the person who draws, and the person who draws goes to the factory. It is slower for a week and faster for a year.",
+			"max": 300
+		},
+		{
+			"id": "home.me.link",
+			"group": "home/me",
+			"type": "text",
+			"label": "Link text",
+			"default": "More about me",
+			"max": 40
+		},
+		{
+			"id": "home.words.quote",
+			"group": "home/words",
+			"type": "text",
+			"label": "Quote",
+			"default": "“Noor asked us what we would keep if the building was on fire. That became the logo.”",
+			"max": 180
+		},
+		{
+			"id": "home.words.name",
+			"group": "home/words",
+			"type": "text",
+			"label": "Name",
+			"default": "Erik Strand, Halden Roasters",
+			"max": 60
+		},
+		{
+			"id": "home.hello.text",
+			"group": "home/hello",
+			"type": "text",
+			"label": "Text",
+			"default": "Have something to make?",
+			"max": 80
+		},
+		{
+			"id": "home.hello.link",
+			"group": "home/hello",
+			"type": "text",
+			"label": "Large link",
+			"default": "Write to me",
+			"max": 30,
+			"hint": "Opens an email to the address in your business details."
+		},
+		{
+			"id": "work.intro.heading",
+			"group": "work/intro",
+			"type": "text",
+			"label": "Heading",
+			"default": "Work",
+			"max": 24
+		},
+		{
+			"id": "work.intro.lead",
+			"group": "work/intro",
+			"type": "text",
+			"label": "Intro text",
+			"default": "I show few projects, and only the ones I would do again.",
+			"max": 160
+		},
+		{
+			"id": "work.list.intro",
+			"group": "work/list",
+			"type": "text",
+			"label": "Line above the projects",
+			"default": "Newest first",
+			"max": 60
+		},
+		{
+			"id": "work.also.heading",
+			"group": "work/also",
+			"type": "text",
+			"label": "Heading",
+			"default": "Earlier",
+			"max": 24
+		},
+		{
+			"id": "work.also.item1_name",
+			"group": "work/also",
+			"type": "text",
+			"label": "Item 1 name",
+			"default": "Low Tide",
+			"max": 24
+		},
+		{
+			"id": "work.also.item1_text",
+			"group": "work/also",
+			"type": "text",
+			"label": "Item 1 text",
+			"default": "Tinned fish, packaging",
+			"max": 40
+		},
+		{
+			"id": "work.also.item1_year",
+			"group": "work/also",
+			"type": "text",
+			"label": "Item 1 year",
+			"default": "2022",
+			"max": 12
+		},
+		{
+			"id": "work.also.item2_name",
+			"group": "work/also",
+			"type": "text",
+			"label": "Item 2 name",
+			"default": "Museum of Small Things",
+			"max": 40
+		},
+		{
+			"id": "work.also.item2_text",
+			"group": "work/also",
+			"type": "text",
+			"label": "Item 2 text",
+			"default": "Signs and tickets",
+			"max": 40
+		},
+		{
+			"id": "work.also.item2_year",
+			"group": "work/also",
+			"type": "text",
+			"label": "Item 2 year",
+			"default": "2022",
+			"max": 12
+		},
+		{
+			"id": "work.also.item3_name",
+			"group": "work/also",
+			"type": "text",
+			"label": "Item 3 name",
+			"default": "Field Notes from Nowhere",
+			"max": 40
+		},
+		{
+			"id": "work.also.item3_text",
+			"group": "work/also",
+			"type": "text",
+			"label": "Item 3 text",
+			"default": "Magazine, four issues",
+			"max": 40
+		},
+		{
+			"id": "work.also.item3_year",
+			"group": "work/also",
+			"type": "text",
+			"label": "Item 3 year",
+			"default": "2021",
+			"max": 12
+		},
+		{
+			"id": "work.also.item4_name",
+			"group": "work/also",
+			"type": "text",
+			"label": "Item 4 name",
+			"default": "Bruk",
+			"max": 24
+		},
+		{
+			"id": "work.also.item4_text",
+			"group": "work/also",
+			"type": "text",
+			"label": "Item 4 text",
+			"default": "Hand tools, identity",
+			"max": 40
+		},
+		{
+			"id": "work.also.item4_year",
+			"group": "work/also",
+			"type": "text",
+			"label": "Item 4 year",
+			"default": "2020",
+			"max": 12
+		},
+		{
+			"id": "work.also.item5_name",
+			"group": "work/also",
+			"type": "text",
+			"label": "Item 5 name",
+			"default": "Hotel Meridian",
+			"max": 24
+		},
+		{
+			"id": "work.also.item5_text",
+			"group": "work/also",
+			"type": "text",
+			"label": "Item 5 text",
+			"default": "Keys, cards, matchboxes",
+			"max": 40
+		},
+		{
+			"id": "work.also.item5_year",
+			"group": "work/also",
+			"type": "text",
+			"label": "Item 5 year",
+			"default": "2019",
+			"max": 12
+		},
+		{
+			"id": "work.hello.text",
+			"group": "work/hello",
+			"type": "text",
+			"label": "Text",
+			"default": "Yours could be next.",
+			"max": 80
+		},
+		{
+			"id": "work.hello.link",
+			"group": "work/hello",
+			"type": "text",
+			"label": "Large link",
+			"default": "Write to me",
+			"max": 30,
+			"hint": "Opens an email to the address in your business details."
+		},
+		{
+			"id": "halden.top.role",
+			"group": "halden/top",
+			"type": "text",
+			"label": "Third fact",
+			"default": "Name, identity, packaging",
+			"max": 60
+		},
+		{
+			"id": "halden.story.heading",
+			"group": "halden/story",
+			"type": "text",
+			"label": "Heading",
+			"default": "A small roaster with a big problem: on the shelf, nobody saw it.",
+			"max": 120
+		},
+		{
+			"id": "halden.story.fact1_label",
+			"group": "halden/story",
+			"type": "text",
+			"label": "Fact 1 label",
+			"default": "Client",
+			"max": 30
+		},
+		{
+			"id": "halden.story.fact1_value",
+			"group": "halden/story",
+			"type": "text",
+			"label": "Fact 1",
+			"default": "Halden Roasters",
+			"max": 60
+		},
+		{
+			"id": "halden.story.fact2_label",
+			"group": "halden/story",
+			"type": "text",
+			"label": "Fact 2 label",
+			"default": "My part",
+			"max": 30
+		},
+		{
+			"id": "halden.story.fact2_value",
+			"group": "halden/story",
+			"type": "text",
+			"label": "Fact 2",
+			"default": "Name, identity, packaging",
+			"max": 60
+		},
+		{
+			"id": "halden.story.fact3_label",
+			"group": "halden/story",
+			"type": "text",
+			"label": "Fact 3 label",
+			"default": "With",
+			"max": 30
+		},
+		{
+			"id": "halden.story.fact3_value",
+			"group": "halden/story",
+			"type": "text",
+			"label": "Fact 3",
+			"default": "Tove Lind, printing",
+			"max": 60
+		},
+		{
+			"id": "halden.story.before",
+			"group": "halden/story",
+			"type": "text",
+			"label": "The problem",
+			"default": "Halden roasts good coffee in a harbour town. The old bag was brown, with a drawing of the harbour. So were the eleven bags next to it.",
+			"max": 480
+		},
+		{
+			"id": "halden.story.after",
+			"group": "halden/story",
+			"type": "text",
+			"label": "What I did",
+			"default": "We threw out the drawing and kept the name. Two lines, as large as the tin allows. Each roast gets two colours and no explanation. From three metres away you know what it is. From one metre you know which.",
+			"max": 480
+		},
+		{
+			"id": "image:halden.pictures-left",
+			"group": "halden/pictures",
+			"type": "image",
+			"label": "Left picture",
+			"default": "assets/halden2.webp"
+		},
+		{
+			"id": "halden.pictures.left_alt",
+			"group": "halden/pictures",
+			"type": "text",
+			"label": "Left picture description",
+			"default": "A white and blue Halden tin next to a blue mug on red",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "image:halden.pictures-right",
+			"group": "halden/pictures",
+			"type": "image",
+			"label": "Right picture",
+			"default": "assets/halden3.webp"
+		},
+		{
+			"id": "halden.pictures.right_alt",
+			"group": "halden/pictures",
+			"type": "text",
+			"label": "Right picture description",
+			"default": "Two small Halden tins stacked on a pink background",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "halden.line.text",
+			"group": "halden/line",
+			"type": "text",
+			"label": "Text",
+			"default": "If you can read it from the door, you do not need a slogan.",
+			"max": 100
+		},
+		{
+			"id": "halden.line.num1",
+			"group": "halden/line",
+			"type": "text",
+			"label": "Number 1",
+			"default": "+64%",
+			"max": 12
+		},
+		{
+			"id": "halden.line.num1_text",
+			"group": "halden/line",
+			"type": "text",
+			"label": "Number 1 text",
+			"default": "sold in shops in the first year",
+			"max": 60
+		},
+		{
+			"id": "halden.line.num2",
+			"group": "halden/line",
+			"type": "text",
+			"label": "Number 2",
+			"default": "2",
+			"max": 12
+		},
+		{
+			"id": "halden.line.num2_text",
+			"group": "halden/line",
+			"type": "text",
+			"label": "Number 2 text",
+			"default": "colours per tin, never more",
+			"max": 60
+		},
+		{
+			"id": "halden.line.num3",
+			"group": "halden/line",
+			"type": "text",
+			"label": "Number 3",
+			"default": "0",
+			"max": 12
+		},
+		{
+			"id": "halden.line.num3_text",
+			"group": "halden/line",
+			"type": "text",
+			"label": "Number 3 text",
+			"default": "drawings of the harbour",
+			"max": 40
+		},
+		{
+			"id": "halden.next.label",
+			"group": "halden/next",
+			"type": "text",
+			"label": "Line above",
+			"default": "Next project",
+			"max": 40
+		},
+		{
+			"id": "tempo.top.role",
+			"group": "tempo/top",
+			"type": "text",
+			"label": "Third fact",
+			"default": "Product, identity, packaging",
+			"max": 60
+		},
+		{
+			"id": "tempo.story.heading",
+			"group": "tempo/story",
+			"type": "text",
+			"label": "Heading",
+			"default": "A clock company that wanted an app. I talked them out of it.",
+			"max": 120
+		},
+		{
+			"id": "tempo.story.fact1_label",
+			"group": "tempo/story",
+			"type": "text",
+			"label": "Fact 1 label",
+			"default": "Client",
+			"max": 30
+		},
+		{
+			"id": "tempo.story.fact1_value",
+			"group": "tempo/story",
+			"type": "text",
+			"label": "Fact 1",
+			"default": "Tempo",
+			"max": 60
+		},
+		{
+			"id": "tempo.story.fact2_label",
+			"group": "tempo/story",
+			"type": "text",
+			"label": "Fact 2 label",
+			"default": "My part",
+			"max": 30
+		},
+		{
+			"id": "tempo.story.fact2_value",
+			"group": "tempo/story",
+			"type": "text",
+			"label": "Fact 2",
+			"default": "Product, identity, packaging",
+			"max": 60
+		},
+		{
+			"id": "tempo.story.fact3_label",
+			"group": "tempo/story",
+			"type": "text",
+			"label": "Fact 3 label",
+			"default": "With",
+			"max": 30
+		},
+		{
+			"id": "tempo.story.fact3_value",
+			"group": "tempo/story",
+			"type": "text",
+			"label": "Fact 3",
+			"default": "Aki Mori, engineering",
+			"max": 60
+		},
+		{
+			"id": "tempo.story.before",
+			"group": "tempo/story",
+			"type": "text",
+			"label": "The problem",
+			"default": "Tempo had made clocks since 1961. They asked for something smart: weather, messages, perhaps a voice.",
+			"max": 480
+		},
+		{
+			"id": "tempo.story.after",
+			"group": "tempo/story",
+			"type": "text",
+			"label": "What I did",
+			"default": "We made three clocks that tell the time. One for the kitchen, one for the hall, one you can read from the garden. Thick hands, short marks, no numbers. The box says how to hang it, and that is the whole manual.",
+			"max": 480
+		},
+		{
+			"id": "image:tempo.pictures-left",
+			"group": "tempo/pictures",
+			"type": "image",
+			"label": "Left picture",
+			"default": "assets/tempo2.webp"
+		},
+		{
+			"id": "tempo.pictures.left_alt",
+			"group": "tempo/pictures",
+			"type": "text",
+			"label": "Left picture description",
+			"default": "A round tomato red clock with white hands",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "image:tempo.pictures-right",
+			"group": "tempo/pictures",
+			"type": "image",
+			"label": "Right picture",
+			"default": "assets/tempo3.webp"
+		},
+		{
+			"id": "tempo.pictures.right_alt",
+			"group": "tempo/pictures",
+			"type": "text",
+			"label": "Right picture description",
+			"default": "Close view of a large yellow clock face with black hands",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "tempo.line.text",
+			"group": "tempo/line",
+			"type": "text",
+			"label": "Text",
+			"default": "It is ten past ten. That is all it has to say.",
+			"max": 100
+		},
+		{
+			"id": "tempo.line.num1",
+			"group": "tempo/line",
+			"type": "text",
+			"label": "Number 1",
+			"default": "3",
+			"max": 12
+		},
+		{
+			"id": "tempo.line.num1_text",
+			"group": "tempo/line",
+			"type": "text",
+			"label": "Number 1 text",
+			"default": "sizes, one drawing",
+			"max": 40
+		},
+		{
+			"id": "tempo.line.num2",
+			"group": "tempo/line",
+			"type": "text",
+			"label": "Number 2",
+			"default": "9 min",
+			"max": 12
+		},
+		{
+			"id": "tempo.line.num2_text",
+			"group": "tempo/line",
+			"type": "text",
+			"label": "Number 2 text",
+			"default": "to hang it, with coffee",
+			"max": 40
+		},
+		{
+			"id": "tempo.line.num3",
+			"group": "tempo/line",
+			"type": "text",
+			"label": "Number 3",
+			"default": "1961",
+			"max": 12
+		},
+		{
+			"id": "tempo.line.num3_text",
+			"group": "tempo/line",
+			"type": "text",
+			"label": "Number 3 text",
+			"default": "still on the back, where it belongs",
+			"max": 60
+		},
+		{
+			"id": "tempo.next.label",
+			"group": "tempo/next",
+			"type": "text",
+			"label": "Line above",
+			"default": "Next project",
+			"max": 40
+		},
+		{
+			"id": "murmur.top.role",
+			"group": "murmur/top",
+			"type": "text",
+			"label": "Third fact",
+			"default": "Product surface, identity, launch",
+			"max": 60
+		},
+		{
+			"id": "murmur.story.heading",
+			"group": "murmur/story",
+			"type": "text",
+			"label": "Heading",
+			"default": "Everything loud about it is on the outside.",
+			"max": 120
+		},
+		{
+			"id": "murmur.story.fact1_label",
+			"group": "murmur/story",
+			"type": "text",
+			"label": "Fact 1 label",
+			"default": "Client",
+			"max": 30
+		},
+		{
+			"id": "murmur.story.fact1_value",
+			"group": "murmur/story",
+			"type": "text",
+			"label": "Fact 1",
+			"default": "Murmur Audio",
+			"max": 60
+		},
+		{
+			"id": "murmur.story.fact2_label",
+			"group": "murmur/story",
+			"type": "text",
+			"label": "Fact 2 label",
+			"default": "My part",
+			"max": 30
+		},
+		{
+			"id": "murmur.story.fact2_value",
+			"group": "murmur/story",
+			"type": "text",
+			"label": "Fact 2",
+			"default": "Product surface, identity, launch",
+			"max": 60
+		},
+		{
+			"id": "murmur.story.fact3_label",
+			"group": "murmur/story",
+			"type": "text",
+			"label": "Fact 3 label",
+			"default": "With",
+			"max": 30
+		},
+		{
+			"id": "murmur.story.fact3_value",
+			"group": "murmur/story",
+			"type": "text",
+			"label": "Fact 3",
+			"default": "The four engineers",
+			"max": 60
+		},
+		{
+			"id": "murmur.story.before",
+			"group": "murmur/story",
+			"type": "text",
+			"label": "The problem",
+			"default": "Four engineers had built a very good speaker. It looked like a router. They had six weeks and no money for a new mould.",
+			"max": 480
+		},
+		{
+			"id": "murmur.story.after",
+			"group": "murmur/story",
+			"type": "text",
+			"label": "What I did",
+			"default": "So we worked with what a drill can do. The holes are the pattern, the pattern is the logo, and the logo is the front. One knob turns it on, up, down and off. Children understood it first.",
+			"max": 480
+		},
+		{
+			"id": "image:murmur.pictures-left",
+			"group": "murmur/pictures",
+			"type": "image",
+			"label": "Left picture",
+			"default": "assets/murmur2.webp"
+		},
+		{
+			"id": "murmur.pictures.left_alt",
+			"group": "murmur/pictures",
+			"type": "text",
+			"label": "Left picture description",
+			"default": "A red speaker with a white knob on a blue background",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "image:murmur.pictures-right",
+			"group": "murmur/pictures",
+			"type": "image",
+			"label": "Right picture",
+			"default": "assets/murmur3.webp"
+		},
+		{
+			"id": "murmur.pictures.right_alt",
+			"group": "murmur/pictures",
+			"type": "text",
+			"label": "Right picture description",
+			"default": "Close view of a red knob on a yellow speaker",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "murmur.line.text",
+			"group": "murmur/line",
+			"type": "text",
+			"label": "Text",
+			"default": "One knob. You will work it out.",
+			"max": 100
+		},
+		{
+			"id": "murmur.line.num1",
+			"group": "murmur/line",
+			"type": "text",
+			"label": "Number 1",
+			"default": "6 weeks",
+			"max": 12
+		},
+		{
+			"id": "murmur.line.num1_text",
+			"group": "murmur/line",
+			"type": "text",
+			"label": "Number 1 text",
+			"default": "from first call to first box",
+			"max": 60
+		},
+		{
+			"id": "murmur.line.num2",
+			"group": "murmur/line",
+			"type": "text",
+			"label": "Number 2",
+			"default": "132",
+			"max": 12
+		},
+		{
+			"id": "murmur.line.num2_text",
+			"group": "murmur/line",
+			"type": "text",
+			"label": "Number 2 text",
+			"default": "holes, all of them needed",
+			"max": 40
+		},
+		{
+			"id": "murmur.line.num3",
+			"group": "murmur/line",
+			"type": "text",
+			"label": "Number 3",
+			"default": "1",
+			"max": 12
+		},
+		{
+			"id": "murmur.line.num3_text",
+			"group": "murmur/line",
+			"type": "text",
+			"label": "Number 3 text",
+			"default": "knob",
+			"max": 24
+		},
+		{
+			"id": "murmur.next.label",
+			"group": "murmur/next",
+			"type": "text",
+			"label": "Line above",
+			"default": "Next project",
+			"max": 40
+		},
+		{
+			"id": "ostrova.top.role",
+			"group": "ostrova/top",
+			"type": "text",
+			"label": "Third fact",
+			"default": "Series design, covers, type",
+			"max": 60
+		},
+		{
+			"id": "ostrova.story.heading",
+			"group": "ostrova/story",
+			"type": "text",
+			"label": "Heading",
+			"default": "Short novels from small languages, for people who judge by the cover.",
+			"max": 120
+		},
+		{
+			"id": "ostrova.story.fact1_label",
+			"group": "ostrova/story",
+			"type": "text",
+			"label": "Fact 1 label",
+			"default": "Client",
+			"max": 30
+		},
+		{
+			"id": "ostrova.story.fact1_value",
+			"group": "ostrova/story",
+			"type": "text",
+			"label": "Fact 1",
+			"default": "Ostrova Press",
+			"max": 60
+		},
+		{
+			"id": "ostrova.story.fact2_label",
+			"group": "ostrova/story",
+			"type": "text",
+			"label": "Fact 2 label",
+			"default": "My part",
+			"max": 30
+		},
+		{
+			"id": "ostrova.story.fact2_value",
+			"group": "ostrova/story",
+			"type": "text",
+			"label": "Fact 2",
+			"default": "Series design, covers, type",
+			"max": 60
+		},
+		{
+			"id": "ostrova.story.fact3_label",
+			"group": "ostrova/story",
+			"type": "text",
+			"label": "Fact 3 label",
+			"default": "With",
+			"max": 30
+		},
+		{
+			"id": "ostrova.story.fact3_value",
+			"group": "ostrova/story",
+			"type": "text",
+			"label": "Fact 3",
+			"default": "Six translators",
+			"max": 60
+		},
+		{
+			"id": "ostrova.story.before",
+			"group": "ostrova/story",
+			"type": "text",
+			"label": "The problem",
+			"default": "Ostrova publishes six translated novels each year. Wonderful books by writers you have not met yet, which makes them hard to sell.",
+			"max": 480
+		},
+		{
+			"id": "ostrova.story.after",
+			"group": "ostrova/story",
+			"type": "text",
+			"label": "What I did",
+			"default": "Each cover is one shape from the story: a sun, a well, a row of salt. No faces, no quotes, no gold stickers. Together they look like a set of flags. People started to buy all six.",
+			"max": 480
+		},
+		{
+			"id": "image:ostrova.pictures-left",
+			"group": "ostrova/pictures",
+			"type": "image",
+			"label": "Left picture",
+			"default": "assets/ostrova2.webp"
+		},
+		{
+			"id": "ostrova.pictures.left_alt",
+			"group": "ostrova/pictures",
+			"type": "text",
+			"label": "Left picture description",
+			"default": "A stack of five books with a green triangle on the top cover",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "image:ostrova.pictures-right",
+			"group": "ostrova/pictures",
+			"type": "image",
+			"label": "Right picture",
+			"default": "assets/ostrova3.webp"
+		},
+		{
+			"id": "ostrova.pictures.right_alt",
+			"group": "ostrova/pictures",
+			"type": "text",
+			"label": "Right picture description",
+			"default": "Two books standing up, one blue with yellow circles",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "ostrova.line.text",
+			"group": "ostrova/line",
+			"type": "text",
+			"label": "Text",
+			"default": "Draw the one thing you still remember a week later.",
+			"max": 100
+		},
+		{
+			"id": "ostrova.line.num1",
+			"group": "ostrova/line",
+			"type": "text",
+			"label": "Number 1",
+			"default": "18",
+			"max": 12
+		},
+		{
+			"id": "ostrova.line.num1_text",
+			"group": "ostrova/line",
+			"type": "text",
+			"label": "Number 1 text",
+			"default": "books so far",
+			"max": 24
+		},
+		{
+			"id": "ostrova.line.num2",
+			"group": "ostrova/line",
+			"type": "text",
+			"label": "Number 2",
+			"default": "1 in 3",
+			"max": 12
+		},
+		{
+			"id": "ostrova.line.num2_text",
+			"group": "ostrova/line",
+			"type": "text",
+			"label": "Number 2 text",
+			"default": "readers buys the full set",
+			"max": 40
+		},
+		{
+			"id": "ostrova.line.num3",
+			"group": "ostrova/line",
+			"type": "text",
+			"label": "Number 3",
+			"default": "2nd",
+			"max": 12
+		},
+		{
+			"id": "ostrova.line.num3_text",
+			"group": "ostrova/line",
+			"type": "text",
+			"label": "Number 3 text",
+			"default": "printing, for every title",
+			"max": 40
+		},
+		{
+			"id": "ostrova.next.label",
+			"group": "ostrova/next",
+			"type": "text",
+			"label": "Line above",
+			"default": "Next project",
+			"max": 40
+		},
+		{
+			"id": "about.intro.heading",
+			"group": "about/intro",
+			"type": "text",
+			"label": "Heading",
+			"default": "Hello, I am Noor.",
+			"max": 50
+		},
+		{
+			"id": "image:about.story-picture",
+			"group": "about/story",
+			"type": "image",
+			"label": "Picture",
+			"default": "assets/desk.webp"
+		},
+		{
+			"id": "about.story.picture_alt",
+			"group": "about/story",
+			"type": "text",
+			"label": "Picture description",
+			"default": "A still life of a coffee tin, a yellow clock, two books and a red mug",
+			"max": 160,
+			"hint": "Describe the picture for people who cannot see it."
+		},
+		{
+			"id": "about.story.p1",
+			"group": "about/story",
+			"type": "text",
+			"label": "Paragraph 1",
+			"default": "I grew up above a print shop. My first toy was a drawer of wooden letters, and I still think an R is something you can drop on your foot.",
+			"max": 480
+		},
+		{
+			"id": "about.story.p2",
+			"group": "about/story",
+			"type": "text",
+			"label": "Paragraph 2",
+			"default": "I studied graphic design, then spent six years in a large agency, making things that lived on screens for about a week. I missed the smell of ink. In 2018 I left and rented a room in the old print works.",
+			"max": 480
+		},
+		{
+			"id": "about.story.p3",
+			"group": "about/story",
+			"type": "text",
+			"label": "Paragraph 3",
+			"default": "Now I design for makers: roasters, publishers, clockmakers, people with a van. I like small budgets, clear deadlines and clients who know their product better than their market.",
+			"max": 480
+		},
+		{
+			"id": "about.story.p4",
+			"group": "about/story",
+			"type": "text",
+			"label": "Paragraph 4",
+			"default": "When I am not working I repair radios. They rarely work afterwards.",
+			"max": 480
+		},
+		{
+			"id": "about.story.link",
+			"group": "about/story",
+			"type": "text",
+			"label": "Link text",
+			"default": "Work with me",
+			"max": 40
+		},
+		{
+			"id": "about.how.heading",
+			"group": "about/how",
+			"type": "text",
+			"label": "Heading",
+			"default": "How it goes",
+			"max": 24
+		},
+		{
+			"id": "about.how.step1_time",
+			"group": "about/how",
+			"type": "text",
+			"label": "Step 1 time",
+			"default": "Week 1",
+			"max": 30
+		},
+		{
+			"id": "about.how.step1_title",
+			"group": "about/how",
+			"type": "text",
+			"label": "Step 1 title",
+			"default": "I visit",
+			"max": 24
+		},
+		{
+			"id": "about.how.step1_text",
+			"group": "about/how",
+			"type": "text",
+			"label": "Step 1 text",
+			"default": "I watch how it is made, and ask the questions a child would ask.",
+			"max": 120
+		},
+		{
+			"id": "about.how.step2_time",
+			"group": "about/how",
+			"type": "text",
+			"label": "Step 2 time",
+			"default": "Weeks 2 to 4",
+			"max": 30
+		},
+		{
+			"id": "about.how.step2_title",
+			"group": "about/how",
+			"type": "text",
+			"label": "Step 2 title",
+			"default": "I draw",
+			"max": 24
+		},
+		{
+			"id": "about.how.step2_text",
+			"group": "about/how",
+			"type": "text",
+			"label": "Step 2 text",
+			"default": "You see one idea, finished. If it is wrong, we start again. It is rarely wrong twice.",
+			"max": 160
+		},
+		{
+			"id": "about.how.step3_time",
+			"group": "about/how",
+			"type": "text",
+			"label": "Step 3 time",
+			"default": "Weeks 5 to 8",
+			"max": 30
+		},
+		{
+			"id": "about.how.step3_title",
+			"group": "about/how",
+			"type": "text",
+			"label": "Step 3 title",
+			"default": "We make it",
+			"max": 24
+		},
+		{
+			"id": "about.how.step3_text",
+			"group": "about/how",
+			"type": "text",
+			"label": "Step 3 text",
+			"default": "Samples, tests, mistakes, samples. I am at the printer when it runs.",
+			"max": 120
+		},
+		{
+			"id": "about.list.clients_heading",
+			"group": "about/list",
+			"type": "text",
+			"label": "Clients heading",
+			"default": "Clients",
+			"max": 24
+		},
+		{
+			"id": "about.list.clients_text",
+			"group": "about/list",
+			"type": "richtext",
+			"label": "Clients list",
+			"default": "Halden Roasters<br>Tempo<br>Murmur Audio<br>Ostrova Press<br>Museum of Small Things<br>Low Tide",
+			"max": 400,
+			"hint": "One line per item."
+		},
+		{
+			"id": "about.list.prizes_heading",
+			"group": "about/list",
+			"type": "text",
+			"label": "Prizes heading",
+			"default": "Prizes",
+			"max": 24
+		},
+		{
+			"id": "about.list.prizes_text",
+			"group": "about/list",
+			"type": "richtext",
+			"label": "Prizes list",
+			"default": "Best packaging, Northern Design Week, 2025<br>Book series of the year, 2024<br>Honourable mention, Type Days, 2023",
+			"max": 400,
+			"hint": "One line per item."
+		},
+		{
+			"id": "about.list.talks_heading",
+			"group": "about/list",
+			"type": "text",
+			"label": "Talks heading",
+			"default": "Talks",
+			"max": 24
+		},
+		{
+			"id": "about.list.talks_text",
+			"group": "about/list",
+			"type": "richtext",
+			"label": "Talks list",
+			"default": "“Read it from the door”, Print Club, 2025<br>“No, you do not need an app”, Makers Fair, 2024",
+			"max": 400,
+			"hint": "One line per item."
+		},
+		{
+			"id": "about.hello.text",
+			"group": "about/hello",
+			"type": "text",
+			"label": "Text",
+			"default": "I answer every letter.",
+			"max": 80
+		},
+		{
+			"id": "about.hello.link",
+			"group": "about/hello",
+			"type": "text",
+			"label": "Large link",
+			"default": "Write to me",
+			"max": 30,
+			"hint": "Opens an email to the address in your business details."
+		},
+		{
+			"id": "contact.intro.heading",
+			"group": "contact/intro",
+			"type": "text",
+			"label": "Heading",
+			"default": "Tell me what you make.",
+			"max": 50
+		},
+		{
+			"id": "contact.form.lead",
+			"group": "contact/form",
+			"type": "text",
+			"label": "Intro text",
+			"default": "A few lines are enough: what it is, who buys it, and when it has to be ready. I reply within two days, also when the answer is no.",
+			"max": 260
+		},
+		{
+			"id": "contact.form.email_label",
+			"group": "contact/form",
+			"type": "text",
+			"label": "Email label",
+			"default": "Email",
+			"max": 30
+		},
+		{
+			"id": "contact.form.phone_label",
+			"group": "contact/form",
+			"type": "text",
+			"label": "Phone label",
+			"default": "Phone",
+			"max": 30
+		},
+		{
+			"id": "contact.form.address_label",
+			"group": "contact/form",
+			"type": "text",
+			"label": "Studio label",
+			"default": "Studio",
+			"max": 30
+		},
+		{
+			"id": "contact.form.hours_label",
+			"group": "contact/form",
+			"type": "text",
+			"label": "Hours label",
+			"default": "Hours",
+			"max": 30
+		},
+		{
+			"id": "contact.form.to",
+			"group": "contact/form",
+			"type": "text",
+			"label": "Send messages to",
+			"default": "",
+			"max": 100,
+			"hint": "An email address. Leave empty to use the one WordPress has for your site.",
+			"optional": true
+		},
+		{
+			"id": "contact.form.form_button",
+			"group": "contact/form",
+			"type": "text",
+			"label": "Form button",
+			"default": "Send it",
+			"max": 40
+		},
+		{
+			"id": "contact.form.thanks",
+			"group": "contact/form",
+			"type": "text",
+			"label": "Message after sending",
+			"default": "Thank you. I will write back within two days.",
+			"max": 200
+		},
+		{
+			"id": "contact.before.heading",
+			"group": "contact/before",
+			"type": "text",
+			"label": "Heading",
+			"default": "Before you write",
+			"max": 40
+		},
+		{
+			"id": "contact.before.q1",
+			"group": "contact/before",
+			"type": "text",
+			"label": "Question 1",
+			"default": "What does it cost?",
+			"max": 140
+		},
+		{
+			"id": "contact.before.a1",
+			"group": "contact/before",
+			"type": "richtext",
+			"label": "Answer 1",
+			"default": "Packaging starts at <strong>$6,000</strong>, an identity at <strong>$9,000</strong>. You get one fixed price before we start.",
+			"max": 480
+		},
+		{
+			"id": "contact.before.q2",
+			"group": "contact/before",
+			"type": "text",
+			"label": "Question 2",
+			"default": "How long does it take?",
+			"max": 140
+		},
+		{
+			"id": "contact.before.a2",
+			"group": "contact/before",
+			"type": "richtext",
+			"label": "Answer 2",
+			"default": "Six to ten weeks. A factory may add a few more, and I will tell you which.",
+			"max": 480
+		},
+		{
+			"id": "contact.before.q3",
+			"group": "contact/before",
+			"type": "text",
+			"label": "Question 3",
+			"default": "Do you work with new companies?",
+			"max": 140
+		},
+		{
+			"id": "contact.before.a3",
+			"group": "contact/before",
+			"type": "richtext",
+			"label": "Answer 3",
+			"default": "Yes, if the product already exists. I design things, not plans for things.",
+			"max": 480
+		},
+		{
+			"id": "contact.before.q4",
+			"group": "contact/before",
+			"type": "text",
+			"label": "Question 4",
+			"default": "Will you do a free sketch first?",
+			"max": 140
+		},
+		{
+			"id": "contact.before.a4",
+			"group": "contact/before",
+			"type": "richtext",
+			"label": "Answer 4",
+			"default": "No. But I will happily tell you what I would change, and you may keep that.",
+			"max": 480
+		}
+	]
+}

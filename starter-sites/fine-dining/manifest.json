@@ -1,0 +1,247 @@
+{
+	"slug": "fine-dining",
+	"name": "Fine restaurant",
+	"category": "restaurant",
+	"description": "A dark, cinematic site for a restaurant that takes food seriously. A full menu with prices, a wine list, the kitchen's story, private dining and table requests.",
+	"version": "1.0.0",
+	"pages": [
+		{
+			"slug": "home",
+			"title": "Home",
+			"sections": [
+				{
+					"id": "hero",
+					"label": "Opening picture",
+					"file": "pages/home/hero.html"
+				},
+				{
+					"id": "statement",
+					"label": "Statement",
+					"file": "pages/home/statement.html"
+				},
+				{
+					"id": "dishes",
+					"label": "Signature dishes",
+					"file": "pages/home/dishes.html"
+				},
+				{
+					"id": "room",
+					"label": "The room",
+					"file": "pages/home/room.html"
+				},
+				{
+					"id": "tonight",
+					"label": "Tonight's menu",
+					"file": "pages/home/tonight.html"
+				},
+				{
+					"id": "ways",
+					"label": "Wine and private dining",
+					"file": "pages/home/ways.html"
+				},
+				{
+					"id": "review",
+					"label": "Review",
+					"file": "pages/home/review.html"
+				},
+				{
+					"id": "book",
+					"label": "Book a table",
+					"file": "pages/home/book.html"
+				}
+			],
+			"template": "starter-full-width",
+			"is_front_page": true
+		},
+		{
+			"slug": "menu",
+			"title": "Menu",
+			"sections": [
+				{
+					"id": "intro",
+					"label": "Introduction",
+					"file": "pages/menu/intro.html"
+				},
+				{
+					"id": "start",
+					"label": "To start",
+					"file": "pages/menu/start.html"
+				},
+				{
+					"id": "fire",
+					"label": "From the fire",
+					"file": "pages/menu/fire.html"
+				},
+				{
+					"id": "sides",
+					"label": "Sides and sweet",
+					"file": "pages/menu/sides.html"
+				},
+				{
+					"id": "set",
+					"label": "Set menu",
+					"file": "pages/menu/set.html"
+				},
+				{
+					"id": "book",
+					"label": "Book a table",
+					"file": "pages/menu/book.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "wine",
+			"title": "Wine",
+			"sections": [
+				{
+					"id": "intro",
+					"label": "Opening picture",
+					"file": "pages/wine/intro.html"
+				},
+				{
+					"id": "glass",
+					"label": "By the glass",
+					"file": "pages/wine/glass.html"
+				},
+				{
+					"id": "pairing",
+					"label": "Wine with the menu",
+					"file": "pages/wine/pairing.html"
+				},
+				{
+					"id": "dry",
+					"label": "Without alcohol",
+					"file": "pages/wine/dry.html"
+				},
+				{
+					"id": "book",
+					"label": "Book a table",
+					"file": "pages/wine/book.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "kitchen",
+			"title": "The kitchen",
+			"sections": [
+				{
+					"id": "intro",
+					"label": "Opening picture",
+					"file": "pages/kitchen/intro.html"
+				},
+				{
+					"id": "story",
+					"label": "Our story",
+					"file": "pages/kitchen/story.html"
+				},
+				{
+					"id": "woods",
+					"label": "Three woods",
+					"file": "pages/kitchen/woods.html"
+				},
+				{
+					"id": "hands",
+					"label": "Two pictures",
+					"file": "pages/kitchen/hands.html"
+				},
+				{
+					"id": "growers",
+					"label": "Who we buy from",
+					"file": "pages/kitchen/growers.html"
+				},
+				{
+					"id": "book",
+					"label": "Book a table",
+					"file": "pages/kitchen/book.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "private-dining",
+			"title": "Private dining",
+			"sections": [
+				{
+					"id": "intro",
+					"label": "Opening picture",
+					"file": "pages/private-dining/intro.html"
+				},
+				{
+					"id": "rooms",
+					"label": "Three ways",
+					"file": "pages/private-dining/rooms.html"
+				},
+				{
+					"id": "ask",
+					"label": "Ask about a date",
+					"file": "pages/private-dining/ask.html"
+				}
+			],
+			"template": "starter-full-width"
+		},
+		{
+			"slug": "visit",
+			"title": "Visit",
+			"sections": [
+				{
+					"id": "intro",
+					"label": "Introduction",
+					"file": "pages/visit/intro.html"
+				},
+				{
+					"id": "request",
+					"label": "Table request",
+					"file": "pages/visit/request.html"
+				},
+				{
+					"id": "photo",
+					"label": "Wide picture",
+					"file": "pages/visit/photo.html"
+				},
+				{
+					"id": "questions",
+					"label": "Questions",
+					"file": "pages/visit/questions.html"
+				}
+			],
+			"template": "starter-full-width"
+		}
+	],
+	"template_parts": {
+		"header": "parts/header.html",
+		"footer": "parts/footer.html"
+	},
+	"templates": {
+		"starter-full-width": {
+			"title": "Full width, no title",
+			"file": "templates/starter-full-width.html"
+		}
+	},
+	"global_styles": "styles.json",
+	"palettes": "palettes.json",
+	"font_pairs": "fonts.json",
+	"navigation": [
+		{
+			"label": "Menu",
+			"page": "menu"
+		},
+		{
+			"label": "Wine",
+			"page": "wine"
+		},
+		{
+			"label": "The kitchen",
+			"page": "kitchen"
+		},
+		{
+			"label": "Private dining",
+			"page": "private-dining"
+		}
+	],
+	"slots_schema": "slots.json",
+	"screenshots": [
+		"screenshots/home.webp"
+	]
+}
