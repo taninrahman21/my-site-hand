@@ -29,7 +29,8 @@ defined( 'ABSPATH' ) || exit;
 class Site_Preview {
 
 	/**
-	 * Query var carrying the token.
+	 * Query var carrying the token. The short name is public since 1.4.0:
+	 * preview links people already have use it.
 	 *
 	 * @var string
 	 */
@@ -710,11 +711,11 @@ class Site_Preview {
 		$page  = $this->requested_page();
 		$admin = wp_parse_url( admin_url() );
 
-		wp_enqueue_script( 'msh-rich-text', MYSITEHAND_URL . 'assets/js/rich-text.js', [], MYSITEHAND_VERSION, true );
-		wp_enqueue_script( 'msh-preview-edit', MYSITEHAND_URL . 'assets/js/preview-edit.js', [ 'msh-rich-text' ], MYSITEHAND_VERSION, true );
+		wp_enqueue_script( 'mysitehand-rich-text', MYSITEHAND_URL . 'assets/js/rich-text.js', [], MYSITEHAND_VERSION, true );
+		wp_enqueue_script( 'mysitehand-preview-edit', MYSITEHAND_URL . 'assets/js/preview-edit.js', [ 'mysitehand-rich-text' ], MYSITEHAND_VERSION, true );
 		wp_localize_script(
-			'msh-preview-edit',
-			'mshEdit',
+			'mysitehand-preview-edit',
+			'mysitehandEdit',
 			[
 				'page'   => $page ? $page['slug'] : '',
 				'origin' => ( $admin['scheme'] ?? 'http' ) . '://' . ( $admin['host'] ?? '' ) . ( isset( $admin['port'] ) ? ':' . $admin['port'] : '' ),
@@ -728,11 +729,11 @@ class Site_Preview {
 	 * @return void
 	 */
 	public function enqueue_bar(): void {
-		wp_enqueue_style( 'msh-preview-bar', MYSITEHAND_URL . 'assets/css/preview-bar.css', [], MYSITEHAND_VERSION );
-		wp_enqueue_script( 'msh-preview-bar', MYSITEHAND_URL . 'assets/js/preview-bar.js', [], MYSITEHAND_VERSION, true );
+		wp_enqueue_style( 'mysitehand-preview-bar', MYSITEHAND_URL . 'assets/css/preview-bar.css', [], MYSITEHAND_VERSION );
+		wp_enqueue_script( 'mysitehand-preview-bar', MYSITEHAND_URL . 'assets/js/preview-bar.js', [], MYSITEHAND_VERSION, true );
 		wp_localize_script(
-			'msh-preview-bar',
-			'mshPreview',
+			'mysitehand-preview-bar',
+			'mysitehandPreview',
 			[
 				'token'   => $this->token,
 				'home'    => home_url( '/' ),
@@ -817,6 +818,9 @@ class Site_Preview {
 	private function render_device_shell( string $device ): void {
 		$frame = add_query_arg( self::FRAME_VAR, '1', remove_query_arg( self::DEVICE_VAR ) );
 		$width = self::DEVICES[ $device ];
+
+		// A page of its own, outside the theme, so its stylesheet is printed here.
+		wp_register_style( 'mysitehand-preview-bar', MYSITEHAND_URL . 'assets/css/preview-bar.css', [], MYSITEHAND_VERSION );
 		?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
@@ -825,7 +829,7 @@ class Site_Preview {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title><?php esc_html_e( 'Site preview', 'my-site-hand' ); ?></title>
-<link rel="stylesheet" href="<?php echo esc_url( add_query_arg( 'ver', MYSITEHAND_VERSION, MYSITEHAND_URL . 'assets/css/preview-bar.css' ) ); ?>"><?php // phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedStylesheet -- Standalone shell page outside the theme. ?>
+<?php wp_print_styles( 'mysitehand-preview-bar' ); ?>
 </head>
 <body class="msh-pv-shell">
 <div class="msh-pv-stage">

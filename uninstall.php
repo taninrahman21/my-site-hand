@@ -53,8 +53,8 @@ $wpdb->query(
 	"DELETE FROM `{$wpdb->options}`
 	WHERE `option_name` LIKE '\\_transient\\_mysitehand\\_preview\\_%'
 	OR `option_name` LIKE '\\_transient\\_timeout\\_mysitehand\\_preview\\_%'
-	OR `option_name` LIKE '\\_transient\\_msh\\_form\\_%'
-	OR `option_name` LIKE '\\_transient\\_timeout\\_msh\\_form\\_%'"
+	OR `option_name` LIKE '\\_transient\\_mysitehand\\_form\\_%'
+	OR `option_name` LIKE '\\_transient\\_timeout\\_mysitehand\\_form\\_%'"
 );
 
 // Only delete data if the user opted in.
@@ -66,7 +66,7 @@ if ( ! $my_site_hand_delete ) {
 
 // Messages sent through the contact form.
 // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-$my_site_hand_message_ids = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'msh_message'" );
+$my_site_hand_message_ids = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'mysitehand_message'" );
 foreach ( $my_site_hand_message_ids as $my_site_hand_message_id ) {
 	wp_delete_post( (int) $my_site_hand_message_id, true );
 }

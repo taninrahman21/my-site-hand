@@ -15,7 +15,7 @@
 	/**
 	 * @param {Object} X What site-builder.js shares: state, helpers and cards.
 	 */
-	window.mshPageEditor = function (X) {
+	window.mysitehandPageEditor = function (X) {
 		const { S, D, el, api, toast, modal } = X;
 		let V = null;
 		let frames = 0;
@@ -638,7 +638,7 @@
 			count();
 		};
 
-		const panel = window.mshPagePanel(X, {
+		const panel = window.mysitehandPagePanel(X, {
 			home: () => home(true),
 			open: (view) => openPanel(view),
 			select: (section) => select(section),

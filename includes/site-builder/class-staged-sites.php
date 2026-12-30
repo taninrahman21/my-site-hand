@@ -19,7 +19,8 @@ defined( 'ABSPATH' ) || exit;
 class Staged_Sites {
 
 	/**
-	 * Post type name.
+	 * Post type name. The short name is public since 1.4.0: drafts on
+	 * existing sites are stored under it.
 	 *
 	 * @var string
 	 */

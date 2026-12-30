@@ -9,15 +9,15 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-30T04:46:00+00:00\n"
+"POT-Creation-Date: 2026-12-30T05:47:28+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: my-site-hand\n"
 
 #. Plugin Name of the plugin
 #: my-site-hand.php
-#: admin/class-admin.php:102
 #: admin/class-admin.php:103
+#: admin/class-admin.php:104
 #: includes/class-core-site-health.php:107
 #: templates/admin/tools.php:275
 #: templates/partials/header.php:18
@@ -26,7 +26,7 @@ msgstr ""
 
 #. Plugin URI of the plugin
 #: my-site-hand.php
-msgid "https://wordpress.org/plugins/my-site-hand"
+msgid "https://mysitehand.netlify.app/"
 msgstr ""
 
 #. Description of the plugin
@@ -45,152 +45,157 @@ msgid "https://github.com/taninrahman21"
 msgstr ""
 
 #. translators: %d: number of things to do
-#: admin/class-admin.php:108
+#: admin/class-admin.php:109
 #, php-format
 msgid "%d thing needs you"
 msgid_plural "%d things need you"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/class-admin.php:120
-#: admin/class-admin.php:126
+#: admin/class-admin.php:121
+#: admin/class-admin.php:127
 #: admin/class-ui.php:182
 #: templates/admin/audit-log.php:248
 msgid "Website"
 msgstr ""
 
-#: admin/class-admin.php:121
+#: admin/class-admin.php:122
 #: admin/class-ui.php:183
 #: templates/admin/abilities.php:146
 #: templates/admin/tokens.php:74
 msgid "AI apps"
 msgstr ""
 
-#: admin/class-admin.php:122
+#: admin/class-admin.php:123
 #: admin/class-ui.php:184
 #: templates/admin/audit-log.php:111
 msgid "History"
 msgstr ""
 
-#: admin/class-admin.php:123
+#: admin/class-admin.php:124
 #: admin/class-ui.php:195
 #: templates/admin/abilities.php:212
-#: templates/partials/checkup.php:141
+#: templates/partials/checkup.php:102
 msgid "Settings"
 msgstr ""
 
-#: admin/class-admin.php:124
+#: admin/class-admin.php:125
 #: admin/class-ui.php:196
 #: templates/partials/help-nav.php:10
 msgid "Help"
 msgstr ""
 
-#: admin/class-admin.php:127
+#: admin/class-admin.php:128
 msgid "Checkup"
 msgstr ""
 
-#: admin/class-admin.php:136
+#: admin/class-admin.php:137
 #: templates/admin/abilities.php:147
 #: templates/admin/settings.php:272
 #: templates/admin/tokens.php:265
 msgid "Exact actions"
 msgstr ""
 
-#: admin/class-admin.php:137
+#: admin/class-admin.php:138
 #: templates/admin/tools.php:138
 msgid "Fix a connection"
 msgstr ""
 
-#: admin/class-admin.php:138
+#: admin/class-admin.php:139
 #: templates/admin/feature-request.php:22
 #: templates/admin/settings.php:547
 msgid "Suggest an idea"
 msgstr ""
 
 #. translators: %s: page name
-#: admin/class-admin.php:154
+#: admin/class-admin.php:155
 #, php-format
 msgid "%s - My Site Hand"
 msgstr ""
 
-#: admin/class-admin.php:406
+#: admin/class-admin.php:434
 msgid "Copied!"
 msgstr ""
 
-#: admin/class-admin.php:407
+#: admin/class-admin.php:435
 msgid "Are you sure you want to revoke this token?"
 msgstr ""
 
-#: admin/class-admin.php:408
+#: admin/class-admin.php:436
 #: assets/js/site-builder.js:1402
 msgid "Saving..."
 msgstr ""
 
-#: admin/class-admin.php:409
+#: admin/class-admin.php:437
 msgid "Saved!"
 msgstr ""
 
-#: admin/class-admin.php:410
+#: admin/class-admin.php:438
 msgid "An error occurred. Please try again."
 msgstr ""
 
-#: admin/class-admin.php:411
+#: admin/class-admin.php:439
 msgid "Cache cleared!"
 msgstr ""
 
 #. translators: 1: AI provider name, 2: model name
-#: admin/class-admin.php:603
+#: admin/class-admin.php:631
 #, php-format
 msgid "%1$s, %2$s"
 msgstr ""
 
-#: admin/class-admin.php:720
-#: admin/class-admin.php:733
-#: admin/class-admin.php:746
-#: admin/class-admin.php:759
-#: admin/class-admin.php:772
-#: admin/class-admin.php:785
-#: admin/class-admin.php:798
-#: admin/class-admin.php:811
-#: admin/class-admin.php:891
+#: admin/class-admin.php:748
+#: admin/class-admin.php:761
+#: admin/class-admin.php:774
+#: admin/class-admin.php:787
+#: admin/class-admin.php:800
+#: admin/class-admin.php:813
+#: admin/class-admin.php:826
+#: admin/class-admin.php:839
+#: admin/class-admin.php:919
 msgid "You do not have permission to access this page."
 msgstr ""
 
-#: admin/class-admin.php:824
+#: admin/class-admin.php:852
 msgid "Please fill in all required fields."
 msgstr ""
 
-#: admin/class-admin.php:866
+#: admin/class-admin.php:894
 msgid "Thank you! Your feature request has been successfully submitted to the developer."
 msgstr ""
 
 #. translators: %s: the mailer error message
-#: admin/class-admin.php:871
+#: admin/class-admin.php:899
 #, php-format
 msgid "Failed to send email. Mailer error: %s"
 msgstr ""
 
-#: admin/class-admin.php:873
+#: admin/class-admin.php:901
 msgid "Failed to send email. Please check your server SMTP settings or contact builtbytanin@gmail.com directly."
 msgstr ""
 
-#: admin/class-admin.php:1001
+#: admin/class-admin.php:1017
 #: templates/admin/dashboard.php:66
 msgid "Open"
 msgstr ""
 
-#: admin/class-admin.php:1020
+#: admin/class-admin.php:1036
 #: templates/admin/documentation.php:59
 #: templates/partials/header.php:44
 msgid "See what it can do"
 msgstr ""
 
-#: admin/class-admin.php:1021
+#: admin/class-admin.php:1037
 #: templates/admin/dashboard.php:66
 #: templates/admin/dashboard.php:109
 #: templates/admin/documentation.php:59
 #: templates/partials/header.php:44
 msgid "(opens in a new tab)"
+msgstr ""
+
+#: admin/class-ui.php:263
+#: assets/js/health-scan.js:416
+msgid "Open in WordPress"
 msgstr ""
 
 #: api/class-rest-controller.php:768
@@ -250,7 +255,7 @@ msgid "Nothing to export"
 msgstr ""
 
 #: api/class-rest-controller.php:1444
-#: api/class-rest-controller.php:1897
+#: api/class-rest-controller.php:1906
 msgid "Security check failed."
 msgstr ""
 
@@ -284,46 +289,46 @@ msgstr ""
 msgid "This report link is not valid. It may have expired or been revoked."
 msgstr ""
 
-#: api/class-rest-controller.php:1776
-#: api/class-rest-controller.php:1847
-#: api/class-rest-controller.php:1954
+#: api/class-rest-controller.php:1785
+#: api/class-rest-controller.php:1856
+#: api/class-rest-controller.php:1963
 msgid "Nonce verification failed."
 msgstr ""
 
-#: api/class-rest-controller.php:1783
+#: api/class-rest-controller.php:1792
 msgid "Label is required."
 msgstr ""
 
-#: api/class-rest-controller.php:1789
+#: api/class-rest-controller.php:1798
 msgid "Limited access tokens must select at least one ability."
 msgstr ""
 
 #. translators: %s: the invalid IP address or CIDR range
-#: api/class-rest-controller.php:1799
+#: api/class-rest-controller.php:1808
 #: assets/js/token-manager.js:320
 #, php-format,js-format
 msgid "Invalid IP or CIDR format: %s"
 msgstr ""
 
-#: api/class-rest-controller.php:1817
+#: api/class-rest-controller.php:1826
 msgid "Save this token — it will not be shown again."
 msgstr ""
 
-#: api/class-rest-controller.php:1834
+#: api/class-rest-controller.php:1843
 msgid "That app is not connected any more. Reload the page."
 msgstr ""
 
-#: api/class-rest-controller.php:1856
+#: api/class-rest-controller.php:1865
 msgid "Failed to revoke token."
 msgstr ""
 
-#: api/class-rest-controller.php:1905
+#: api/class-rest-controller.php:1914
 #: includes/class-report-exporter.php:58
 msgid "Could not open output stream."
 msgstr ""
 
 #. translators: %d: number of transients cleared
-#: api/class-rest-controller.php:1965
+#: api/class-rest-controller.php:1974
 #, php-format
 msgid "Cleared %d cached items."
 msgstr ""
@@ -1097,100 +1102,100 @@ msgstr ""
 msgid "Open the Checkup page for the details."
 msgstr ""
 
-#: includes/class-health-reporter.php:114
+#: includes/class-health-reporter.php:115
 msgid "Once Monthly"
 msgstr ""
 
 #. translators: %s: site name
-#: includes/class-health-reporter.php:290
+#: includes/class-health-reporter.php:291
 #, php-format
 msgid "[%s] Your site report"
 msgstr ""
 
 #. translators: 1: number of new issues, 2: check name
-#: includes/class-health-reporter.php:381
-#: includes/class-health-reporter.php:476
+#: includes/class-health-reporter.php:382
+#: includes/class-health-reporter.php:477
 #, php-format
 msgid "%1$d new %2$s issue"
 msgid_plural "%1$d new %2$s issues"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-health-reporter.php:392
-#: includes/class-health-reporter.php:471
+#: includes/class-health-reporter.php:393
+#: includes/class-health-reporter.php:472
 msgid "No new problems since your last scan."
 msgstr ""
 
 #. translators: %d: previous score
-#: includes/class-health-reporter.php:399
+#: includes/class-health-reporter.php:400
 #, php-format
 msgid "up from %d last time"
 msgstr ""
 
-#: includes/class-health-reporter.php:402
+#: includes/class-health-reporter.php:403
 msgid "your first scan"
 msgstr ""
 
 #. translators: %d: previous score
-#: includes/class-health-reporter.php:407
+#: includes/class-health-reporter.php:408
 #, php-format
 msgid "down from %d last time"
 msgstr ""
 
-#: includes/class-health-reporter.php:418
-#: includes/class-health-reporter.php:452
+#: includes/class-health-reporter.php:419
+#: includes/class-health-reporter.php:453
 msgid "Your site report"
 msgstr ""
 
-#: includes/class-health-reporter.php:423
+#: includes/class-health-reporter.php:424
 msgid "out of 100"
 msgstr ""
 
-#: includes/class-health-reporter.php:431
+#: includes/class-health-reporter.php:432
 msgid "View full report"
 msgstr ""
 
-#: includes/class-health-reporter.php:434
+#: includes/class-health-reporter.php:435
 msgid "You are getting this because scheduled site reports are on for this site."
 msgstr ""
 
-#: includes/class-health-reporter.php:435
+#: includes/class-health-reporter.php:436
 msgid "Turn these off"
 msgstr ""
 
 #. translators: %d: health score out of 100
-#: includes/class-health-reporter.php:456
+#: includes/class-health-reporter.php:457
 #, php-format
 msgid "Score: %d/100"
 msgstr ""
 
 #. translators: %d: previous health score
-#: includes/class-health-reporter.php:463
+#: includes/class-health-reporter.php:464
 #, php-format
 msgid "Previously: %d"
 msgstr ""
 
-#: includes/class-health-reporter.php:484
+#: includes/class-health-reporter.php:485
 msgid "View the full report:"
 msgstr ""
 
-#: includes/class-health-reporter.php:487
+#: includes/class-health-reporter.php:488
 msgid "Turn these emails off:"
 msgstr ""
 
-#: includes/class-health-reporter.php:534
+#: includes/class-health-reporter.php:535
 msgid "That unsubscribe link is not valid. You can turn reports off in My Site Hand settings."
 msgstr ""
 
-#: includes/class-health-reporter.php:535
+#: includes/class-health-reporter.php:536
 msgid "Link expired"
 msgstr ""
 
-#: includes/class-health-reporter.php:546
+#: includes/class-health-reporter.php:547
 msgid "Done. This site will not email you site reports again."
 msgstr ""
 
-#: includes/class-health-reporter.php:547
+#: includes/class-health-reporter.php:548
 msgid "Reports turned off"
 msgstr ""
 
@@ -1501,9 +1506,9 @@ msgstr[1] ""
 #: includes/class-plugin.php:421
 #: includes/class-plugin.php:457
 #: includes/class-plugin.php:509
-#: includes/class-plugin.php:611
-#: includes/class-plugin.php:638
-#: includes/class-review-prompt.php:232
+#: includes/class-plugin.php:610
+#: includes/class-plugin.php:637
+#: includes/class-review-prompt.php:201
 msgid "Permission denied."
 msgstr ""
 
@@ -1539,27 +1544,27 @@ msgstr ""
 msgid "Option not allowed via AJAX."
 msgstr ""
 
-#: includes/class-plugin.php:552
+#: includes/class-plugin.php:551
 msgid "That is not a valid email address."
 msgstr ""
 
-#: includes/class-plugin.php:563
+#: includes/class-plugin.php:562
 msgid "That does not look like an API key. Paste it again, without spaces or quotes."
 msgstr ""
 
-#: includes/class-plugin.php:581
+#: includes/class-plugin.php:580
 msgid "That model is not offered by the selected provider."
 msgstr ""
 
-#: includes/class-plugin.php:619
+#: includes/class-plugin.php:618
 msgid "Database tables verified and repaired."
 msgstr ""
 
-#: includes/class-plugin.php:622
+#: includes/class-plugin.php:621
 msgid "Unknown fix action."
 msgstr ""
 
-#: includes/class-plugin.php:647
+#: includes/class-plugin.php:646
 msgid "Connected. Your key works."
 msgstr ""
 
@@ -1580,8 +1585,8 @@ msgid "Too many requests. Please try again later."
 msgstr ""
 
 #: includes/class-report-exporter.php:35
-#: templates/export/health-print.php:288
-#: templates/export/shared-report.php:172
+#: templates/export/health-print.php:102
+#: templates/export/shared-report.php:85
 msgid "Check"
 msgstr ""
 
@@ -1619,7 +1624,7 @@ msgid "Not applicable to this site"
 msgstr ""
 
 #: includes/class-report-exporter.php:259
-#: templates/export/shared-report.php:188
+#: templates/export/shared-report.php:101
 msgid "Could not run"
 msgstr ""
 
@@ -1628,7 +1633,7 @@ msgid "Not run"
 msgstr ""
 
 #: includes/class-report-exporter.php:265
-#: templates/export/shared-report.php:190
+#: templates/export/shared-report.php:103
 msgid "Nothing found"
 msgstr ""
 
@@ -1670,15 +1675,15 @@ msgstr ""
 msgid "The share link could not be saved."
 msgstr ""
 
-#: includes/class-sign-in.php:316
+#: includes/class-sign-in.php:315
 msgid "This website does not know the app that sent you here. Remove the website from the app and add it again."
 msgstr ""
 
-#: includes/class-sign-in.php:346
+#: includes/class-sign-in.php:345
 msgid "This website could not check the app that sent you here. Try again in a minute."
 msgstr ""
 
-#: includes/class-sign-in.php:477
+#: includes/class-sign-in.php:476
 msgid "AI app"
 msgstr ""
 
@@ -3219,63 +3224,63 @@ msgstr ""
 msgid "Give the page a name."
 msgstr ""
 
-#: includes/site-builder/class-site-preview.php:784
-#: includes/site-builder/class-site-preview.php:827
-#: includes/site-builder/class-site-preview.php:832
+#: includes/site-builder/class-site-preview.php:785
+#: includes/site-builder/class-site-preview.php:831
+#: includes/site-builder/class-site-preview.php:836
 msgid "Site preview"
 msgstr ""
 
-#: includes/site-builder/class-site-preview.php:786
+#: includes/site-builder/class-site-preview.php:787
 #: assets/js/site-builder.js:706
 #: assets/js/site-builder.js:1797
 #: assets/js/site-builder.js:1800
 msgid "Preview"
 msgstr ""
 
-#: includes/site-builder/class-site-preview.php:787
+#: includes/site-builder/class-site-preview.php:788
 #: assets/js/site-builder.js:1801
 msgid "Only you can see this. Nothing has changed on your site yet."
 msgstr ""
 
-#: includes/site-builder/class-site-preview.php:789
+#: includes/site-builder/class-site-preview.php:790
 #: assets/js/site-builder.js:1802
 msgid "Device"
 msgstr ""
 
-#: includes/site-builder/class-site-preview.php:792
+#: includes/site-builder/class-site-preview.php:793
 #: assets/js/site-builder.js:1759
 msgid "Desktop"
 msgstr ""
 
-#: includes/site-builder/class-site-preview.php:793
+#: includes/site-builder/class-site-preview.php:794
 #: assets/js/page-editor.js:802
 #: assets/js/site-builder.js:1759
 msgid "Tablet"
 msgstr ""
 
-#: includes/site-builder/class-site-preview.php:794
+#: includes/site-builder/class-site-preview.php:795
 #: assets/js/site-builder.js:1759
 msgid "Mobile"
 msgstr ""
 
-#: includes/site-builder/class-site-preview.php:802
+#: includes/site-builder/class-site-preview.php:803
 #: assets/js/site-builder.js:1805
 msgid "Back to editor"
 msgstr ""
 
-#: includes/site-builder/class-site-preview.php:803
+#: includes/site-builder/class-site-preview.php:804
 #: assets/js/site-builder.js:701
 #: assets/js/site-builder.js:1175
 msgid "Discard"
 msgstr ""
 
-#: includes/site-builder/class-site-preview.php:804
+#: includes/site-builder/class-site-preview.php:805
 #: assets/js/site-builder.js:707
 #: assets/js/site-builder.js:1806
 msgid "Apply to my site"
 msgstr ""
 
-#: includes/site-builder/class-staged-sites.php:44
+#: includes/site-builder/class-staged-sites.php:45
 msgid "Staged sites"
 msgstr ""
 
@@ -3316,13 +3321,13 @@ msgid "The theme was not found after installing."
 msgstr ""
 
 #. translators: 1: required PHP version 2: current PHP version
-#: my-site-hand.php:44
+#: my-site-hand.php:43
 #, php-format
 msgid "My Site Hand requires PHP %1$s or higher. You are running PHP %2$s. Please upgrade PHP."
 msgstr ""
 
 #. translators: %s: URL to tokens page
-#: my-site-hand.php:116
+#: my-site-hand.php:168
 #, php-format
 msgid "<strong>My Site Hand Security Update:</strong> API Token permissions are now enforced strictly. Your existing tokens have been preserved with full access to prevent connection breaks. Please <a href=\"%s\">review your tokens</a> to narrow their scope."
 msgstr ""
@@ -3828,7 +3833,7 @@ msgid "Does it send my data anywhere?"
 msgstr ""
 
 #: templates/admin/documentation.php:102
-msgid "No. Everything runs on your own website. Your content goes only to the AI apps you connect, when they ask for it, and to the AI company whose key you add in Settings, if you add one."
+msgid "Not your content. It goes only to the AI apps you connect, when they ask for it, and to the AI company whose key you add in Settings, if you add one. After installing, we ask once if you want to share usage data through a service called Freemius. If you chose Skip, it gets nothing, unless you send the feedback form when you deactivate the plugin."
 msgstr ""
 
 #: templates/admin/documentation.php:105
@@ -3958,7 +3963,7 @@ msgid "Straight to the developer"
 msgstr ""
 
 #: templates/admin/feature-request.php:99
-msgid "Your message is emailed to builtbytanin@gmail.com. No tracker in between."
+msgid "Your message is emailed to builtbytanin@gmail.com and goes nowhere else."
 msgstr ""
 
 #: templates/admin/feature-request.php:102
@@ -4698,7 +4703,7 @@ msgid "Use my address"
 msgstr ""
 
 #: templates/admin/tokens.php:369
-#: templates/partials/checkup.php:156
+#: templates/partials/checkup.php:117
 #: assets/js/admin.js:205
 #: assets/js/health-ai-fix.js:733
 #: assets/js/health-scan.js:827
@@ -4746,7 +4751,7 @@ msgstr ""
 #: templates/admin/tokens.php:482
 #: templates/admin/tokens.php:492
 #: templates/admin/tokens.php:502
-#: templates/partials/checkup.php:360
+#: templates/partials/checkup.php:321
 #: templates/partials/connect-steps.php:64
 #: templates/partials/connect-steps.php:80
 #: templates/partials/connect-steps.php:109
@@ -5008,48 +5013,48 @@ msgstr ""
 msgid "Suggest a feature"
 msgstr ""
 
-#: templates/export/health-print.php:25
-#: templates/export/shared-report.php:224
+#: templates/export/health-print.php:22
+#: templates/export/shared-report.php:137
 msgid "Generated by My Site Hand"
 msgstr ""
 
 #. translators: %s: site name
-#: templates/export/health-print.php:37
+#: templates/export/health-print.php:34
 #: templates/export/shared-report.php:42
 #, php-format
 msgid "Site Health Report — %s"
 msgstr ""
 
-#: templates/export/health-print.php:232
+#: templates/export/health-print.php:46
 msgid "Print or save as PDF"
 msgstr ""
 
-#: templates/export/health-print.php:233
+#: templates/export/health-print.php:47
 msgid "Choose \"Save as PDF\" as the destination in your browser's print dialog."
 msgstr ""
 
 #. translators: %s: date and time the scan ran
-#: templates/export/health-print.php:258
+#: templates/export/health-print.php:72
 #, php-format
 msgid "Scanned %s"
 msgstr ""
 
-#: templates/export/health-print.php:270
+#: templates/export/health-print.php:84
 msgid "/100"
 msgstr ""
 
 #. translators: 1: signed score change such as "+6", 2: the previous score
-#: templates/export/health-print.php:276
+#: templates/export/health-print.php:90
 #, php-format
 msgid "%1$s since the last scan (was %2$d)"
 msgstr ""
 
-#: templates/export/health-print.php:289
+#: templates/export/health-print.php:103
 msgid "Result"
 msgstr ""
 
 #. translators: %d: number of issues found but not listed in this report
-#: templates/export/health-print.php:329
+#: templates/export/health-print.php:143
 #, php-format
 msgid "%d more issue was found but is not listed here."
 msgid_plural "%d more issues were found but are not listed here."
@@ -5057,43 +5062,43 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: date the scan ran
-#: templates/export/shared-report.php:145
+#: templates/export/shared-report.php:58
 #, php-format
 msgid "Site health scan of %s"
 msgstr ""
 
-#: templates/export/shared-report.php:154
+#: templates/export/shared-report.php:67
 msgid "/ 100"
 msgstr ""
 
 #. translators: %s: signed score change such as "+6"
-#: templates/export/shared-report.php:162
+#: templates/export/shared-report.php:75
 #, php-format
 msgid "%s since the previous scan"
 msgstr ""
 
-#: templates/export/shared-report.php:173
+#: templates/export/shared-report.php:86
 msgid "Issues found"
 msgstr ""
 
-#: templates/export/shared-report.php:186
+#: templates/export/shared-report.php:99
 msgid "Not applicable"
 msgstr ""
 
 #. translators: %d: number of issues
-#: templates/export/shared-report.php:198
+#: templates/export/shared-report.php:111
 #, php-format
 msgid "%d issue"
 msgid_plural "%d issues"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/export/shared-report.php:212
+#: templates/export/shared-report.php:125
 msgid "This is a summary. It shows how many issues each check found and nothing about what they were — no file names, no page addresses, no plugin or version details."
 msgstr ""
 
 #. translators: %s: date the link stops working
-#: templates/export/shared-report.php:216
+#: templates/export/shared-report.php:129
 #, php-format
 msgid "This link stops working on %s."
 msgstr ""
@@ -5111,72 +5116,67 @@ msgstr[1] ""
 msgid "You review every suggestion before anything is saved."
 msgstr ""
 
-#: templates/partials/checkup.php:113
-#: assets/js/health-scan.js:416
-msgid "Open in WordPress"
-msgstr ""
-
-#: templates/partials/checkup.php:126
+#: templates/partials/checkup.php:87
 msgid "Your website is live"
 msgstr ""
 
-#: templates/partials/checkup.php:133
+#: templates/partials/checkup.php:94
 msgid "Let us look it over"
 msgstr ""
 
-#: templates/partials/checkup.php:134
+#: templates/partials/checkup.php:95
 msgid "We look for broken links, pictures nobody described and pages that are hard to find on Google. It takes about 30 seconds and changes nothing."
 msgstr ""
 
-#: templates/partials/checkup.php:135
+#: templates/partials/checkup.php:96
 msgid "Start the checkup"
 msgstr ""
 
 #. translators: %s: link to the settings page
-#: templates/partials/checkup.php:140
+#: templates/partials/checkup.php:101
 #, php-format
-msgid "We also check now and then on our own, and email you when something changes. You can turn that off in %s."
+msgid "We only look when you ask. Want it done every week? Turn that on in %s."
 msgstr ""
 
-#: templates/partials/checkup.php:168
+#: templates/partials/checkup.php:129
 msgid "Links open, pictures have words, and nothing is out of date. We look again by ourselves and only write to you when something changes."
 msgstr ""
 
-#: templates/partials/checkup.php:172
+#: templates/partials/checkup.php:133
 #: assets/js/health-scan.js:316
 msgid "Smaller things and what is already fine"
 msgstr ""
 
-#: templates/partials/checkup.php:173
+#: templates/partials/checkup.php:134
 #: assets/js/health-scan.js:315
 msgid "What we look at"
 msgstr ""
 
-#: templates/partials/checkup.php:178
+#: templates/partials/checkup.php:139
 msgid "Fix first"
 msgstr ""
 
-#: templates/partials/checkup.php:178
+#: templates/partials/checkup.php:139
 msgid "Then improve these"
 msgstr ""
 
-#: templates/partials/checkup.php:212
+#: templates/partials/checkup.php:173
 #: assets/js/health-scan.js:327
 msgid "Not needed here"
 msgstr ""
 
-#: templates/partials/checkup.php:214
+#: templates/partials/checkup.php:175
 #: assets/js/health-scan.js:330
 msgid "Could not check"
 msgstr ""
 
-#: templates/partials/checkup.php:216
+#: templates/partials/checkup.php:177
 #: assets/js/health-scan.js:336
 msgid "Fine"
 msgstr ""
 
 #. translators: %d: number of issues found
-#: templates/partials/checkup.php:220
+#: templates/partials/checkup.php:181
 #: assets/js/health-scan.js:340
 #, php-format,js-format
 msgid "%d found"
@@ -5185,138 +5185,138 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: number of issues shown, 2: total issues found
-#: templates/partials/checkup.php:243
+#: templates/partials/checkup.php:204
 #, php-format
 msgid "Showing the first %1$d of %2$d. Fix these and check again to see more."
 msgstr ""
 
 #. translators: %s: human readable time difference, e.g. "5 minutes"
-#: templates/partials/checkup.php:267
+#: templates/partials/checkup.php:228
 #, php-format
 msgid "Checked %s ago."
 msgstr ""
 
 #. translators: %s: score from 0 to 100
-#: templates/partials/checkup.php:275
+#: templates/partials/checkup.php:236
 #, php-format
 msgid "Score: %s out of 100."
 msgstr ""
 
-#: templates/partials/checkup.php:284
+#: templates/partials/checkup.php:245
 msgid "Check again"
 msgstr ""
 
-#: templates/partials/checkup.php:285
+#: templates/partials/checkup.php:246
 msgid "Share a report"
 msgstr ""
 
-#: templates/partials/checkup.php:291
+#: templates/partials/checkup.php:252
 msgid "Save the report"
 msgstr ""
 
-#: templates/partials/checkup.php:295
+#: templates/partials/checkup.php:256
 msgid "Download PDF"
 msgstr ""
 
-#: templates/partials/checkup.php:297
+#: templates/partials/checkup.php:258
 msgid "Download as a spreadsheet"
 msgstr ""
 
-#: templates/partials/checkup.php:299
+#: templates/partials/checkup.php:260
 msgid "For the PDF, choose \"Save as PDF\" in the print window that opens."
 msgstr ""
 
-#: templates/partials/checkup.php:301
+#: templates/partials/checkup.php:262
 msgid "Send someone a link"
 msgstr ""
 
-#: templates/partials/checkup.php:305
+#: templates/partials/checkup.php:266
 msgid "A share link is public. Anyone who has it can open the report without logging in. Before you create one, this is exactly what it does and does not contain:"
 msgstr ""
 
-#: templates/partials/checkup.php:309
+#: templates/partials/checkup.php:270
 msgid "They will see"
 msgstr ""
 
-#: templates/partials/checkup.php:311
+#: templates/partials/checkup.php:272
 msgid "Your site name and the date of the scan"
 msgstr ""
 
-#: templates/partials/checkup.php:312
+#: templates/partials/checkup.php:273
 msgid "The score and its band"
 msgstr ""
 
-#: templates/partials/checkup.php:313
+#: templates/partials/checkup.php:274
 msgid "Each check by name, and how many issues it found"
 msgstr ""
 
-#: templates/partials/checkup.php:317
+#: templates/partials/checkup.php:278
 msgid "They will not see"
 msgstr ""
 
-#: templates/partials/checkup.php:319
+#: templates/partials/checkup.php:280
 msgid "Any file name, page address, or server path"
 msgstr ""
 
-#: templates/partials/checkup.php:320
+#: templates/partials/checkup.php:281
 msgid "Any post, media or user ID, or any edit link"
 msgstr ""
 
-#: templates/partials/checkup.php:321
+#: templates/partials/checkup.php:282
 msgid "Your plugin, theme, PHP or WordPress versions"
 msgstr ""
 
-#: templates/partials/checkup.php:322
+#: templates/partials/checkup.php:283
 msgid "The two security checks — those are left out entirely"
 msgstr ""
 
-#: templates/partials/checkup.php:327
+#: templates/partials/checkup.php:288
 msgid "The link shows a copy taken at the moment you create it, so checking your website again will not change what you already sent."
 msgstr ""
 
-#: templates/partials/checkup.php:332
+#: templates/partials/checkup.php:293
 msgid "Link expires after"
 msgstr ""
 
 #. translators: %d: number of days a share link stays valid
-#: templates/partials/checkup.php:340
+#: templates/partials/checkup.php:301
 #, php-format
 msgid "%d day"
 msgid_plural "%d days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/partials/checkup.php:348
+#: templates/partials/checkup.php:309
 #: assets/js/health-scan.js:1194
 msgid "Create link"
 msgstr ""
 
-#: templates/partials/checkup.php:355
+#: templates/partials/checkup.php:316
 msgid "Copy this link now. It is not stored anywhere and cannot be shown again."
 msgstr ""
 
-#: templates/partials/checkup.php:371
+#: templates/partials/checkup.php:332
 msgid "Created"
 msgstr ""
 
-#: templates/partials/checkup.php:372
+#: templates/partials/checkup.php:333
 msgid "Expires"
 msgstr ""
 
-#: templates/partials/checkup.php:373
+#: templates/partials/checkup.php:334
 msgid "Views"
 msgstr ""
 
-#: templates/partials/checkup.php:374
+#: templates/partials/checkup.php:335
 msgid "Actions"
 msgstr ""
 
-#: templates/partials/checkup.php:389
+#: templates/partials/checkup.php:350
 #: assets/js/health-scan.js:1153
 msgid "Revoke"
 msgstr ""
 
-#: templates/partials/checkup.php:399
+#: templates/partials/checkup.php:360
 msgid "No share links yet."
 msgstr ""
 

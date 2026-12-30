@@ -21,7 +21,7 @@
 	/** -----------------------------------------------------------------------
 	 * Core utilities
 	 * ---------------------------------------------------------------------- */
-	window.msh = {
+	window.mysitehand = {
 		/**
 		 * Toggle an individual ability via AJAX.
 		 * 
@@ -328,7 +328,7 @@
 	 * @param {string} test - 'endpoint' or 'signin'.
 	 * @return {Promise<{ok: boolean, message: string}>} Result.
 	 */
-	window.msh.testConnection = function (test) {
+	window.mysitehand.testConnection = function (test) {
 		const ask = (url, options) => fetch(url, Object.assign(
 			{ credentials: 'omit', cache: 'no-store', signal: AbortSignal.timeout(15000) },
 			options
@@ -382,7 +382,7 @@
 	 *
 	 * @param {string} test - 'endpoint' or 'signin'.
 	 */
-	window.msh.runDiagnostic = function (test) {
+	window.mysitehand.runDiagnostic = function (test) {
 		this._showToast(__('Running the test…', 'my-site-hand'));
 		this.testConnection(test).then(result => this._showToast(result.message, result.ok ? undefined : 'error'));
 	};
@@ -392,7 +392,7 @@
 	 *
 	 * @param {string} action - Action name.
 	 */
-	window.msh.fixAction = function (action) {
+	window.mysitehand.fixAction = function (action) {
 		if (action === 'regen_cache') {
 			this.clearCache();
 			return;
@@ -577,7 +577,7 @@
 		const serve = e.target.closest('[data-msh-serve]');
 		if (serve) {
 			serve.disabled = true;
-			window.msh.saveOption('mysitehand_enabled', serve.dataset.mshServe).then(saved => {
+			window.mysitehand.saveOption('mysitehand_enabled', serve.dataset.mshServe).then(saved => {
 				if (saved) {
 					window.location.reload();
 				} else {
@@ -589,7 +589,7 @@
 
 	// The real front page as a picture: no admin bar, scaled to the card. If
 	// the browser may not show it, the site name behind it stays visible.
-	window.msh.showSitePic = function (pic) {
+	window.mysitehand.showSitePic = function (pic) {
 		const frame = pic && pic.querySelector('iframe');
 		if (!frame) return;
 
@@ -613,7 +613,7 @@
 	};
 
 	document.addEventListener('DOMContentLoaded', function () {
-		window.msh.showSitePic(document.querySelector('[data-msh-sitepic]'));
+		window.mysitehand.showSitePic(document.querySelector('[data-msh-sitepic]'));
 	});
 
 	// A link to a section inside a closed fold opens that fold.

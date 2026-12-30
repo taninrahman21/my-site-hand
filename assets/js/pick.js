@@ -29,7 +29,7 @@
 		startup: __('startup app software saas tech product company', 'my-site-hand'),
 	});
 
-	window.mshPick = function (X) {
+	window.mysitehandPick = function (X) {
 		const { S, D, el, modal } = X;
 		const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 		const WIDE = 1440;

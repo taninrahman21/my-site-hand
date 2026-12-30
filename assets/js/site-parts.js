@@ -11,7 +11,7 @@
 	/**
 	 * @param {Object} X What site-builder.js shares: state, helpers and saving.
 	 */
-	window.mshSiteParts = function (X) {
+	window.mysitehandSiteParts = function (X) {
 		const { S, D, el, toast, modal } = X;
 
 		const details = () => S.details[S.staged.slug];

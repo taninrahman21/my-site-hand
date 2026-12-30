@@ -154,8 +154,8 @@ foreach ($my_site_hand_module_labels as $my_site_hand_slug => $my_site_hand_labe
 							); ?></p>
 						</div>
 						<div class="msh-actions">
-							<button type="button" class="msh-btn" onclick="msh.toggleAllAbilities(false)"><?php esc_html_e('Turn all off', 'my-site-hand'); ?></button>
-							<button type="button" class="msh-btn" onclick="msh.toggleAllAbilities(true)"><?php esc_html_e('Turn all on', 'my-site-hand'); ?></button>
+							<button type="button" class="msh-btn" onclick="mysitehand.toggleAllAbilities(false)"><?php esc_html_e('Turn all off', 'my-site-hand'); ?></button>
+							<button type="button" class="msh-btn" onclick="mysitehand.toggleAllAbilities(true)"><?php esc_html_e('Turn all on', 'my-site-hand'); ?></button>
 						</div>
 					</div>
 
@@ -241,7 +241,7 @@ foreach ($my_site_hand_module_labels as $my_site_hand_slug => $my_site_hand_labe
 													<span class="msh-switch-text" data-on="<?php esc_attr_e('On', 'my-site-hand'); ?>" data-off="<?php esc_attr_e('Off', 'my-site-hand'); ?>"></span>
 													<label class="msh-switch">
 														<input type="checkbox" <?php checked($my_site_hand_is_enabled); ?>
-															onchange="msh.toggleAbility('<?php echo esc_js($my_site_hand_name); ?>', this.checked)" />
+															onchange="mysitehand.toggleAbility('<?php echo esc_js($my_site_hand_name); ?>', this.checked)" />
 														<span class="msh-slider"></span>
 													</label>
 												</span>

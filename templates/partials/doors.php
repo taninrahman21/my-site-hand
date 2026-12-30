@@ -152,7 +152,7 @@ foreach ($my_site_hand_tokens as $my_site_hand_token) {
 								printf(esc_html__('Open %s again', 'my-site-hand'), esc_html($my_site_hand_door['name']));
 								?></button>
 							<?php endif; ?>
-							<button type="button" class="<?php echo '' === $my_site_hand_door['open'] ? 'msh-btn' : 'msh-textlink'; ?>" onclick="msh.copyText('<?php echo esc_js($my_site_hand_link); ?>')"><?php esc_html_e('Copy the link', 'my-site-hand'); ?></button>
+							<button type="button" class="<?php echo '' === $my_site_hand_door['open'] ? 'msh-btn' : 'msh-textlink'; ?>" onclick="mysitehand.copyText('<?php echo esc_js($my_site_hand_link); ?>')"><?php esc_html_e('Copy the link', 'my-site-hand'); ?></button>
 							<button type="button" class="msh-textlink" data-msh-check aria-expanded="false"><?php esc_html_e('It is not working', 'my-site-hand'); ?></button>
 							<button type="button" class="msh-textlink" data-msh-again><?php esc_html_e('Pick another app', 'my-site-hand'); ?></button>
 						</div>
@@ -161,7 +161,7 @@ foreach ($my_site_hand_tokens as $my_site_hand_token) {
 								<summary><?php esc_html_e('Nothing opened? Paste it yourself', 'my-site-hand'); ?></summary>
 								<p><?php esc_html_e('Put this in the file .cursor/mcp.json in your home folder. Then open the MCP settings in Cursor and connect.', 'my-site-hand'); ?></p>
 								<pre id="msh-signin-cursor"><?php echo esc_html($my_site_hand_config); ?></pre>
-								<button type="button" class="msh-textlink" onclick="msh.copyText('msh-signin-cursor')"><?php esc_html_e('Copy these settings', 'my-site-hand'); ?></button>
+								<button type="button" class="msh-textlink" onclick="mysitehand.copyText('msh-signin-cursor')"><?php esc_html_e('Copy these settings', 'my-site-hand'); ?></button>
 							</details>
 						<?php elseif ('vscode' === $my_site_hand_app): ?>
 							<details>

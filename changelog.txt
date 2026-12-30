@@ -17,6 +17,8 @@ History and undo
 
 Checkup
 * **New: Checkup on the page.** Problems appear as numbers on your real website, beside the list of what to fix first.
+* **Changed:** New websites are checked only when you ask, or on the schedule you choose in Settings. A schedule you already have stays.
+* **Security:** Link checks no longer reach addresses inside your server's private network.
 * **Improved:** A repaired problem leaves the report at once, and comes back if you undo the repair.
 * **Fixed:** Turning off the report emails now works on sites where the setting had never been saved.
 
@@ -27,6 +29,7 @@ AI apps
 * **Fixed:** Block settings and backslashes are kept when an AI app or the checkup edits pages, alt text or meta descriptions.
 
 Admin
+* **New:** The plugin asks once if you want update emails and to share usage data through Freemius. You can skip it, and everything works the same.
 * **Improved:** Three places instead of five: Website, AI apps and History. Home and Checkup are now part of Website. Old addresses still work.
 
 = 1.5.0 - 26 December 2026 =

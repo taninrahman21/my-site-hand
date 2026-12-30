@@ -31,7 +31,7 @@ $my_site_hand_name   = $my_site_hand_draft
 
 wp_localize_script(
 	'msh-website',
-	'mshWebsite',
+	'mysitehandWebsite',
 	[
 		'draft'   => (bool) $my_site_hand_draft,
 		'pages'   => $my_site_hand_pages,

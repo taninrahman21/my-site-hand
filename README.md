@@ -172,7 +172,7 @@ Signing in is OAuth 2.1 with PKCE, dynamic client registration and client ID met
 | **Permissions** | Every ability checks the WordPress permissions of the user who connected the app, for each item it touches |
 | **Limits** | Hourly and daily request limits for each token |
 | **Log** | Every request is recorded with its input and result |
-| **Privacy** | No analytics, no tracking, no account |
+| **Privacy** | No account needed. Usage data through Freemius is opt-in and can be skipped |
 
 ---
 
@@ -189,7 +189,7 @@ templates/      Admin pages
 languages/      Translations
 ```
 
-The classes load through a static Composer classmap in `vendor/composer`. Add new classes there.
+The classes load through a static Composer classmap in `vendor/composer`. Add new classes there. `vendor/freemius` is the unchanged [Freemius SDK 2.13.5](https://github.com/Freemius/wordpress-sdk/tree/2.13.5).
 
 ---
 

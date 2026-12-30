@@ -14,7 +14,7 @@
 	 * @param {Object} X What site-builder.js shares: state, helpers and saving.
 	 * @param {Object} P What page-editor.js shares: the open view and ways to change it.
 	 */
-	window.mshPagePanel = function (X, P) {
+	window.mysitehandPagePanel = function (X, P) {
 		const { S, D, el, toast } = X;
 
 		const details = () => S.details[S.staged.slug];
@@ -24,7 +24,7 @@
 		const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 		const plain = (html) => {
 			const box = document.createElement('div');
-			box.append(...window.mshRichText.cleanNodes(String(html).replace(/<br\s*\/?>/gi, ' ')));
+			box.append(...window.mysitehandRichText.cleanNodes(String(html).replace(/<br\s*\/?>/gi, ' ')));
 			return box.textContent.replace(/\s+/g, ' ').trim();
 		};
 

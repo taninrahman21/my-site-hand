@@ -33,7 +33,7 @@
 		return 'windows';
 	}
 
-	window.mshTokens = {
+	window.mysitehandTokens = {
 
 		selectedOs: detectOs(),
 
@@ -114,8 +114,8 @@
 			const label = document.getElementById('msh-token-label')?.value?.trim();
 
 			if (!label) {
-				if (window.msh && window.msh._showToast) {
-					window.msh._showToast(__('Give the app a name first.', 'my-site-hand'), 'error');
+				if (window.mysitehand && window.mysitehand._showToast) {
+					window.mysitehand._showToast(__('Give the app a name first.', 'my-site-hand'), 'error');
 				}
 				document.getElementById('msh-token-label')?.focus();
 				return;
@@ -178,8 +178,8 @@
 					this._revealToken(data.token);
 				})
 				.catch(err => {
-					if (window.msh && window.msh._showToast) {
-						window.msh._showToast(err.message || i18n.error || 'Error occurred.', 'error');
+					if (window.mysitehand && window.mysitehand._showToast) {
+						window.mysitehand._showToast(err.message || i18n.error || 'Error occurred.', 'error');
 					}
 					if (btn) {
 						btn.disabled = false;
@@ -365,7 +365,7 @@
 		 * @param {string} os - 'windows', 'mac', 'linux'
 		 */
 		switchOsTab: function (os) {
-			window.mshTokens.selectedOs = os;
+			window.mysitehandTokens.selectedOs = os;
 
 			// Update tab styles.
 			const tabs = ['windows', 'mac', 'linux'];
@@ -416,7 +416,7 @@
 				label
 			);
 
-			window.msh.ask(msg, __('Disconnect', 'my-site-hand')).then(yes => yes && this._revoke(tokenId));
+			window.mysitehand.ask(msg, __('Disconnect', 'my-site-hand')).then(yes => yes && this._revoke(tokenId));
 		},
 
 		/**
@@ -433,19 +433,19 @@
 				.then(r => r.json())
 				.then(data => {
 					if (data.revoked) {
-						if (window.msh && window.msh._showToast) {
-							window.msh._showToast(__('Disconnected.', 'my-site-hand'));
+						if (window.mysitehand && window.mysitehand._showToast) {
+							window.mysitehand._showToast(__('Disconnected.', 'my-site-hand'));
 						}
 						setTimeout(() => window.location.reload(), 1000);
 					} else {
-						if (window.msh && window.msh._showToast) {
-							window.msh._showToast(data.message || i18n.error, 'error');
+						if (window.mysitehand && window.mysitehand._showToast) {
+							window.mysitehand._showToast(data.message || i18n.error, 'error');
 						}
 					}
 				})
 				.catch(() => {
-					if (window.msh && window.msh._showToast) {
-						window.msh._showToast(i18n.error || 'Error.', 'error');
+					if (window.mysitehand && window.mysitehand._showToast) {
+						window.mysitehand._showToast(i18n.error || 'Error.', 'error');
 					}
 				});
 		},
@@ -475,7 +475,7 @@
 			const tokenBtn = document.getElementById('msh-copy-token-btn');
 			if (tokenBtn) {
 				tokenBtn.onclick = () => {
-					window.msh.copyText('msh-new-token-value');
+					window.mysitehand.copyText('msh-new-token-value');
 				};
 			}
 
@@ -489,7 +489,7 @@
 			if (eyeOffIcon) eyeOffIcon.style.display = 'none';
 
 			// Populate guide details
-			this.switchOsTab(window.mshTokens.selectedOs || detectOs());
+			this.switchOsTab(window.mysitehandTokens.selectedOs || detectOs());
 
 			// Also populate Cursor fields for immediate use if user switches.
 			const urlInput = document.getElementById('msh-cursor-url');
@@ -589,12 +589,12 @@
 				.then(r => r.json().then(data => {
 					if (!r.ok) throw new Error(data.message || '');
 					Object.assign(was, { hand: button.dataset.pose, text: button.dataset.say, on: button });
-					window.msh._showToast(__('Saved. It counts from the next request.', 'my-site-hand'));
+					window.mysitehand._showToast(__('Saved. It counts from the next request.', 'my-site-hand'));
 				}))
 				.catch(error => {
 					// The old rule still counts, so show the old rule.
 					show(was.on, was.hand, was.text);
-					window.msh._showToast(error.message || i18n.error, 'error');
+					window.mysitehand._showToast(error.message || i18n.error, 'error');
 				})
 				.finally(() => { saving = false; });
 		});
@@ -605,7 +605,7 @@
 	if (!page) return;
 
 	document.querySelectorAll('[data-msh-key]').forEach(button => {
-		button.addEventListener('click', () => window.mshTokens.openGenerateModal());
+		button.addEventListener('click', () => window.mysitehandTokens.openGenerateModal());
 	});
 
 	const doors = page.querySelector('.msh-doors');
@@ -619,7 +619,7 @@
 	const open = () => {
 		const url = wait.dataset.open;
 		if (wait.hasAttribute('data-copy')) {
-			window.msh.copyText(wait.querySelector('code').id);
+			window.mysitehand.copyText(wait.querySelector('code').id);
 		}
 		if (!url) return;
 		if (url.startsWith('https:')) {
@@ -727,7 +727,7 @@
 		button.disabled = true;
 		button.setAttribute('aria-expanded', 'true');
 
-		const test = (which, good) => window.msh.testConnection(which)
+		const test = (which, good) => window.mysitehand.testConnection(which)
 			.then(result => line(result.ok, result.ok ? good : result.message));
 
 		test('endpoint', __('Your website answers AI apps.', 'my-site-hand'))

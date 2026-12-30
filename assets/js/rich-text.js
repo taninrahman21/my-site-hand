@@ -58,5 +58,5 @@
 		return holder.innerHTML.replace(/<br>$/, '').trim();
 	}
 
-	window.mshRichText = { cleanNodes, serialize };
+	window.mysitehandRichText = { cleanNodes, serialize };
 })();

@@ -96,7 +96,7 @@ $my_site_hand_default_email = get_option('admin_email');
 							<ul class="msh-sidebar-list">
 								<li class="msh-sidebar-list-item">
 									<strong><?php esc_html_e('Straight to the developer', 'my-site-hand'); ?></strong> —
-									<?php esc_html_e('Your message is emailed to builtbytanin@gmail.com. No tracker in between.', 'my-site-hand'); ?>
+									<?php esc_html_e('Your message is emailed to builtbytanin@gmail.com and goes nowhere else.', 'my-site-hand'); ?>
 								</li>
 								<li class="msh-sidebar-list-item">
 									<strong><?php esc_html_e('Prioritized by demand', 'my-site-hand'); ?></strong> —

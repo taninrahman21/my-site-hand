@@ -9,13 +9,13 @@
  * @package MySiteHand
  */
 
-/* global wp, mshWebsite, msh */
+/* global wp, mysitehandWebsite, mysitehand */
 
 (function () {
 	'use strict';
 
 	const { __, _n, sprintf } = wp.i18n;
-	const D = window.mshWebsite;
+	const D = window.mysitehandWebsite;
 	const root = document.getElementById('msh-site');
 	if (!D || !root) {
 		return;

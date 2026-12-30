@@ -78,7 +78,8 @@ class Admin
 		add_action('admin_enqueue_scripts', [$this, 'enqueue_assets']);
 		add_action('admin_init', [$this, 'register_settings']);
 		add_action('admin_init', [$this, 'handle_activation_redirect']);
-		add_action('admin_head', [$this, 'render_admin_menu_icon_css']);
+		add_action('admin_enqueue_scripts', [$this, 'style_menu_icon']);
+		add_action('admin_page_access_denied', [$this, 'open_opt_in_first']);
 		add_filter('submenu_file', [$this, 'collapse_submenu']);
 		add_filter('plugin_action_links_' . MYSITEHAND_BASENAME, [$this, 'add_plugin_action_links']);
 		add_filter('plugin_row_meta', [$this, 'add_plugin_row_link'], 10, 2);
@@ -173,6 +174,7 @@ class Admin
 	{
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only picks which screen to show.
 		if (isset($_GET['msh-autoscan'])
+			|| UI::is_asking_to_opt_in()
 			|| !current_user_can('manage_options')
 			|| !get_option('mysitehand_show_welcome')
 			|| get_user_meta(get_current_user_id(), 'mysitehand_welcome_dismissed', true)
@@ -193,6 +195,27 @@ class Admin
 	}
 
 	/**
+	 * While Freemius waits for an answer it hides our other pages. A bookmark
+	 * to one of them opens the question instead of "you are not allowed".
+	 *
+	 * @return void
+	 */
+	public function open_opt_in_first(): void
+	{
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only picks which screen to show.
+		$page = isset($_GET['page']) ? sanitize_key(wp_unslash($_GET['page'])) : '';
+
+		if (UI::is_asking_to_opt_in()
+			&& current_user_can('manage_options')
+			&& in_array($page, array_keys(UI::places() + UI::side_places() + UI::parents()), true)
+			&& 'my-site-hand' !== $page
+		) {
+			wp_safe_redirect(admin_url('admin.php?page=my-site-hand'));
+			exit;
+		}
+	}
+
+	/**
 	 * The old Checkup and Website addresses open the Website screen. The
 	 * builder keeps its own page only while a design or the editor is open.
 	 *
@@ -200,6 +223,10 @@ class Admin
 	 */
 	public function open_website(): void
 	{
+		if (UI::is_asking_to_opt_in()) {
+			return;
+		}
+
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Only picks which screen to show.
 		if (array_intersect(['view', 'msh-edit', 'msh-undo', 'msh-action'], array_keys($_GET))) {
 			return;
@@ -257,7 +284,8 @@ class Admin
 		// Check if we're on a my-site-hand page.
 		$is_mysitehand_page = str_contains($hook, 'my-site-hand');
 
-		if (!$is_mysitehand_page) {
+		// Freemius shows its own question in place of our page the first time.
+		if (!$is_mysitehand_page || UI::is_asking_to_opt_in()) {
 			return;
 		}
 
@@ -298,57 +326,57 @@ class Admin
 
 		// AI apps, History, Settings and Help: the small things they do.
 		wp_enqueue_script(
-			'msh-places',
+			'mysitehand-places',
 			MYSITEHAND_URL . 'assets/js/places.js',
 			['mysitehand-admin', 'wp-i18n'],
 			MYSITEHAND_VERSION,
 			true
 		);
 
-		$this->set_script_translations('msh-places');
+		$this->set_script_translations('mysitehand-places');
 
 		// Token Manager JS.
 		wp_enqueue_script(
-			'msh-token-manager',
+			'mysitehand-token-manager',
 			MYSITEHAND_URL . 'assets/js/token-manager.js',
 			['mysitehand-admin', 'wp-i18n'],
 			MYSITEHAND_VERSION,
 			true
 		);
 
-		$this->set_script_translations('msh-token-manager');
+		$this->set_script_translations('mysitehand-token-manager');
 
 		// Setup commands, on the AI apps page.
 		if (str_contains($hook, 'my-site-hand-tokens')) {
 			wp_enqueue_script(
-				'msh-dashboard-connect',
+				'mysitehand-dashboard-connect',
 				MYSITEHAND_URL . 'assets/js/dashboard-connect.js',
 				['mysitehand-admin', 'wp-i18n'],
 				MYSITEHAND_VERSION,
 				true
 			);
 
-			$this->set_script_translations('msh-dashboard-connect');
+			$this->set_script_translations('mysitehand-dashboard-connect');
 		}
 
 		// The Website screen: the site itself with the checkup beside it.
 		if ('toplevel_page_my-site-hand' === $hook) {
 			wp_enqueue_script(
-				'msh-health-scan',
+				'mysitehand-health-scan',
 				MYSITEHAND_URL . 'assets/js/health-scan.js',
 				['mysitehand-admin', 'wp-i18n'],
 				MYSITEHAND_VERSION,
 				true
 			);
 
-			$this->set_script_translations('msh-health-scan');
+			$this->set_script_translations('mysitehand-health-scan');
 
 			// Only data now. The strings this script used to receive here are
 			// wp.i18n.__() calls inside health-scan.js, so make-pot can see
 			// them and a translator only has to render each one once.
 			wp_localize_script(
-				'msh-health-scan',
-				'mshHealth',
+				'mysitehand-health-scan',
+				'mysitehandHealth',
 				[
 					'restUrl' => rest_url('my-site-hand/v1/health/'),
 					'nonce' => wp_create_nonce('wp_rest'),
@@ -359,14 +387,14 @@ class Admin
 			);
 
 			wp_enqueue_script(
-				'msh-website',
+				'mysitehand-website',
 				MYSITEHAND_URL . 'assets/js/website.js',
-				['msh-health-scan', 'wp-i18n'],
+				['mysitehand-health-scan', 'wp-i18n'],
 				MYSITEHAND_VERSION,
 				true
 			);
 
-			$this->set_script_translations('msh-website');
+			$this->set_script_translations('mysitehand-website');
 
 			$this->enqueue_ai_bulk_fix();
 		}
@@ -379,14 +407,14 @@ class Admin
 		// AI Assistance settings.
 		if (str_contains($hook, 'my-site-hand-settings')) {
 			wp_enqueue_script(
-				'msh-ai-settings',
+				'mysitehand-ai-settings',
 				MYSITEHAND_URL . 'assets/js/ai-settings.js',
 				['mysitehand-admin', 'wp-i18n'],
 				MYSITEHAND_VERSION,
 				true
 			);
 
-			$this->set_script_translations('msh-ai-settings');
+			$this->set_script_translations('mysitehand-ai-settings');
 		}
 
 		// Localized data for JavaScript.
@@ -445,36 +473,36 @@ class Admin
 		wp_enqueue_media();
 
 		wp_enqueue_style(
-			'msh-site-builder',
+			'mysitehand-site-builder',
 			MYSITEHAND_URL . 'assets/css/site-builder.css',
 			['mysitehand-hand'],
 			MYSITEHAND_VERSION
 		);
 
-		wp_register_script('msh-rich-text', MYSITEHAND_URL . 'assets/js/rich-text.js', [], MYSITEHAND_VERSION, true);
-		wp_enqueue_style('msh-page-editor', MYSITEHAND_URL . 'assets/css/page-editor.css', ['msh-site-builder'], MYSITEHAND_VERSION);
-		wp_register_script('msh-page-panel', MYSITEHAND_URL . 'assets/js/page-panel.js', ['wp-i18n', 'msh-rich-text'], MYSITEHAND_VERSION, true);
-		$this->set_script_translations('msh-page-panel');
-		wp_register_script('msh-page-editor', MYSITEHAND_URL . 'assets/js/page-editor.js', ['wp-i18n', 'msh-rich-text', 'msh-page-panel'], MYSITEHAND_VERSION, true);
-		$this->set_script_translations('msh-page-editor');
-		wp_register_script('msh-site-parts', MYSITEHAND_URL . 'assets/js/site-parts.js', ['wp-i18n'], MYSITEHAND_VERSION, true);
-		$this->set_script_translations('msh-site-parts');
-		wp_register_script('msh-pick', MYSITEHAND_URL . 'assets/js/pick.js', ['wp-i18n'], MYSITEHAND_VERSION, true);
-		$this->set_script_translations('msh-pick');
+		wp_register_script('mysitehand-rich-text', MYSITEHAND_URL . 'assets/js/rich-text.js', [], MYSITEHAND_VERSION, true);
+		wp_enqueue_style('mysitehand-page-editor', MYSITEHAND_URL . 'assets/css/page-editor.css', ['mysitehand-site-builder'], MYSITEHAND_VERSION);
+		wp_register_script('mysitehand-page-panel', MYSITEHAND_URL . 'assets/js/page-panel.js', ['wp-i18n', 'mysitehand-rich-text'], MYSITEHAND_VERSION, true);
+		$this->set_script_translations('mysitehand-page-panel');
+		wp_register_script('mysitehand-page-editor', MYSITEHAND_URL . 'assets/js/page-editor.js', ['wp-i18n', 'mysitehand-rich-text', 'mysitehand-page-panel'], MYSITEHAND_VERSION, true);
+		$this->set_script_translations('mysitehand-page-editor');
+		wp_register_script('mysitehand-site-parts', MYSITEHAND_URL . 'assets/js/site-parts.js', ['wp-i18n'], MYSITEHAND_VERSION, true);
+		$this->set_script_translations('mysitehand-site-parts');
+		wp_register_script('mysitehand-pick', MYSITEHAND_URL . 'assets/js/pick.js', ['wp-i18n'], MYSITEHAND_VERSION, true);
+		$this->set_script_translations('mysitehand-pick');
 
 		wp_enqueue_script(
-			'msh-site-builder',
+			'mysitehand-site-builder',
 			MYSITEHAND_URL . 'assets/js/site-builder.js',
-			['mysitehand-admin', 'wp-i18n', 'msh-rich-text', 'msh-page-editor', 'msh-site-parts', 'msh-pick'],
+			['mysitehand-admin', 'wp-i18n', 'mysitehand-rich-text', 'mysitehand-page-editor', 'mysitehand-site-parts', 'mysitehand-pick'],
 			MYSITEHAND_VERSION,
 			true
 		);
 
-		$this->set_script_translations('msh-site-builder');
+		$this->set_script_translations('mysitehand-site-builder');
 
 		wp_localize_script(
-			'msh-site-builder',
-			'mshBuilder',
+			'mysitehand-site-builder',
+			'mysitehandBuilder',
 			apply_filters(
 				'my_site_hand_builder_script_data',
 				[
@@ -572,22 +600,22 @@ class Admin
 		}
 
 		wp_enqueue_script(
-			'msh-health-ai-fix',
+			'mysitehand-health-ai-fix',
 			MYSITEHAND_URL . 'assets/js/health-ai-fix.js',
-			['msh-health-scan', 'wp-i18n'],
+			['mysitehand-health-scan', 'wp-i18n'],
 			MYSITEHAND_VERSION,
 			true
 		);
 
-		$this->set_script_translations('msh-health-ai-fix');
+		$this->set_script_translations('mysitehand-health-ai-fix');
 
 		$provider = $ai->get_active_provider();
 		$models = null !== $provider ? $provider->get_models() : [];
 		$model = $ai->get_model();
 
 		wp_localize_script(
-			'msh-health-ai-fix',
-			'mshAiFix',
+			'mysitehand-health-ai-fix',
+			'mysitehandAiFix',
 			[
 				'restUrl' => rest_url('my-site-hand/v1/health/'),
 				'nonce' => wp_create_nonce('wp_rest'),
@@ -942,6 +970,11 @@ class Admin
 		if (get_option('my_site_hand_do_activation_redirect')) {
 			delete_option('my_site_hand_do_activation_redirect');
 
+			// Freemius opens its question first and the designs after it.
+			if (UI::is_asking_to_opt_in()) {
+				return;
+			}
+
 			// Only redirect if this is not a bulk activation, CLI, XML-RPC, AJAX request, etc.
 			if (
 				!is_network_admin() &&
@@ -957,34 +990,17 @@ class Admin
 	}
 
 	/**
-	 * Render custom CSS in the admin head to scale the menu icon.
+	 * Scale the menu icon, on every admin page.
 	 *
 	 * @return void
 	 */
-	public function render_admin_menu_icon_css(): void
+	public function style_menu_icon(): void
 	{
-		?>
-		<style>
-			#adminmenu .toplevel_page_my-site-hand .wp-menu-image {
-				display: flex !important;
-				align-items: center !important;
-				justify-content: center !important;
-			}
-
-			#adminmenu .toplevel_page_my-site-hand .wp-menu-image img {
-				/* Core pads menu images; zero it so the icon is not inset. */
-				padding: 0 !important;
-				max-width: 20px !important;
-				max-height: 20px !important;
-				width: 20px !important;
-				height: 20px !important;
-				box-sizing: border-box !important;
-				display: block !important;
-				margin: 0 !important;
-				border: 1px solid white !important;
-			}
-		</style>
-		<?php
+		wp_add_inline_style(
+			'admin-menu',
+			'#adminmenu .toplevel_page_my-site-hand .wp-menu-image{display:flex!important;align-items:center!important;justify-content:center!important}'
+			. '#adminmenu .toplevel_page_my-site-hand .wp-menu-image img{box-sizing:border-box!important;display:block!important;width:20px!important;height:20px!important;max-width:20px!important;max-height:20px!important;margin:0!important;padding:0!important;border:1px solid #fff!important}'
+		);
 	}
 
 	/**

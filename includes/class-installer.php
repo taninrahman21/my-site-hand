@@ -183,12 +183,11 @@ class Installer {
 			'mysitehand_delete_data_on_uninstall' => false,
 			'mysitehand_allow_query_token'      => false,
 			'mysitehand_trust_proxy'            => false,
-			// Scheduled site reports. On by default, and disclosed on the
-			// activation screen: silent email is a support complaint and a
-			// privacy problem.
+			// Scheduled checkups. Off until somebody chooses how often in
+			// Settings: a checkup requests the links in the content.
 			'mysitehand_weekly_report_enabled'  => true,
 			'mysitehand_weekly_report_email'    => get_option( 'admin_email' ),
-			'mysitehand_report_frequency'       => 'weekly',
+			'mysitehand_report_frequency'       => 'never',
 			// Optional AI assistance. Empty provider and key mean "off", and
 			// off is the default: nothing AI-related appears until a key is
 			// pasted into Settings.
@@ -219,11 +218,11 @@ class Installer {
 			wp_schedule_event( time(), 'daily', 'my_site_hand_cleanup_expired_tokens' );
 		}
 
-		// Scheduled Site Health scan. The first run is deliberately an hour
-		// out so it never collides with activation.
-		$health_frequency = (string) get_option( 'mysitehand_report_frequency', 'weekly' );
+		// Scheduled checkup, only where the owner chose one before. The first
+		// run is an hour out so it never collides with activation.
+		$health_frequency = (string) get_option( 'mysitehand_report_frequency', 'never' );
 
-		if ( 'never' !== $health_frequency && ! wp_next_scheduled( Health_Reporter::CRON_SCAN ) ) {
+		if ( in_array( $health_frequency, [ 'weekly', 'monthly' ], true ) && ! wp_next_scheduled( Health_Reporter::CRON_SCAN ) ) {
 			wp_schedule_event( time() + HOUR_IN_SECONDS, $health_frequency, Health_Reporter::CRON_SCAN );
 		}
 	}

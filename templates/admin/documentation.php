@@ -99,7 +99,7 @@ $my_site_hand_prompt_groups = [
 			</details>
 			<details>
 				<summary><?php esc_html_e('Does it send my data anywhere?', 'my-site-hand'); ?></summary>
-				<p><?php esc_html_e('No. Everything runs on your own website. Your content goes only to the AI apps you connect, when they ask for it, and to the AI company whose key you add in Settings, if you add one.', 'my-site-hand'); ?></p>
+				<p><?php esc_html_e('Not your content. It goes only to the AI apps you connect, when they ask for it, and to the AI company whose key you add in Settings, if you add one. After installing, we ask once if you want to share usage data through a service called Freemius. If you chose Skip, it gets nothing, unless you send the feedback form when you deactivate the plugin.', 'my-site-hand'); ?></p>
 			</details>
 			<details>
 				<summary><?php esc_html_e('Something is missing', 'my-site-hand'); ?></summary>
@@ -113,7 +113,7 @@ $my_site_hand_prompt_groups = [
 				<p><?php esc_html_e('The plugin is an MCP server on the WordPress REST API. An app that can sign in uses OAuth and gets a token that renews itself every hour. Other apps send an access key in the Authorization header. Every call is checked against the access level, runs one action and is written to the log.', 'my-site-hand'); ?></p>
 				<p><?php esc_html_e('The address:', 'my-site-hand'); ?></p>
 				<pre id="msh-help-address"><?php echo esc_html($my_site_hand_endpoint); ?></pre>
-				<button type="button" class="msh-textlink" onclick="msh.copyText('msh-help-address')"><?php esc_html_e('Copy the address', 'my-site-hand'); ?></button>
+				<button type="button" class="msh-textlink" onclick="mysitehand.copyText('msh-help-address')"><?php esc_html_e('Copy the address', 'my-site-hand'); ?></button>
 			</details>
 			<details>
 				<summary><?php esc_html_e('Can I use an access key instead of signing in?', 'my-site-hand'); ?></summary>
@@ -133,7 +133,7 @@ $my_site_hand_prompt_groups = [
 					)
 				);
 				?></pre>
-				<button type="button" class="msh-textlink" onclick="msh.copyText('msh-help-config')"><?php esc_html_e('Copy these settings', 'my-site-hand'); ?></button>
+				<button type="button" class="msh-textlink" onclick="mysitehand.copyText('msh-help-config')"><?php esc_html_e('Copy these settings', 'my-site-hand'); ?></button>
 				<p><?php esc_html_e('In Cursor: open the MCP settings, add a new server, set Type to HTTP, paste the address and add the header Authorization: Bearer YOUR_KEY. A key in the address itself is refused unless you allow it in Settings, For developers.', 'my-site-hand'); ?></p>
 			</details>
 			<details>

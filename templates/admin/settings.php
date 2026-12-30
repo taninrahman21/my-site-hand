@@ -108,7 +108,7 @@ $my_site_hand_choice = static function (string $name, string $label, array $choi
 	return $html . '</select>';
 };
 
-$my_site_hand_freq    = (string) get_option('mysitehand_report_frequency', 'weekly');
+$my_site_hand_freq    = (string) get_option('mysitehand_report_frequency', 'never');
 $my_site_hand_writes  = (bool) get_option('mysitehand_weekly_report_enabled', true);
 $my_site_hand_ai_list = ['' => __('nobody', 'my-site-hand')];
 foreach ($my_site_hand_ai_providers as $my_site_hand_ai_id => $my_site_hand_ai_provider) {
@@ -238,7 +238,7 @@ foreach ($my_site_hand_ai_providers as $my_site_hand_ai_id => $my_site_hand_ai_p
 			);
 			?></p>
 			<p><?php esc_html_e('Your pages and posts are never deleted.', 'my-site-hand'); ?></p>
-			<button type="button" class="msh-textlink" onclick="msh.dangerAction('reset_all', '<?php echo esc_js(wp_create_nonce('my_site_hand_admin')); ?>')"><?php esc_html_e('Disconnect every app and start fresh', 'my-site-hand'); ?></button>
+			<button type="button" class="msh-textlink" onclick="mysitehand.dangerAction('reset_all', '<?php echo esc_js(wp_create_nonce('my_site_hand_admin')); ?>')"><?php esc_html_e('Disconnect every app and start fresh', 'my-site-hand'); ?></button>
 		</section>
 
 		<div class="msh-inner">
@@ -253,7 +253,7 @@ foreach ($my_site_hand_ai_providers as $my_site_hand_ai_id => $my_site_hand_ai_p
 									<span class="msh-setting-desc"><?php esc_html_e('For apps that ask for an MCP address.', 'my-site-hand'); ?> <code id="msh-shell-endpoint"><?php echo esc_html(rest_url('my-site-hand/v1/mcp/streamable')); ?></code><?php ?></span>
 								</div>
 								<div class="msh-setting-control">
-									<button type="button" class="msh-btn" onclick="msh.copyText('msh-shell-endpoint')"><?php esc_html_e('Copy address', 'my-site-hand'); ?></button>
+									<button type="button" class="msh-btn" onclick="mysitehand.copyText('msh-shell-endpoint')"><?php esc_html_e('Copy address', 'my-site-hand'); ?></button>
 								</div>
 							</div>
 
@@ -314,7 +314,7 @@ foreach ($my_site_hand_ai_providers as $my_site_hand_ai_id => $my_site_hand_ai_p
 										<span class="msh-switch-text" data-on="<?php esc_attr_e('On', 'my-site-hand'); ?>" data-off="<?php esc_attr_e('Paused', 'my-site-hand'); ?>"></span>
 										<label class="msh-switch">
 											<input type="checkbox" name="mysitehand_enabled" value="1" <?php checked(get_option('mysitehand_enabled', true)); ?>
-												onchange="msh.saveOption('mysitehand_enabled', this.checked)" />
+												onchange="mysitehand.saveOption('mysitehand_enabled', this.checked)" />
 											<span class="msh-slider"></span>
 										</label>
 									</span>
@@ -331,7 +331,7 @@ foreach ($my_site_hand_ai_providers as $my_site_hand_ai_id => $my_site_hand_ai_p
 										value="<?php echo esc_attr(get_option('mysitehand_display_name', '')); ?>"
 										class="msh-input"
 										placeholder="<?php esc_attr_e('e.g. My Website Agent', 'my-site-hand'); ?>"
-										onblur="msh.saveOption('mysitehand_display_name', this.value)" />
+										onblur="mysitehand.saveOption('mysitehand_display_name', this.value)" />
 									<span class="msh-hint msh-hint--right"><?php esc_html_e('Blank uses the site title.', 'my-site-hand'); ?></span>
 								</div>
 							</div>
@@ -346,7 +346,7 @@ foreach ($my_site_hand_ai_providers as $my_site_hand_ai_id => $my_site_hand_ai_p
 										<span class="msh-switch-text" data-on="<?php esc_attr_e('Trusting', 'my-site-hand'); ?>" data-off="<?php esc_attr_e('Ignoring', 'my-site-hand'); ?>"></span>
 										<label class="msh-switch">
 											<input type="checkbox" name="mysitehand_trust_proxy" value="1" <?php checked(get_option('mysitehand_trust_proxy', false)); ?>
-												onchange="msh.saveOption('mysitehand_trust_proxy', this.checked)" />
+												onchange="mysitehand.saveOption('mysitehand_trust_proxy', this.checked)" />
 											<span class="msh-slider"></span>
 										</label>
 									</span>
@@ -422,7 +422,7 @@ foreach ($my_site_hand_ai_providers as $my_site_hand_ai_id => $my_site_hand_ai_p
 											<label class="msh-switch">
 												<input type="checkbox" name="mysitehand_enabled_modules[]"
 													value="<?php echo esc_attr($my_site_hand_slug); ?>" <?php checked($my_site_hand_is_active); ?> <?php echo !$my_site_hand_wc_available ? 'disabled' : ''; ?>
-													onchange="msh.toggleModule('<?php echo esc_js($my_site_hand_slug); ?>', this.checked)" />
+													onchange="mysitehand.toggleModule('<?php echo esc_js($my_site_hand_slug); ?>', this.checked)" />
 												<span class="msh-slider"></span>
 											</label>
 										</span>
@@ -451,7 +451,7 @@ foreach ($my_site_hand_ai_providers as $my_site_hand_ai_id => $my_site_hand_ai_p
 									<input type="number" name="mysitehand_hourly_limit"
 										value="<?php echo esc_attr(get_option('mysitehand_hourly_limit', 200)); ?>"
 										class="msh-input msh-num" style="max-width: 130px; text-align: right;"
-										onblur="msh.saveOption('mysitehand_hourly_limit', this.value)" />
+										onblur="mysitehand.saveOption('mysitehand_hourly_limit', this.value)" />
 								</div>
 							</div>
 
@@ -464,7 +464,7 @@ foreach ($my_site_hand_ai_providers as $my_site_hand_ai_id => $my_site_hand_ai_p
 									<input type="number" name="mysitehand_daily_limit"
 										value="<?php echo esc_attr(get_option('mysitehand_daily_limit', 2000)); ?>"
 										class="msh-input msh-num" style="max-width: 130px; text-align: right;"
-										onblur="msh.saveOption('mysitehand_daily_limit', this.value)" />
+										onblur="mysitehand.saveOption('mysitehand_daily_limit', this.value)" />
 								</div>
 							</div>
 
@@ -478,10 +478,10 @@ foreach ($my_site_hand_ai_providers as $my_site_hand_ai_id => $my_site_hand_ai_p
 										<input type="number" name="mysitehand_cache_ttl"
 											value="<?php echo esc_attr(get_option('mysitehand_cache_ttl', 3600)); ?>"
 											class="msh-input msh-num" style="max-width: 110px; text-align: right;"
-											onblur="msh.saveOption('mysitehand_cache_ttl', this.value)" />
+											onblur="mysitehand.saveOption('mysitehand_cache_ttl', this.value)" />
 										<span><?php esc_html_e('sec', 'my-site-hand'); ?></span>
 										<button type="button" id="msh-clear-cache-btn" class="msh-btn msh-btn--sm"
-											onclick="msh.clearCache()"><?php esc_html_e('Flush', 'my-site-hand'); ?></button>
+											onclick="mysitehand.clearCache()"><?php esc_html_e('Flush', 'my-site-hand'); ?></button>
 									</div>
 									<span class="msh-inline-result" id="msh-cache-result"></span>
 								</div>
@@ -506,7 +506,7 @@ foreach ($my_site_hand_ai_providers as $my_site_hand_ai_id => $my_site_hand_ai_p
 								</div>
 								<div class="msh-setting-control">
 									<select name="mysitehand_log_level" class="msh-select"
-										onchange="msh.saveOption('mysitehand_log_level', this.value)">
+										onchange="mysitehand.saveOption('mysitehand_log_level', this.value)">
 										<option value="all" <?php selected(get_option('mysitehand_log_level', 'all'), 'all'); ?>><?php esc_html_e('Every call, with payloads', 'my-site-hand'); ?></option>
 										<option value="errors-only" <?php selected(get_option('mysitehand_log_level'), 'errors-only'); ?>><?php esc_html_e('Failures only', 'my-site-hand'); ?></option>
 										<option value="none" <?php selected(get_option('mysitehand_log_level'), 'none'); ?>><?php esc_html_e('Nothing', 'my-site-hand'); ?></option>
@@ -524,7 +524,7 @@ foreach ($my_site_hand_ai_providers as $my_site_hand_ai_id => $my_site_hand_ai_p
 										<span class="msh-switch-text" data-on="<?php esc_attr_e('Allowed', 'my-site-hand'); ?>" data-off="<?php esc_attr_e('Blocked', 'my-site-hand'); ?>"></span>
 										<label class="msh-switch">
 											<input type="checkbox" name="mysitehand_allow_query_token" value="1" <?php checked(get_option('mysitehand_allow_query_token', false)); ?>
-												onchange="msh.saveOption('mysitehand_allow_query_token', this.checked)" />
+												onchange="mysitehand.saveOption('mysitehand_allow_query_token', this.checked)" />
 											<span class="msh-slider"></span>
 										</label>
 									</span>

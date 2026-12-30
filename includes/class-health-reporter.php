@@ -97,6 +97,7 @@ class Health_Reporter {
 		add_action( self::CRON_CONTINUE, [ $this, 'run_scheduled_scan' ] );
 		add_action( 'admin_post_nopriv_my_site_hand_report_unsubscribe', [ $this, 'handle_unsubscribe' ] );
 		add_action( 'admin_post_my_site_hand_report_unsubscribe', [ $this, 'handle_unsubscribe' ] );
+		add_action( 'add_option_mysitehand_report_frequency', [ $this, 'sync_schedule' ] );
 		add_action( 'update_option_mysitehand_report_frequency', [ $this, 'sync_schedule' ] );
 		add_action( 'update_option_mysitehand_weekly_report_enabled', [ $this, 'sync_schedule' ] );
 	}
@@ -564,9 +565,9 @@ class Health_Reporter {
 	 * @return string 'weekly' | 'monthly' | 'never'
 	 */
 	public function get_frequency(): string {
-		$frequency = (string) get_option( 'mysitehand_report_frequency', 'weekly' );
+		$frequency = (string) get_option( 'mysitehand_report_frequency', 'never' );
 
-		return in_array( $frequency, [ 'weekly', 'monthly', 'never' ], true ) ? $frequency : 'weekly';
+		return in_array( $frequency, [ 'weekly', 'monthly' ], true ) ? $frequency : 'never';
 	}
 
 	/**

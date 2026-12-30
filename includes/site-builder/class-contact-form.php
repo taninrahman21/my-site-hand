@@ -35,7 +35,7 @@ class Contact_Form {
 	 *
 	 * @var string
 	 */
-	public const POST_TYPE = 'msh_message';
+	public const POST_TYPE = 'mysitehand_message';
 
 	/**
 	 * Messages one visitor may send in ten minutes.
@@ -105,9 +105,9 @@ class Contact_Form {
 			]
 		);
 
-		wp_register_script( 'msh-contact-form-editor', MYSITEHAND_URL . 'assets/js/contact-form-block.js', [ 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-i18n', 'wp-server-side-render' ], MYSITEHAND_VERSION, true );
-		wp_set_script_translations( 'msh-contact-form-editor', 'my-site-hand' );
-		wp_register_style( 'msh-contact-form', MYSITEHAND_URL . 'assets/css/contact-form.css', [], MYSITEHAND_VERSION );
+		wp_register_script( 'mysitehand-contact-form-editor', MYSITEHAND_URL . 'assets/js/contact-form-block.js', [ 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-i18n', 'wp-server-side-render' ], MYSITEHAND_VERSION, true );
+		wp_set_script_translations( 'mysitehand-contact-form-editor', 'my-site-hand' );
+		wp_register_style( 'mysitehand-contact-form', MYSITEHAND_URL . 'assets/css/contact-form.css', [], MYSITEHAND_VERSION );
 
 		register_block_type(
 			self::BLOCK,
@@ -121,8 +121,8 @@ class Contact_Form {
 					'thanks' => [ 'type' => 'string', 'default' => '' ],
 				],
 				'supports'              => [ 'html' => false ],
-				'editor_script_handles' => [ 'msh-contact-form-editor' ],
-				'style_handles'         => [ 'msh-contact-form' ],
+				'editor_script_handles' => [ 'mysitehand-contact-form-editor' ],
+				'style_handles'         => [ 'mysitehand-contact-form' ],
 				'render_callback'       => [ $this, 'render' ],
 			]
 		);
@@ -151,7 +151,7 @@ class Contact_Form {
 		$wrap  = get_block_wrapper_attributes( [ 'id' => 'msh-form-' . $key ] );
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only chooses which text to show.
-		$sent = isset( $_GET['msh-sent'] ) ? sanitize_key( wp_unslash( (string) $_GET['msh-sent'] ) ) : '';
+		$sent = isset( $_GET['mysitehand-sent'] ) ? sanitize_key( wp_unslash( (string) $_GET['mysitehand-sent'] ) ) : '';
 		if ( $sent === $key ) {
 			$thanks = trim( (string) ( $attrs['thanks'] ?? '' ) );
 			return '<div ' . $wrap . '><p class="msh-form-done" role="status">' . esc_html( '' !== $thanks ? $thanks : __( 'Thank you. Your message is on its way and we will reply soon.', 'my-site-hand' ) ) . '</p></div>';
@@ -177,18 +177,18 @@ class Contact_Form {
 					<p class="msh-form-field">
 						<label for="<?php echo esc_attr( $id . $name ); ?>"><?php echo esc_html( $label ); ?></label>
 						<?php if ( 'textarea' === $type ) : ?>
-							<textarea id="<?php echo esc_attr( $id . $name ); ?>" name="msh_<?php echo esc_attr( $name ); ?>" rows="6" maxlength="5000" required><?php echo esc_textarea( $failed[ $name ] ?? '' ); ?></textarea>
+							<textarea id="<?php echo esc_attr( $id . $name ); ?>" name="mysitehand_<?php echo esc_attr( $name ); ?>" rows="6" maxlength="5000" required><?php echo esc_textarea( $failed[ $name ] ?? '' ); ?></textarea>
 						<?php else : ?>
-							<input id="<?php echo esc_attr( $id . $name ); ?>" type="<?php echo esc_attr( $type ); ?>" name="msh_<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $failed[ $name ] ?? '' ); ?>" maxlength="200" autocomplete="<?php echo esc_attr( $auto ); ?>" required>
+							<input id="<?php echo esc_attr( $id . $name ); ?>" type="<?php echo esc_attr( $type ); ?>" name="mysitehand_<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $failed[ $name ] ?? '' ); ?>" maxlength="200" autocomplete="<?php echo esc_attr( $auto ); ?>" required>
 						<?php endif; ?>
 					</p>
 				<?php endforeach; ?>
 				<p class="msh-form-more" aria-hidden="true">
 					<label for="<?php echo esc_attr( $id ); ?>more"><?php esc_html_e( 'Leave this empty', 'my-site-hand' ); ?></label>
-					<input id="<?php echo esc_attr( $id ); ?>more" type="text" name="msh_more" value="" tabindex="-1" autocomplete="off">
+					<input id="<?php echo esc_attr( $id ); ?>more" type="text" name="mysitehand_more" value="" tabindex="-1" autocomplete="off">
 				</p>
-				<input type="hidden" name="msh_form" value="<?php echo esc_attr( $key ); ?>">
-				<input type="hidden" name="msh_time" value="<?php echo esc_attr( (string) time() ); ?>">
+				<input type="hidden" name="mysitehand_form" value="<?php echo esc_attr( $key ); ?>">
+				<input type="hidden" name="mysitehand_time" value="<?php echo esc_attr( (string) time() ); ?>">
 				<div class="wp-block-button">
 					<button type="<?php echo $preview ? 'button' : 'submit'; ?>" class="wp-block-button__link wp-element-button"><?php echo esc_html( '' !== $button ? $button : __( 'Send message', 'my-site-hand' ) ); ?></button>
 				</div>
@@ -205,19 +205,19 @@ class Contact_Form {
 	 */
 	public function receive(): void {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- See the note on the class.
-		if ( ! isset( $_POST['msh_form'], $_POST['msh_email'], $_POST['msh_message'] ) || Plugin::get_instance()->get_site_preview()->is_active() ) {
+		if ( ! isset( $_POST['mysitehand_form'], $_POST['mysitehand_email'], $_POST['mysitehand_message'] ) || Plugin::get_instance()->get_site_preview()->is_active() ) {
 			return;
 		}
 
-		$text  = static fn( string $field ): string => is_string( $_POST[ $field ] ?? null ) ? wp_unslash( $_POST[ $field ] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized by type below.
-		$key   = sanitize_key( $text( 'msh_form' ) );
-		$name  = mb_substr( sanitize_text_field( $text( 'msh_name' ) ), 0, 200 );
-		$email = (string) sanitize_email( $text( 'msh_email' ) );
-		$body  = trim( mb_substr( sanitize_textarea_field( $text( 'msh_message' ) ), 0, 5000 ) );
-		$bot   = '' !== $text( 'msh_more' ) || time() - (int) $text( 'msh_time' ) < 2;
+		$text  = static fn( string $field ): string => is_string( $_POST[ $field ] ?? null ) ? sanitize_textarea_field( wp_unslash( $_POST[ $field ] ) ) : '';
+		$key   = sanitize_key( $text( 'mysitehand_form' ) );
+		$name  = mb_substr( sanitize_text_field( $text( 'mysitehand_name' ) ), 0, 200 );
+		$email = (string) sanitize_email( $text( 'mysitehand_email' ) );
+		$body  = trim( mb_substr( $text( 'mysitehand_message' ), 0, 5000 ) );
+		$bot   = '' !== $text( 'mysitehand_more' ) || time() - (int) $text( 'mysitehand_time' ) < 2;
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
 
-		$back = add_query_arg( 'msh-sent', $key, remove_query_arg( 'msh-sent' ) ) . '#msh-form-' . $key;
+		$back = add_query_arg( 'mysitehand-sent', $key, remove_query_arg( 'mysitehand-sent' ) ) . '#msh-form-' . $key;
 		if ( $bot ) {
 			// Say thank you and forget it.
 			wp_safe_redirect( $back, 303 );
@@ -241,8 +241,8 @@ class Contact_Form {
 					'post_title'   => wp_slash( $name ),
 					'post_content' => wp_slash( $body ),
 					'meta_input'   => [
-						'_msh_email' => $email,
-						'_msh_page'  => (int) get_queried_object_id(),
+						'_mysitehand_email' => $email,
+						'_mysitehand_page'  => (int) get_queried_object_id(),
 					],
 				]
 			);
@@ -257,7 +257,7 @@ class Contact_Form {
 				'key'     => $key,
 				'error'   => $error,
 				'name'    => $name,
-				'email'   => sanitize_text_field( mb_substr( $text( 'msh_email' ), 0, 200 ) ),
+				'email'   => sanitize_text_field( mb_substr( $text( 'mysitehand_email' ), 0, 200 ) ),
 				'message' => $body,
 			];
 			return;
@@ -274,7 +274,7 @@ class Contact_Form {
 	 */
 	private function allowed(): bool {
 		$from  = sanitize_text_field( wp_unslash( (string) ( $_SERVER['REMOTE_ADDR'] ?? '' ) ) );
-		$name  = 'msh_form_' . substr( hash_hmac( 'sha256', $from, wp_salt() ), 0, 24 );
+		$name  = 'mysitehand_form_' . substr( hash_hmac( 'sha256', $from, wp_salt() ), 0, 24 );
 		$count = (int) get_transient( $name );
 		if ( $count >= self::LIMIT ) {
 			return false;
@@ -353,8 +353,8 @@ class Contact_Form {
 		return [
 			'cb'          => $columns['cb'] ?? '',
 			'title'       => __( 'From', 'my-site-hand' ),
-			'msh_email'   => __( 'Email', 'my-site-hand' ),
-			'msh_message' => __( 'Message', 'my-site-hand' ),
+			'mysitehand_email'   => __( 'Email', 'my-site-hand' ),
+			'mysitehand_message' => __( 'Message', 'my-site-hand' ),
 			'date'        => __( 'Date', 'my-site-hand' ),
 		];
 	}
@@ -367,10 +367,10 @@ class Contact_Form {
 	 * @return void
 	 */
 	public function column( $column, $post_id ): void {
-		if ( 'msh_email' === $column ) {
-			$email = (string) get_post_meta( $post_id, '_msh_email', true );
+		if ( 'mysitehand_email' === $column ) {
+			$email = (string) get_post_meta( $post_id, '_mysitehand_email', true );
 			echo '<a href="' . esc_url( 'mailto:' . $email ) . '">' . esc_html( $email ) . '</a>';
-		} elseif ( 'msh_message' === $column ) {
+		} elseif ( 'mysitehand_message' === $column ) {
 			echo esc_html( wp_trim_words( get_post( $post_id )->post_content, 20 ) );
 		}
 	}
@@ -415,7 +415,7 @@ class Contact_Form {
 			'msh-message',
 			__( 'Message', 'my-site-hand' ),
 			static function ( \WP_Post $post ): void {
-				$email = (string) get_post_meta( $post->ID, '_msh_email', true );
+				$email = (string) get_post_meta( $post->ID, '_mysitehand_email', true );
 				echo '<p><strong>' . esc_html( $post->post_title ) . '</strong> &lt;<a href="' . esc_url( 'mailto:' . $email ) . '">' . esc_html( $email ) . '</a>&gt;<br>' . esc_html( (string) get_the_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $post ) ) . '</p>';
 				echo wp_kses_post( wpautop( esc_html( $post->post_content ) ) );
 				echo '<p><a class="button button-primary" href="' . esc_url( 'mailto:' . $email ) . '">' . esc_html__( 'Reply by email', 'my-site-hand' ) . '</a></p>';
@@ -445,7 +445,7 @@ class Contact_Form {
 				'posts_per_page' => 50,
 				'paged'          => $page,
 				// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key, WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- A privacy request, run by hand.
-				'meta_key'       => '_msh_email',
+				'meta_key'       => '_mysitehand_email',
 				'meta_value'     => $email, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
 			]
 		);

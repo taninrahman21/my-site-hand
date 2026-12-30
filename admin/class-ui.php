@@ -198,6 +198,15 @@ class UI {
 	}
 
 	/**
+	 * Whether Freemius still waits for an answer to its opt-in question.
+	 *
+	 * @return bool
+	 */
+	public static function is_asking_to_opt_in(): bool {
+		return function_exists( 'mysitehand_fs' ) && mysitehand_fs()->is_activation_mode();
+	}
+
+	/**
 	 * Address of the website about this plugin, opened only by a click.
 	 *
 	 * @param string $place Where the link is, so visits can be told apart. Nothing about the site is sent.
@@ -220,5 +229,41 @@ class UI {
 			'my-site-hand-tools'           => 'my-site-hand-documentation',
 			'my-site-hand-feature-request' => 'my-site-hand-documentation',
 		];
+	}
+
+	/**
+	 * Print one problem of the checkup.
+	 *
+	 * The repair control inside .msh-hissue-fix is built by health-scan.js from
+	 * the data attributes, so rows printed here and rows added after a scan
+	 * behave the same.
+	 *
+	 * @param array<string, mixed> $issue    Issue from the stored report.
+	 * @param string               $check_id Check it belongs to.
+	 * @return void
+	 */
+	public static function issue_row( array $issue, string $check_id ): void {
+		$fix_meta = wp_json_encode($issue['fix_meta'] ?? []);
+		?>
+	<li class="msh-hissue msh-hissue--<?php echo esc_attr($issue['severity']); ?>"
+		data-check="<?php echo esc_attr($check_id); ?>"
+		data-object-id="<?php echo esc_attr((string) ($issue['object_id'] ?? '')); ?>"
+		data-fix-type="<?php echo esc_attr((string) ($issue['fix_type'] ?? '')); ?>"
+		data-fix-meta="<?php echo esc_attr(false !== $fix_meta ? $fix_meta : '{}'); ?>"
+		data-severity="<?php echo esc_attr($issue['severity']); ?>">
+		<div class="msh-hissue-main">
+			<span class="msh-hissue-title"><?php echo esc_html($issue['title']); ?></span>
+			<?php if (!empty($issue['context'])): ?>
+				<span class="msh-hissue-context"><?php echo esc_html($issue['context']); ?></span>
+			<?php endif; ?>
+		</div>
+		<div class="msh-hissue-fix"></div>
+		<?php if (!empty($issue['link'])): ?>
+			<a class="msh-hissue-link" href="<?php echo esc_url($issue['link']); ?>" target="_blank" rel="noopener noreferrer">
+				<?php esc_html_e('Open in WordPress', 'my-site-hand'); ?>
+			</a>
+		<?php endif; ?>
+	</li>
+		<?php
 	}
 }

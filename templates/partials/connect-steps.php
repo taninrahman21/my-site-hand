@@ -25,9 +25,9 @@ defined('ABSPATH') || exit;
 				<label class="msh-field-label"><?php esc_html_e('Your app', 'my-site-hand'); ?></label>
 				<div class="msh-tab-nav">
 					<button type="button" id="msh-dash-client-tab-claude" class="msh-tab-btn msh-tab-btn--active"
-						onclick="mshDash.switchClient('claude')"><?php \MySiteHand\Admin\UI::logo('claude', 18); ?> <?php esc_html_e('Claude Desktop', 'my-site-hand'); ?></button>
+						onclick="mysitehandDash.switchClient('claude')"><?php \MySiteHand\Admin\UI::logo('claude', 18); ?> <?php esc_html_e('Claude Desktop', 'my-site-hand'); ?></button>
 					<button type="button" id="msh-dash-client-tab-cursor" class="msh-tab-btn"
-						onclick="mshDash.switchClient('cursor')"><?php esc_html_e('Cursor / IDEs', 'my-site-hand'); ?></button>
+						onclick="mysitehandDash.switchClient('cursor')"><?php esc_html_e('Cursor / IDEs', 'my-site-hand'); ?></button>
 				</div>
 			</div>
 		</div>
@@ -39,11 +39,11 @@ defined('ABSPATH') || exit;
 					<label class="msh-field-label"><?php esc_html_e('Your computer', 'my-site-hand'); ?></label>
 					<div class="msh-os-tabs" style="width: fit-content;">
 						<button type="button" id="msh-dash-os-tab-windows" class="msh-os-tab"
-							onclick="mshDash.switchOs('windows')"><?php esc_html_e('Windows', 'my-site-hand'); ?></button>
+							onclick="mysitehandDash.switchOs('windows')"><?php esc_html_e('Windows', 'my-site-hand'); ?></button>
 						<button type="button" id="msh-dash-os-tab-mac" class="msh-os-tab"
-							onclick="mshDash.switchOs('mac')"><?php esc_html_e('macOS', 'my-site-hand'); ?></button>
+							onclick="mysitehandDash.switchOs('mac')"><?php esc_html_e('macOS', 'my-site-hand'); ?></button>
 						<button type="button" id="msh-dash-os-tab-linux" class="msh-os-tab"
-							onclick="mshDash.switchOs('linux')"><?php esc_html_e('Linux', 'my-site-hand'); ?></button>
+							onclick="mysitehandDash.switchOs('linux')"><?php esc_html_e('Linux', 'my-site-hand'); ?></button>
 					</div>
 				</div>
 			</div>
@@ -59,7 +59,7 @@ defined('ABSPATH') || exit;
 								<input type="text" id="msh-dash-claude-step-1" class="msh-token-value"
 									readonly value="npm install -g mcp-remote" />
 								<button type="button" class="msh-copy-btn"
-									onclick="msh.copyText('msh-dash-claude-step-1')">
+									onclick="mysitehand.copyText('msh-dash-claude-step-1')">
 									<?php echo wp_kses($my_site_hand_copy_icon, $my_site_hand_svg_allowed); ?>
 									<?php esc_html_e('Copy', 'my-site-hand'); ?>
 								</button>
@@ -75,7 +75,7 @@ defined('ABSPATH') || exit;
 									readonly
 									placeholder="<?php esc_attr_e('Paste your access key above first', 'my-site-hand'); ?>" />
 								<button type="button" class="msh-copy-btn"
-									onclick="msh.copyText('msh-dash-claude-step-2')">
+									onclick="mysitehand.copyText('msh-dash-claude-step-2')">
 									<?php echo wp_kses($my_site_hand_copy_icon, $my_site_hand_svg_allowed); ?>
 									<?php esc_html_e('Copy', 'my-site-hand'); ?>
 								</button>
@@ -105,7 +105,7 @@ defined('ABSPATH') || exit;
 					<div class="msh-dash-step-input-group">
 						<input type="text" id="msh-dash-cursor-url" class="msh-token-value" readonly
 							value="<?php echo esc_url(rest_url('my-site-hand/v1/mcp/streamable')); ?>" />
-						<button type="button" class="msh-copy-btn" onclick="msh.copyText('msh-dash-cursor-url')">
+						<button type="button" class="msh-copy-btn" onclick="mysitehand.copyText('msh-dash-cursor-url')">
 							<?php esc_html_e('Copy', 'my-site-hand'); ?>
 						</button>
 					</div>
@@ -114,7 +114,7 @@ defined('ABSPATH') || exit;
 					<label class="msh-field-label"><?php esc_html_e('Type', 'my-site-hand'); ?></label>
 					<div class="msh-dash-step-input-group">
 						<input type="text" id="msh-dash-cursor-type" class="msh-token-value" readonly value="http" />
-						<button type="button" class="msh-copy-btn" onclick="msh.copyText('msh-dash-cursor-type')">
+						<button type="button" class="msh-copy-btn" onclick="mysitehand.copyText('msh-dash-cursor-type')">
 							<?php esc_html_e('Copy', 'my-site-hand'); ?>
 						</button>
 					</div>
@@ -124,7 +124,7 @@ defined('ABSPATH') || exit;
 					<div class="msh-dash-step-input-group">
 						<input type="text" id="msh-dash-cursor-auth" class="msh-token-value" readonly
 							placeholder="Bearer YOUR_TOKEN" />
-						<button type="button" class="msh-copy-btn" onclick="msh.copyText('msh-dash-cursor-auth')">
+						<button type="button" class="msh-copy-btn" onclick="mysitehand.copyText('msh-dash-cursor-auth')">
 							<?php esc_html_e('Copy', 'my-site-hand'); ?>
 						</button>
 					</div>

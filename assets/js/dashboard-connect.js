@@ -29,7 +29,7 @@
 		return 'windows';
 	}
 
-	window.mshDash = {
+	window.mysitehandDash = {
 
 		selectedOs: detectOs(),
 		selectedClient: 'claude',
@@ -148,7 +148,7 @@
 
 	// Initialize on DOM ready.
 	document.addEventListener('DOMContentLoaded', function () {
-		window.mshDash.init();
+		window.mysitehandDash.init();
 	});
 
 }());

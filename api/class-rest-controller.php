@@ -1631,7 +1631,7 @@ class Rest_Controller {
 	}
 
 	/**
-	 * Send a plain, self-contained error page from the public endpoint and stop.
+	 * Send a plain error page from the public endpoint and stop.
 	 *
 	 * Deliberately says nothing about why. Every failure looks the same.
 	 *
@@ -1644,14 +1644,23 @@ class Rest_Controller {
 		status_header( $status );
 		header( 'Content-Type: text/html; charset=utf-8' );
 
-		printf(
-			'<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>%1$s</title>'
-			. '<style>body{margin:0;padding:64px 20px;background:#f4f4f4;color:#1c1c1c;font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;text-align:center}'
-			. 'h1{font-size:18px;margin:0 0 8px}p{margin:0;color:#5f5f5f}</style></head>'
-			. '<body><h1>%1$s</h1><p>%2$s</p></body></html>',
-			esc_html( $title ),
-			esc_html( $message )
-		);
+		wp_register_style( 'mysitehand-report-error', MYSITEHAND_URL . 'assets/css/report-error.css', [], MYSITEHAND_VERSION );
+		?>
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="robots" content="noindex, nofollow">
+	<title><?php echo esc_html( $title ); ?></title>
+	<?php wp_print_styles( 'mysitehand-report-error' ); ?>
+</head>
+<body>
+	<h1><?php echo esc_html( $title ); ?></h1>
+	<p><?php echo esc_html( $message ); ?></p>
+</body>
+</html>
+		<?php
 
 		exit;
 	}

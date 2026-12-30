@@ -78,45 +78,6 @@ $my_site_hand_autostart = !$my_site_hand_has_report
 	&& isset($_GET['msh-autoscan'])
 	&& '1' === sanitize_text_field(wp_unslash($_GET['msh-autoscan']));
 // phpcs:enable WordPress.Security.NonceVerification.Recommended
-
-/**
- * Render one issue row.
- *
- * The repair control inside .msh-hissue-fix is built by health-scan.js from
- * the data attributes, so server-rendered and live-rendered rows behave
- * identically.
- *
- * @param array  $issue    Issue array from the stored report.
- * @param string $check_id Check the issue belongs to.
- * @return void
- */
-if (!function_exists('my_site_hand_health_issue_row')):
-	function my_site_hand_health_issue_row(array $issue, string $check_id): void
-	{
-	$my_site_hand_fix_meta = wp_json_encode($issue['fix_meta'] ?? []);
-	?>
-	<li class="msh-hissue msh-hissue--<?php echo esc_attr($issue['severity']); ?>"
-		data-check="<?php echo esc_attr($check_id); ?>"
-		data-object-id="<?php echo esc_attr((string) ($issue['object_id'] ?? '')); ?>"
-		data-fix-type="<?php echo esc_attr((string) ($issue['fix_type'] ?? '')); ?>"
-		data-fix-meta="<?php echo esc_attr(false !== $my_site_hand_fix_meta ? $my_site_hand_fix_meta : '{}'); ?>"
-		data-severity="<?php echo esc_attr($issue['severity']); ?>">
-		<div class="msh-hissue-main">
-			<span class="msh-hissue-title"><?php echo esc_html($issue['title']); ?></span>
-			<?php if (!empty($issue['context'])): ?>
-				<span class="msh-hissue-context"><?php echo esc_html($issue['context']); ?></span>
-			<?php endif; ?>
-		</div>
-		<div class="msh-hissue-fix"></div>
-		<?php if (!empty($issue['link'])): ?>
-			<a class="msh-hissue-link" href="<?php echo esc_url($issue['link']); ?>" target="_blank" rel="noopener noreferrer">
-				<?php esc_html_e('Open in WordPress', 'my-site-hand'); ?>
-			</a>
-		<?php endif; ?>
-	</li>
-		<?php
-	}
-endif;
 ?>
 
 <div class="msh-health" id="msh-health" data-has-report="<?php echo $my_site_hand_has_report ? '1' : '0'; ?>"
@@ -133,11 +94,11 @@ endif;
 					<h2><?php esc_html_e('Let us look it over', 'my-site-hand'); ?></h2>
 					<p><?php esc_html_e('We look for broken links, pictures nobody described and pages that are hard to find on Google. It takes about 30 seconds and changes nothing.', 'my-site-hand'); ?></p>
 					<button type="button" class="msh-btn" data-msh-health-start><?php esc_html_e('Start the checkup', 'my-site-hand'); ?></button>
-					<?php if ((bool) get_option('mysitehand_weekly_report_enabled', true)): ?>
+					<?php if ('never' === (string) get_option('mysitehand_report_frequency', 'never')): ?>
 						<p class="msh-health-empty-disclosure"><?php
 						printf(
 							/* translators: %s: link to the settings page */
-							esc_html__('We also check now and then on our own, and email you when something changes. You can turn that off in %s.', 'my-site-hand'),
+							esc_html__('We only look when you ask. Want it done every week? Turn that on in %s.', 'my-site-hand'),
 							'<a href="' . esc_url(admin_url('admin.php?page=my-site-hand-settings')) . '">' . esc_html__('Settings', 'my-site-hand') . '</a>'
 						);
 						?></p>
@@ -232,7 +193,7 @@ endif;
 								<?php if (null !== $my_site_hand_entry && !empty($my_site_hand_entry['issues'])): ?>
 									<ul class="msh-hissues">
 										<?php foreach ($my_site_hand_entry['issues'] as $my_site_hand_issue): ?>
-											<?php my_site_hand_health_issue_row($my_site_hand_issue, (string) $my_site_hand_id); ?>
+											<?php UI::issue_row($my_site_hand_issue, (string) $my_site_hand_id); ?>
 										<?php endforeach; ?>
 									</ul>
 									<?php if (!empty($my_site_hand_entry['truncated'])): ?>

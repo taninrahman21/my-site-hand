@@ -535,10 +535,9 @@ class Plugin {
 			wp_send_json_error( [ 'message' => __( 'Option not allowed via AJAX.', 'my-site-hand' ) ], 400 );
 		}
 
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized below based on option type.
-		$option_value = wp_unslash( $_POST['option_value'] ?? '' );
+		$option_value = sanitize_text_field( wp_unslash( $_POST['option_value'] ?? '' ) );
 
-		// Sanitize based on option type.
+		// Then narrow it down by option type.
 		if ( in_array( $option_name, [ 'mysitehand_enabled', 'mysitehand_delete_data_on_uninstall', 'mysitehand_trust_proxy', 'mysitehand_allow_query_token', 'mysitehand_weekly_report_enabled' ], true ) ) {
 			$option_value = rest_sanitize_boolean( $option_value );
 		} elseif ( in_array( $option_name, [ 'mysitehand_hourly_limit', 'mysitehand_daily_limit', 'mysitehand_cache_ttl', 'mysitehand_log_retention_days' ], true ) ) {
@@ -552,7 +551,7 @@ class Plugin {
 				wp_send_json_error( [ 'message' => __( 'That is not a valid email address.', 'my-site-hand' ) ], 400 );
 			}
 		} elseif ( 'mysitehand_report_frequency' === $option_name ) {
-			$option_value = in_array( $option_value, [ 'weekly', 'monthly', 'never' ], true ) ? $option_value : 'weekly';
+			$option_value = in_array( $option_value, [ 'weekly', 'monthly' ], true ) ? $option_value : 'never';
 		} elseif ( AI_Manager::OPTION_PROVIDER === $option_name ) {
 			$option_value = array_key_exists( $option_value, $this->ai_manager->get_providers() ) ? $option_value : '';
 		} elseif ( AI_Manager::OPTION_API_KEY === $option_name ) {
@@ -589,7 +588,7 @@ class Plugin {
 		}
 
 		// WordPress does not store "off" for an option that was never stored,
-		// and reports are on until somebody says otherwise.
+		// and a chosen checkup sends its email until somebody says otherwise.
 		if ( 'mysitehand_weekly_report_enabled' === $option_name ) {
 			add_option( $option_name, true );
 		}

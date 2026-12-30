@@ -199,7 +199,7 @@ $my_site_hand_shown = $my_site_hand_adding ? [] : $my_site_hand_tokens;
 
 					<div class="msh-actions">
 						<a class="msh-textlink" href="<?php echo esc_url(admin_url('admin.php?page=my-site-hand-audit&who=' . $my_site_hand_id)); ?>"><?php esc_html_e('See what it did', 'my-site-hand'); ?><span class="screen-reader-text"> (<?php echo esc_html($my_site_hand_label); ?>)</span></a>
-						<button type="button" class="msh-textlink" onclick="mshTokens.revokeToken(<?php echo absint($my_site_hand_id); ?>, <?php echo esc_attr((string) wp_json_encode($my_site_hand_label)); ?>)"><?php esc_html_e('Disconnect', 'my-site-hand'); ?><span class="screen-reader-text"> (<?php echo esc_html($my_site_hand_label); ?>)</span></button>
+						<button type="button" class="msh-textlink" onclick="mysitehandTokens.revokeToken(<?php echo absint($my_site_hand_id); ?>, <?php echo esc_attr((string) wp_json_encode($my_site_hand_label)); ?>)"><?php esc_html_e('Disconnect', 'my-site-hand'); ?><span class="screen-reader-text"> (<?php echo esc_html($my_site_hand_label); ?>)</span></button>
 					</div>
 				</div>
 			</section>
@@ -237,7 +237,7 @@ $my_site_hand_shown = $my_site_hand_adding ? [] : $my_site_hand_tokens;
 			<div id="msh-modal-create-step">
 				<div class="msh-modal-header">
 					<h3 id="msh-modal-title"><?php esc_html_e('Connect with an access key', 'my-site-hand'); ?></h3>
-					<button type="button" class="msh-modal-close" onclick="mshTokens.closeModal()" aria-label="<?php esc_attr_e('Close', 'my-site-hand'); ?>">&times;</button>
+					<button type="button" class="msh-modal-close" onclick="mysitehandTokens.closeModal()" aria-label="<?php esc_attr_e('Close', 'my-site-hand'); ?>">&times;</button>
 				</div>
 				<div class="msh-modal-body">
 					<form id="msh-generate-token-form">
@@ -246,7 +246,7 @@ $my_site_hand_shown = $my_site_hand_adding ? [] : $my_site_hand_tokens;
 							<label class="msh-form-label-caps" for="msh-token-label"><?php esc_html_e('Which app is this for?', 'my-site-hand'); ?></label>
 							<input type="text" id="msh-token-label" name="label" class="msh-input"
 								placeholder="<?php esc_attr_e('For example: Claude on my laptop', 'my-site-hand'); ?>"
-								required oninput="mshTokens.updateSubmitButtonState()" />
+								required oninput="mysitehandTokens.updateSubmitButtonState()" />
 							<p class="msh-hint"><?php esc_html_e('You will see this name in History next to everything it does.', 'my-site-hand'); ?></p>
 						</div>
 
@@ -256,12 +256,12 @@ $my_site_hand_shown = $my_site_hand_adding ? [] : $my_site_hand_tokens;
 							<div class="msh-choices" role="radiogroup" aria-labelledby="msh-access-label">
 								<?php foreach ($my_site_hand_levels as $my_site_hand_level => $my_site_hand_info): ?>
 									<label class="msh-choice">
-										<input type="radio" name="access_type" value="<?php echo esc_attr($my_site_hand_level); ?>" <?php checked(Access_Levels::LOOK, $my_site_hand_level); ?> onchange="mshTokens.onAccessTypeChange()" />
+										<input type="radio" name="access_type" value="<?php echo esc_attr($my_site_hand_level); ?>" <?php checked(Access_Levels::LOOK, $my_site_hand_level); ?> onchange="mysitehandTokens.onAccessTypeChange()" />
 										<span><strong><?php echo esc_html($my_site_hand_info['label']); ?></strong><?php echo esc_html($my_site_hand_info['text']); ?></span>
 									</label>
 								<?php endforeach; ?>
 								<label class="msh-choice">
-									<input type="radio" name="access_type" value="limited" onchange="mshTokens.onAccessTypeChange()" />
+									<input type="radio" name="access_type" value="limited" onchange="mysitehandTokens.onAccessTypeChange()" />
 									<span><strong><?php esc_html_e('Exact actions', 'my-site-hand'); ?></strong><?php esc_html_e('You pick them one by one.', 'my-site-hand'); ?></span>
 								</label>
 							</div>
@@ -269,8 +269,8 @@ $my_site_hand_shown = $my_site_hand_adding ? [] : $my_site_hand_tokens;
 							<div id="msh-scopes-selection-area" style="display: none; margin-top: 14px;">
 								<div class="msh-scopes-list">
 									<!-- Read -->
-									<div class="msh-scope-card" onclick="mshTokens.toggleScopeCard('read')">
-										<input type="checkbox" id="msh-scope-read" class="msh-scope-checkbox" onchange="mshTokens.onScopeCheckboxChange(event, 'read')" onclick="event.stopPropagation()" />
+									<div class="msh-scope-card" onclick="mysitehandTokens.toggleScopeCard('read')">
+										<input type="checkbox" id="msh-scope-read" class="msh-scope-checkbox" onchange="mysitehandTokens.onScopeCheckboxChange(event, 'read')" onclick="event.stopPropagation()" />
 										<div class="msh-scope-card-info">
 											<strong class="msh-scope-card-title"><?php esc_html_e('Look', 'my-site-hand'); ?></strong>
 											<p class="msh-scope-card-desc"><?php esc_html_e('See pages, posts, files and people', 'my-site-hand'); ?></p>
@@ -278,8 +278,8 @@ $my_site_hand_shown = $my_site_hand_adding ? [] : $my_site_hand_tokens;
 									</div>
 
 									<!-- Write -->
-									<div class="msh-scope-card" onclick="mshTokens.toggleScopeCard('write')">
-										<input type="checkbox" id="msh-scope-write" class="msh-scope-checkbox" onchange="mshTokens.onScopeCheckboxChange(event, 'write')" onclick="event.stopPropagation()" />
+									<div class="msh-scope-card" onclick="mysitehandTokens.toggleScopeCard('write')">
+										<input type="checkbox" id="msh-scope-write" class="msh-scope-checkbox" onchange="mysitehandTokens.onScopeCheckboxChange(event, 'write')" onclick="event.stopPropagation()" />
 										<div class="msh-scope-card-info">
 											<strong class="msh-scope-card-title"><?php esc_html_e('Write', 'my-site-hand'); ?></strong>
 											<p class="msh-scope-card-desc"><?php esc_html_e('Create and change pages and posts', 'my-site-hand'); ?></p>
@@ -287,8 +287,8 @@ $my_site_hand_shown = $my_site_hand_adding ? [] : $my_site_hand_tokens;
 									</div>
 
 									<!-- Admin -->
-									<div class="msh-scope-card" onclick="mshTokens.toggleScopeCard('admin')">
-										<input type="checkbox" id="msh-scope-admin" class="msh-scope-checkbox" onchange="mshTokens.onScopeCheckboxChange(event, 'admin')" onclick="event.stopPropagation()" />
+									<div class="msh-scope-card" onclick="mysitehandTokens.toggleScopeCard('admin')">
+										<input type="checkbox" id="msh-scope-admin" class="msh-scope-checkbox" onchange="mysitehandTokens.onScopeCheckboxChange(event, 'admin')" onclick="event.stopPropagation()" />
 										<div class="msh-scope-card-info">
 											<strong class="msh-scope-card-title"><?php esc_html_e('Delete and replace', 'my-site-hand'); ?></strong>
 											<p class="msh-scope-card-desc"><?php esc_html_e('Delete content, put a new website live', 'my-site-hand'); ?></p>
@@ -296,8 +296,8 @@ $my_site_hand_shown = $my_site_hand_adding ? [] : $my_site_hand_tokens;
 									</div>
 
 									<!-- Custom -->
-									<div class="msh-scope-card" id="msh-scope-card-custom" onclick="mshTokens.toggleScopeCard('custom')">
-										<input type="checkbox" id="msh-scope-custom" class="msh-scope-checkbox" onchange="mshTokens.onScopeCheckboxChange(event, 'custom')" onclick="event.stopPropagation()" />
+									<div class="msh-scope-card" id="msh-scope-card-custom" onclick="mysitehandTokens.toggleScopeCard('custom')">
+										<input type="checkbox" id="msh-scope-custom" class="msh-scope-checkbox" onchange="mysitehandTokens.onScopeCheckboxChange(event, 'custom')" onclick="event.stopPropagation()" />
 										<div class="msh-scope-card-info">
 											<strong class="msh-scope-card-title"><?php esc_html_e('One by one', 'my-site-hand'); ?></strong>
 											<p class="msh-scope-card-desc"><?php esc_html_e('Open the full list and tick what you want', 'my-site-hand'); ?></p>
@@ -323,7 +323,7 @@ $my_site_hand_shown = $my_site_hand_adding ? [] : $my_site_hand_tokens;
 												<input type="checkbox" name="abilities[]"
 													value="<?php echo esc_attr($my_site_hand_ability['name']); ?>"
 													data-scope="<?php echo esc_attr($my_site_hand_scope_type); ?>"
-													onchange="mshTokens.onCustomAbilityChange('<?php echo esc_js($my_site_hand_scope_type); ?>')" />
+													onchange="mysitehandTokens.onCustomAbilityChange('<?php echo esc_js($my_site_hand_scope_type); ?>')" />
 												<span style="font-size: 12.5px;"><?php echo esc_html($my_site_hand_ability['label']); ?></span>
 											</label>
 										<?php endforeach; ?>
@@ -354,9 +354,9 @@ $my_site_hand_shown = $my_site_hand_adding ? [] : $my_site_hand_tokens;
 						<div class="msh-form-group">
 							<label class="msh-form-label-caps" for="msh-token-allowed-ips"><?php esc_html_e('Only from these IP addresses (optional)', 'my-site-hand'); ?></label>
 							<textarea id="msh-token-allowed-ips" name="allowed_ips" class="msh-input" rows="2"
-								placeholder="<?php esc_attr_e('203.0.113.45, 198.51.100.0/24', 'my-site-hand'); ?>" oninput="mshTokens.updateSubmitButtonState()"></textarea>
+								placeholder="<?php esc_attr_e('203.0.113.45, 198.51.100.0/24', 'my-site-hand'); ?>" oninput="mysitehandTokens.updateSubmitButtonState()"></textarea>
 							<p class="msh-hint"><?php esc_html_e('Leave this empty if you are not sure. Separate addresses with commas. Ranges such as /24 work for IPv4.', 'my-site-hand'); ?></p>
-							<button type="button" class="msh-btn msh-btn--sm" style="margin-top: 8px;" onclick="mshTokens.insertCurrentIp('<?php echo esc_js(\MySiteHand\Ip_Utils::get_client_ip()); ?>')">
+							<button type="button" class="msh-btn msh-btn--sm" style="margin-top: 8px;" onclick="mysitehandTokens.insertCurrentIp('<?php echo esc_js(\MySiteHand\Ip_Utils::get_client_ip()); ?>')">
 								<?php esc_html_e('Use my address', 'my-site-hand'); ?>
 							</button>
 							<div id="msh-ips-validation-msg" style="display: none; color: var(--msh-r); font-size: 14px; margin-top: 6px;"></div>
@@ -365,10 +365,10 @@ $my_site_hand_shown = $my_site_hand_adding ? [] : $my_site_hand_tokens;
 					</form>
 				</div>
 				<div class="msh-modal-footer">
-					<button type="button" class="msh-btn" onclick="mshTokens.closeModal()">
+					<button type="button" class="msh-btn" onclick="mysitehandTokens.closeModal()">
 						<?php esc_html_e('Cancel', 'my-site-hand'); ?>
 					</button>
-					<button type="button" id="msh-submit-token" class="msh-btn msh-btn--primary msh-btn--disabled" disabled onclick="mshTokens.generateToken()">
+					<button type="button" id="msh-submit-token" class="msh-btn msh-btn--primary msh-btn--disabled" disabled onclick="mysitehandTokens.generateToken()">
 						<?php esc_html_e('Continue', 'my-site-hand'); ?>
 					</button>
 				</div>
@@ -378,7 +378,7 @@ $my_site_hand_shown = $my_site_hand_adding ? [] : $my_site_hand_tokens;
 			<div id="msh-modal-created-step" style="display: none;">
 				<div class="msh-modal-header">
 					<h3><?php esc_html_e('Now set up your app', 'my-site-hand'); ?></h3>
-					<button type="button" class="msh-modal-close" onclick="mshTokens.closeModal()" aria-label="<?php esc_attr_e('Close', 'my-site-hand'); ?>">&times;</button>
+					<button type="button" class="msh-modal-close" onclick="mysitehandTokens.closeModal()" aria-label="<?php esc_attr_e('Close', 'my-site-hand'); ?>">&times;</button>
 				</div>
 				<div class="msh-modal-body">
 					<div class="msh-token-created-warning">
@@ -396,7 +396,7 @@ $my_site_hand_shown = $my_site_hand_adding ? [] : $my_site_hand_tokens;
 						<div class="msh-token-reveal-input-wrap">
 							<input type="password" id="msh-new-token-value-masked" class="msh-token-value-display" readonly value="" />
 							<input type="text" id="msh-new-token-value" class="msh-token-value-display" style="display: none;" readonly value="" />
-							<button type="button" class="msh-token-toggle-visibility-btn" onclick="mshTokens.toggleTokenVisibility()" aria-label="<?php esc_attr_e('Toggle visibility', 'my-site-hand'); ?>">
+							<button type="button" class="msh-token-toggle-visibility-btn" onclick="mysitehandTokens.toggleTokenVisibility()" aria-label="<?php esc_attr_e('Toggle visibility', 'my-site-hand'); ?>">
 								<svg id="msh-eye-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
 								<svg id="msh-eye-off-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" style="display: none;"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
 							</button>
@@ -410,11 +410,11 @@ $my_site_hand_shown = $my_site_hand_adding ? [] : $my_site_hand_tokens;
 					<!-- Connection guides -->
 					<div class="msh-connection-guide-modal-wrap">
 						<div class="msh-os-tabs">
-							<button type="button" id="msh-client-tab-claude" class="msh-os-tab msh-os-tab--active" onclick="mshTokens.switchClientTab('claude')">
+							<button type="button" id="msh-client-tab-claude" class="msh-os-tab msh-os-tab--active" onclick="mysitehandTokens.switchClientTab('claude')">
 								<?php UI::logo('claude', 18); ?>
 								<?php esc_html_e('Claude Desktop', 'my-site-hand'); ?>
 							</button>
-							<button type="button" id="msh-client-tab-cursor" class="msh-os-tab" onclick="mshTokens.switchClientTab('cursor')">
+							<button type="button" id="msh-client-tab-cursor" class="msh-os-tab" onclick="mysitehandTokens.switchClientTab('cursor')">
 								<?php esc_html_e('Cursor and others', 'my-site-hand'); ?>
 							</button>
 						</div>
@@ -423,13 +423,13 @@ $my_site_hand_shown = $my_site_hand_adding ? [] : $my_site_hand_tokens;
 						<div id="msh-claude-panel" class="msh-modal-panel-body">
 							<label class="msh-field-label"><?php esc_html_e('Your computer', 'my-site-hand'); ?></label>
 							<div class="msh-os-tabs" style="width: fit-content; margin-bottom: 16px;">
-								<button type="button" id="msh-os-tab-windows" class="msh-os-tab msh-os-tab--active" onclick="mshTokens.switchOsTab('windows')">
+								<button type="button" id="msh-os-tab-windows" class="msh-os-tab msh-os-tab--active" onclick="mysitehandTokens.switchOsTab('windows')">
 									<?php esc_html_e('Windows', 'my-site-hand'); ?>
 								</button>
-								<button type="button" id="msh-os-tab-mac" class="msh-os-tab" onclick="mshTokens.switchOsTab('mac')">
+								<button type="button" id="msh-os-tab-mac" class="msh-os-tab" onclick="mysitehandTokens.switchOsTab('mac')">
 									<?php esc_html_e('macOS', 'my-site-hand'); ?>
 								</button>
-								<button type="button" id="msh-os-tab-linux" class="msh-os-tab" onclick="mshTokens.switchOsTab('linux')">
+								<button type="button" id="msh-os-tab-linux" class="msh-os-tab" onclick="mysitehandTokens.switchOsTab('linux')">
 									<?php esc_html_e('Linux', 'my-site-hand'); ?>
 								</button>
 							</div>
@@ -441,7 +441,7 @@ $my_site_hand_shown = $my_site_hand_adding ? [] : $my_site_hand_tokens;
 									</div>
 									<div class="msh-token-value-wrap">
 										<input type="text" id="msh-claude-step-1" class="msh-token-value" readonly value="npm install -g mcp-remote" />
-										<button type="button" class="msh-copy-btn" onclick="msh.copyText('msh-claude-step-1')">
+										<button type="button" class="msh-copy-btn" onclick="mysitehand.copyText('msh-claude-step-1')">
 											<?php esc_html_e('Copy', 'my-site-hand'); ?>
 										</button>
 									</div>
@@ -453,7 +453,7 @@ $my_site_hand_shown = $my_site_hand_adding ? [] : $my_site_hand_tokens;
 									</div>
 									<div class="msh-token-value-wrap">
 										<input type="text" id="msh-claude-step-2" class="msh-token-value" readonly placeholder="…" />
-										<button type="button" class="msh-copy-btn" onclick="msh.copyText('msh-claude-step-2')">
+										<button type="button" class="msh-copy-btn" onclick="mysitehand.copyText('msh-claude-step-2')">
 											<?php esc_html_e('Copy', 'my-site-hand'); ?>
 										</button>
 									</div>
@@ -478,7 +478,7 @@ $my_site_hand_shown = $my_site_hand_adding ? [] : $my_site_hand_tokens;
 								<label class="msh-field-label"><?php esc_html_e('Server URL', 'my-site-hand'); ?></label>
 								<div class="msh-token-value-wrap">
 									<input type="text" id="msh-cursor-url" class="msh-token-value" readonly />
-									<button type="button" class="msh-copy-btn" onclick="msh.copyText('msh-cursor-url')">
+									<button type="button" class="msh-copy-btn" onclick="mysitehand.copyText('msh-cursor-url')">
 										<?php esc_html_e('Copy', 'my-site-hand'); ?>
 									</button>
 								</div>
@@ -488,7 +488,7 @@ $my_site_hand_shown = $my_site_hand_adding ? [] : $my_site_hand_tokens;
 								<label class="msh-field-label"><?php esc_html_e('Type', 'my-site-hand'); ?></label>
 								<div class="msh-token-value-wrap">
 									<input type="text" id="msh-cursor-type" class="msh-token-value" readonly value="http" />
-									<button type="button" class="msh-copy-btn" onclick="msh.copyText('msh-cursor-type')">
+									<button type="button" class="msh-copy-btn" onclick="mysitehand.copyText('msh-cursor-type')">
 										<?php esc_html_e('Copy', 'my-site-hand'); ?>
 									</button>
 								</div>
@@ -498,7 +498,7 @@ $my_site_hand_shown = $my_site_hand_adding ? [] : $my_site_hand_tokens;
 								<label class="msh-field-label"><?php esc_html_e('Authorization header', 'my-site-hand'); ?></label>
 								<div class="msh-token-value-wrap">
 									<input type="text" id="msh-cursor-auth" class="msh-token-value" readonly />
-									<button type="button" class="msh-copy-btn" onclick="msh.copyText('msh-cursor-auth')">
+									<button type="button" class="msh-copy-btn" onclick="mysitehand.copyText('msh-cursor-auth')">
 										<?php esc_html_e('Copy', 'my-site-hand'); ?>
 									</button>
 								</div>
@@ -509,7 +509,7 @@ $my_site_hand_shown = $my_site_hand_adding ? [] : $my_site_hand_tokens;
 					</div>
 				</div>
 				<div class="msh-modal-footer">
-					<button type="button" id="msh-close-done-btn" class="msh-btn msh-btn--primary msh-btn--full-width" onclick="mshTokens.closeModal()">
+					<button type="button" id="msh-close-done-btn" class="msh-btn msh-btn--primary msh-btn--full-width" onclick="mysitehandTokens.closeModal()">
 						<?php esc_html_e('Done', 'my-site-hand'); ?>
 					</button>
 				</div>

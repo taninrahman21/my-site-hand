@@ -159,7 +159,7 @@ class Review_Prompt {
 		$nonce = wp_create_nonce( 'my_site_hand_review' );
 		?>
 		<div class="notice notice-success is-dismissible msh-review-notice" id="msh-review-notice"
-			data-nonce="<?php echo esc_attr( $nonce ); ?>">
+			data-nonce="<?php echo esc_attr( $nonce ); ?>" data-url="<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>">
 			<p>
 				<strong>
 				<?php
@@ -174,50 +174,19 @@ class Review_Prompt {
 			</p>
 			<p>
 				<a href="<?php echo esc_url( self::REVIEW_URL ); ?>" class="button button-primary" target="_blank"
-					rel="noopener noreferrer" onclick="mshReview.act('never')">
+					rel="noopener noreferrer" data-choice="never">
 					<?php esc_html_e( 'Leave a review', 'my-site-hand' ); ?>
 				</a>
-				<button type="button" class="button" onclick="mshReview.act('later')">
+				<button type="button" class="button" data-choice="later">
 					<?php esc_html_e( 'Maybe later', 'my-site-hand' ); ?>
 				</button>
-				<button type="button" class="button-link" onclick="mshReview.act('never')">
+				<button type="button" class="button-link" data-choice="never">
 					<?php esc_html_e( 'Don\'t ask again', 'my-site-hand' ); ?>
 				</button>
 			</p>
 		</div>
-		<script>
-			window.mshReview = {
-				act: function (choice) {
-					var notice = document.getElementById('msh-review-notice');
-
-					if (notice) {
-						notice.style.display = 'none';
-					}
-
-					var body = new URLSearchParams();
-					body.append('action', 'my_site_hand_review_action');
-					body.append('nonce', notice ? notice.getAttribute('data-nonce') : '');
-					body.append('choice', choice);
-
-					fetch(<?php echo wp_json_encode( admin_url( 'admin-ajax.php' ) ); ?>, {
-						method: 'POST',
-						credentials: 'same-origin',
-						headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-						body: body.toString()
-					});
-				}
-			};
-
-			// The X on a dismissible notice only hides it. Make that stick.
-			document.addEventListener('click', function (event) {
-				var button = event.target.closest('#msh-review-notice .notice-dismiss');
-
-				if (button) {
-					window.mshReview.act('later');
-				}
-			});
-		</script>
 		<?php
+		wp_enqueue_script( 'mysitehand-review', MYSITEHAND_URL . 'assets/js/review-prompt.js', [], MYSITEHAND_VERSION, true );
 	}
 
 	/**

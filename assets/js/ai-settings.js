@@ -1,7 +1,7 @@
 /**
  * AI Assistance settings.
  *
- * Every save goes through msh.saveOption(), the same inline-save path as the
+ * Every save goes through mysitehand.saveOption(), the same inline-save path as the
  * rest of the Settings page. The only thing this file adds is the behaviour a
  * credential needs: the key is sent once, the server answers with a masked
  * form, and the raw key is cleared from the page immediately.
@@ -14,7 +14,7 @@
 
 	var card = document.getElementById('msh-set-ai');
 
-	if (!card || !window.msh || !window.msh.saveOption) {
+	if (!card || !window.mysitehand || !window.mysitehand.saveOption) {
 		return;
 	}
 
@@ -83,15 +83,15 @@
 
 		// The provider has to be stored before the model, because the server
 		// only accepts a model the stored provider actually offers.
-		window.msh.saveOption('mysitehand_ai_provider', providerId).then(function (data) {
+		window.mysitehand.saveOption('mysitehand_ai_provider', providerId).then(function (data) {
 			if (data && providerId && el.model.value) {
-				window.msh.saveOption('mysitehand_ai_model', el.model.value);
+				window.mysitehand.saveOption('mysitehand_ai_model', el.model.value);
 			}
 		});
 	});
 
 	el.model.addEventListener('change', function () {
-		window.msh.saveOption('mysitehand_ai_model', el.model.value);
+		window.mysitehand.saveOption('mysitehand_ai_model', el.model.value);
 	});
 
 	function saveKey() {
@@ -105,7 +105,7 @@
 		// as little time in the page as possible.
 		el.key.value = '';
 
-		window.msh.saveOption('mysitehand_ai_api_key', value).then(function (data) {
+		window.mysitehand.saveOption('mysitehand_ai_api_key', value).then(function (data) {
 			if (data && data.masked) {
 				showStored(data.masked);
 			}
@@ -123,14 +123,14 @@
 	el.replace.addEventListener('click', showEntry);
 
 	el.remove.addEventListener('click', function () {
-		window.msh.ask(
+		window.mysitehand.ask(
 			__('Remove the API key? Words are no longer suggested until you add one again.', 'my-site-hand'),
 			__('Remove', 'my-site-hand')
 		).then(function (yes) {
 			if (!yes) {
 				return;
 			}
-			window.msh.saveOption('mysitehand_ai_api_key', '').then(function (data) {
+			window.mysitehand.saveOption('mysitehand_ai_api_key', '').then(function (data) {
 				if (data) {
 					el.mask.textContent = '';
 					showEntry();

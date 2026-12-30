@@ -1,5 +1,5 @@
 === My Site Hand: AI Website Builder, Starter Templates & MCP Server for Claude and ChatGPT ===
-Contributors: builtbytanin
+Contributors: builtbytanin, freemius
 Tags: ai website builder, website templates, starter sites, mcp server, claude
 Requires at least: 6.6
 Tested up to: 7.2
@@ -145,7 +145,9 @@ You do not need an API key to connect Claude or ChatGPT. If you also want AI but
 
 = Privacy =
 
-My Site Hand has no tracking and no analytics. AI apps talk to your website directly, with no server of ours in between. They never see your password. Sign-in tokens and access keys are stored only as hashes.
+AI apps talk to your website directly, with no server of ours in between. They never see your password. Sign-in tokens and access keys are stored only as hashes.
+
+The plugin asks once if you want to get update emails and share usage data through Freemius. You can press Skip, and everything works the same. See **External Services** below for every outside service, when it is used and what it receives.
 
 == Installation ==
 
@@ -222,7 +224,7 @@ Open **My Site Hand > Website** and press **Start the checkup**. Broken links ar
 
 = Will the checkup slow down my website? =
 
-It works in small steps. It runs when you start it, and once a week by itself. You can change that to once a month or never in **Settings**.
+It works in small steps, and it runs when you start it. If you want it done every week or month, choose that in **Settings**.
 
 = Where did Home, Checkup, API Tokens and Audit Log go? =
 
@@ -244,6 +246,10 @@ Home and Checkup are now on **Website**. API Tokens is **AI apps**, and Audit Lo
 
 Photographs in the Fine restaurant and Boutique hotel starter sites are from [StockSnap](https://stocksnap.io), CC0. Photographs in the Travel company starter site are from the [WordPress Photo Directory](https://wordpress.org/photos/), CC0. Fonts bundled with starter sites are under the SIL Open Font License 1.1. The full list is in `starter-sites/credits.txt`.
 
+== Included library ==
+
+[Freemius WordPress SDK 2.13.5](https://github.com/Freemius/wordpress-sdk/tree/2.13.5), GPLv3, unchanged. It handles the optional usage data described under External Services.
+
 == Changelog ==
 
 = 1.6.0 - 30 December 2026 =
@@ -259,6 +265,8 @@ Ten new websites, editing right on the page, and a way back for every important 
 * **Improved:** Three places instead of five: Website, AI apps and History.
 * **Improved:** Claude, Cursor and VS Code open with everything filled in. Nothing to copy.
 * **Changed:** The ten older starter sites are gone. A website you built with one stays online as it is, and you edit it in WordPress.
+* **Changed:** The checkup runs by itself only if you choose that in Settings. A schedule you already have stays.
+* **New:** The plugin asks once if you want update emails and to share usage data through Freemius. You can skip it.
 * **Fixed:** Block settings and backslashes are kept when an AI app or the checkup edits a page.
 
 = 1.5.0 - 26 December 2026 =
@@ -295,7 +303,7 @@ Security release. Please update as soon as possible.
 
 == External Services ==
 
-My Site Hand has no analytics and contacts the services below only in the cases described. If you send a message from **Suggest an idea**, it goes to the developer by email, with your site address and the email address you enter.
+My Site Hand contacts the services below only in the cases described. If you send a message from **Suggest an idea**, it goes to the developer by email, with your site address and the email address you enter.
 
 = Anthropic API (optional) =
 
@@ -320,7 +328,16 @@ When you sign in an app, your site may read the app's public identity page, for 
 
 = Links in your content =
 
-The broken link check requests the links in your posts and pages to see if they still work. It runs when you start a checkup, once a week unless you change that in Settings, or when an AI app asks for it. The checkup's requests include your site address in the user agent.
+The broken link check requests the links in your posts and pages to see if they still work. It runs when you start a checkup, on the schedule you choose in Settings, or when an AI app asks for it. No schedule is set for you. The checkup's requests include your site address in the user agent.
+
+= Freemius =
+
+* **Service:** Freemius, https://freemius.com
+* **What it does:** Collects optional usage data and email sign-ups for the developer. It is off until you allow it.
+* **If you press Allow & Continue:** the plugin asks once after it is installed or updated. Freemius then receives your first and last name and email address, your website's address, title and language, the WordPress, PHP, plugin and SDK versions, whether the plugin is active or uninstalled, and the names and versions of your other plugins and themes. Your email address is used for update notices, tips and occasional offers. You can opt out again on the Plugins page.
+* **If you press Skip:** nothing is sent, unless you submit the feedback form shown when you deactivate the plugin. It then sends the reason you choose, anonymously unless you untick **Anonymous feedback**.
+* **Terms:** https://freemius.com/terms/
+* **Privacy policy:** https://freemius.com/privacy/
 
 = Google Maps, YouTube and Vimeo (optional) =
 

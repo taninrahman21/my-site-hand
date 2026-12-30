@@ -14,7 +14,7 @@
 (function () {
 	'use strict';
 
-	var cfg = window.mshHealth || {};
+	var cfg = window.mysitehandHealth || {};
 	var root = document.getElementById('msh-health');
 
 	// Every user-facing string in this file goes through wp.i18n, so it lands
@@ -525,7 +525,7 @@
 	}
 
 	// Exposed so Quick Fix can recompute after a repair.
-	window.mshHealthScore = {
+	window.mysitehandHealthScore = {
 		recompute: function () {
 			renderScore(computeScore());
 		},
@@ -631,7 +631,7 @@
 			button.disabled = true;
 		});
 
-		window.mshHealthScore.removeIssue(
+		window.mysitehandHealthScore.removeIssue(
 			li.getAttribute('data-check'),
 			li.getAttribute('data-severity')
 		);

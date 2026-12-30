@@ -3,7 +3,7 @@
  * Site Builder page template.
  *
  * The gallery and editor are drawn by assets/js/site-builder.js from the
- * mshBuilder data. Everything on this screen works without an AI key.
+ * mysitehandBuilder data. Everything on this screen works without an AI key.
  *
  * @package MySiteHand
  */

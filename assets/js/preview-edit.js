@@ -9,8 +9,8 @@
 (function () {
 	'use strict';
 
-	const E = window.mshEdit;
-	const Rich = window.mshRichText;
+	const E = window.mysitehandEdit;
+	const Rich = window.mysitehandRichText;
 	if (!E || !Rich || window.parent === window) {
 		return;
 	}

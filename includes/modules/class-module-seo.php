@@ -634,10 +634,9 @@ class Module_Seo extends Module_Base {
 				continue;
 			}
 
-			$response = wp_remote_head( esc_url_raw( $url ), [
+			$response = wp_safe_remote_head( esc_url_raw( $url ), [
 				'timeout'    => 10,
 				'user-agent' => 'WP my-site-hand Link Checker/1.0',
-				'sslverify'  => false,
 			] );
 
 			if ( is_wp_error( $response ) ) {

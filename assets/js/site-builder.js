@@ -5,13 +5,13 @@
  * write the user's private staged build through /builder/staged; nothing a
  * visitor can see changes until Apply.
  *
- * Data comes from window.mshBuilder (see Admin::enqueue_site_builder()).
+ * Data comes from window.mysitehandBuilder (see Admin::enqueue_site_builder()).
  */
 (function () {
 	'use strict';
 
 	const { __, _n, sprintf } = wp.i18n;
-	const D = window.mshBuilder;
+	const D = window.mysitehandBuilder;
 	const root = document.getElementById('msh-sb-app');
 
 	if (!D || !root) {
@@ -31,7 +31,7 @@
 		past: [],
 		future: [],
 	};
-	const { cleanNodes, serialize } = window.mshRichText;
+	const { cleanNodes, serialize } = window.mysitehandRichText;
 
 	/* ------------------------------------------------------------------ */
 	/* Helpers                                                            */
@@ -101,8 +101,8 @@
 	}
 
 	function toast(message, type) {
-		if (window.msh && window.msh._showToast) {
-			window.msh._showToast(message, type || 'success');
+		if (window.mysitehand && window.mysitehand._showToast) {
+			window.mysitehand._showToast(message, type || 'success');
 		}
 	}
 
@@ -165,13 +165,13 @@
 		});
 	}
 
-	const page = window.mshPageEditor({
+	const page = window.mysitehandPageEditor({
 		S, D, el, api, toast, modal, flush, setStatus, scheduleSave, value, isEdited, change, resetSlot, pickImage,
 		groupFields, sharedGroups, saveLayout, travel, putBack, difference, continuing, setMode, useImage, saveDesign, loadFonts, optionLabel,
 		paletteEditor, aiColors, aiRewrite, aiWritable, applyPlan, applyNow, field,
 		setView, leave, discard, aiFill, aiRedesign, commit, saved, parts: () => parts,
 	});
-	const parts = window.mshSiteParts({
+	const parts = window.mysitehandSiteParts({
 		S, D, el, toast, modal, confirmDialog, value, isEdited, change, resetSlot, scheduleSave, groupFields, saveLayout, commit, saved,
 		refreshField: (id) => refreshField(id),
 		stale: (id) => page.stale(id),
@@ -182,7 +182,7 @@
 	/* Gallery                                                            */
 	/* ------------------------------------------------------------------ */
 
-	const picker = window.mshPick({ S, D, el, modal, useSite });
+	const picker = window.mysitehandPick({ S, D, el, modal, useSite });
 
 	/** The designs, one at a time and as large as the screen allows. */
 	function renderGallery() {
@@ -2108,7 +2108,7 @@
 	}
 
 	// Shared with other layers.
-	window.mshSiteBuilder = { S, D, el, api, toast, modal, confirmDialog, flush, setStatus, openEditor, openPreview, startApply, setView, renderGallery, field, value, change };
+	window.mysitehandSiteBuilder = { S, D, el, api, toast, modal, confirmDialog, flush, setStatus, openEditor, openPreview, startApply, setView, renderGallery, field, value, change };
 
 	route();
 })();
