@@ -64,6 +64,183 @@ class Global_Styles_Builder {
 	];
 
 	/**
+	 * Blocks a starter site, or a section added to one, is made of.
+	 *
+	 * The active theme's styles for these are switched off, see over_theme().
+	 * Blocks only the theme's own templates use (post date, comments, search)
+	 * keep the look the theme gives them.
+	 *
+	 * @var array<int, string>
+	 */
+	private const DESIGN_BLOCKS = [
+		'core/button',
+		'core/buttons',
+		'core/column',
+		'core/columns',
+		'core/cover',
+		'core/details',
+		'core/embed',
+		'core/gallery',
+		'core/group',
+		'core/heading',
+		'core/icon',
+		'core/image',
+		'core/list',
+		'core/list-item',
+		'core/navigation',
+		'core/navigation-link',
+		'core/navigation-submenu',
+		'core/paragraph',
+		'core/post-content',
+		'core/quote',
+		'core/separator',
+		'core/site-logo',
+		'core/site-title',
+		'core/social-link',
+		'core/social-links',
+		'core/video',
+	];
+
+	/**
+	 * Block style variations the starter markup uses. Others are the theme's.
+	 *
+	 * @var array<int, string>
+	 */
+	private const DESIGN_VARIATIONS = [ 'outline', 'wide' ];
+
+	/**
+	 * What every starter site relies on without saying so itself.
+	 *
+	 * The designs were drawn on Twenty Twenty-Five, so these are the values
+	 * they were seen with. A starter site's own styles come on top.
+	 *
+	 * @var array<string, mixed>
+	 */
+	private const BASE = [
+		'typography' => [
+			'fontWeight'    => '300',
+			'letterSpacing' => '-0.1px',
+		],
+		'elements'   => [
+			'button'  => [
+				':hover' => [ 'border' => [ 'color' => 'transparent' ] ],
+				':focus' => [
+					'outline' => [
+						'color'  => 'var:preset|color|primary',
+						'offset' => '2px',
+					],
+				],
+			],
+			'caption' => [ 'typography' => [ 'lineHeight' => '1.4' ] ],
+			'link'    => [ ':hover' => [ 'typography' => [ 'textDecoration' => 'none' ] ] ],
+			'h5'      => [
+				'typography' => [
+					'fontSize'      => 'var:preset|font-size|small',
+					'letterSpacing' => '0.5px',
+				],
+			],
+			'h6'      => [
+				'typography' => [
+					'fontSize'      => 'var:preset|font-size|small',
+					'fontWeight'    => '700',
+					'letterSpacing' => '1.4px',
+					'textTransform' => 'uppercase',
+				],
+			],
+		],
+		'blocks'     => [
+			'core/button'     => [
+				'variations' => [
+					'outline' => [
+						'border'  => [
+							'color' => 'currentColor',
+							'width' => '1px',
+						],
+						'spacing' => [
+							'padding' => [
+								'top'    => 'calc(1rem - 1px)',
+								'right'  => 'calc(2.25rem - 1px)',
+								'bottom' => 'calc(1rem - 1px)',
+								'left'   => 'calc(2.25rem - 1px)',
+							],
+						],
+						'css'     => '.wp-block-button__link:not(.has-background):hover {background-color:color-mix(in srgb, var(--wp--preset--color--contrast) 5%, transparent);}',
+					],
+				],
+			],
+			'core/buttons'    => [ 'spacing' => [ 'blockGap' => '16px' ] ],
+			'core/columns'    => [ 'spacing' => [ 'blockGap' => 'var:preset|spacing|50' ] ],
+			'core/list'       => [ 'css' => '& li{margin-top: 0.5rem;}' ],
+			'core/navigation' => [
+				'elements' => [
+					'link' => [
+						'typography' => [ 'textDecoration' => 'none' ],
+						':hover'     => [ 'typography' => [ 'textDecoration' => 'underline' ] ],
+					],
+				],
+			],
+			'core/quote'      => [
+				'border'     => [
+					'color' => 'currentColor',
+					'style' => 'solid',
+					'width' => '0 0 0 2px',
+				],
+				'spacing'    => [
+					'blockGap' => 'var:preset|spacing|30',
+					'margin'   => [
+						'left'  => '0',
+						'right' => '0',
+					],
+					'padding'  => [
+						'top'    => 'var:preset|spacing|30',
+						'right'  => 'var:preset|spacing|40',
+						'bottom' => 'var:preset|spacing|30',
+						'left'   => 'var:preset|spacing|40',
+					],
+				],
+				'typography' => [
+					'fontSize'   => 'var:preset|font-size|large',
+					'fontWeight' => '300',
+				],
+				'elements'   => [
+					'cite' => [
+						'typography' => [
+							'fontSize'   => 'var:preset|font-size|small',
+							'fontStyle'  => 'normal',
+							'fontWeight' => '300',
+						],
+					],
+				],
+			],
+			'core/separator'  => [
+				'border'     => [
+					'color' => 'currentColor',
+					'style' => 'solid',
+					'width' => '0 0 1px 0',
+				],
+				'variations' => [
+					'wide' => [ 'css' => ' &:not(.alignfull){max-width: var(--wp--style--global--wide-size) !important;}' ],
+				],
+			],
+			'core/site-title' => [
+				'typography' => [
+					'fontWeight'    => '700',
+					'letterSpacing' => '-.5px',
+				],
+				'elements'   => [ 'link' => [ ':hover' => [ 'typography' => [ 'textDecoration' => 'underline' ] ] ] ],
+			],
+		],
+	];
+
+	/**
+	 * Settled here because the stylesheets of themes differ on them: how a
+	 * headline breaks, and whether link lines are dotted.
+	 *
+	 * @var string
+	 */
+	private const BASE_CSS = ':root :where(h1,h2,h3){text-wrap:pretty}.wp-site-blocks :is(a,u,ins){text-decoration-style:solid!important}';
+
+	/**
 	 * Build the user global styles.
 	 *
 	 * @param Starter_Site          $site      Package.
@@ -161,6 +338,8 @@ class Global_Styles_Builder {
 			$styles['styles']['elements']['heading']['typography']['fontWeight'] = $weight;
 		}
 
+		$styles['styles'] = self::over_theme( (array) ( $styles['styles'] ?? [] ) );
+
 		$styles['version']                     = 3;
 		$styles['isGlobalStylesUserThemeJSON'] = true;
 
@@ -209,6 +388,70 @@ class Global_Styles_Builder {
 	 */
 	private static function theme_settings(): array {
 		return \WP_Theme_JSON_Resolver::get_theme_data()->get_settings();
+	}
+
+	/**
+	 * Switch off what the active theme says and the starter site does not.
+	 *
+	 * WordPress merges these styles over the theme's one property at a time,
+	 * and a theme's rule for a block beats our rule for the element inside it.
+	 * A theme that rounds core/button or sets a menu font would therefore show
+	 * through. Every such property gets WordPress's own default, or an empty
+	 * value, for which WordPress prints no CSS.
+	 *
+	 * @param array<string, mixed> $ours Starter site styles.
+	 * @return array<string, mixed>
+	 */
+	private static function over_theme( array $ours ): array {
+		$theme = (array) ( \WP_Theme_JSON_Resolver::get_theme_data()->get_raw_data()['styles'] ?? [] );
+		$core  = (array) ( \WP_Theme_JSON_Resolver::get_core_data()->get_raw_data()['styles'] ?? [] );
+
+		$theme['blocks'] = array_intersect_key( (array) ( $theme['blocks'] ?? [] ), array_flip( self::DESIGN_BLOCKS ) );
+		foreach ( $theme['blocks'] as $name => $block ) {
+			if ( isset( $block['variations'] ) ) {
+				$theme['blocks'][ $name ]['variations'] = array_intersect_key( (array) $block['variations'], array_flip( self::DESIGN_VARIATIONS ) );
+			}
+		}
+		unset( $theme['variations'] );
+
+		$ours        = array_replace_recursive( self::BASE, $ours );
+		$ours['css'] = self::BASE_CSS . (string) ( $ours['css'] ?? '' );
+
+		return array_replace_recursive( self::blanks( $theme, $core, $ours ), $ours );
+	}
+
+	/**
+	 * The theme's properties that ours leaves open, set to the core default or
+	 * to nothing.
+	 *
+	 * @param array<string, mixed> $theme Theme styles.
+	 * @param array<string, mixed> $core  WordPress default styles.
+	 * @param array<string, mixed> $ours  Starter site styles.
+	 * @return array<string, mixed>
+	 */
+	private static function blanks( array $theme, array $core, array $ours ): array {
+		$out = [];
+
+		foreach ( $theme as $key => $value ) {
+			$own     = $ours[ $key ] ?? null;
+			$default = $core[ $key ] ?? null;
+
+			if ( null !== $own && ! is_array( $own ) ) {
+				continue;
+			}
+
+			// {"ref": "styles.color.text"} is one value, not a group.
+			if ( is_array( $value ) && ! isset( $value['ref'] ) ) {
+				$inner = self::blanks( $value, is_array( $default ) ? $default : [], (array) $own );
+				if ( $inner ) {
+					$out[ $key ] = $inner;
+				}
+			} elseif ( null === $own ) {
+				$out[ $key ] = $default ?? '';
+			}
+		}
+
+		return $out;
 	}
 
 	/**

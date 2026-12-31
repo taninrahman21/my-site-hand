@@ -30,7 +30,7 @@ $my_site_hand_name   = $my_site_hand_draft
 	: (string) get_bloginfo('name');
 
 wp_localize_script(
-	'msh-website',
+	'mysitehand-website',
 	'mysitehandWebsite',
 	[
 		'draft'   => (bool) $my_site_hand_draft,

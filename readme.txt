@@ -4,7 +4,7 @@ Tags: ai website builder, website templates, starter sites, mcp server, claude
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.6.0
+Stable tag: 1.6.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -252,6 +252,11 @@ Photographs in the Fine restaurant and Boutique hotel starter sites are from [St
 
 == Changelog ==
 
+= 1.6.1 - 31 December 2026 =
+* **Fixed:** Websites look the same on every block theme. On the newest WordPress default theme, buttons, the menu font and headlines followed the theme instead of the design. Already have a website from 1.6.0? Open it in the editor and press Update website.
+* **Fixed:** The Website screen shows your real pages and the checkup numbers again.
+* **Fixed:** The names of dark colour sets in Colours and letters are readable.
+
 = 1.6.0 - 30 December 2026 =
 Ten new websites, editing right on the page, and a way back for every important change.
 
@@ -291,6 +296,9 @@ Ten new websites, editing right on the page, and a way back for every important 
 Older versions are listed in the [full changelog](https://github.com/taninrahman21/my-site-hand/blob/main/changelog.txt).
 
 == Upgrade Notice ==
+
+= 1.6.1 =
+Fixes how websites look on the newest default theme, and the preview and checkup numbers on the Website screen. After updating, open your website in the editor and press Update website.
 
 = 1.6.0 =
 Ten new website templates, editing on the page and undo for single changes. Websites built with the older starter sites stay online and are edited in WordPress from now on. Your keys and settings are kept.

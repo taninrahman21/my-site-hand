@@ -93,7 +93,7 @@ class Site_Builder {
 					static fn( $p ) => [
 						'id'     => (string) $p['id'],
 						'name'   => (string) ( $p['name'] ?? $p['id'] ),
-						'colors' => array_intersect_key( (array) $p['colors'], array_flip( [ 'base', 'accent', 'primary' ] ) ),
+						'colors' => array_intersect_key( (array) $p['colors'], array_flip( [ 'base', 'accent', 'primary', 'contrast' ] ) ),
 					],
 					$site->get_palettes()
 				),
