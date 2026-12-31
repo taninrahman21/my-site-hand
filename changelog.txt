@@ -1,5 +1,10 @@
 My Site Hand changelog
 
+= 1.6.1 - 31 December 2026 =
+* **Fixed:** Websites look the same on every block theme. On the newest WordPress default theme, buttons, the menu font and headlines followed the theme instead of the design. Already have a website from 1.6.0? Open it in the editor and press Update website.
+* **Fixed:** The Website screen shows your real pages and the checkup numbers again.
+* **Fixed:** The names of dark colour sets in Colours and letters are readable.
+
 = 1.6.0 - 30 December 2026 =
 Ten new websites, editing right on the page, and a way back for every important change.
 

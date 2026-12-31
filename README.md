@@ -8,7 +8,7 @@
 
 [![WordPress](https://img.shields.io/badge/WordPress-6.6%2B-21759B?style=flat-square&logo=wordpress&logoColor=white)](https://wordpress.org/plugins/my-site-hand/)
 [![PHP](https://img.shields.io/badge/PHP-8.1%2B-777BB4?style=flat-square&logo=php&logoColor=white)](https://php.net)
-[![Version](https://img.shields.io/badge/Version-1.6.0-1B4FD8?style=flat-square)](https://wordpress.org/plugins/my-site-hand/)
+[![Version](https://img.shields.io/badge/Version-1.6.1-1B4FD8?style=flat-square)](https://wordpress.org/plugins/my-site-hand/)
 [![License](https://img.shields.io/badge/License-GPL%20v2-green?style=flat-square)](https://www.gnu.org/licenses/gpl-2.0.html)
 
 **[WordPress.org page](https://wordpress.org/plugins/my-site-hand/) · [Report a problem or suggest an idea](https://github.com/taninrahman21/my-site-hand/issues)**
